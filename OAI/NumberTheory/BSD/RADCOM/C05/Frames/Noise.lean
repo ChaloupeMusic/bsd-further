@@ -1,10 +1,11 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Mat
-import OAI.NumberTheory.BSD.RADCOM.C05.Frames.NoiseSupport
+public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.NoiseSupport
 
 /-!
-# The perturbation law for frames
+# The perturbation for frames: a clipped Gaussian matrix
 -/
 
 noncomputable section
@@ -18,65 +19,29 @@ namespace OAI.NumberTheory.BSD.RADCOM.Frames.Perturb
 
 open scoped MatMeasure
 
--- Instance-indexing aid: topology inherited via Frobenius.
-local instance {m : ℕ} : @BorelSpace (Mat m)
-    (inferInstance : PseudoMetricSpace (Mat m)).toUniformSpace.toTopologicalSpace
-    inferInstance := ⟨rfl⟩
-
-private theorem supportMeas (m : ℕ) (K : ℝ) :
-    MeasurableSet {A : Mat m | (A-1).PosSemidef ∧ ‖A‖^2 ≤ K} := by
-  simp only [Matrix.posSemidef_iff_dotProduct_mulVec, Matrix.IsHermitian, Set.ofPred_and]
-  apply IsClosed.measurableSet
-  refine IsClosed.inter (IsClosed.inter (isClosed_eq (by fun_prop) (by fun_prop)) ?_)
-    (isClosed_le (by fun_prop) continuous_const)
-  rw [Set.ofPred_forall]
-  exact isClosed_iInter (fun _ ↦ isClosed_le continuous_const (by fun_prop))
-
 variable {n : ℕ}
 
 private def raw (n : ℕ) (x : Flat (n^16)) : Mat (n^16) :=
   ((n : ℝ)^13)⁻¹ • pack x
 
-private def sample (n : ℕ) (x : Flat (n^16)) : Mat (n^16) :=
+/-- The perturbation, as a function of a Gaussian vector. -/
+public def noise (n : ℕ) (x : Flat (n^16)) : Mat (n^16) :=
   affine (if cost (raw n x) ≤ 1 then raw n x else 0)
 
 @[local fun_prop] private theorem pleasant_raw : Pleasant (raw n) := by
   unfold raw; fun_prop
 
-@[local fun_prop] private theorem pleasant_sample : Pleasant (sample n) := by
+@[fun_prop] public theorem pleasant_noise : Pleasant (noise n) := by
   have h := (pleasant_cost.comp (pleasant_raw (n := n))).measurable
   exact pleasant_affine.comp (Pleasant.ite (measurableSet_le h measurable_const)
     pleasant_raw (Pleasant.const _))
 
-private def law (n : ℕ) : Measure (Mat (n^16)) :=
-  (gauss (Flat (n^16))).map (sample n)
-
-private theorem preserving_sample :
-    MeasurePreserving (sample n) (gauss (Flat (n^16))) (law n) :=
-  ⟨pleasant_sample.measurable, rfl⟩
-
-private theorem support :
-    ∀ᵐ A ∂(law n), (A-1).PosSemidef ∧ ‖A‖^2 ≤ 16 * ((n^16 : ℕ) : ℝ) := by
-  rw [law, ae_map_iff pleasant_sample.measurable.aemeasurable (supportMeas _ _)]
-  filter_upwards with x
+public theorem noise_support (x : Flat (n^16)) :
+    (noise n x - 1).PosSemidef ∧ ‖noise n x‖^2 ≤ 16 * ((n^16 : ℕ) : ℝ) := by
   apply support_affine
   split
   · assumption
   · simp [cost]
-
-private instance : IsProbabilityMeasure (law n) := by
-  constructor
-  rw [law, Measure.map_apply pleasant_sample.measurable MeasurableSet.univ,
-    Set.preimage_univ, measure_univ]
-
-private instance : Nice (law n) where
-  finite := inferInstance
-  borel := inferInstance
-  sc := inferInstance
-  moments k := by
-    rw [law, integrable_map_measure (by fun_prop) pleasant_sample.measurable.aemeasurable]
-    unfold Function.comp
-    exact Pleasant.integrable (by fun_prop)
 
 private theorem tail (hn : 0 < n) :
     avg (gauss (Flat (n^16))) (fun x ↦ cost (raw n x)) ≤
@@ -90,16 +55,17 @@ private theorem tail (hn : 0 < n) :
 
 private theorem clip_error (hn : 0 < n) {f : Mat (n^16) → ℝ} (hf : Pleasant f)
     {M : ℝ} (hb : ∀ A, |f A| ≤ M) :
-    |avg (law n) f - avg (gauss (Flat (n^16))) (fun x ↦ f (affine (raw n x)))| ≤
+    |avg (gauss (Flat (n^16))) (fun x ↦ f (noise n x)) -
+      avg (gauss (Flat (n^16))) (fun x ↦ f (affine (raw n x)))| ≤
       2*M * (2 * fourth / (n : ℝ)^4) := by
   have hM : 0 ≤ M := (abs_nonneg _).trans (hb 0)
-  rw [← avg_comp preserving_sample f hf, ← avg_sub]
+  rw [← avg_sub]
   refine (abs_avg_le (by fun_prop)).trans (le_trans ?_
     (mul_le_mul_of_nonneg_left (tail hn) (by positivity)))
   rw [← avg_const_mul]
   refine avg_mono (by fun_prop) (by fun_prop) ?_
   intro x
-  unfold sample
+  unfold noise
   split
   · rw [sub_self, abs_zero]
     exact mul_nonneg (by positivity) (cost_nonneg _)
@@ -135,18 +101,28 @@ private theorem shift_raw (hn : 0 < n) {f : Mat (n^16) → ℝ} (hf : Pleasant f
   exact avg_shift_pi (f := fun x ↦ f (affine (raw n x))) (by fun_prop)
     (fun _ ↦ hb _) hus (by rw [div_le_one hn']; exact_mod_cast hn)
 
-/-- Existence of perturbation laws (matrix size n^16). -/
-public theorem _root_.OAI.NumberTheory.BSD.RADCOM.Frames.hasNoise : HasNoise := by
-  refine ⟨fun n ↦ 4 * (1/(n : ℝ)) + 4 * (2 * fourth / (n : ℝ)^4), ?_, ?_⟩
-  · convert (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 4 |>.add
-      ((tendsto_const_nhds.div_atTop
-        ((tendsto_pow_atTop (α := ℝ) (n := 4) (by decide)).comp tendsto_natCast_atTop_atTop)
-        (a := 2 * fourth)).const_mul 4) using 1
-    all_goals norm_num
-  intro n hn
-  refine ⟨by have := fourth_nonneg; positivity,
-    ⟨{ μ := law n, support := support, shift := ?_ }⟩⟩
-  intro H hs hH f M hf hb
+/-- Size of the shift error of the perturbation. -/
+@[expose] public def noiseShift (n : ℕ) : ℝ := 4 * (1/(n : ℝ)) + 4 * (2 * fourth / (n : ℝ)^4)
+
+public theorem noiseShift_nn : 0 ≤ noiseShift n := by
+  have := fourth_nonneg
+  unfold noiseShift
+  positivity
+
+public theorem tendsto_noiseShift :
+    Tendsto (fun n : ℕ ↦ 4 * (1/(n : ℝ)) + 4 * (2 * fourth / (n : ℝ)^4)) atTop (𝓝 0) := by
+  convert (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 4 |>.add
+    ((tendsto_const_nhds.div_atTop
+      ((tendsto_pow_atTop (α := ℝ) (n := 4) (by decide)).comp tendsto_natCast_atTop_atTop)
+      (a := 2 * fourth)).const_mul 4) using 1
+  all_goals norm_num
+
+/-- Small symmetric shifts barely change averages over the perturbation. -/
+public theorem noise_shift (hn : 0 < n) {H : Mat (n^16)} (hs : H.IsSymm)
+    (hH : ‖H‖ ≤ 1/(n : ℝ)^14) {f : Mat (n^16) → ℝ} {M : ℝ} (hf : Continuous f)
+    (hb : ∀ A, |f A| ≤ M) :
+    |avg (gauss (Flat (n^16))) (fun x ↦ f (noise n x + H)) -
+      avg (gauss (Flat (n^16))) (fun x ↦ f (noise n x))| ≤ noiseShift n * M := by
   have hp : Pleasant f :=
     Pleasant.mono_continuous (Pleasant.const M) hf (fun A ↦ by simpa using hb A)
   have h₁ := clip_error hn hp hb
@@ -154,6 +130,7 @@ public theorem _root_.OAI.NumberTheory.BSD.RADCOM.Frames.hasNoise : HasNoise := 
     (M := M) (fun A ↦ hb _)
   have h₃ := shift_raw hn hp hb hs hH
   rw [abs_le] at h₁ h₂ h₃ ⊢
+  unfold noiseShift
   constructor <;> linarith
 
 end OAI.NumberTheory.BSD.RADCOM.Frames.Perturb

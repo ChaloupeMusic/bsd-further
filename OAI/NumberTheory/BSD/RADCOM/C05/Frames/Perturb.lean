@@ -1,6 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Compass
+public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Noise
 
 @[expose] public section
 noncomputable section
@@ -17,24 +19,24 @@ universe u v w
 open Room Arena.Valid
 open scoped Fast Matrix Matrix.Norms.Frobenius Gauss.SignMetric MatMeasure
 
-/-- Perturbation parameters and law, indexed by the dial's natural parameter.
-Dimension m=n^16. The law's PSD support isn't needed in the finite estimate;
-rather it ensures that the flatness loss term is small on average in the application. -/
+/-- Perturbation parameter n, in dimension m=n^16. The noise is `Perturb.noise n`
+of a Gaussian vector; its PSD support makes the flatness loss small on average. -/
 structure Dial where
   n : ℕ
   pos : 0 < n
-  δ : ℝ
-  nn : 0 ≤ δ
-  law : Noise n δ
 
 namespace Dial
 
 variable (d : Dial)
 
 abbrev m := d.n ^ 16
-abbrev μ := d.law.μ
+abbrev μ := gauss (Perturb.Flat d.m)
+abbrev N := Perturb.noise d.n
+abbrev δ := Perturb.noiseShift d.n
 def s := 1 / (d.n : ℝ)^14
 def τ := d.m / (d.n : ℝ)
+
+@[fun_prop] theorem ple_N : Pleasant d.N := Perturb.pleasant_noise
 
 theorem np : 0 < (d.n : ℝ) := Nat.cast_pos.mpr d.pos
 
@@ -56,25 +58,25 @@ theorem drop_avg {k : ℕ}
     (fc : Continuous f) (fb : ∀ X, |f X| ≤ M)
     (gp : Pleasant g) (gn : ∀ X, 0 ≤ g X)
     (eq : ∀ X, t * f X = g X - g (X + t • dir q)) :
-    avg d.μ f ≤ d.m * avg d.μ g / d.n^2 + d.δ * M := by
-  let F (j : ℕ) := avg d.μ (fun X => g (X + (j * t) • dir q))
+    avg d.μ (fun x => f (d.N x)) ≤ d.m * avg d.μ (fun x => g (d.N x)) / d.n^2 + d.δ * M := by
+  let F (j : ℕ) := avg d.μ (fun x => g (d.N x + (j * t) • dir q))
   have step (j : ℕ) (hj : j < k) :
-      t * (avg d.μ f - d.δ * M) ≤ F j - F (j+1) := by
+      t * (avg d.μ (fun x => f (d.N x)) - d.δ * M) ≤ F j - F (j+1) := by
     have b : ‖(j * t) • dir q‖ ≤ d.s := by
       rw [norm_smul, Real.norm_of_nonneg (by positivity), dir_norm d.mp, mul_one, ← hkt]
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast hj.le) ht.le
-    have h := d.law.shift ((dir_symm q).smul _) b fc fb
+    have h := Perturb.noise_shift d.pos ((dir_symm q).smul _) b fc fb
     calc
-      _ ≤ t * avg d.μ (fun X => f (X + (j * t) • dir q)) :=
+      _ ≤ t * avg d.μ (fun x => f (d.N x + (j * t) • dir q)) :=
         mul_le_mul_of_nonneg_left (by linarith [(abs_le.mp h).1]) ht.le
       _ = _ := by
         unfold F
         rw [← avg_const_mul, ← avg_sub]
-        refine avg_congr fun X => ?_
+        refine avg_congr fun x => ?_
         rw [eq, Nat.cast_add, Nat.cast_one, add_mul, one_mul, add_smul, add_assoc]
   have sum := Finset.sum_le_sum (s := Finset.range k)
     (fun j hj => step j (Finset.mem_range.mp hj))
-  have h0 : F 0 = avg d.μ g := by simp [F]
+  have h0 : F 0 = avg d.μ (fun x => g (d.N x)) := by simp [F]
   have h1 : 0 ≤ F k := ann _ fun _ => gn _
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← mul_assoc, hkt,
     Finset.sum_range_sub', h0] at sum
@@ -89,15 +91,6 @@ def budget (sig2 L J : ℝ) :=
 theorem budget_nn {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) :
     0 ≤ d.budget x y z := by
   have := d.τp; unfold budget; positivity
-
-theorem budget_mono {x y z x' y' z' : ℝ}
-    (hx : x ≤ x') (hy : y ≤ y') (hz : z ≤ z') :
-    d.budget x y z ≤ d.budget x' y' z' :=
-  add_le_add
-    (mul_le_mul_of_nonneg_left
-      (add_le_add (mul_le_mul_of_nonneg_left hx (sq_nonneg _)) hy) d.τp.le)
-    (mul_le_mul_of_nonneg_left
-      (add_le_add hz (mul_le_mul_of_nonneg_left hx (sq_nonneg _))) (inv_pos.mpr d.τp).le)
 
 private theorem young (a b c : ℝ) {t : ℝ} (ht : 0 < t) :
     (a + b) * (c + a) ≤ t * (a^2 + b^2) + t⁻¹ * (c^2 + a^2) := by
@@ -118,10 +111,10 @@ namespace Dial
 variable (d : Dial)
 
 def lossAvg (h : A.Grade) (C : Mat d.m →ₗ[ℝ] A.U) :=
-  avg d.μ (fun X => A.loss h C (X-1))
+  avg d.μ (fun x => A.loss h C (d.N x - 1))
 
 def mass (C : Mat d.m →ₗ[ℝ] A.U) :=
-  avg d.μ (fun X => ‖C X‖ ^ 2)
+  avg d.μ (fun x => ‖C (d.N x)‖ ^ 2)
 
 theorem lossAvg_nn [A.Valid] (h : A.Grade) (C : Mat d.m →ₗ[ℝ] A.U) :
     0 ≤ d.lossAvg h C := ann _ fun _ => A.loss_nn ..
@@ -137,11 +130,12 @@ def bound (sig2 : ℝ) : ℝ :=
 theorem bound_nn [A.Valid] {x} (hx : 0 ≤ x) : 0 ≤ d.bound p C x :=
   add_nonneg
     (div_nonneg (d.budget_nn hx (d.lossAvg_nn ..) (d.mass_nn ..)) (sq_nonneg _))
-    (mul_nonneg d.nn (mul_nonneg (by norm_num) p.hatS_nn))
+    (mul_nonneg Perturb.noiseShift_nn (mul_nonneg (by norm_num) p.hatS_nn))
 
-theorem bound_mono {x y} (h : x ≤ y) : d.bound p C x ≤ d.bound p C y :=
-  add_le_add
-    (div_le_div_of_nonneg_right (d.budget_mono h le_rfl le_rfl) (sq_nonneg _)) le_rfl
+theorem bound_mono {x y} (h : x ≤ y) : d.bound p C x ≤ d.bound p C y := by
+  have := d.τp
+  unfold bound budget
+  gcongr
 
 /-! ## Perturbation data -/
 
@@ -232,11 +226,11 @@ theorem budget_point (X) :
     _ ≤ _ := d.budget_le _ _ _ (A.loss_nn ..)
 
 theorem budget_avg :
-    d.m * avg (signLaw d.m) (fun q => avg d.μ (fun X => d.H p C X (dir q))) +
-        avg d.μ (fun X => d.drift p C X ^ 2) ≤
+    d.m * avg (signLaw d.m) (fun q => avg d.μ (fun x => d.H p C (d.N x) (dir q))) +
+        avg d.μ (fun x => d.drift p C (d.N x) ^ 2) ≤
       d.budget (p.slope^2) (d.lossAvg p.h C) (d.mass C) := by
   rw [avg_comm (by fun_prop), ← avg_const_mul, ← avg_add]
-  refine (amono d.μ (d.budget_point p C)
+  refine (amono d.μ (fun x => d.budget_point p C (d.N x))
     (by fun_prop) (by unfold budget; fun_prop)).trans_eq ?_
   simp only [budget, lossAvg, mass, avg_pull]
 
@@ -267,10 +261,11 @@ theorem drop_nn {t} (ht : 0 < t) (q X) : 0 ≤ d.drop p C t q X :=
   (A.drop_bounds _ (d.good p) ht _ _ _ (d.dist_f p C ht.le X (dir q))).1
 
 theorem drop_le {k : ℕ} {t} (ht : 0 < t) (hkt : k * t = d.s) (q) :
-    avg d.μ (d.drop p C t q) ≤
-      d.m * avg d.μ (fun X => d.H p C X (dir q)) / d.n ^ 2 +
+    avg d.μ (fun x => d.drop p C t q (d.N x)) ≤
+      d.m * avg d.μ (fun x => d.H p C (d.N x) (dir q)) / d.n ^ 2 +
         d.δ * (2 * ‖C (dir q)‖ ^ 2) := by
-  refine d.drop_avg ht hkt q (d.cont_drop p C t q) ?_ (by fun_prop) (fun X => d.H_nn ..) ?_
+  refine d.drop_avg (g := fun X => d.H p C X (dir q)) ht hkt q (d.cont_drop p C t q) ?_
+    (by fun_prop) (fun X => d.H_nn ..) ?_
   · intro X
     rw [abs_of_nonneg (d.drop_nn p C ht ..), ← d.norm_f p C]
     exact (A.drop_bounds _ (d.good p) ht _ _ _ (d.dist_f p C ht.le X (dir q))).2
@@ -289,8 +284,8 @@ theorem pick (hc : p.Compatible C) {k : ℕ} {t} (ht : 0 < t) (hkt : k * t = d.s
   simp only [hc _, avg_pull] at h
   rw [← Shape.hatS] at h
   let F X := avg (signLaw d.m) (fun q => d.drop p C t q X) + d.drift p C X ^ 2 / d.n ^ 2
-  obtain ⟨X,hX⟩ := exists_le_avg (μ := d.μ) (f := F) (by unfold F; fun_prop)
-  refine ⟨X,hX.trans ?_⟩
+  obtain ⟨x,hx⟩ := exists_le_avg (μ := d.μ) (f := fun x => F (d.N x)) (by unfold F; fun_prop)
+  refine ⟨d.N x,hx.trans ?_⟩
   unfold F
   rw [avg_add, avg_div, avg_comm (by fun_prop)]
   apply (add_le_add h le_rfl).trans

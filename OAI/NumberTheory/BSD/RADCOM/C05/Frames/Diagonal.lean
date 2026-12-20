@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Tactic
@@ -115,20 +116,16 @@ theorem diag_le (h : ∀ᶠ i in v, u.g (f i) ≤ u.g (g' i)) :
   simp only [le_iff] at *
   exact u.diag_eventually (P := fun i n => f i n ≤ g' i n) h
 
-theorem diag_err
-    (h : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in v, ∀ᶠ n in u.l, f i n < g' i n + ε) :
+theorem diag_ale (h : ∀ᶠ i in v, u.g (f i) ≤ᵢ u.g (g' i)) :
     ∀ᶠ k in u.diag v, u.g (fun n => f (k n) n) ≤ᵢ u.g (fun n => g' (k n) n) := by
-  simp only [ale_iff]
+  simp only [ale_iff] at *
   have h' : ∀ᶠ k in u.diag v, ∀ j, ∀ᶠ n in u.l, f (k n) n < g' (k n) n + tiny j :=
     eventually_countable_forall.mpr fun j =>
-      u.diag_eventually (P := fun i n => f i n < g' i n + tiny j) (h _ (tiny_pos j))
+      u.diag_eventually (P := fun i n => f i n < g' i n + tiny j)
+        (h.mono fun _ hi => hi _ (tiny_pos j))
   filter_upwards [h'] with k hk ε hε
   obtain ⟨j,hj⟩ := ((u.much_iff.mp u.tiny_much.1).eventually (gt_mem_nhds hε)).exists
   exact (hk j).mono fun _ h => lt_trans h (by gcongr)
-
-theorem diag_ale (h : ∀ᶠ i in v, u.g (f i) ≤ᵢ u.g (g' i)) :
-    ∀ᶠ k in u.diag v, u.g (fun n => f (k n) n) ≤ᵢ u.g (fun n => g' (k n) n) :=
-  u.diag_err fun ε hε => h.mono fun _ hi => u.ale_iff.mp hi ε hε
 
 theorem diag_much (h : ∀ᶠ i in v, u.g (f i) ≺ 1) :
     ∀ᶠ k in u.diag v, u.g (fun n => f (k n) n) ≺ 1 := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Defs
@@ -5,7 +6,7 @@ public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
-# Matrices for frames, and perturbation law interface
+# Matrices for frames
 -/
 
 noncomputable section
@@ -43,26 +44,6 @@ scoped instance : MeasurableSpace (Mat m) := borel _
 scoped instance : BorelSpace (Mat m) := ⟨rfl⟩
 
 end MatMeasure
-
-open scoped MatMeasure
-
-/-- Perturbation law in dimension n^16. -/
-structure Noise (n : ℕ) (δ : ℝ) where
-  μ : Measure (Mat (n^16))
-  [prob : IsProbabilityMeasure μ]
-  [nice : Nice μ]
-  support : ∀ᵐ A ∂μ, (A - 1).PosSemidef ∧ ‖A‖ ^ 2 ≤ 16 * ((n^16 : ℕ) : ℝ)
-  shift {H : Mat (n^16)} (hs : H.IsSymm) (hH : ‖H‖ ≤ 1/(n : ℝ)^14)
-      {f : Mat (n^16) → ℝ} {M : ℝ} (hf : Continuous f)
-      (hb : ∀ A, |f A| ≤ M) :
-    |avg μ (fun A ↦ f (A + H)) - avg μ f| ≤ δ * M
-
-attribute [instance] Noise.prob Noise.nice
-
-/-- Existence of perturbation laws. -/
-@[expose] def HasNoise : Prop :=
-  ∃ δ : ℕ → ℝ, Tendsto δ atTop (𝓝 0) ∧
-    ∀ n, 0 < n → 0 ≤ δ n ∧ Nonempty (Noise n (δ n))
 
 end
 end OAI.NumberTheory.BSD.RADCOM.Frames

@@ -1,8 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Money
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Score
-import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Noise
 
 @[expose] public section
 noncomputable section
@@ -91,7 +91,9 @@ theorem avg_aug :
       v.a j * ((correction (d n).m (2*j+2) - 1) * (p n).M j)) ≺ 1 := by
     rw [Line.g_sum]
     refine Line.sum_much fun j hj => ?_
-    gtrop u [moment_score v hi j (Finset.mem_range.mp hj), h.correction_one (2*j+2)]
+    have hm := (show High u p v.toWeights (fun _ => v.k) from hi).moment
+      (.of_forall fun _ => Finset.mem_range.mp hj)
+    gtrop u [hm, h.correction_one (2*j+2)]
   gtrop u [fun n => (p n).avg_cmp_aug v (d n).mp, herr, h.correction_one 4,
     h.fourth, h.S, u.infinite h.grow_m]
 
@@ -107,9 +109,13 @@ theorem pick :
 
 end Slow
 
-theorem gain (u : Line) (A : ℕ → Arena κ) [∀ n, (A n).Valid] : Gain u A := by
-  intro r p b v hi
-  obtain ⟨d,h⟩ := b.slow hasNoise
+/-- Compression and matrix perturbation: gain in score proportional to
+uncentralized energy. -/
+theorem Balanced.gain (b : Balanced u p) (v : Payment)
+    (hi : 1 ≤ᵢ u.g (fun n => (p n).score v)) :
+    ∃ (m' : ℕ → ℕ) (p' : Plans A m'), Balanced u p' ∧
+      u.g (fun n => (p n).target v) ≤ᵢ u.g (fun n => (p' n).score v) := by
+  obtain ⟨d,h⟩ := b.slow
   obtain ⟨w,hw,hc⟩ := h.pick v hi
   choose h' t ht using fun n => (d n).spend (p n) u (w n) (Line.tiny_pos n)
   let q : Plans A (fun n => (d n).m) := fun n => (p n).compress (w n)
@@ -124,10 +130,74 @@ theorem gain (u : Line) (A : ℕ → Arena κ) [∀ n, (A n).Valid] : Gain u A :
   have bq : Balanced u q := ⟨b.sound, he, hs, by
     gtrop u [hw, b.target_lead v, hi, fun n => (q n).aug_coercive v, fun n => (q n).Q4_nn]⟩
   have b' := bq.grade h' hs'
-  exact ⟨_, _, b', hw.trans (bq.aug_gain (fun n => (t n).some) b' ho v)⟩
+  -- The augmented score is paid for by post-refinement score.
+  refine ⟨_, _, b', hw.trans ?_⟩
+  gtrop u [bq.hat_gain (fun n => (t n).some) b' ho,
+    fun n => (q n).score_grade v (t n).some] with [Plan.aug]
 
+/-- Get a high-scoring and centralized sequence, for a single payment. -/
+theorem Balanced.full (b : Balanced u p) (v : Payment) (hi : 1 ≤ u.g (fun n => (p n).score v)) :
+    ∃ (k : ℕ → ℕ) (q : Plans A k), Balanced u q ∧
+      1 ≤ᵢ u.g (fun n => (q n).score v) ∧
+      u.g (fun n => (q n).D) ≈ᵢ u.g (fun n => (q n).S) := by
+  -- To maximize, allow all plans with the slope and envelope conditions.
+  let X n := (l : ℕ) × Plan (A n) l
+  let P (q : ∀ n, X n) :=
+    u.g (fun n => (q n).2.E) ≺ 1 ∧ u.g (fun n => (q n).2.slope) ≺ 1
+  have hd (a : ℕ → (∀ n, X n)) (ha : ∀ j, P (a j)) :
+      ∀ᶠ k in u.diag atTop, P (fun n => a (k n) n) :=
+    (u.diag_much (f := fun j n => (a j n).2.E) (.of_forall fun j => (ha j).1)).and
+      (u.diag_much (f := fun j n => (a j n).2.slope) (.of_forall fun j => (ha j).2))
+  let x : ∀ n, X n := fun n => ⟨r n,p n⟩
+  have hx : P x := ⟨b.env, b.slope⟩
+  obtain ⟨y,hy,hmax⟩ := u.maximize P hd (fun _ q => q.2.score v) v.cap
+    (fun q _ => u.le fun n => (q n).2.score_cap v) ⟨x,hx,hi⟩
+  let q : Plans A (fun n => (y n).1) := fun n => (y n).2
+  have hq : 1 ≤ᵢ u.g (fun n => (q n).score v) := calc
+    _ ≤ _ := hi
+    _ ≤ᵢ _ := hmax x hx
+  have hbal : Balanced u q :=
+    ⟨b.sound, hy.1, hy.2, (show High u q v.toWeights (fun _ => v.k) from hq).fourth⟩
+  refine ⟨_, q, hbal, hq, ?_⟩
+  -- Maximality implies zero gain.
+  obtain ⟨l,z,hz,hgain⟩ := hbal.gain v hq
+  have hle : u.g (fun n => (q n).target v) ≤ᵢ u.g (fun n => (q n).score v) :=
+    hgain.trans (hmax (fun n => ⟨l n,z n⟩) ⟨hz.env,hz.slope⟩)
+  gtrop u [hle, hbal.gg_eq false, signCoeff_pos, fun n => (q n).D_le] with [Plan.target]
+
+/-- Now we can diagonalize for all moments. -/
 theorem Strong.central (h : Strong u p) :
-    ∃ (m : ℕ → ℕ) (q : Plans A m), Central u q :=
-  Gain.central (gain u A) h
+    ∃ (m : ℕ → ℕ) (q : Plans A m), Central u q := by
+  obtain ⟨w,hw⟩ := h.weights
+  choose d y hy hi hf using
+    fun j => h.toBalanced.full (w.take j) (hw j)
+  let q (k : ℕ → ℕ) : Plans A (fun n => d (k n) n) := fun n => y (k n) n
+
+  have hq : ∀ᶠ k in u.diag atTop, High u (q k) w k := by
+    have h1 : u.g (fun _ => 1) = 1 := by simp only [g_pull]
+    unfold High
+    rw [← h1]
+    exact u.diag_ale (g' := fun j n => (y j n).score (w.take j))
+      (f := fun _ _ => 1) (.of_forall fun j => by rw [h1]; exact hi j)
+
+  have he : ∀ᶠ k in u.diag atTop, Central u (q k) := by
+    filter_upwards [hq, u.diag_self atTop,
+      u.diag_much (f := fun j n => (y j n).E) (.of_forall fun j => (hy j).env),
+      u.diag_much (f := fun j n => (y j n).slope) (.of_forall fun j => (hy j).slope),
+      u.diag_ale (f := fun j n => (y j n).S) (g' := fun j n => (y j n).D)
+        (.of_forall fun j => (hf j).symm.le)]
+      with k hk ht he hs hd
+    refine {
+      sound := h.sound
+      env := he
+      slope := hs
+      fourth := hk.fourth
+      gap := hk.gap
+      moment := fun j => hk.moment (ht.eventually_gt_atTop j)
+      full := ?_
+    }
+    gtrop u [hd, fun n => (q k n).D_le] with [q]
+  obtain ⟨k, hk⟩ := he.exists
+  exact ⟨_, q k, hk⟩
 
 end OAI.NumberTheory.BSD.RADCOM.Frames

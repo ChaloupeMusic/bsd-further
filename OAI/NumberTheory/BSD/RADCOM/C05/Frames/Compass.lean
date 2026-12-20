@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Flat
@@ -222,13 +223,6 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem sign_avg_quad (Q : QuadraticMap ℝ (Half m) E) :
-    avg (signLaw m) (fun q => Q (signVec q)) = avg (gauss _) (fun x => Q x) := by
-  conv_lhs => arg 2; ext q; rw [quad_pi]
-  rw [gauss_quad_pi]
-  simp only [avg_pull, sign_snd, ite_smul, one_smul, zero_smul]
-  simp [associated_self]
-
 theorem sign_split (Q : QuadraticMap ℝ (Param m) E) :
     avg (signLaw m) (fun q => Q (signDiag q)) +
         avg (signLaw m) (fun q => Q (signVec q, -signVec q)) =
@@ -241,8 +235,8 @@ theorem sign_split (Q : QuadraticMap ℝ (Param m) E) :
       avg (signLaw m) (fun q => Q (signVec q,0) + Q (0,signVec q)) =
         avg (gauss _) (fun z => Q z) := by
     rw [avg_add, gauss_quad_prod]
-    exact congrArg₂ _ (sign_avg_quad (Q.comp (LinearMap.inl ..)))
-      (sign_avg_quad (Q.comp (LinearMap.inr ..)))
+    exact congrArg₂ _ (avg_signVec_quad (Q.comp (LinearMap.inl ..)))
+      (avg_signVec_quad (Q.comp (LinearMap.inr ..)))
   rw [← avg_add, ← h', ← avg_add]
   exact avg_congr fun q => h _ _
 

@@ -92,19 +92,6 @@ theorem undo_sub (a : F) (z : (R).Z) :
   rw [score_sub, single] at s
   linear_combination s + diff ((R).embed z) a y
 
-theorem sub_shift (a : F) (z : (R).Z) (y : F) :
-    - A.deficit h X 0 0 a y ≤
-      2 * A.score h X a ((R).embed (-z)) 0 ((R).shift (-z) y) := by
-  have hd := A.deficit_nn h hX 0 0 a ((R).embed z)
-  rw [deficit, single, d_embed, norm_embed, Room.symm a, dot_embed] at hd
-  have hs := sq_nonneg (dist y ((R).embed z))
-  rw [sqdist, norm_embed, Room.symm y, dot_embed] at hs
-  rw [score_sub, single, d_shift, Room.symm a, dot_shift, Room.symm y a,
-      Room.symm _ ((R).shift ..), dot_shift, Room.symm y ((R).embed _), dot_embed,
-      proj_embed, inner_neg_left, inner_neg_left, inner_neg_right,
-      real_inner_self_eq_norm_sq, deficit, single]
-  linear_combination hd + hs
-
 /-- The candidate after translating and dividing by t. -/
 def velocity (t : ℝ) (z : (R).Z) (y : F) : F :=
   (R).scale t⁻¹ ((R).shift (-z) y)
@@ -114,7 +101,15 @@ theorem sub_velocity {t : ℝ} (ht : 0 < t) (a : F) (z : (R).Z) (y : F) :
       2 * (t * A.score h X a ((R).embed (-z)) 0 (A.velocity h t z y)) := by
   rw [velocity, A.score_scale _ _ _ _ _ (inv_nonneg.mpr ht.le),
     mul_inv_cancel_left₀ ht.ne']
-  exact A.sub_shift h hX ..
+  have hd := A.deficit_nn h hX 0 0 a ((R).embed z)
+  rw [deficit, single, d_embed, norm_embed, Room.symm a, dot_embed] at hd
+  have hs := sq_nonneg (dist y ((R).embed z))
+  rw [sqdist, norm_embed, Room.symm y, dot_embed] at hs
+  rw [score_sub, single, d_shift, Room.symm a, dot_shift, Room.symm y a,
+      Room.symm _ ((R).shift ..), dot_shift, Room.symm y ((R).embed _), dot_embed,
+      proj_embed, inner_neg_left, inner_neg_left, inner_neg_right,
+      real_inner_self_eq_norm_sq, deficit, single]
+  linear_combination hd + hs
 
 omit hX in
 /-- Refinement with extra bounds on transported charge optimizer. -/

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Calibration
@@ -92,10 +93,6 @@ theorem hatS_nn : 0 ≤ w.hatS := unn fun _ => sq_nonneg _
 theorem hat_energy : energy (fun z => w.c z) = δ ^ 2 * (w.hatS - ‖w.hatC‖ ^ 2) := by
   simpa [w.avg_c, hatS, hatC] using energy_quad w.c
 
-theorem hat_bound : δ ^ 2 * (w.hatS - ‖w.hatC‖ ^ 2) ≤ w.S := by
-  rw [← w.hat_energy]
-  exact energy_le (by fun_prop)
-
 end Shape
 
 namespace Plan
@@ -114,7 +111,7 @@ theorem hatOff_nn : 0 ≤ p.hatOff := unn fun _ => sq_nonneg _
 theorem hatD_nn : 0 ≤ p.hatD := unn fun _ => sq_nonneg _
 
 theorem gain_bound : p.hatGain ≤ p.S := by
-  apply le_trans _ p.hat_bound
+  refine le_trans ?_ (p.hat_energy.symm.le.trans (energy_le (by fun_prop)))
   exact mul_le_mul_of_nonneg_left
     (by linarith [p.hatD_nn, sq_nonneg ‖p.hatC‖]) (sq_nonneg _)
 

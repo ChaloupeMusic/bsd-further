@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Projection
@@ -70,27 +71,6 @@ theorem avg_shift {f : ℝ → ℝ} (hf : Pleasant f) {M t : ℝ}
 
 variable {ι : Type*} [Fintype ι]
 
-theorem avg_shift_dir {f : (ι → ℝ) → ℝ} (hf : Pleasant f) {M t : ℝ}
-    (h : ∀ x, |f x| ≤ M) {p : ι → ℝ} (hp : p ⬝ᵥ p = 1)
-    (ht : 0 ≤ t) (ht' : t ≤ 1) :
-    |avg (gauss (ι → ℝ)) (fun x ↦ f (x + t • p)) - avg (gauss (ι → ℝ)) f| ≤ 4*t*M := by
-  let g (z : ℝ) := avg (gauss (ι → ℝ)) (fun x ↦ f (replaceProj p x z))
-  have he (s : ℝ) :
-      avg (gauss (ι → ℝ)) (fun x ↦ f (x + s • p)) = avg (gauss ℝ) (fun z ↦ g (z+s)) := by
-    rw [← avg_comp (preserving_replaceProj (E := ℝ) hp) _ (by fun_prop),
-        gauss_fubini_symm (by unfold replaceProj; fun_prop)]
-    apply avg_congr; intro z
-    apply avg_congr; intro x
-    congr 1
-    ext
-    simp only [replaceProj, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    ring
-  have h0 : avg (gauss (ι → ℝ)) f = avg (gauss ℝ) g := by simpa using he 0
-  rw [he t, h0]
-  exact avg_shift (by unfold g replaceProj; fun_prop)
-    (fun z ↦ (abs_avg_le (by unfold replaceProj; fun_prop)).trans
-      (avg_le (by unfold replaceProj; fun_prop) (fun _ ↦ h _))) ht ht'
-
 /-- Dimension-free translation continuity in TV (coarse constants). -/
 theorem avg_shift_pi {f : (ι → ℝ) → ℝ} (hf : Pleasant f) {M ε : ℝ}
     (h : ∀ x, |f x| ≤ M) {u : ι → ℝ} (hu : Real.sqrt (u ⬝ᵥ u) ≤ ε) (hε : ε ≤ 1) :
@@ -103,11 +83,27 @@ theorem avg_shift_pi {f : (ι → ℝ) → ℝ} (hf : Pleasant f) {M ε : ℝ}
   by_cases hz : t = 0
   · have : u = 0 := dotProduct_self_eq_zero.mp (by rw [← ht2,hz]; norm_num)
     simp [hz, this]
-  have hp : (t⁻¹ • u) ⬝ᵥ (t⁻¹ • u) = 1 := by
+  -- Reduce to a shift along a unit direction p.
+  obtain ⟨p, hp, hu'⟩ : ∃ p : ι → ℝ, p ⬝ᵥ p = 1 ∧ u = t • p := by
+    refine ⟨t⁻¹ • u, ?_, by rw [smul_smul, mul_inv_cancel₀ hz, one_smul]⟩
     rw [smul_dotProduct,dotProduct_smul,smul_eq_mul,smul_eq_mul,← ht2]
     field_simp
-  simpa only [smul_smul, mul_inv_cancel₀ hz, one_smul] using
-    avg_shift_dir hf h hp ht (hu.trans hε)
+  let g (z : ℝ) := avg (gauss (ι → ℝ)) (fun x ↦ f (replaceProj p x z))
+  have he (s : ℝ) :
+      avg (gauss (ι → ℝ)) (fun x ↦ f (x + s • p)) = avg (gauss ℝ) (fun z ↦ g (z+s)) := by
+    rw [← avg_comp (preserving_replaceProj (E := ℝ) hp) _ (by fun_prop),
+        gauss_fubini_symm (by unfold replaceProj; fun_prop)]
+    apply avg_congr; intro z
+    apply avg_congr; intro x
+    congr 1
+    ext
+    simp only [replaceProj, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  have h0 : avg (gauss (ι → ℝ)) f = avg (gauss ℝ) g := by simpa using he 0
+  rw [hu', he t, h0]
+  exact avg_shift (by unfold g replaceProj; fun_prop)
+    (fun z ↦ (abs_avg_le (by unfold replaceProj; fun_prop)).trans
+      (avg_le (by unfold replaceProj; fun_prop) (fun _ ↦ h _))) ht (hu.trans hε)
 
 end
 end OAI.NumberTheory.BSD.RADCOM.Gauss

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Perturb
@@ -78,10 +79,10 @@ theorem avg_errLoss :
     avg (gauss _) (d.errLoss p) ≤ p.lossCap d.m (5 * Real.sqrt d.m) := by
   unfold errLoss lossAvg
   rw [avg_comm (by fun_prop), ← avg_const d.μ (p.lossCap ..)]
-  apply avg_mono_ae (by fun_prop) (by fun_prop)
-  refine d.law.support.mono fun X hX => p.avg_loss d.mp hX.1 ?_
-  apply (norm_sub_le ..).trans
-  have h : ‖X‖ ≤ 4 * Real.sqrt d.m := by
+  refine avg_mono (by fun_prop) (by fun_prop) fun x => ?_
+  have hX := Perturb.noise_support (n := d.n) x
+  refine p.avg_loss d.mp hX.1 ((norm_sub_le ..).trans ?_)
+  have h : ‖d.N x‖ ≤ 4 * Real.sqrt d.m := by
     apply le_of_sq_le_sq _ (by positivity)
     rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
     norm_num only; exact hX.2
@@ -93,21 +94,11 @@ theorem avg_errMass :
     avg (gauss _) (d.errMass p) ≤ 16 * d.m * p.S := by
   unfold errMass mass
   rw [avg_comm (by fun_prop), ← avg_const d.μ (16 * d.m * p.S)]
-  apply avg_mono_ae (by fun_prop) (by fun_prop)
-  refine d.law.support.mono fun X hX => ?_
+  refine avg_mono (by fun_prop) (by fun_prop) fun x => ?_
   rw [p.avg_design]
-  exact mul_le_mul_of_nonneg_right hX.2 p.S_nn
+  exact mul_le_mul_of_nonneg_right (Perturb.noise_support (n := d.n) x).2 p.S_nn
 
 end Dial
-
-/-- Choose dial sequences. -/
-theorem HasNoise.dials (h : HasNoise) :
-    ∃ d : ℕ → Dial, Tendsto (fun n => (d n).n) atTop atTop ∧
-      Tendsto (fun n => (d n).δ) atTop (𝓝 0) := by
-  obtain ⟨δ, hδ, h⟩ := h
-  refine ⟨fun n => ⟨n+1, Nat.succ_pos _, δ (n+1),
-    (h _ (Nat.succ_pos _)).1, (h _ (Nat.succ_pos _)).2.some⟩,
-    tendsto_add_atTop_nat 1, hδ.comp (tendsto_add_atTop_nat 1)⟩
 
 variable {A : ℕ → Arena κ} [∀ n, (A n).Valid]
   {r : ℕ → ℕ} {u : Line} {p : Plans A r}
@@ -119,9 +110,11 @@ structure Slow (u : Line) (p : Plans A r) (d : ℕ → Dial) : Prop extends Bala
   loss : u.g (fun n => (d n).m * (p n).lossCap (d n).m (5 * Real.sqrt (d n).m)) ≺ 1
   fast : u.g (fun n => (d n).m * ((p n).calibration false + (p n).calibration true)) ≺ 1
 
-theorem Balanced.slow (b : Balanced u p) (h : HasNoise) :
+theorem Balanced.slow (b : Balanced u p) :
     ∃ d, Slow u p d := by
-  obtain ⟨d, hg, hs⟩ := h.dials
+  obtain ⟨d, hg, hs⟩ : ∃ d : ℕ → Dial, Tendsto (fun n => (d n).n) atTop atTop ∧
+      Tendsto (fun n => (d n).δ) atTop (𝓝 0) := ⟨fun n => ⟨n+1, Nat.succ_pos _⟩,
+    tendsto_add_atTop_nat 1, Perturb.tendsto_noiseShift.comp (tendsto_add_atTop_nat 1)⟩
   have : ∀ᶠ k in u.diag atTop, Slow u p (fun n => d (k n)) := by
     have hl (m : ℕ) :
         u.g (fun n => m * (p n).lossCap m (5 * Real.sqrt m)) ≺ 1 := by
@@ -137,14 +130,6 @@ theorem Balanced.slow (b : Balanced u p) (h : HasNoise) :
   obtain ⟨k,hk⟩ := this.exists
   exact ⟨_, hk⟩
 
-theorem Line.much_of_le (u : Line) {f g : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n)
-    (h : ∀ n, f n ≤ g n) {t : u.K} (hg : u.g g ≺ t) : u.g f ≺ t := by
-  gtrop u [hf, h, hg]
-
-theorem Line.grow_of_le (u : Line) {f g : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n)
-    (h : ∀ n, f n ≤ g n) {t : u.K} (hg : u.g g ≼ t) : u.g f ≼ t := by
-  gtrop u [hf, h, hg]
-
 namespace Slow
 
 variable {d : ℕ → Dial} (h : Slow u p d)
@@ -158,32 +143,26 @@ theorem avg_E :
     u.g (fun n => avg (gauss (Col (r n) (d n).m)) (fun w => ((p n).compress w).E)) ≺ 1 := by
   have hm : u.g (fun n => avg (gauss (Half (d n).m)) (fun x => radial x ^ 4)) ≈ᵢ u.c 1 :=
     u.limit_iff.mpr ((tendsto_avg_radial 4).comp h.grow_m)
-  refine u.much_of_le
-    (fun _ => ann _ fun _ => Shape.E_nn _) (fun n => (p n).avg_cmp_E) ?_
-  gtrop u [hm, h.env]
+  gtrop u [fun _ => ann _ fun _ => Shape.E_nn _, fun n => (p n).avg_cmp_E, hm, h.env]
 
 theorem avg_slope :
     u.g (fun n => avg (gauss (Col (r n) (d n).m)) (p n).slopeCap) ≼
       (u.g (fun n => (d n).m))⁻¹ := by
-  refine u.grow_of_le (fun n => ann _ ((p n).slopeCap_nn))
-    (fun n => (p n).avg_slopeCap (d n).mp) ?_
-  gtrop u [u.infinite h.grow_m, h.zero, h.fast, h.S]
+  gtrop u [fun n => ann _ ((p n).slopeCap_nn), fun n => (p n).avg_slopeCap (d n).mp,
+    u.infinite h.grow_m, h.zero, h.fast, h.S]
 
 theorem avg_loss :
     u.g (fun n => avg (gauss _) ((d n).errLoss (p n))) ≺
       (u.g (fun n => (d n).m))⁻¹ := by
-  refine u.much_of_le (fun n => ann _ (fun _ => (d n).lossAvg_nn ..) ((d n).ple_errLoss (p n)))
-    (fun n => (d n).avg_errLoss (p n)) ?_
-  gtrop u [u.infinite h.grow_m, h.loss]
+  gtrop u [fun n => ann _ (fun _ => (d n).lossAvg_nn ..) ((d n).ple_errLoss (p n)),
+    fun n => (d n).avg_errLoss (p n), u.infinite h.grow_m, h.loss]
 
 omit [∀ n, (A n).Valid] in
 theorem avg_mass :
     u.g (fun n => avg (gauss _) ((d n).errMass (p n))) ≼
       u.g (fun n => (d n).m) := by
-  refine u.grow_of_le
-    (fun n => ann _ (fun _ => (d n).mass_nn _) ((d n).ple_errMass (p n)))
-    (fun n => (d n).avg_errMass (p n)) ?_
-  gtrop u [h.S]
+  gtrop u [fun n => ann _ (fun _ => (d n).mass_nn _) ((d n).ple_errMass (p n)),
+    fun n => (d n).avg_errMass (p n), h.S]
 
 theorem avg_money :
     u.g (fun n => avg (gauss _) ((d n).money (p n))) ≺ 1 := by
