@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Flag.Mass
@@ -122,12 +123,9 @@ variable [Nonempty ι]
 lemma zero_b : (0 : Lab p ι L).game.b = len := by
   ext; simp [game_b, μ_zero]
 
-lemma zero_band (I : Seg L) : (0 : Lab p ι L).game.Band I 0 0 :=
-  Game.band_zero (zero_a.trans zero_b.symm)
-
-lemma zero_value : (0 : Lab p ι L).game.value ⊤ = total L := by
-  rw [Game.value_diag (zero_a.trans zero_b.symm), zero_a]
-  simp [Seg.d, Seg.top_fst, Seg.top_snd]
+lemma zero_value : total L ≤ (0 : Lab p ι L).game.value ⊤ := by
+  simpa using Game.lower_test (g := (0 : Lab p ι L).game) (I := ⊤) (v := total L) one_pos
+    fun x hx => by simp [zero_a, zero_b, Seg.d, Seg.top_fst, Seg.top_snd]
 
 omit [Nonempty ι] in
 lemma near (Y : Lab p ι L) (e : ℝ)
@@ -164,7 +162,7 @@ lemma exists_band (I : Seg L) : ∃ e : ℝ, X.game.Band I (-e) e := by
   have hn : (0 : Lab p ι L).game.Near X.game e :=
     near 0 _ _ (fun i => (anchor_mono (neg_le.mp (hm i).1)).trans (h i).1)
       (fun i => (h i).2.trans (anchor_mono (hm i).2))
-  exact ⟨e, by simpa using (zero_band I).perturb hn⟩
+  exact ⟨e, by simpa using (Game.band_zero (I := I) (zero_a.trans zero_b.symm)).perturb hn⟩
 
 end Lab
 end OAI.NumberTheory.ShaFiniteness.Thermal

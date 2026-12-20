@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.Rescore
@@ -52,10 +53,9 @@ lemma pot_supermod (x : F L) : Supermod (pot a x) := by
   exact pair_supermod ..
 
 lemma pot_mono (cx : Capped x) (cy : Capped y) (h : x ≤ y) (I : Seg L) :
-    I.d (pot a x) ≤ I.d (pot a y) := by
-  have hp := pair_mono_diff (ind_mono (X := F L) I.fst_le_snd)
+    I.d (pot a x) ≤ I.d (pot a y) :=
+  pair_mono_diff (ind_mono (X := F L) I.fst_le_snd)
     (show heat a x ≤ heat a y from rescore_mono (heatFn_mono a) cx cy h)
-  exact hp
 
 lemma pot_shift (cx : Capped x) (s : ℝ) (U : L) :
     pot a (shift x s) U = exp (a*s) * pot a x U := by
@@ -73,17 +73,10 @@ lemma pot_shift (cx : Capped x) (s : ℝ) (U : L) :
   unfold pot
   rw [he, pair_dil_right (exp_pos _).le]
 
-lemma d_pot_shift (cx : Capped x) (s : ℝ) (I : Seg L) :
-    I.d (pot a (shift x s)) = exp (a*s) * I.d (pot a x) := by
-  simp [Seg.d, pot_shift a cx, mul_sub]
-
-lemma d_mass (x : F L) (I : Seg L) :
-    I.d (mass a x) = a * I.d (pot a x) := by simp [Seg.d, mass, mul_sub]
-
-
 lemma d_mass_shift (cx : Capped x) (s : ℝ) (I : Seg L) :
     I.d (mass a (shift x s)) = exp (a*s) * I.d (mass a x) := by
-  rw [d_mass, d_mass, d_pot_shift a cx, mul_left_comm]
+  simp only [Seg.d, mass, pot_shift a cx]
+  ring
 
 variable {a : ℝ}
 
@@ -107,13 +100,11 @@ lemma int_mass {S μ} (hs : MaxFlat S) (m : ScoreLaw S μ) (hx : x ∈ S) (cx : 
 
 lemma d_mass_mono (ha : 0 ≤ a) (cx : Capped x) (cy : Capped y) (h : x ≤ y) (I : Seg L) :
     I.d (mass a x) ≤ I.d (mass a y) := by
-  rw [d_mass, d_mass]
-  exact mul_le_mul_of_nonneg_left (pot_mono a cx cy h I) ha
+  simpa [Seg.d, mass, ← mul_sub] using mul_le_mul_of_nonneg_left (pot_mono a cx cy h I) ha
 
 lemma d_mass_anti (ha : a ≤ 0) (cx : Capped x) (cy : Capped y) (h : x ≤ y) (I : Seg L) :
     I.d (mass a y) ≤ I.d (mass a x) := by
-  rw [d_mass, d_mass]
-  exact mul_le_mul_of_nonpos_left (pot_mono a cx cy h I) ha
+  simpa [Seg.d, mass, ← mul_sub] using mul_le_mul_of_nonpos_left (pot_mono a cx cy h I) ha
 
 lemma mass_zero (ha : a ≠ 0) : mass a (0 : F L) = len := by
   ext U

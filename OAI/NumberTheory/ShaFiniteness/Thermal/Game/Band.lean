@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Game.Basic
@@ -131,13 +132,6 @@ lemma lower_test {n v : ℝ} (hn : 0 < n)
         have := θ_pos p; field_simp; ring,
     exp_add, exp_log hn]
   exact le_of_eq (by field_simp)
-
-lemma value_diag (h : g.a = g.b) : g.value I = I.d g.a := by
-  refine le_antisymm (g.value_le I le_rfl (by rw [h])) ?_
-  have hi : I.d g.a ≤ g.value I / (1 : ℝ) ^ θ p := by
-    apply lower_test one_pos
-    simp [h, Seg.d_split]
-  simpa using hi
 
 /-- Guessing budget on a subinterval of a bin with upper threshold zero.
 

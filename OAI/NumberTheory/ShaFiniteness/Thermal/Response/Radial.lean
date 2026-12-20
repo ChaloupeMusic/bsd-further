@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Response.Limit
@@ -107,12 +108,12 @@ private lemma Bin.mid_reply (b : Bin D) (n) (i : ι) {s ε : ℝ} (hp : 0 < s)
       b.reply n (some i) s (shift (D.probe (some i)) ε) x := by
   have hy := D.send_on (b.j n) (D.probe_lives (some i))
   obtain ⟨_,hs,mx,my,mi,-⟩ := D.S.flat_rect (b.disjoint n) (b.supp n (some i)) hy
-    (D.S.on_indic.mpr (b.left n)) hy
+    (D.S.on_indic (b.left n)) hy
   have d (s T) : b.reply n (some i) s T x =
       (b.I.left hx).d (b.reply n (some i) s T) := by simp [Seg.d]
   rw [d, d s, d_reply, d_reply, after, after, D.send_shift]
   have e := mid_pot (α_pos p i) hp h hs mx my (b.X.cap _)
-    (D.send_bound _ (D.probe_bound _)) (b.I.left hx) mi
+    (D.send_bound _ (D.bounded _)) (b.I.left hx) mi
   linear_combination (1 / (s*2)) * e
 
 lemma Frame.P_double (r : Frame D) (n) (i : ι) {c : ℝ} (hc : 0 < c) (x) :

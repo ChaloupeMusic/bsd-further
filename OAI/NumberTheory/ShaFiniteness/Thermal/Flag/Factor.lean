@@ -27,12 +27,12 @@ lemma mass_inf (h : Disjoint A B) (hx : S.On A x) (hy : S.On B y)
     (cx : Capped x) (cy : Capped y) (ha : a ≠ 0) :
     mass a (cadd x y) (U ⊓ V) = mass a x U * mass a y V := by
   obtain ⟨F,hs,fx,fy,fu,fv⟩ := S.flat_rect h hx hy
-    (S.on_indic.mpr hu) (S.on_indic.mpr hv)
+    (S.on_indic hu) (S.on_indic hv)
   have fuv : indic (U ⊓ V) ∈ F := hs.patch.inf_mem fu fv
   obtain ⟨μ,m⟩ := hs.scores
   have hi := S.indepFun hs m h
-    ((S.measurable_score fu (S.on_indic.mpr hu)).mul ((S.measurable_score fx hx).const_mul a).exp)
-    ((S.measurable_score fv (S.on_indic.mpr hv)).mul ((S.measurable_score fy hy).const_mul a).exp)
+    ((S.measurable_score fu (S.on_indic hu)).mul ((S.measurable_score fx hx).const_mul a).exp)
+    ((S.measurable_score fv (S.on_indic hv)).mul ((S.measurable_score fy hy).const_mul a).exp)
   rw [mass_eq hs m (hs.flat.cadd_mem fx fy) (cx.cadd cy) fuv ha,
     mass_eq hs m fx cx fu ha, mass_eq hs m fy cy fv ha]
   refine (integral_congr_ae ?_).trans
@@ -64,9 +64,9 @@ lemma mass_factor (h : Disjoint A B) (hx : S.On A x) (hy : S.On B y)
   obtain ⟨_,ht,fy,fv⟩ := exists_maxFlat_pair y (indic V)
   obtain ⟨F,hr,f,g⟩ := S.flat h hs.flat ht.flat
   have hi : indic (I.snd ⊓ V) ∈ F :=
-    hr.patch.inf_mem (f _ fu (S.on_indic.mpr hu)) (g _ fv (S.on_indic.mpr hv))
+    hr.patch.inf_mem (f _ fu (S.on_indic hu)) (g _ fv (S.on_indic hv))
   have e := mass_sort hr (hr.flat.cadd_mem (f _ fx hx) (g _ fy hy)) (cx.cadd cy)
-    (f _ fl (S.on_indic.mpr hl)) hi a
+    (f _ fl (S.on_indic hl)) hi a
   rw [← inf_assoc, inf_eq_left.mpr I.fst_le_snd,
     mass_inf S h hx hy hl hv cx cy ha,
     mass_inf S h hx hy hu hv cx cy ha] at e
@@ -85,8 +85,8 @@ lemma res_probe_sup (h : Disjoint A B)
     {I : Seg L} (he : I.snd ∈ S.lattice A)
     (hu : U ∈ S.lattice B) (hv : V ∈ S.lattice B) :
     I.res (U ⊔ V) = I.res U ⊔ I.res V := by
-  have e := S.on_indic.mpr he
-  obtain ⟨_,hs,fe,fu,-,fv⟩ := S.flat_rect h e (S.on_indic.mpr hu) e (S.on_indic.mpr hv)
+  have e := S.on_indic he
+  obtain ⟨_,hs,fe,fu,-,fv⟩ := S.flat_rect h e (S.on_indic hu) e (S.on_indic hv)
   have d : I.snd ⊓ (U ⊔ V) = I.snd ⊓ U ⊔ I.snd ⊓ V := hs.patch.distrib fe fu fv
   unfold Seg.res
   rw [inf_comm, d, inf_comm U, inf_comm V]

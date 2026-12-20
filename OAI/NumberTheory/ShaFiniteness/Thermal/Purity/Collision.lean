@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Purity.Window
@@ -67,7 +68,7 @@ theorem collision [Nonempty ι] :
     rw [localErr_comm _ (r.signal k i)]
     exact (add_le_add hi hj).trans_eq (by ring)
   refine ⟨i,j,ne,(sq_le_sq₀ dist_nonneg (by positivity)).mp ?_⟩
-  apply (dist_sq_cap (D.probe_bound _) (D.probe_bound _)).trans
+  apply (dist_sq_cap (D.bounded _) (D.bounded _)).trans
   rw [sub_neg_eq_add]
   apply (mul_le_mul_of_nonneg_left e (add_nonneg (M_pos p).le (M_pos p).le)).trans
   money

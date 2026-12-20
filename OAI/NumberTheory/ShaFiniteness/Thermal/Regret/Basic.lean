@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Response.Tail
@@ -90,11 +91,6 @@ def H (c a : ℝ) (x : r.Tan) :=
 def Q (c a z : ℝ) (x : r.Tan) :=
   r.H n c a x + z * r.ν none x + r.call a z
 
-lemma H_one (c x) :
-    r.H n c 1 x =
-      r.h x / c - θ p * r.P n none c x - ρ p * (𝔼 i, r.P n (some i) c x) := by
-  rw [H, one_mul, one_mul, voices]
-
 lemma H_sub (hc : 0 < c) (ha : 0 < a) : Submod (r.H n c a) := by
   have h := r.shock_sub n hc ((D.probe_cap none).dil a) (fun i => D.probe_cap (some i))
   simp only [r.resp_dil n none hc ha (D.probe_cap _), ← mul_assoc, mul_comm (θ p) a] at h
@@ -111,15 +107,14 @@ lemma Q_top (hc : 0 < c) (ha : 0 < a) (z) :
     r.Q n c a z ⊤ = z + r.call a z := by
   simp [Q, H, P_top _ _ _ (mul_pos ha hc), voices, P_top _ _ _ hc]
 
-lemma Q_high (c) {z} (hz : M p ≤ z) : r.Q n c 1 z ⊥ = 0 := by
+lemma Q_high (c a) {z} (hz : ∀ w, D.switch a w ≤ z) : r.Q n c a z ⊥ = 0 := by
   rw [Q_bot, call]
-  exact (r.E.congr (g := fun _ => 0) fun w =>
-    max_eq_right (sub_nonpos.mpr ((D.switch_bound w).2.trans hz))).trans r.E.zero
+  exact (r.E.congr (g := fun _ => 0) fun w => max_eq_right (sub_nonpos.mpr (hz w))).trans r.E.zero
 
-lemma Q_low (hc : 0 < c) {z} (hz : z ≤ -M p) : r.Q n c 1 z ⊤ = 0 := by
-  have e : r.call 1 z = r.E (fun w => D.switch 1 w - z) :=
-    r.E.congr fun w => max_eq_left (sub_nonneg.mpr (hz.trans (D.switch_bound w).1))
-  rw [r.Q_top n hc one_pos, e, Read.sub, E_switch, E_const]
+lemma Q_low (hc : 0 < c) (ha : 0 < a) {z} (hz : ∀ w, z ≤ D.switch a w) : r.Q n c a z ⊤ = 0 := by
+  have e : r.call a z = r.E (fun w => D.switch a w - z) :=
+    r.E.congr fun w => max_eq_left (sub_nonneg.mpr (hz w))
+  rw [r.Q_top n hc ha, e, Read.sub, E_switch, E_const]
   ring
 
 lemma Q_cont (c a x) : Continuous fun z => r.Q n c a z x :=

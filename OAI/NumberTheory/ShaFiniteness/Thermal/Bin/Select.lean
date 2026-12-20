@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Bin.Budget
@@ -28,7 +29,7 @@ private def high : Set ℝ :=
 variable [Nonempty ι] {B : ℝ} {k : ℕ} {X : Lab p ι L}
 
 private lemma high_nonempty : (high D).Nonempty :=
-  ⟨0, 0, 0, D.empty, by rw [Lab.zero_value, D.S.total_eq, mul_zero, exp_zero]⟩
+  ⟨0, 0, 0, D.empty, by simpa [D.S.total_eq] using Lab.zero_value (p := p) (ι := ι) (L := L)⟩
 
 private lemma cover (h : D.adm B k X.x) :
     ∃ Y, Lab.Covers Y X ∧ Y.game.value ⊤ ≤ exp (B/2 + p.P^2) := by

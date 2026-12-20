@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.CutAdd
@@ -25,14 +26,12 @@ variable {D E : CompleteSublattice (Obj X)} {x y : X}
 lemma Lives.mono (h : D ≤ E) (hx : Lives D x) : Lives E x :=
   fun t => h (hx t)
 
-lemma lives_ind {U : Obj X} : Lives D (ind U) ↔ U ∈ D := by
-  constructor
-  · intro hx; simpa [cut_ind, not_le_of_gt (show (0 : ℝ) < 1 from zero_lt_one)] using hx 1
-  · intro hx t; rw [cut_ind]
-    split_ifs
-    · exact D.top_mem
-    · exact hx
-    · exact D.bot_mem
+lemma lives_ind {U : Obj X} (hx : U ∈ D) : Lives D (ind U) := by
+  intro t; rw [cut_ind]
+  split_ifs
+  · exact D.top_mem
+  · exact hx
+  · exact D.bot_mem
 
 lemma lives_zero (D : CompleteSublattice (Obj X)) : Lives D (0 : X) := by
   intro t
@@ -80,8 +79,8 @@ lemma Lives.chord (hx : Lives D x) (hy : Lives D y) (t) : Lives D (chord x y t) 
 universe u
 variable [FlagTheory.{u}] {L : Type u} [RankLat L]
 
-lemma lives_indic {D : CompleteSublattice L} {U : L} : Lives D (indic U) ↔ U ∈ D :=
-  lives_ind
+lemma lives_indic {D : CompleteSublattice L} {U : L} (h : U ∈ D) : Lives D (indic U) :=
+  lives_ind h
 
 lemma lives_closed_F (D : CompleteSublattice L) : IsClosed {x : F L | Lives D x} :=
   lives_closed (X := F L) D

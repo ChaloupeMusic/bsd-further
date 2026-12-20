@@ -36,7 +36,7 @@ abbrev On (A : Set ℕ) (x : F L) : Prop := Lives (S.lattice A) x
 lemma On.mono {S : BlockSystem L} {A B : Set ℕ} (h : A ⊆ B) {x : F L} (hx : S.On A x) :
     S.On B x := fun t => S.mono h (hx t)
 
-lemma on_indic {A : Set ℕ} {x : L} : S.On A (indic x) ↔ x ∈ S.lattice A := lives_indic
+lemma on_indic {A : Set ℕ} {x : L} (h : x ∈ S.lattice A) : S.On A (indic x) := lives_indic h
 
 lemma on_closed (A : Set ℕ) : IsClosed {x | S.On A x} := lives_closed_F _
 

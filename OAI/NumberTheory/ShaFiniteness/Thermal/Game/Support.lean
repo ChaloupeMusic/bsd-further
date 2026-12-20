@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Game.Basic
@@ -63,18 +64,6 @@ lemma Submod.exists_min {f : L → ℝ} (hf : Submod f) (hc : Continuous f)
   refine le_of_tendsto_of_tendsto' ((hc.tendsto _).comp (tendsto_atTop_iInf anti)) hp (fun n => ?_)
   exact le_of_tendsto' ((hc.tendsto _).comp (tendsto_atTop_iSup (mono n))) (fun k => (hz k n).2)
 
-lemma Game.exists_opt (g : Game p L) (I : Seg L) (z : ℝ) (hc : Continuous (g.obj z)) :
-    ∃ x, g.Opt I z x := by
-  have hb : BddBelow (g.obj z '' (I : Set L)) := by
-    refine ⟨Real.exp (K p * z) * g.a I.fst - g.b I.snd, ?_⟩
-    rintro _ ⟨x,hx,rfl⟩
-    unfold Game.obj
-    gcongr
-    · exact g.mono_a hx.1
-    · exact g.mono_b hx.2
-  obtain ⟨x,hx,h⟩ := Submod.exists_min (g.obj_sub z) hc I hb
-  exact ⟨x, hx, fun hy => h _ hy⟩
-
 end
 
 
@@ -92,8 +81,8 @@ lemma projCut_mem {I : Seg L} (ha : I.fst ∈ D) (hb : I.snd ∈ D)
     projCut D x t ∈ I := by
   have l := cut_mono (livesProj_mono (X := F L) D (ind_mono hx.1)) t
   have r := cut_mono (livesProj_mono (X := F L) D (ind_mono hx.2)) t
-  rw [livesProj_fixed _ (lives_indic.mpr ha), cut_ind_of_mem _ ht.1 ht.2] at l
-  rw [livesProj_fixed _ (lives_indic.mpr hb), cut_ind_of_mem _ ht.1 ht.2] at r
+  rw [livesProj_fixed _ (lives_indic ha), cut_ind_of_mem _ ht.1 ht.2] at l
+  rw [livesProj_fixed _ (lives_indic hb), cut_ind_of_mem _ ht.1 ht.2] at r
   exact ⟨l,r⟩
 
 /-- Test costs do not increase on average upon level projection. -/
@@ -165,11 +154,18 @@ lemma projectsCost_avg {ι : Type*} [Fintype ι] {f : ι → L → ℝ}
 lemma Game.exists_opt_mem {p : Param} (g : Game p L) (I : Seg L) (z : ℝ)
     (hp : ProjectsCost D (g.obj z)) (ha : I.fst ∈ D) (hb : I.snd ∈ D) :
     ∃ x ∈ D, g.Opt I z x := by
-  obtain ⟨x, hx⟩ := g.exists_opt I z hp.cont
+  have hl : BddBelow (g.obj z '' (I : Set L)) := by
+    refine ⟨Real.exp (K p * z) * g.a I.fst - g.b I.snd, ?_⟩
+    rintro _ ⟨x,hx,rfl⟩
+    unfold Game.obj
+    gcongr
+    · exact g.mono_a hx.1
+    · exact g.mono_b hx.2
+  obtain ⟨x, hx, hm⟩ := Submod.exists_min (g.obj_sub z) hp.cont I hl
   obtain ⟨t, ht, h⟩ := exists_le_setAverage (by simp) (by simp) (hp.int x)
   simp [setAverage_eq] at h
-  exact ⟨projCut D x t, livesProj_lives D (indic x) t, projCut_mem D ha hb hx.mem ht,
-    fun hy => h.trans ((hp.le x).trans (hx.le hy))⟩
+  exact ⟨projCut D x t, livesProj_lives D (indic x) t, projCut_mem D ha hb hx ht,
+    fun hy => h.trans ((hp.le x).trans (hm _ hy))⟩
 
 end
 

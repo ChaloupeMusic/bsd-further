@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Regret.Tilt
@@ -23,16 +24,10 @@ lemma Q_sorts (hc : 0 < c) (ha : 0 < a) : Sorts (r.ν none) (r.Q n c a) where
   cont := r.Q_cont n c a
   sub := r.Q_sub n hc ha
   slope := by intros; unfold Q; ring
-  low := by
-    filter_upwards [eventually_all.mpr fun w => eventually_le_atBot (D.switch a w)] with z hz
-    have e : r.call a z = r.E (fun w => D.switch a w - z) :=
-      r.E.congr fun w => max_eq_left (sub_nonneg.mpr (hz w))
-    rw [r.Q_top n hc ha, e, Read.sub, E_switch, E_const]
-    ring
-  high := by
-    filter_upwards [eventually_all.mpr fun w => eventually_ge_atTop (D.switch a w)] with z hz
-    rw [Q_bot]
-    exact (r.E.congr fun w => max_eq_right (sub_nonpos.mpr (hz w))).trans r.E.zero
+  low := (eventually_all.mpr fun w => eventually_le_atBot (D.switch a w)).mono
+    fun _ => r.Q_low n hc ha
+  high := (eventually_all.mpr fun w => eventually_ge_atTop (D.switch a w)).mono
+    fun _ => r.Q_high n c a
 
 variable (X : Track r.Tan)
 

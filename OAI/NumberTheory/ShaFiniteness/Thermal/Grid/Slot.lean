@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.LevelsLaw
@@ -37,7 +38,7 @@ lemma exists_grid :
   have mea : Measurable (fun ω : F L → ℝ => ω (D.probe l)) := measurable_pi_apply _
   rw [← e, ae_map_iff (p := fun x => x ∈ range b) mea.aemeasurable
       (finite_range b).measurableSet, hb]
-  filter_upwards [(s l).score_mem m hx, m.ae_cap hs hx (D.probe_bound l)]
+  filter_upwards [(s l).score_mem m hx, m.ae_cap hs hx (D.bounded l)]
     with ω h h' using Or.inr ⟨h,h'⟩
 
 def grid := D.exists_grid.choose

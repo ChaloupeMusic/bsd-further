@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Budget.Raw
@@ -108,7 +109,7 @@ lemma lim_test (hc : 0 < c) (hz : Tendsto z r.u (𝓝 t)) (x : r.Tan) :
       (𝓝 (r.P n l c x + (-t) * r.ν l x)) :=
     r.lim_shift n l hc (D.probe_cap _) hz.neg x.mem
   simp_rw [Bin.play_split _ _ hc]
-  rw [Q, H_one]
+  rw [Q, H, one_mul, one_mul, voices]
   refine Tendsto.add ?_ (r.lim_cash hc hz)
   have g := (((r.lim_h x).div_const c).sub ((h none).const_mul (θ p))).sub
     ((tendsto_avg fun i => h (some i)).const_mul (ρ p))

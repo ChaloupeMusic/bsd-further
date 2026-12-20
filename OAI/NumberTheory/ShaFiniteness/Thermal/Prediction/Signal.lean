@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Regret.Basic
@@ -23,11 +24,11 @@ section
 variable (l : Option ι)
 
 lemma strike_low {z} (hz : z < -(2*M p)) : r.strike n l z = ⊤ := by
-  rw [strike, (D.probe_bound l).cut_top (by linarith [M_pos p])]
+  rw [strike, (D.bounded l).cut_top (by linarith [M_pos p])]
   exact r.gate_top n
 
 lemma strike_high {z} (hz : 2*M p < z) : r.strike n l z = ⊥ := by
-  rw [strike, (D.probe_bound l).cut_bot (by linarith [M_pos p])]
+  rw [strike, (D.bounded l).cut_bot (by linarith [M_pos p])]
   exact r.gate_bot n
 
 end

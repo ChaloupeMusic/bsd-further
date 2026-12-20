@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Budget.Limit
@@ -26,8 +27,8 @@ variable {p : Param} {ι : Type} [Fintype ι] [FlagTheory.{u}] {L : Type u} [Ran
 lemma Q_out {X} (bx : Boxed p X) {c} (hc : 0 < c) {z} (hz : z ∉ strip p) :
     r.Q n c 1 z (X z) = 0 := by
   rcases outside hz with h|h
-  · rw [bx.lo h, r.Q_low n hc (by linarith [M_pos p])]
-  · rw [bx.hi h, r.Q_high n _ (by linarith [M_pos p])]
+  · rw [bx.lo h, r.Q_low n hc one_pos fun w => by linarith [(D.switch_bound w).1, M_pos p]]
+  · rw [bx.hi h, r.Q_high n _ _ fun w => by linarith [(D.switch_bound w).2, M_pos p]]
 
 /-- Trained at the k-th scale. -/
 def model (k : ℕ) := train p (r.route_anti n (scale_pos k))

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Flag.Change
@@ -22,11 +23,8 @@ variable {p : Param} {ι : Type} [FlagTheory.{u}] {L : Type u} [RankLat L] (D : 
 def base : CompleteSublattice L :=
   ⨅ j, (D.S.lattice {j}).comap (D.copy j).toOrderIso
 
-lemma base_iff {U} : U ∈ D.base ↔ ∀ j, D.copy j U ∈ D.S.lattice {j} :=
-  CompleteSublattice.Family.mem_iInf
-
 lemma copy_on_base {U} (h : U ∈ D.base) (j) : D.copy j U ∈ D.S.lattice {j} :=
-  D.base_iff.mp h j
+  CompleteSublattice.Family.mem_iInf.mp h j
 
 def send (j : ℕ) : F L → F L := pushF (D.copy j)
 
@@ -64,11 +62,9 @@ lemma send_on {x : F L} (h : Lives D.base x) : D.S.On {j} (D.send j x) := by
 
 variable {x : F L}
 
-lemma send_bound {a b} (h : InCap a b x) : InCap a b (D.send j x) := by
-  have hl := D.send_mono j h.1
-  have hu := D.send_mono j h.2
-  rw [send_anchor] at hl hu
-  exact ⟨hl,hu⟩
+lemma send_bound {a b} (h : InCap a b x) : InCap a b (D.send j x) :=
+  ⟨(D.send_anchor j a).symm.trans_le (D.send_mono j h.1),
+    (D.send_mono j h.2).trans_eq (D.send_anchor j b)⟩
 
 lemma send_cap (h : Capped x) : Capped (D.send j x) := by
   obtain ⟨a,b,h⟩ := h
@@ -90,11 +86,9 @@ end
 
 lemma probe_lives (l) : Lives D.base (D.probe l) := by
   intro t
-  refine D.base_iff.mpr (fun j => ?_)
+  refine CompleteSublattice.Family.mem_iInf.mpr (fun j => ?_)
   rw [← cut_send]
   exact D.copy_on j l t
-
-lemma probe_bound (l) : InCap (-M p) (M p) (D.probe l) := D.bounded l
 
 lemma probe_cap (l) : Capped (D.probe l) := (D.bounded l).capped
 
@@ -102,9 +96,6 @@ lemma probe_cap (l) : Capped (D.probe l) := (D.bounded l).capped
 def reg (j : ℕ) : Lab p ι L where
   x l := D.send j (D.probe l)
   cap l := D.send_cap j (D.probe_cap l)
-
-lemma reg_bound (j l) : InCap (-M p) (M p) ((D.reg j).x l) :=
-  D.send_bound j (D.probe_bound l)
 
 def box (k : ℕ) : CompleteSublattice L := D.S.lattice (Set.Iio k)
 
