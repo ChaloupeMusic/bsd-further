@@ -1,4 +1,3 @@
-/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: adapt to sparse schedules; remove batch-instantiated corollaries
 public import OAI.NumberTheory.RankCircuits.Marker.Realizes
@@ -64,15 +63,16 @@ even without an explicit bad-tile bound here as `expJ 10000` dominates `topS`. -
 theorem MostTiles.ravg_approx [Testable (Tile ×ᵢ I)] {P} (h : MostTiles P)
     {a z : ℝˢ} (f : (Tile ×ᵢ I) → topS.R)
     (ha : topS.Mod a) (hz : topS.Mod z)
+    (good : ∀ i, P (ifst i) → (f i).val =ₐ[a] z)
     (lf : Legal f := by legal) :
     (ravg f).val =ₐ[a] z := by
-  obtain ⟨p,small,-⟩ := h
+  obtain ⟨p,small,on⟩ := h
   obtain ⟨v,s⟩ := lf.approxRes
   obtain ⟨i,j,e,err,w⟩ := trap p v z
   have m : e ≺ₐ[a] 1 := by
-    rcases err with t | ⟨-,t⟩
+    rcases err with t | ⟨ip,t⟩
     · trop
-    · trop only [ha,t,s i]
+    · trop only [ha,t,s i,good i (on _ ip)]
   have d := reval_approx (f:=f) (g:=v) (HDist.measure (HDist.unif _)) (by legal) s
   unfold ravg rexpect
   rtrop only [ha,hz,w,m,d,s j,small]

@@ -1,4 +1,3 @@
-/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Clean
 
@@ -11,6 +10,8 @@ set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 
 variable {z : FQ.Input}
+
+abbrev lawTarget (α : Sort*) {S : Space} [Law α S] := S
 
 open ScaleSeq
 variable [Regime z] {m : Mill z}
@@ -48,7 +49,8 @@ structure Seat where
 
 namespace Seat
 
-instance : Law p.Seat _ :=
+instance : Law p.Seat (lawTarget (Σ X : m.C.Obj, (p.guards → (X ⟶ₕ X)) ×
+    (Σ S : p.tests → m.C.Obj, ∀ j, S j ⟶ₕ X.pow p.K))) :=
   Law.pull (β := Σ X : m.C.Obj, (p.guards → (X ⟶ₕ X)) ×
     (Σ S : p.tests → m.C.Obj, ∀ j, S j ⟶ₕ X.pow p.K))
     (fun s => ⟨s.X,s.guardMap,s.src,s.tube⟩)
