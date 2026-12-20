@@ -165,14 +165,3 @@ lemma deck_congr (ha : A.PD s)
   · rw [Hom.comp_zero, Hom.comp_zero]
 
 end OAI.NumberTheory.BSD.RADCOM.Coh
-
-namespace OAI.NumberTheory.BSD.RADCOM.Coh
-
-class HRenTagAPI : Prop where
-  hren_axis (W : Coh) [W.Coords] (E : Curve) {i : ℕ} {f : ℕ → ℕ} {q : ℚ} :
-    color (f i) = color i → 0 < q →
-    W.hren E (q • HMat.diagId {i}) f = W.unaryTag i (f i) q
-
-export HRenTagAPI (hren_axis)
-
-end OAI.NumberTheory.BSD.RADCOM.Coh

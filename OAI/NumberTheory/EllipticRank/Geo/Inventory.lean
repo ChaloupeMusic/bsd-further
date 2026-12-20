@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Lights
@@ -113,12 +114,6 @@ theorem fits (p : Stage) : Fits p.e p.stock where
     | .inl y => Cable.zero y
     | .inr y => y.2.1.i.stripe_zero
   inhabited := inferInstanceAs (Nonempty (Slot p))
-  count_cell := by
-    have h : Nat.card p.stock.C ≤ Nat.card (Slot p) :=
-      Nat.card_le_card_of_surjective p.stock.color (by rintro ⟨_,x,rfl⟩; exact ⟨x,rfl⟩)
-    apply (Nat.cast_le (α:=ℝ)).mpr h |>.trans
-    rw [Nat.card_eq_fintype_card]
-    grows
   count_brick := by
     change (Nat.card (Label p) : ℝ) ≤ _
     rw [Nat.card_eq_fintype_card,Fintype.card_sum,Fintype.card_prod,Fintype.card_prod,

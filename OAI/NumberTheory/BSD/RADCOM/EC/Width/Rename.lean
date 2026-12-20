@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Basic
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Pad
@@ -72,13 +73,6 @@ theorem lin_axis_selectOn (f : ι → κ) {i} (hi : i ∈ s) :
   apply lin_axis_proj
   · simp [QMat.selectOn_apply, hi]
   · intro j hj; simp [QMat.selectOn_apply, Ne.symm hj]
-
-theorem pull_width_selectOn {f : ι → κ} (h : W.On s)
-    (hf : Set.InjOn f s) (hc : ∀ i ∈ s, d (f i) = c i) :
-    (E.width I c W).pull (E.lin I c d (QMat.selectOn s f)) =
-      E.width I d (W.pull (QMat.selectOn s f)) := by
-  rw [← h.ren_eq]
-  exact E.pull_width_rename I h hf hc fun i hi => E.lin_axis_selectOn I c d f hi
 
 theorem pull_width_select [Finite ι] {f : ι → κ} (W : HMat ι)
     (hf : Function.Injective f) (hc : ∀ i, d (f i) = c i) :

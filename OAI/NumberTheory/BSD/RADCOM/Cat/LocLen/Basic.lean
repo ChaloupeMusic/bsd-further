@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Defs
@@ -92,10 +93,6 @@ theorem gap_inf_left_le (hu : ℓ.Local U) (V W : C.Cut) : ℓ.gap (V ⊓ U) (V 
   rw [inf_comm V U, inf_comm V W]
   exact ℓ.gap_inf_right_le hu ..
 
-theorem gap_sup_right_le (hu : ℓ.Local U) (hw : ℓ.Local W) (V : C.Cut) :
-    ℓ.gap (U ⊔ W) (V ⊔ W) ≤ ℓ.gap U V := by
-  simpa only [gap_self, add_zero] using ℓ.gap_sup_le hu hw V W
-
 theorem gap_sup_left_le (hu : ℓ.Local U) (hv : ℓ.Local V) (W : C.Cut) :
     ℓ.gap (U ⊔ V) (U ⊔ W) ≤ ℓ.gap V W := by
   simpa only [gap_self, zero_add] using ℓ.gap_sup_le hu hv U W
@@ -126,26 +123,10 @@ theorem d1_inf_le {U' V' : C.Cut} (hu : ℓ.Local U) (hv : ℓ.Local V)
     ℓ.d1 (U ⊓ V) (U' ⊓ V') ≤ ℓ.d1 U U' + ℓ.d1 V V' :=
   OAI.NumberTheory.HeckeWeil.AR.d1_inf_le (⟨_,hu⟩ : ℓ.Dom) ⟨_,hv⟩ ⟨_,hu'⟩ ⟨_,hv'⟩
 
-theorem d1_inf_right_le (hu : ℓ.Local U) (hv : ℓ.Local V) (W : C.Cut) :
-    ℓ.d1 (U ⊓ W) (V ⊓ W) ≤ ℓ.d1 U V :=
-  add_le_add (ℓ.gap_inf_right_le hu _ _) (ℓ.gap_inf_right_le hv _ _)
-
-theorem d1_inf_left_le (U : C.Cut) (hv : ℓ.Local V) (hw : ℓ.Local W) :
-    ℓ.d1 (U ⊓ V) (U ⊓ W) ≤ ℓ.d1 V W :=
-  add_le_add (ℓ.gap_inf_left_le hv _ _) (ℓ.gap_inf_left_le hw _ _)
-
 theorem d1_sup_le {U' V' : C.Cut} (hu : ℓ.Local U) (hv : ℓ.Local V)
     (hu' : ℓ.Local U') (hv' : ℓ.Local V') :
     ℓ.d1 (U ⊔ V) (U' ⊔ V') ≤ ℓ.d1 U U' + ℓ.d1 V V' :=
   OAI.NumberTheory.HeckeWeil.AR.d1_sup_le (⟨_,hu⟩ : ℓ.Dom) ⟨_,hv⟩ ⟨_,hu'⟩ ⟨_,hv'⟩
-
-theorem d1_sup_right_le (hu : ℓ.Local U) (hv : ℓ.Local V) (hw : ℓ.Local W) :
-    ℓ.d1 (U ⊔ W) (V ⊔ W) ≤ ℓ.d1 U V :=
-  add_le_add (ℓ.gap_sup_right_le hu hw _) (ℓ.gap_sup_right_le hv hw _)
-
-theorem d1_sup_left_le (hu : ℓ.Local U) (hv : ℓ.Local V) (hw : ℓ.Local W) :
-    ℓ.d1 (U ⊔ V) (U ⊔ W) ≤ ℓ.d1 V W :=
-  add_le_add (ℓ.gap_sup_left_le hu hv _) (ℓ.gap_sup_left_le hu hw _)
 
 section strict
 variable [ℓ.Strict]
