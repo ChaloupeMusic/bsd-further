@@ -116,7 +116,6 @@ private theorem lens [BareTheory.{0}] [δ.toStrong.Here] [Shifted L] [r.Φ.Optim
     table := Shot.table
     form := Shot.form
     neutral := Shot.neutral
-    pack_tgt := Shot.pack_tgt
     unary := unary ν o N
     retag := fun w _ _ _ _ _ a => Shot.retag w a
     mul := fun w _ _ _ _ _ _ _ _ _ a b => Shot.mul w a b

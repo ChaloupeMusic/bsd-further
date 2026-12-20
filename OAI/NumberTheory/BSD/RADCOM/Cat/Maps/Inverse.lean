@@ -89,11 +89,6 @@ theorem arr_bijective : Function.Bijective F.arr :=
 theorem comp_inverse : F.comp F.inverse = D.idMap := ext_total F.arr_inverse
 theorem inverse_comp : F.inverse.comp F = C.idMap := ext_total F.inverse_arr
 
-instance [F.StrictAdd] : F.inverse.StrictAdd where
-  zero := F.ob_bijective.injective (by rw [ob_inverse, ob_zero])
-  fst _ _ _ _ := F.arr_bijective.injective (by rwₒ [arr_inverse, arr_fst, ob_inverse, ob_inverse])
-  snd _ _ _ _ := F.arr_bijective.injective (by rwₒ [arr_inverse, arr_snd, ob_inverse, ob_inverse])
-
 section
 variable [F.PP] [F.Embeds]
 

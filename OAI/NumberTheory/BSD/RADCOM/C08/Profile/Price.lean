@@ -33,12 +33,9 @@ lemma regular_congr {k k' : KernelPrice G}
 
 lemma basic_congr {k k' : KernelPrice G} [hk : k.Basic]
     (he : ∀ ⦃P : Profile G⦄, P.Lsc → ∀ w, k.cost w P = k'.cost w P) : k'.Basic where
-  nonneg hp w := by rw [← he hp]; exact Basic.nonneg hp w
-  eq_zero hp _ hw := by rw [← he hp]; exact Basic.eq_zero hp hw
   zero w := by rw [← he lsc_zero]; exact Basic.zero _
   lower hp w := by rw [← he hp]; exact Basic.lower hp w
   rt hp w z := by rw [← he hp, ← he (hp.rt z)]; exact Basic.rt hp w z
-  ltv hp w z := by rw [← he hp, ← he (hp.ltv z)]; exact Basic.ltv hp w z
   scale hp w _ hr := by rw [← he hp, ← he (hp.scale _)]; exact Basic.scale hp w hr
   regular hp _ hw hc := by
     rw [← he hp] at hc
@@ -77,11 +74,6 @@ private lemma ne_top_mul (h : k.Regular P) (w : ℝ) {a : ℝ} (ha : 0 ≤ a) :
 lemma rt (h : k.Regular P) (z : Z G) : k.Regular (P.rt z) := by
   refine ⟨h.lsc.rt z, fun w => ?_⟩
   rw [Basic.rt h.lsc]
-  exact h.ne_top_mul w z.R_pos.le
-
-lemma ltv (h : k.Regular P) (z : Z G) : k.Regular (P.ltv z) := by
-  refine ⟨h.lsc.ltv z, fun w => ?_⟩
-  rw [Basic.ltv h.lsc]
   exact h.ne_top_mul w z.R_pos.le
 
 lemma scale (h : k.Regular P) (a : ℝ) : k.Regular (P.scale a) := by

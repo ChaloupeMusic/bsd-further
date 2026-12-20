@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Wt
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Ten
@@ -64,7 +65,7 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sheet
 open Ob Arr
 
 attribute [wt] List.ten_nil List.ten_cons List.ten_append List.ten_map List.ten_flatMap
-  List.ten_one Finset.ten_toList Finset.ten_singleton Finset.ten_empty Finset.ten_one
+  List.ten_one Finset.ten_toList Finset.ten_singleton Finset.ten_empty
 
 variable {C : Sheet} [C.Tensor] {ι κ ν : Type*}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Ready
@@ -37,10 +38,6 @@ structure SlotLaw : Prop where
   slotKer_res {B A : Box} (h : A ≤ B) (w P) :
     (W.η.arr (F.fam.res B A w)).comap (F.slotKer A w P) =
       F.slotKer B w (P ⊓ A.profile)
-  /-- Unlike `slotKer_res`, this uses the same profile on both slots. -/
-  map_slotKer_res {B A : Box} (h : A ≤ B) (w P) :
-    (W.η.arr (F.fam.res B A w)).map (F.slotKer B w P) =
-      F.slotKer A w P
   map_slotKer_rad (B) {q} (hq : q ∈ S) {u v} (hu : u ≤ v) (P) :
     (W.η.arr ((F.fam.slot B).rad q u v)).map (F.slotKer B u P) =
       F.slotKer B v P
@@ -126,9 +123,6 @@ structure CostLaw : Prop where
     F.h w P ≤ F.charge B w P
   charge_le {B : Box} {P} (hP : P ≤ B.profile) {w} (hw : B.mass ≤ w) :
     F.charge B w P ≤ F.h w P + ↑(F.fam.defect B w / F.fam.ρ : ℝ)
-  h_sup_le_charge (hi : F.Interpolates) (hh : F.Haar) {B : Box} {P Q}
-      (hQ : Q ≤ B.profile) (hd : P ⊓ Q = 0) {w} (hw : P.mass + Q.mass ≤ w) :
-    F.h w (P ⊔ Q) ≤ F.h w P + F.charge B w Q
   cutCost_lsc {A} (h : W.Bundle A) :
     LowerSemicontinuous (F.cutCost A)
 

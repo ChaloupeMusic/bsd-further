@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Close.Cover
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
@@ -147,9 +148,6 @@ theorem presses : R.recd.Presses R.slots where
   len a i y T := (hr.len i y T).trans (Prog.ρ_allStage _ a _ T)
   full y x := hr.full (allH x) y
   deg_nonpos h := (hr.neutral_letter _ _).le h
-  deg_host y x := by
-    rw [← (hr.form (allH x) y).eta]
-    exact (D.deg_full _).trans (hr.neutral_letter (allH x) y).eq
   exact_P a i y _ _ x _ hb t :=
     (hr.pressureH i y _ hb t).trans (Prog.W_allStage ..)
 

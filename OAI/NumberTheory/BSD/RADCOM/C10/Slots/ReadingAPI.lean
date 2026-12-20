@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Reading
 import OAI.NumberTheory.BSD.RADCOM.HMat.Basic
@@ -42,15 +43,8 @@ theorem q_bot : R.q ⊥ = 0 := by
   apply q_eq; intro x
   rw [HMat.zero_quad, (g.full x).deg_bot]
 
-theorem q_host : R.q host = 0 := by
-  apply q_eq; intro x
-  rw [HMat.zero_quad, g.deg_host x]
-
 theorem vdeg_bot (Y) : (R.v Y).deg ⊥ = 0 :=
   show ⟪R.q ⊥, Y⟫ = 0 by rw [g.q_bot, inner_zero_left]
-
-theorem vdeg_host (Y) : (R.v Y).deg host = 0 :=
-  show ⟪R.q host, Y⟫ = 0 by rw [g.q_host, inner_zero_left]
 
 end Input
 
