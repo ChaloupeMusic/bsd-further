@@ -1,4 +1,6 @@
 OAI.NumberTheory.BSD.RADCOM.C10.Close.Runs
+OAI.NumberTheory.BSD.RADCOM.C10.PP.Covariance
+OAI.NumberTheory.BSD.RADCOM.C10.PP.Diamond
 OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Cylinder
 OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.IntervalTheorems
 OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Prefixes
@@ -9,6 +11,7 @@ OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Spectator
 OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.TestFreeze
 OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Twin
 OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.WholeFreeze
+OAI.NumberTheory.BSD.RADCOM.C10.Qry.Assemble
 OAI.NumberTheory.BSD.RADCOM.C10.Rec.Base
 OAI.NumberTheory.BSD.RADCOM.C10.Rec.FreezeLaw
 OAI.NumberTheory.BSD.RADCOM.C10.Rec.Law
