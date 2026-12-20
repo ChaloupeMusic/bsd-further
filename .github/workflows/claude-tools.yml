@@ -14,8 +14,84 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  select:
+    name: Select
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      job: ${{ steps.s.outputs.job }}
+      step: ${{ steps.s.outputs.step }}
+      shards: ${{ steps.s.outputs.shards }}
+      list: ${{ steps.s.outputs.list }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/claude
+      - id: s
+        run: |
+          read -r job step shards < scripts/claude/tools-job
+          echo "job=$job" >> "$GITHUB_OUTPUT"
+          echo "step=${step:-1}" >> "$GITHUB_OUTPUT"
+          echo "shards=${shards:-1}" >> "$GITHUB_OUTPUT"
+          echo "list=$(python3 -c "import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))" "${shards:-1}")" >> "$GITHUB_OUTPUT"
+
+  lint:
+    name: Dead steps ${{ matrix.shard }}
+    needs: select
+    if: needs.select.outputs.job == 'lint'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.select.outputs.list) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst
+          echo '47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib objects
+        run: |
+          for i in 1 2 3; do lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 && break; tail -5 "$RUNNER_TEMP/cache.log"; sleep 30; done
+          tail -2 "$RUNNER_TEMP/cache.log"
+      - name: Objects of the full build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$(cat scripts/claude/tools-run)" --repo "$GITHUB_REPOSITORY" --name out --dir "$RUNNER_TEMP/o"
+          tar -I zstd -xf "$RUNNER_TEMP/o/out.tar.zst"
+          rm -rf "$RUNNER_TEMP/o"
+          find out -name '*.olean' | wc -l
+          df -h / | tail -1
+      - name: Lint
+        env:
+          STEP: ${{ needs.select.outputs.step }}
+          SHARDS: ${{ needs.select.outputs.shards }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          (cd scripts/claude/lint && lake build 2>&1 | tail -3)
+          so="$(ls "$PWD"/scripts/claude/lint/.lake/build/lib/*.so | head -1)"
+          export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
+          python3 scripts/claude/lint/run.py "$so" "$STEP" "$SHARDS" "$SHARD" "$RUNNER_TEMP/lint"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: lint-${{ matrix.shard }}
+          path: ${{ runner.temp }}/lint
+          retention-days: 30
+
   shapes:
     name: Shapes
+    needs: select
+    if: needs.select.outputs.job == 'shapes'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
