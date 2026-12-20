@@ -10,6 +10,9 @@ inputs:
   from-run:
     description: Run id to take the starting objects from (default, this run)
     default: ''
+  upload:
+    description: Keep the objects as an artifact (true) or only the logs (false)
+    default: 'true'
 outputs:
   finished:
     description: true when every module of the cone has been compiled or has failed
@@ -63,11 +66,23 @@ runs:
         tail -1 "$RUNNER_TEMP/fin.txt" >> "$GITHUB_OUTPUT"
         df -h / | tail -1
     - name: Pack
+      if: ${{ inputs.upload == 'true' }}
       shell: bash
       run: |
         tar -I 'zstd -T0 -6' -cf "$RUNNER_TEMP/out.tar.zst" out
         ls -la "$RUNNER_TEMP/out.tar.zst"
+    - name: Upload logs
+      if: ${{ inputs.upload != 'true' }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: logs
+        path: |
+          out/logs
+          out/build.log
+          out/status.json
+        retention-days: 14
     - name: Upload objects
+      if: ${{ inputs.upload == 'true' }}
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
         name: out
