@@ -13,10 +13,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.QMatTac
 
 open Lean Meta
 
-structure Config where
-  /-- Search steps (0 means only greedy reduction). -/
-  steps : Nat := 400
-
 structure Context extends Vars where
   cache : Std.HashMap (Shape × Bool × Expr) Result := {}
   axisCache : Std.HashMap Expr Axis := {}
@@ -25,7 +21,7 @@ structure Context extends Vars where
   inverse : Std.HashMap Nat Poly := {}
   invIndex : Std.HashMap Expr Nat := {}
 
-abbrev M := ReaderT Config (StateRefT Context MetaM)
+abbrev M := StateRefT Context MetaM
 
 def vars : M Vars := return (← get).toVars
 

@@ -14,7 +14,7 @@ def prove (goal chain : Expr) (cfg : Params) (extras : Array Expr)
     (toUnfold : NameSet) : MetaM Expr :=
   withNewMCtxDepth do
     unless ← isProp goal do throwError "grains: expected proposition"
-    let r : Parse.Reduce := { zeta := cfg.zeta, expand := 64, «unfold» := toUnfold }
+    let r : Parse.Reduce := { zeta := true, expand := 64, «unfold» := toUnfold }
     let neg := mkApp (mkConst ``Not) goal
     let x := Expr.fvar (← mkFreshFVarId)
     let mut cs := (← Parse.gather r neg x).1
@@ -66,9 +66,7 @@ monomial products appear, and rudimentary splitting of clauses (e.g.
 for max and abs). Can get confused by weak spacing: e.g., 2*x^30-y
 has ambiguous sign in example spacing above.
 
-Options `grains (products := 1) (fm := 400) (splits := 16) chain`
-control product rounds, FM fuel, branch fuel respectively.
-`-zeta` to not unfold local lets (except inside defeq).
+Option `grains (products := 1) chain` controls product rounds.
 `trace.grains` and `trace.grains.fm` available for debugging.
 -/
 syntax (name := tacticGrains) &"grains " optConfig term:max

@@ -1,9 +1,14 @@
 OAI.NumberTheory.BSD.RADCOM.C05.Frames.Tactic
 OAI.NumberTheory.BSD.RADCOM.C10.Actual.Apart
 OAI.NumberTheory.BSD.RADCOM.Chase.Parse
+OAI.NumberTheory.BSD.RADCOM.Chase.Solver
+OAI.NumberTheory.BSD.RADCOM.HMat.Tactic
+OAI.NumberTheory.BSD.RADCOM.QMat.Tactic
 OAI.NumberTheory.BSD.RADCOM.QMat.Tactic.Reify
 OAI.NumberTheory.EllipticRank.Housing.MCash
+OAI.NumberTheory.EllipticRank.Housing.MCash.Solve
 OAI.NumberTheory.EllipticRank.Inv.Grains
+OAI.NumberTheory.EllipticRank.Inv.Grains.Solve
 OAI.NumberTheory.EllipticRank.Inv.Pay
 OAI.NumberTheory.HeckeWeil.Flats.Oom
 OAI.NumberTheory.HeckeWeil.Flats.Oom.Rules
@@ -14,6 +19,9 @@ OAI.NumberTheory.RankCircuits.Cash.Frontend
 OAI.NumberTheory.RankCircuits.Cash.L.Front
 OAI.NumberTheory.RankCircuits.Cash.L.Plan
 OAI.NumberTheory.RankCircuits.Cash.Search
+OAI.NumberTheory.RankCircuits.Mist.Lower
+OAI.NumberTheory.RankCircuits.Mist.Parser
+OAI.NumberTheory.RankCircuits.Mist.Search
 OAI.NumberTheory.RankCircuits.Mist.Tactic
 OAI.NumberTheory.RankCircuits.NSA.Named
 OAI.NumberTheory.RankCircuits.NSA.Transfer
@@ -35,5 +43,6 @@ OAI.NumberTheory.RankCircuits.Trop.Parse
 OAI.NumberTheory.RankCircuits.Trop.Tactic
 OAI.NumberTheory.RankCircuits.XTrop.Label
 OAI.NumberTheory.RankCircuits.XTrop.Props
+OAI.NumberTheory.RankCircuits.XTrop.Scalar
 OAI.NumberTheory.RankCircuits.XTrop.Scan
 OAI.NumberTheory.RankCircuits.XTrop.Tactic

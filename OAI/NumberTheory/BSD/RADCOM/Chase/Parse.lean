@@ -16,11 +16,6 @@ initialize registerTraceClass `OAI.NumberTheory.BSD.RADCOM.chase
 
 /-- See the tactic documentation. -/
 structure Config where
-  steps : Nat := 20000
-  vars : Nat := 250
-  delay : Nat := 64
-  nodes : Nat := 1200
-  zeta : Bool := true
   typing : Bool := false
   projections : Bool := false
 
@@ -76,7 +71,7 @@ def addNode (k : Kind) (e : Expr) : M Idx := do
   let n := Node.mk k e
   if let some i := (← get).d.index[n]? then return i
   let i := (← get).d.nodes.size
-  if i >= (← read).cfg.nodes then throwError "chase node limit"
+  if i >= 1200 then throwError "chase node limit"
   modify fun s => { s with d.nodes := s.d.nodes.push n, d.index := s.d.index.insert n i }
   return i
 
@@ -113,8 +108,7 @@ where
     | n+1, e => do
       match e.getAppFn with
       | .fvar f =>
-        if (← read).cfg.zeta then
-          if let some v ← localVal? f then return ← go n (mkAppN v e.getAppArgs)
+        if let some v ← localVal? f then return ← go n (mkAppN v e.getAppArgs)
         return e
       | .lam .. =>
         if e.isApp then go n e.headBeta else return e
@@ -173,7 +167,7 @@ private def relView (mem ge : Bool) (ty : Expr) : M View := do
     (cast (if mem then `mem_out else if ge then `ge_out else `le_out))
 
 private def view (p : Expr) : M View := do
-  if (← get).props > 8 * (← read).cfg.nodes then throwError "chase: too many propositions"
+  if (← get).props > 8 * 1200 then throwError "chase: too many propositions"
   modify fun s => { s with props := s.props + 1 }
   let some head := p.getAppFn.constName? | return .other
   if p.isAppOfArity ``Eq 3 || p.isAppOfArity ``Ne 3 then
@@ -437,7 +431,7 @@ private def discoverNode (i : Idx) (k : Kind) (e : Expr) : M Unit := do
         trace[OAI.NumberTheory.BSD.RADCOM.chase] "rule: {name} did not apply on #{i}"
 
 private def discover : M Unit := do
-  for _ in [:(← read).cfg.nodes] do
+  for _ in [:1200] do
     let i := (← get).cursor
     let some n := (← get).d.nodes[i]? | break
     modify fun s => { s with cursor := i+1 }

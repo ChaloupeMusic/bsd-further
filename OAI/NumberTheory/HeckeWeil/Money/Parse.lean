@@ -20,18 +20,6 @@ public meta section
 namespace OAI.NumberTheory.HeckeWeil.Money
 open Lean Meta Qq
 
-/-- Parsing options. -/
-structure ParseConfig where
-  /-- Unfold local context let-declarations at the head when parsing. -/
-  zeta : Bool := true
-  /-- Transparency for atom comparison. -/
-  transparency : TransparencyMode := .reducible
-  /-- Use unit-gap rules near zero at integer terms. -/
-  units : Bool := true
-  /-- Enable `money_add` triggers. -/
-  triggers : Bool := true
-  deriving Inhabited
-
 inductive Domain where | real | nat | int
   deriving Inhabited, BEq
 
@@ -105,7 +93,7 @@ structure Problem where
 
 namespace Parser
 
-structure Reader extends ParseConfig where
+structure Reader where
   ext : Ext
   focus : Bool := false
 
@@ -150,11 +138,10 @@ def atom (d : Domain) (e : Expr) : P Reduction := do
   let key := match e.getAppFn with
     | .const n _ => mkConst n
     | f => f
-  let cfg ← read
   let before := (← get).arena.terms.size
   let r : Term ← do
     let ts := (← get).atoms.getD key []
-    let reuse ← withTransparency cfg.transparency do
+    let reuse ← withReducible do
       ts.findM? fun (d', e', _) => do
         return d == d' && (← isDefEq e e')
     if let some (_, _, t) := reuse then pure t
@@ -173,9 +160,7 @@ def head? (e : Expr) : P (Option Expr) := do
     | .lam .. => if e.isApp then pure (some e.headBeta) else pure none
     | .letE _ _ v b _ => pure (some (mkAppN (b.instantiate1 v) e.getAppArgs))
     | .fvar id => do
-      if (← read).zeta then
-        pure ((← id.getDecl).value? |>.map (mkAppN · e.getAppArgs))
-      else pure none
+      pure ((← id.getDecl).value? |>.map (mkAppN · e.getAppArgs))
     | .const n us => do
       if (← read).ext.unfold.contains n then
         let ci ← getConstInfo n
@@ -183,7 +168,7 @@ def head? (e : Expr) : P (Option Expr) := do
         let body := mkAppN (val.instantiateLevelParams ci.levelParams us) e.getAppArgs
         if ((← getEnv).getProjectionStructureName? n).isSome then
           let v := body.headBeta
-          let vfn? ← withTransparency (← read).transparency <| reduceProj? v.getAppFn
+          let vfn? ← withReducible <| reduceProj? v.getAppFn
           pure (vfn?.map (mkAppN · v.getAppArgs))
         else pure (some body)
       else pure none
@@ -324,14 +309,13 @@ def action (d : Domain) (e : Expr) : P Action := do
 /-- Record reduction of a source expression. In particular, schedule `money_add` triggers. -/
 def record (d : Domain) (e : Expr) (r : Reduction) : P Unit := do
   let mut todo := #[]
-  if (← read).triggers then
-    if let .const f us := e.getAppFn then
-      for name in (← read).ext.add.getD f [] do
-        todo := todo.push (mkAppN (mkConst name us) e.getAppArgs)
+  if let .const f us := e.getAppFn then
+    for name in (← read).ext.add.getD f [] do
+      todo := todo.push (mkAppN (mkConst name us) e.getAppArgs)
   if d == .nat && r.id != 0 && r.term.posQ?.isNone then
     let pf := mkApp3 (mkConst ``nn) e r.e r.proof
     modify fun s => { s with inputs := s.inputs.push { x := 0, y := r.id, rel := some .le, pf } }
-  if d != .real && (← read).units && !((← get).whole.contains r.id) &&
+  if d != .real && !((← get).whole.contains r.id) &&
       ((← get).arena.rat? r.id).isNone then
     let n := if d == .nat then ``nWhole else ``zWhole
     modify fun s => { s with whole := s.whole.insert r.id (mkApp3 (mkConst n) e r.e r.proof) }

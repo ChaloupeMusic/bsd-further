@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public meta import OAI.NumberTheory.EllipticRank.Inv.Grains.Inverter
 
@@ -13,9 +14,6 @@ open FM
 
 structure Params where
   products : Nat := 1
-  fm : Nat := 400
-  splits : Nat := 16
-  zeta : Bool := true
 deriving Inhabited
 
 /-- For non-scale monomials with products present, multiply rows. -/
@@ -51,9 +49,9 @@ def products (c : Chain) (fs : Array Row) (cap : Nat) : CoreM (Array Row) := do
 def fm (c : Chain) (cfg : Params) (fs : Array Row) : CoreM (Option Cert) := do
   let mut rows := fs
   for i in [:cfg.products+1] do
-    if let some pf ← FM.run c rows cfg.fm then return some pf
+    if let some pf ← FM.run c rows 400 then return some pf
     if i < cfg.products then
-      let more ← products c rows cfg.fm
+      let more ← products c rows 400
       if more.isEmpty then break
       rows := rows ++ more
   return none
@@ -92,6 +90,6 @@ def search (c : Chain) (s : Parse.State) (cfg : Params) : CoreM (Option Cert) :=
   let fs ← s.facts.mapM (clearAll bs)
   trace[grains] "rows {fs.size}, cleared {bs.length}, clauses {s.clauses.size}"
 
-  return (← searchAux c bs cfg s.clauses fs 0 cfg.splits).map Prod.snd
+  return (← searchAux c bs cfg s.clauses fs 0 16).map Prod.snd
 
 end OAI.NumberTheory.EllipticRank.Grains

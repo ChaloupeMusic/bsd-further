@@ -224,7 +224,6 @@ def extra : Track Unit := do
 /-- Search knobs. -/
 structure Params where
   tier : Nat := 4
-  splits : Nat := 80
   effort : Nat := 400000
 
 def escalate (tier : Nat) (s : Input) (cfg : Params) : Track Unit :=
@@ -248,8 +247,8 @@ def solve (s : Input) (cfg : Params) : Register (Except Unsolved Cert) := do
     tr := (← escalate ps i s cfg tr).2
     trace[lcash] "vars {(← get).vars.size} boxes {(← get).boxes.size} prods {tr.prods.size} cmp {tr.cmp.size/4}"
     if (← get).boxes.size > 50000 then throwError "lcash: too many constraints"
-    let depth := if i == last then cfg.splits else i+3
-    let budget := if i == last then cfg.splits else min cfg.splits (12+i*2)
+    let depth := if i == last then 80 else i+3
+    let budget := if i == last then 80 else min 80 (12+i*2)
     match ← runTier state depth budget with
     | .error c => return .ok c
     | .ok (st, leaf) =>

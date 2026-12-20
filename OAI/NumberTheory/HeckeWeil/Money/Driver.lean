@@ -9,7 +9,7 @@ namespace OAI.NumberTheory.HeckeWeil.Money
 open Lean Meta Search
 
 /-- Configuration for `money`. -/
-structure Config extends ParseConfig where
+structure Config where
   /-- Search budget (approximate work units; 0 to disable solver). -/
   budget : Nat := 160000
   deriving Inhabited
@@ -215,7 +215,7 @@ def prove (type : Expr) (args : Array Expr := #[]) (only := false)
       { pf := mkFVar id, focus := false : Parser.Argument }
   let facts := args.map (fun pf => { pf := pf : Parser.Argument }) ++ (← s.extras) ++ locals
   let reader : Parser.Reader :=
-    { toParseConfig := cfg.toParseConfig, ext := s.withExt (extension.getState (← getEnv)) }
+    { ext := s.withExt (extension.getState (← getEnv)) }
   let leaf := fun type => withLocalDeclD `against (mkNot type) fun h => do
     let start ← IO.getNumHeartbeats
     let (p, heuristic) ← Parser.collect reader (#[{ pf := h }] ++ facts) s.hooks prepare

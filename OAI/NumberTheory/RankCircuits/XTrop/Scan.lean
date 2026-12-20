@@ -23,7 +23,6 @@ open Lean Meta
 
 structure Config extends parsing : Parse.Config where
   cash : Bool := false
-  grids : Bool := true
   tier : Option Nat := none
   effort : Nat := 300000
   pairs : Nat := 600
