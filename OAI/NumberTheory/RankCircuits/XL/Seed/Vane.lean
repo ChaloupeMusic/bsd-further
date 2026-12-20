@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Spy
@@ -21,9 +22,6 @@ def rob : kˣ →* Gl p :=
 
 lemma rob_val (u : kˣ) : (rob u).val = u.val • (1 : Mat k) :=
   Algebra.algebraMap_eq_smul_one _
-
-lemma rob_comm (u : kˣ) (x : Gl p) : Commute (rob u) x :=
-  Units.ext (Algebra.commutes _ _)
 
 def sw : Gl p :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![0,1;1,0] (by simp [Matrix.det_fin_two])
@@ -54,7 +52,7 @@ variable (F : Broad p G)
 
 def pupil : Eye p G where
   z := F.lift (rob F.pair)
-  central g := F.mono (by rw [map_mul,map_mul,F.peek]; exact rob_comm ..)
+  central g := F.mono (by rw [map_mul,map_mul,F.peek]; exact Units.ext (Algebra.commutes _ _))
   order := by rw [← map_pow,← map_pow,F.pair_four,map_one,map_one]
   cop := F.cop
 
@@ -144,14 +142,12 @@ lemma swap_up (u) (x) :
     (F.drumG u)⁻¹ * F.lift (up x) * F.drumG u = F.lift (up (x * u.val)) := by
   rw [drumG,MonoidHom.comp_apply,← map_inv,← map_mul,← map_mul,drum_mul]
 
-lemma branch_inj : Injective F.branch :=
-  fun _ _ e ↦ up_inj (F.inj (congrArg Subtype.val e))
-
 def fan : Fan p G where
   eye := F.pupil
   Q := F.wing
   ord := by
-    rw [← Nat.card_congr (Equiv.ofBijective _ ⟨F.branch_inj,F.branch_surj⟩),
+    rw [← Nat.card_congr (Equiv.ofBijective F.branch
+      ⟨fun _ _ e ↦ up_inj (F.inj (congrArg Subtype.val e)),F.branch_surj⟩),
         Nat.card_eq_fintype_card,ZMod.card]
   t := F.drumG
   norm u g h := by

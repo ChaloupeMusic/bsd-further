@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Match
@@ -44,9 +45,6 @@ def knot : Subgroup GQ where
   one_mem' := ⟨one_mem _,b.one⟩
   mul_mem' h n := ⟨mul_mem h.1 n.1,by rw [b.mul h.1 n.1,h.2,n.2,add_zero]⟩
   inv_mem' h := ⟨inv_mem h.1,by rw [b.inv h.1,h.2,neg_zero]⟩
-
-lemma knot_open : IsOpen (b.knot : Set GQ) :=
-  b.knot.isOpen_of_mem_nhds (inter_mem (d.b.den_open.mem_nhds d.b.den.one_mem) b.quiet)
 
 variable {L : Type} [Field L] [NumberField L] {c : Emb L}
 
@@ -154,7 +152,8 @@ lemma root (ec : c.den = b.knot) {r : ℝ} (pos : 0 < r) (lt : r < 1) :
 include b in
 lemma realize {s : Salvo K S p} (u : Tuning s) :
     ∃ m : s.Circle T, d.Match u z m := by
-  obtain ⟨L,f,n,c,ec⟩ := Emb.nest _ b.knot_open
+  obtain ⟨L,f,n,c,ec⟩ := Emb.nest _ (b.knot.isOpen_of_mem_nhds
+    (inter_mem (d.b.den_open.mem_nhds d.b.den.one_mem) b.quiet))
   obtain ⟨y,h,e⟩ := b.root ec u.pos u.lt
   obtain ⟨w,pow⟩ := (d.b.foreign (y^(p:ℕ))).mp (by
     intro g m

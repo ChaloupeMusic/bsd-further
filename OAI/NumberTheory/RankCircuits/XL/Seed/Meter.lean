@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Verse
@@ -108,10 +109,7 @@ lemma mono : Injective m.gauge := by
   change f.val x = 0
   refine Prod.ext (funext fun w ↦ ?_) (funext fun w ↦ ?_)
   · obtain ⟨q,g,rfl⟩ := m.reach w
-    let t : sl p →+ k :=
-      { toFun := fun y ↦ (f.val y).1 (m.spot q)
-        map_zero' := by simp
-        map_add' := fun _ _ ↦ by simp }
+    let t := (Pi.evalAddMonoidHom (fun _ ↦ k) (m.spot q)).comp ((AddMonoidHom.fst _ _).comp f.val)
     have c := m.clear q
     have hz := L.dim_probe c.det c.cop c.reg t
       (fun y ↦ by have h := patch (m.ring q) y q; rw [m.toll] at h; exact h)
@@ -119,10 +117,7 @@ lemma mono : Injective m.gauge := by
     rw [← L.beat.act_inv g x,patch]
     exact DFunLike.congr_fun hz _
   · obtain ⟨g,rfl⟩ := m.times w
-    let t : sl p →+ k :=
-      { toFun := fun y ↦ (f.val y).2 m.noon
-        map_zero' := by simp
-        map_add' := fun _ _ ↦ by simp }
+    let t := (Pi.evalAddMonoidHom (fun _ ↦ k) m.noon).comp ((AddMonoidHom.snd _ _).comp f.val)
     have hd := congrArg Prod.fst hf
     have hz := L.days_probe m.flip t
       (fun y ↦ by have h := rim m.day y; rw [m.atNoon] at h; exact h)

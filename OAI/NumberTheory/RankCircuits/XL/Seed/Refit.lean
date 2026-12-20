@@ -1,8 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Dispatcher
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Stop
 public import OAI.NumberTheory.RankCircuits.XL.North.Current
+public import Mathlib.NumberTheory.Basic
 
 @[expose] public section
 noncomputable section
@@ -32,17 +34,13 @@ lemma cyl_kill (n g) (e : cycl₁ p g = 1) :
     cyl p n (g ^ ((p:ℕ)^n)) = 1 := by
   let x := (cycl p g).val
   have hx : PadicInt.toZMod x = (1 : ZMod p) := congrArg Units.val e
-  have dvd : ((p:ℕ) : ℤ_[p]) ^ n ∣ x ^ ((p:ℕ)^n) - 1 := by
-    induction n with
-    | zero => simp
-    | succ m ih =>
-      rw [pow_succ (p:ℕ),pow_mul,← geom_sum_mul,pow_succ']
-      apply mul_dvd_mul _ ih
-      rw [← Ideal.mem_span_singleton,← PadicInt.maximalIdeal_eq_span_p,
-        ← PadicInt.ker_toZMod,RingHom.mem_ker]
-      simp [hx]
-  have w := map_dvd (PadicInt.toZModPow n) dvd
-  rw [map_pow,map_natCast,← Nat.cast_pow,ZMod.natCast_self,zero_dvd_iff,
+  have dvd : ((p:ℕ) : ℤ_[p]) ∣ x - 1 := by
+    rw [← Ideal.mem_span_singleton,← PadicInt.maximalIdeal_eq_span_p,
+      ← PadicInt.ker_toZMod,RingHom.mem_ker]
+    simp [hx]
+  have w := map_dvd (PadicInt.toZModPow n)
+    ((pow_dvd_pow _ n.le_succ).trans (dvd_sub_pow_of_dvd_sub dvd n))
+  rw [one_pow,map_pow,map_natCast,← Nat.cast_pow,ZMod.natCast_self,zero_dvd_iff,
     map_sub,map_one,sub_eq_zero] at w
   exact Units.ext (by rw [cyl_val,map_pow,Units.val_pow_eq_pow_val]; exact w)
 

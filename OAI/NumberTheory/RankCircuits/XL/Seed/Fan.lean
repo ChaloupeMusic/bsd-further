@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Shutter
@@ -41,7 +42,8 @@ abbrev tor (r : Dance G A) := r.pre F.t
 
 def Sun (r : Dance G A) := ∀ x, r F.eye.z x = x
 
-lemma light_sun (r : Dance G A) : F.Sun (F.eye.light r) := F.eye.bright
+lemma light_sun (r : Dance G A) : F.Sun (F.eye.light r) :=
+  fun x ↦ Subtype.ext ((F.eye.mem_lit _).mp x.2)
 
 lemma in_B {x : A} (hs : F.Sun r) (hq : x ∈ r.fixed F.Q)
     (ht : x ∈ (F.tor r).still) : x ∈ r.fixed F.B :=

@@ -35,10 +35,11 @@ def Winged (p : Nat.Primes) (r : Dance G A) :=
   ∀ (Q : Subgroup G), Nat.card Q = p → r.Airy Q
 
 lemma Winged.verse (h : Winged p r) : S.Verse r :=
-  fun Q _ _ ord e _ ↦ Eye.Lucid.of_airy e (h Q ord)
+  fun Q _ _ ord e _ _ hx ↦ (h Q ord) ((e.blot_sync r).map_fixed hx)
 
 lemma Poem.verse [Finite A] {S : Spy p G} (h : S.Poem r) : S.Verse r :=
-  fun Q g gen ord e a ↦ (h Q g gen ord e a).lucid gen ord
+  fun Q g gen ord e a ↦ r.transfer Q gen (e.blot_sync r) (fun _ ↦ e.blot_eq (e.blot_dusk _))
+    (ord ▸ e.cop) (h Q g gen ord e a)
 
 lemma Dimmed.verse {S : Spy p G} (h : S.Dimmed r) (pale : Pale p A) : S.Verse r :=
   fun _ _ _ _ _ a x _ ↦ by rw [a r pale h x]; exact zero_mem _

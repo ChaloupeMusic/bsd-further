@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Spy
@@ -60,11 +61,9 @@ lemma pr_sq (x : Mat k) :
 variable (S : Spy p G)
 
 include S in
-lemma pr_onto : Surjective (pr (p := p)) := by
-  intro x
-  exact ⟨(2:k)⁻¹ • x.val, Subtype.ext (by
-    rw [pr_val,Matrix.trace_smul,sl_trace,smul_zero,zero_smul,sub_zero,
-      smul_smul,mul_inv_cancel₀ S.two,one_smul])⟩
+lemma pr_onto (x : sl p) : ∃ y : sl p, pr y.val = x :=
+  ⟨(2:k)⁻¹ • x,Subtype.ext (by rw [pr_val,sl_trace,zero_smul,sub_zero,
+    Submodule.coe_smul_of_tower,smul_smul,mul_inv_cancel₀ S.two,one_smul])⟩
 
 include S in
 lemma flash_inj : Injective (flash (p := p)) := by
@@ -120,12 +119,7 @@ lemma coin {A : Type} [AddCommGroup A] (f : sl p →+ A)
       (fun g d ↦ ?_) a
     rw [← h g (pr (b*(S.R g).val)),beat_pr S d]
     simp [mul_assoc]
-  let half := (2:k)⁻¹
-  have xx : x = pr ((half • x).val) := Subtype.ext (by
-    rw [pr_val,sl_trace,zero_smul,sub_zero,Submodule.coe_smul_of_tower,
-      smul_smul,show (2:k)*half = 1 from mul_inv_cancel₀ S.two,one_smul])
-  rw [xx]
-  generalize half • x = y
+  obtain ⟨y,rfl⟩ := S.pr_onto x
   let top : Mat k := !![1,0;0,0]
   let rt : Mat k := !![0,1;0,0]
   let D : Mat k := !![0,0;y.val 0 0,0]

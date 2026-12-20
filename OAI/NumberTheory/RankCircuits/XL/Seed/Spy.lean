@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Adj
@@ -81,11 +82,7 @@ lemma fill {H : Subgroup (Gl p)} (U : ∀ x, up x ∈ H)
     rw [dm_val,Matrix.det_fin_two,l,r,mul_one,mul_zero,sub_zero,Units.val_one] at eq
     have : y = up (y.val 0 1) := Units.ext (by
       ext i j
-      fin_cases i <;> fin_cases j
-      · exact eq
-      · rfl
-      · exact l
-      · exact r)
+      fin_cases i <;> fin_cases j <;> simp [up_val,eq,l,r])
     rw [this]; exact U _
   have base' (y : Gl p) (dy : dm y = 1) (l : y.val 1 0 = g.val 1 0)
       (r : y.val 1 1 = g.val 1 1) : y ∈ H := by

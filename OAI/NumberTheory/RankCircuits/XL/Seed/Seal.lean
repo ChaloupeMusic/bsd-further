@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Mint
@@ -102,7 +103,7 @@ lemma rigid (g : ClearSky L S) (d : ℕ+) {τ} (gen : Subgroup.zpowers τ = Q)
     (x : b.Registry d) (zero : (b.turn d).sweep Q x = 0) :
     b.turn d z x - x ∈ ((b.turn d).delta τ).range := by
   exact ((b.short d).detects Q gen (AddMonoidHom.snd _ _) (fun _ _ ↦ rfl)
-    (fun n ↦ ⟨_,rfl,b.print_sweeps d Q 0 n (by simp)⟩)).2
+    (fun n ↦ ⟨_,rfl,b.print_sweeps d Q 0 n (by simp)⟩))
       (h.uniform b g d gen).2.le z comm x zero
 
 end Cover

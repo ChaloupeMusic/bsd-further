@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Hook
@@ -34,10 +35,7 @@ variable (w : Panel a S T)
 lemma mul (g h) : w.c (g*h) = w.c g + a.bar.adj g (w.c h) :=
   w.framed.1.2 g h
 
-lemma one : w.c 1 = 0 := by
-  have e := w.mul 1 1
-  rw [map_one,Module.End.one_apply,one_mul] at e
-  exact add_left_cancel (e.symm.trans (add_zero _).symm)
+lemma one : w.c 1 = 0 := by simpa using w.mul 1 1
 
 def shape (q : S) (g) := a.bar.adj g (w.b q) - w.c g
 

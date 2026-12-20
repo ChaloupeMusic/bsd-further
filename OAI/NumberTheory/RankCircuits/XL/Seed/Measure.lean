@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Defect
@@ -210,13 +211,10 @@ def logSize (X : Type) : ℝ := Real.log (Nat.card X)
 lemma card_ses (mono : Injective i) (onto : Surjective j)
     (exact : ∀ b, j b = 0 ↔ ∃ a, i a = b) :
     Nat.card B = Nat.card A * Nat.card C := by
-  have ib : Bijective i.rangeRestrict :=
-    ⟨fun _ _ h ↦ mono (congrArg Subtype.val h),i.rangeRestrict_surjective⟩
-  have jb : Bijective j.range.subtype :=
-    ⟨Subtype.val_injective,fun c ↦ ⟨⟨_,onto c⟩,rfl⟩⟩
-  rw [← j.ker.card_mul_index,AddSubgroup.index_ker,
-    show j.ker = i.range from SetLike.ext exact,Nat.card_congr (.ofBijective _ ib),
-    Nat.card_congr (.ofBijective _ jb)]
+  rw [← j.ker.card_mul_index,AddSubgroup.index_ker,AddMonoidHom.range_eq_top.mpr onto,
+    AddSubgroup.card_top,show j.ker = i.range from SetLike.ext exact,Nat.card_congr
+      (.ofBijective i.rangeRestrict ⟨fun _ _ h ↦ mono (congrArg Subtype.val h),
+        i.rangeRestrict_surjective⟩)]
 
 lemma logSize_ses [Finite B] (mono : Injective i) (onto : Surjective j)
     (exact : ∀ b, j b = 0 ↔ ∃ a, i a = b) :

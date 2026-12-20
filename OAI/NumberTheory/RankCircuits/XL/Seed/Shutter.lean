@@ -35,9 +35,6 @@ lemma lit_stable (r : Dance G A) : r.Stable (e.lit r) :=
 
 def light (r : Dance G A) : Dance G (e.lit r) := r.sub (e.lit_stable r)
 
-lemma bright (x : e.lit r) : e.light r e.z x = x :=
-  Subtype.ext ((e.mem_lit _).mp x.2)
-
 lemma light_size (r : Dance G A) :
     logSize (e.light r).still = logSize r.still := by
   let f : (e.light r).still → r.still := fun x ↦ ⟨x.val.val,
@@ -97,11 +94,8 @@ def dusk (r : Dance G A) : AddSubgroup A := (r e.z + AddMonoidHom.id _).ker
 
 lemma dusk_mem (x : A) : x ∈ e.dusk r ↔ r e.z x = -x := eq_neg_iff_add_eq_zero.symm
 
-lemma dusk_stable (r : Dance G A) : r.Stable (e.dusk r) :=
-  fun g x hx ↦ (e.dusk_mem _).mpr (by
-    rw [r.commute (e.central g),(e.dusk_mem _).mp hx,map_neg])
-
-def shadow (r : Dance G A) : Dance G (e.dusk r) := r.sub (e.dusk_stable r)
+def shadow (r : Dance G A) : Dance G (e.dusk r) := r.sub fun g x hx ↦ (e.dusk_mem _).mpr (by
+  rw [r.commute (e.central g),(e.dusk_mem _).mp hx,map_neg])
 
 def blot (r : Dance G A) : A →+ A :=
   (r e.z).comp (r e.z) + AddMonoidHom.id _ -
@@ -134,9 +128,6 @@ variable [Finite G] {Q : Subgroup G}
 
 def Lucid (e : Eye p G) (r : Dance G A) (Q : Subgroup G) :=
   ∀ x ∈ r.fixed Q, e.blot r x ∈ (r.sweep Q).range
-
-lemma Lucid.of_airy (e : Eye p G) (h : r.Airy Q) : e.Lucid r Q :=
-  fun _ hx ↦ h ((e.blot_sync r).map_fixed hx)
 
 lemma Lucid.shadow_airy {e : Eye p G} (l : e.Lucid r Q)
     (h : Pale p A) : (e.shadow r).Airy Q := by
@@ -187,11 +178,6 @@ lemma vivid (g : G)
   apply neg
   rw [map_add,hx,← r.central_sweep Q (fun k _ ↦ e.central k),
     ← r.central_sweep Q (fun k _ ↦ e.central k),hx,map_zero,map_zero,add_zero]
-
-lemma Vivid.lucid [Finite A] {e : Eye p G} {g : G}
-    (v : e.Vivid r Q g) (gen : Subgroup.zpowers g = Q) (ord : Nat.card Q = p) :
-    e.Lucid r Q :=
-  r.transfer Q gen (e.blot_sync r) (fun _ ↦ e.blot_eq (e.blot_dusk _)) (ord ▸ e.cop) v
 
 lemma Lucid.short {e : Eye p G} (l : e.Lucid r Q)
     (ses : Short r s t i j) (h : t.Airy Q) : e.Lucid s Q := by

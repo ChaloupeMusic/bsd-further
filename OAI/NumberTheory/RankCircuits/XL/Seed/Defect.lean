@@ -138,15 +138,13 @@ lemma vanish (a : A) : p (i a) = 0 := (ses.exact _).mpr ⟨_,rfl⟩
 
 /-- If a subgroup module carries an invariant integer coordinate,
 and the coordinate function attains all integers on preimages of
-sweeps, then a lower bound for the quotient's cyclic defects results.
-If sharp, negative defect is detected by the coordinate. -/
+sweeps, then a sharp quotient defect is detected by the coordinate. -/
 lemma detects [Finite C] {g : G} (gen : Subgroup.zpowers g = Q)
     (mark : A →+ ℤ) (inv : ∀ h a, mark (r h a) = mark a)
     (hits : ∀ m, ∃ a, mark a = m ∧ i a ∈ (s.sweep Q).range) :
-    Nat.card Q ≤ Nat.card (t.Plus Q) ∧
-    (Nat.card (t.Plus Q) ≤ Nat.card Q →
+    Nat.card (t.Plus Q) ≤ Nat.card Q →
       ∀ z : G, (∀ h ∈ Q, Commute z h) →
-      ∀ c, t.sweep Q c = 0 → t z c - c ∈ (t.delta g).range) := by
+      ∀ c, t.sweep Q c = 0 → t z c - c ∈ (t.delta g).range := by
   let k := ZMod (Nat.card Q)
   have : NeZero (Nat.card Q) := ⟨Nat.card_pos.ne'⟩
   let u := t.minus Q g
@@ -180,8 +178,7 @@ lemma detects [Finite C] {g : G} (gen : Subgroup.zpowers g = Q)
     simpa [ma,k] using unique x (c y) (b y) (a y) eq rfl (hb _).symm
   rw [t.defect_size Q gen]
   have ck : Nat.card k = Nat.card Q := by simp [k,Nat.card_eq_fintype_card,ZMod.card]
-  have le := Nat.card_le_card_of_injective _ inj
-  refine ⟨ck.symm.trans_le le, fun ge z hz d hd ↦ ?_⟩
+  intro ge z hz d hd
   have surj := (inj.bijective_of_nat_card_le (ge.trans_eq ck.symm)).surjective
   have eq (y : B) (l : A) (D : (t.sweep Q).ker) (e : p y = D) (f : i l = s.sweep Q y) :
       u D = u (c (mark l)) := by

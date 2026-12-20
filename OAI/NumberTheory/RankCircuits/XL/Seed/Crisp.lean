@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Pulse
@@ -39,10 +40,6 @@ variable {A : Type} [AddCommGroup A]
 def Dimmed [Finite G] (r : Dance G A) :=
   ∀ g, S.Crisp g → ∀ t x, r.sweep (.zpowers g) (r t x) = r.sweep (.zpowers g) x
 
-include S in
-lemma four_ne : (4:k) ≠ 0 :=
-  (show (4:k) = 2*2 by ring) ▸ mul_ne_zero S.two S.two
-
 lemma crisp_small [Finite G] (cop : Nat.Coprime (Nat.card G) p)
     (f : sl p →+ A)
     (h : ∀ g, S.Crisp g → f (pr (S.R g).val) = 0) :
@@ -50,17 +47,11 @@ lemma crisp_small [Finite G] (cop : Nat.Coprime (Nat.card G) p)
   intro x
   obtain ⟨y,rfl⟩ := S.pr_onto x
   refine S.reach (fun y ↦ f (pr y) = 0) (by simp)
-    (fun _ _ a b ↦ by rw [map_add,map_add,a,b,add_zero]) (fun g d ↦ ?_) y
+    (fun _ _ a b ↦ by rw [map_add,map_add,a,b,add_zero]) (fun g d ↦ ?_) y.val
   have cg := cop.of_dvd_left (orderOf_dvd_natCard g)
   by_cases bad : (S.R g).val.trace^2 = 4
   · rw [S.repeated d cg bad,map_zero]
   · exact h g ⟨d,bad,cg⟩
-
-lemma exists_small [Finite G] (cop : Nat.Coprime (Nat.card G) p) :
-    ∃ g, S.Crisp g := by
-  by_contra! n
-  have h := S.crisp_small cop (.id _) (fun g hg ↦ (n g hg).elim) (hi p)
-  exact one_ne_zero (α := k) (congrArg (fun x ↦ x.val 0 1) h)
 
 lemma Dimmed.swept [Finite G] {S : Spy p G} {r : Dance G A}
     (h : S.Dimmed r) {f} (u : S.beat.Sync r f) (x) (g) (c : S.Crisp g) :
@@ -77,12 +68,6 @@ lemma Crisp.unswept [Finite G] {S : Spy p G} {g : G} (c : S.Crisp g)
     rw [Dance.fixed_powers,AddMonoidHom.mem_ker,Dance.delta_apply,fix,sub_self]
   rw [r.sweep_card _ z,Nat.card_zpowers] at nil
   exact Dance.cop_mem (U := ⊥) c.cop nil (pale.kills x)
-
-lemma dim_small [Finite G] (cop : Nat.Coprime (Nat.card G) p) (pale : Pale p A)
-    {r : Dance G A} (h : S.Dimmed r) {f} (u : S.beat.Sync r f) :
-    ∀ x, f x = 0 :=
-  S.crisp_small cop f (fun g c ↦ c.unswept pale
-    (by rw [← u,S.pr_fixed c.det]) (h.swept u _ g c))
 
 namespace Broad
 variable (F : Broad p G)
@@ -115,7 +100,7 @@ lemma dart (x : Gl p) (d : x.val.det = 1) (h : x.val.trace = 0) :
   refine ⟨⟨?_,?_,?_⟩,?_⟩
   · rw [F.peek]; exact Units.ext d
   · rw [F.peek,Matrix.trace_fin_two,h,neg_add_cancel]
-    simpa using F.four_ne.symm
+    rcases F.either with rfl | rfl <;> decide
   · refine F.cop.of_dvd_left (orderOf_dvd_of_pow_eq_one ?_)
     rw [← map_pow,show 4 = 2*2 from rfl,pow_mul,sq,sq,z]
     simp
@@ -205,14 +190,18 @@ lemma exists_crisp [Finite G] : ∃ g, S.Crisp g := by
   by_cases d : (p:ℕ) ∣ Nat.card G
   · obtain ⟨i,_,hi,_⟩ := (Broad.mk S (S.full d)).darts
     exact ⟨i,hi.toCrisp⟩
-  exact S.exists_small (p.2.coprime_iff_not_dvd.mpr d).symm
+  by_contra! n
+  have h := S.crisp_small (p.2.coprime_iff_not_dvd.mpr d).symm (.id _)
+    (fun g hg ↦ (n g hg).elim) (hi p)
+  exact one_ne_zero (α := k) (congrArg (fun x ↦ x.val 0 1) h)
 
 lemma Dimmed.zero [Finite G] {S : Spy p G}
     {r : Dance G A} (h : S.Dimmed r) (pale : Pale p A)
     {f} (u : S.beat.Sync r f) (x) : f x = 0 := by
   by_cases d : (p:ℕ) ∣ Nat.card G
   · exact (Broad.mk S (S.full d)).dim pale h u x
-  exact S.dim_small (p.2.coprime_iff_not_dvd.mpr d).symm pale h u x
+  exact S.crisp_small (p.2.coprime_iff_not_dvd.mpr d).symm f (fun g c ↦ c.unswept pale
+    (by rw [← u,S.pr_fixed c.det]) (h.swept u _ g c)) x
 
 namespace Broad
 variable (F : Broad p G)
