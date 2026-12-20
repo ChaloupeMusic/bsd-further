@@ -1,8 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.EC.Cusp
 public import OAI.NumberTheory.RankCircuits.XL.EC.Harbor
-public import OAI.NumberTheory.RankCircuits.XL.EC.Luminous
+public import OAI.NumberTheory.RankCircuits.XL.EC.Lamp
+public import OAI.NumberTheory.RankCircuits.XL.EC.Catch
 public import OAI.NumberTheory.RankCircuits.XL.EC.Ballast
 
 @[expose] public section
@@ -90,8 +92,14 @@ open Turn _root_.OAI.NumberTheory.RankCircuits.XL.EC.Star Reef
 
 theorem spinnaker [Geometry] [Ledge] : Spinnaker where
   light := by
-    intro E _ _ h k F _ _ l
-    exact luminous h k l
+    intro E _ _ no3 no5 F _ _ l
+    have gold := Catch.five_golden no5
+    by_cases j : E.j = 0
+    · obtain ⟨r,b⟩ := richZero gold j
+      exact shellLight (short_ja.mp j) r b l
+    rcases Catch.three_cases no3 with c|⟨_,f⟩
+    · exact Garnet.light (Garnet.classify j gold c) l
+    · exact Jasper.light (Jasper.classify j gold f) l
   turn := by
     intro E _ _ V hv
     obtain ⟨A,B,a,b,m⟩ := compass E

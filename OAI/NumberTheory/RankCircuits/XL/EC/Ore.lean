@@ -35,30 +35,18 @@ theorem nonneg {q : ℚ} {x : K} (h : x ^ 2 = q) : 0 ≤ q := by
   have e : G.turn x ^ 2 = x ^ 2 := by rw [← map_pow,h,map_ratCast]
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp e with s|s
   · obtain ⟨r,rfl⟩ := G.descend s
-    have e : r ^ 2 = q := by
-      apply Rat.cast_injective (α := K)
-      change (Rat.castHom K) (r ^ 2) = (Rat.castHom K) q
-      rw [map_pow]
-      exact h
+    have e : r ^ 2 = q := by exact_mod_cast h
     rw [← e]
     positivity
   obtain ⟨r,t⟩ := G.descend (x := G.d * x) (by rw [map_mul,G.flip,s,neg_mul_neg])
-  have : r ^ 2 = 5 * q := by
-    apply Rat.cast_injective (α := K)
-    change (Rat.castHom K) (r ^ 2) = (Rat.castHom K) (5 * q)
-    rw [map_pow,map_mul,map_ofNat]
-    change (r : K) ^ 2 = 5 * (q : K)
-    rw [t,mul_pow,G.root,h]
+  have : (r : K) ^ 2 = 5 * q := by rw [t,mul_pow,G.root,h]
+  have : r ^ 2 = 5 * q := by exact_mod_cast this
   nlinarith
 
 theorem cube {q : ℚ} {x : K} (h : x ^ 3 = q) : ∃ r : ℚ, r ^ 3 = q := by
   obtain ⟨t,e⟩ := G.norm x
   have e' : (t : K) ^ 3 = q * (q : K) := by rw [e,mul_pow, ← map_pow,h,map_ratCast]
-  have u : t ^ 3 = q * q := by
-    apply Rat.cast_injective (α := K)
-    change (Rat.castHom K) (t ^ 3) = (Rat.castHom K) (q * q)
-    rw [map_pow,map_mul]
-    exact e'
+  have u : t ^ 3 = q * q := by exact_mod_cast e'
   refine ⟨q/t, ?_⟩
   rw [div_pow, u]
   by_cases hq : q = 0

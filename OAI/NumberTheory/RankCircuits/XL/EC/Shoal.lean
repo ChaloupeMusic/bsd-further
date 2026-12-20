@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.EC.Soundings
@@ -143,7 +144,7 @@ variable {R : Sail ℚ d}
 
 lemma wave (R : Sail ℚ d) : Wave d R.x := by
   unfold Wave
-  rw [← rod]; apply self_sq
+  rw [← rod]; apply IsSquare.sq
 
 lemma step0 (nd : Near d) (h : 4 • R ≠ 0) :
     ∃ A, 4 • A = 4 • R ∧ 0 < A.x := by
@@ -296,7 +297,8 @@ lemma light_side {x : K} (b : Bank x) (s : IsSquare x) : x = 0 ∨ x = 20 := by
   · exact (no (-16) (by norm_num) (by simpa)).elim
   · exact k
 
-lemma join (Q : Sail K 1) : Bank Q.x ∨ Isle Q.x := by
+lemma pool (x y : K) (e : y ^ 2 = x*(x+16)*(x+25)) : Bank x ∨ Isle x := by
+  obtain ⟨Q,_,rfl,_⟩ := sail (.inl rfl) x y (by simpa)
   by_cases y : Q.y = 0
   · left
     unfold Bank
@@ -320,8 +322,3 @@ lemma join (Q : Sail K 1) : Bank Q.x ∨ Isle Q.x := by
   · exact ⟨-G.d,by rw [neg_sq,G.root],m⟩
 
 end Low
-
-theorem lowTide : LowTide where
-  pool G x y e := by
-    obtain ⟨Q,_,rfl,_⟩ := Low.sail (.inl rfl) x y (by simpa)
-    exact Low.join G Q

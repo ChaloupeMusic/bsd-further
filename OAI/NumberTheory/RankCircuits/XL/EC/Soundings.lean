@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.EC.Pool
@@ -20,9 +21,6 @@ lemma Near.pos (h : Near d) : 0 < d := by rcases h with rfl|rfl <;> decide
 def Wave (d : ℕ) (x : ℚ) : Prop :=
   IsSquare (x*(x+16*d)*(x+25*d))
 
-lemma self_sq {R : Type*} [Monoid R] (a : R) : IsSquare (a ^ 2) :=
-  ⟨a,sq _⟩
-
 lemma cancel {R : Type*} [Field R] {a b : R} (ha : IsSquare a)
     (ne : a ≠ 0) (h : IsSquare (a*b)) : IsSquare b := by
   simpa only [mul_div_cancel_left₀ _ ne] using h.div ha
@@ -37,7 +35,7 @@ private lemma pair {a b : ℕ} (pa : 0 < a) (h : IsSquare (a*b)) :
     ∃ c u w : ℕ, Squarefree c ∧ a = c*u^2 ∧ b = c*w^2 := by
   obtain ⟨u,c,rfl,hc⟩ := exists_sq_mul_squarefree a
   rw [mul_assoc] at h
-  obtain ⟨z,hz⟩ := cut (self_sq u) (left_ne_zero_of_mul pa.ne') h
+  obtain ⟨z,hz⟩ := cut (IsSquare.sq u) (left_ne_zero_of_mul pa.ne') h
   obtain ⟨w,rfl⟩ := hc.isRadical 2 z (by rw [sq,← hz]; exact dvd_mul_right ..)
   exact ⟨c,u,w,hc,mul_comm ..,mul_left_cancel₀ hc.ne_zero (by rw [hz]; ring)⟩
 
@@ -61,7 +59,7 @@ lemma foam (pos : 0 < x) (h : Wave d x) : ∃ a v, Foam d x a v := by
   have sq : IsSquare (n * (a*((a+16*d*n)*(a+25*d*n)))) := by
     rw [← Rat.isSquare_natCast_iff]
     push_cast
-    refine (congrArg IsSquare ?_).mpr (IsSquare.mul h (self_sq ((n : ℚ)^2)))
+    refine (congrArg IsSquare ?_).mpr (IsSquare.mul h (IsSquare.sq ((n : ℚ)^2)))
     rw [← val]; kron_eq
   obtain ⟨c,v,w,_,rfl,e⟩ := pair pn sq
   have H := co.symm
@@ -75,7 +73,7 @@ lemma foam (pos : 0 < x) (h : Wave d x) : ∃ a v, Foam d x a v := by
   push_cast at val
   refine ⟨a,v,ed,val,pa,co,?_⟩
   rw [e]
-  exact self_sq _
+  exact IsSquare.sq _
 
 private def residues : List (ZMod 16) := [0,1,4,9]
 
@@ -147,11 +145,11 @@ lemma first (nd : Near d) (pos : 0 < x) (h : Wave d x) :
   have v' := f.val
   rcases k with rfl | ⟨rfl,q⟩
   · left
-    apply cancel (self_sq _) f.ne
+    apply cancel (IsSquare.sq _) f.ne
     rw [mul_comm,v',one_mul,Nat.cast_pow]
-    exact self_sq _
+    exact IsSquare.sq _
   · right
-    refine ⟨q,cancel (self_sq _) f.ne ?_⟩
+    refine ⟨q,cancel (IsSquare.sq _) f.ne ?_⟩
     rw [← mul_assoc,mul_comm _ x,v']
     push_cast
     exact ⟨10*u,by ring⟩
@@ -186,7 +184,7 @@ private lemma triple (nd : Near d) (c a v u w : ℕ) (hc : c ∣ 3*d)
 
 lemma Foam.square {a v} (f : Foam d x a v) (s : IsSquare x) : IsSquare a := by
   rw [← Rat.isSquare_natCast_iff,← f.val]
-  exact s.mul (self_sq _)
+  exact s.mul (IsSquare.sq _)
 
 lemma second (nd : Near d) (pos : 0 < x) (h : Wave d x) (s : IsSquare x) :
     IsSquare (x+16*d) ∧ IsSquare (x+25*d) ∨
@@ -204,12 +202,12 @@ lemma second (nd : Near d) (pos : 0 < x) (h : Wave d x) (s : IsSquare x) :
   have g' := congrArg (Nat.cast (R := ℚ)) g
   rcases triple nd c a v u w r f.co (f.square s) e g with rfl|cd
   · push_cast at e' g'
-    exact .inl ⟨cancel (self_sq _) f.ne ⟨u,by kron_ideal [f.val,e']⟩,
-      cancel (self_sq _) f.ne ⟨w,by kron_ideal [f.val,g']⟩⟩
+    exact .inl ⟨cancel (IsSquare.sq _) f.ne ⟨u,by kron_ideal [f.val,e']⟩,
+      cancel (IsSquare.sq _) f.ne ⟨w,by kron_ideal [f.val,g']⟩⟩
   · subst c
     push_cast at e' g'
-    exact .inr ⟨cancel (self_sq _) f.ne ⟨4*d*u,by kron_ideal [f.val,e']⟩,
-      cancel (self_sq _) f.ne ⟨5*d*w,by kron_ideal [f.val,g']⟩⟩
+    exact .inr ⟨cancel (IsSquare.sq _) f.ne ⟨4*d*u,by kron_ideal [f.val,e']⟩,
+      cancel (IsSquare.sq _) f.ne ⟨5*d*w,by kron_ideal [f.val,g']⟩⟩
 
 private def squares : List (ZMod 32) := [0,1,4,9,16,17,25]
 
@@ -275,7 +273,7 @@ lemma denom (nd : Near d) (pos : 0 < x) (h : Wave d x)
   · rw [← Rat.isSquare_natCast_iff]
     push_cast
     rw [← f.val,← mul_assoc,← add_mul]
-    exact t.mul (self_sq _)
+    exact t.mul (IsSquare.sq _)
   · intro ae
     refine Odd.mul (by rcases nd with rfl|rfl <;> decide)
       (Nat.not_even_iff_odd.mp (fun hv => ?_))
