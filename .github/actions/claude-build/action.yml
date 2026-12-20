@@ -97,6 +97,9 @@ runs:
                 pass
         print(len(m.get('compiled', [])), 'compiled,', len(m.get('failed', {})), 'failed,', m.get('wall'), 's wall,', m.get('secs'), 's of compiling')
         PY
+        if [ -n "$(ls out/logs 2>/dev/null | head -1)" ]; then   # compiler output of every module that printed any
+          tar -C out/logs -I 'zstd -T0 -9' -cf "$RUNNER_TEMP/man/warn-$GITHUB_RUN_ID-$TAG.tar.zst" .
+        fi
         tar -C out -T "$RUNNER_TEMP/files.txt" -I 'zstd -T0 -6' -cf "$RUNNER_TEMP/obj/obj-$GITHUB_RUN_ID-$TAG.tar.zst"
         ls -la "$RUNNER_TEMP/obj"
     - name: Upload manifest
