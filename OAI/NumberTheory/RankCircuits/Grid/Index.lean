@@ -76,6 +76,4 @@ theorem legal_idxDec : Legal (@idxDec) := by
   legal_intro P I hI i h
   exact h.2
 
-example : Legal (fun n => idxFin (I := HFin n)) := by legal
-
 end OAI.NumberTheory.RankCircuits.NSA

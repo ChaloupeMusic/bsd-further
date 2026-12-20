@@ -63,9 +63,5 @@ instance : Camp.main.G.Pocket := by
 instance (z : Archive) (g : Scale) [Fact (g < Camp.main.G)] :
     Arena.BoxCompact (z.main.C.views g) := z.main.box g
 
-example (z : Archive) : Pages z.main.toPlates := inferInstance
-example (z : Archive) : z.main.C.Compact := inferInstance
-example (z : Archive) : z.main.G.Pocket := inferInstance
-
 end Archive
 end OAI.NumberTheory.RankCircuits

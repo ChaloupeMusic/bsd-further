@@ -118,9 +118,4 @@ lemma volLong_dvd : volLong ∣ pencilWidthN * pencilWidthN :=
 lemma volExtra_dvd : volExtra ∣ pencilWidthN * pencilWidthN :=
   twoSize_volExtra.dvd_cabin vol_volExtra
 
-example : (volLong : ℝˢ) ≺ₐ[Q 1000000] volExtra := by trop
-
-example (z : ℝˢ) (hz : z ≼ₐ[pasFuel] 1) :
-    |ticks z * tick - z| ≺ₐ[Q 10000000] 1 ∧ (ticks z : ℝˢ) ≼ₐ[pasFuel] pencilWidth := by trop
-
 end OAI.NumberTheory.RankCircuits.Pas

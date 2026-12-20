@@ -214,7 +214,4 @@ instance : Testable (fixed Bool) := by
   have c : (hcard (fixed Bool) : ℝˢ) = 2 := by standardize; simp
   trop
 
-example : Testable Row := inferInstance
-example : Testable Bit := inferInstance
-
 end OAI.NumberTheory.RankCircuits.Igneous

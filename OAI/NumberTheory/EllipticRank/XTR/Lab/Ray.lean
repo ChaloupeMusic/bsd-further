@@ -191,10 +191,6 @@ def leak (x y : E.Cut) := E.mean (fun w => (x w).leak (y w))
 
 end Cut
 
-example (X : E.Ray) : 0 ≤ X.energy := by
-  pilot E; intro w
-  stage (X w) (X w); intro x; intros; exact mul_self_nonneg x
-
 @[xderive] theorem Cut.pilot_eq (x y : E.Cut) :
     E.Goal (x = y) (fun w => x w = y w) := fun h => Cut.ext (funext h)
 

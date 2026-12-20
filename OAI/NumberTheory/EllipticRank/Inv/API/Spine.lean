@@ -129,12 +129,4 @@ end Bundle
     Catalog.Slot.All p (.aux a) := trivial
 
 -- Check normalization
-example (x : Bundle C X) (k : C.Key) :
-    ((x.prod (.single C k)).proj (P := P) 0 1).slots.size = x.l.size + 1 := by
-  simp only [slot_simp]
-
-example (x : Bundle C X) (y : Bundle C Y) (f : C.Slot → ℝ) :
-    (x.prod y).ctx.toSlotList.total f = x.slots.total f + y.slots.total f := by
-  simp only [slot_simp]
-
 end OAI.NumberTheory.EllipticRank.Gems

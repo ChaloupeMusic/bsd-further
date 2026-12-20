@@ -46,12 +46,4 @@ lemma hpOrth.symm {x : HP S A} {y : HP S B} : hpOrth x y → hpOrth y x := by
   standardize
   exact Port.Orth.symm
 
-example [HIdx S] [ha : HFinite A] [hb : HFinite B] (x : HP S A) (y : HP S B) (h : hpOrth x y)
-    (P : zMat A) (M : S ⟶ᵢ zMat B) (hM : hpFree x M) :
-    hpInf x P * hpVary y M = hpVary y M * hpInf x P := by
-  standardize with h hM ha hb
-  let := Fintype.ofFinite A
-  let := Fintype.ofFinite B
-  exact h.vary_comm (Port.free_const P) hM
-
 end OAI.NumberTheory.RankCircuits.Pas

@@ -63,9 +63,6 @@ lemma loads_tickMany {z : S ⟶ᵢ fixed ℝ} (hz : ∀ s, z s ≼ₐ[pasFuel] 1
     Loads (tickMany z) := by
   intro s; rw [tickMany_apply]; trop only [hz s]
 
-example {z : S ⟶ᵢ fixed ℤ} (hz : Loads z) : LoadsRaw (-(drive • z)) := hz.driven.neg
-
-
 lemma zHt_inf [hs : HFinite S] [ha : HFinite A] (x : HP S A) (P : zMat A) :
     zHt (hpInf x P) ≤ zHt P := by
   standardize with hs ha

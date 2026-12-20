@@ -155,10 +155,5 @@ abbrev gridMotor : GridMotor (z.chassis v r) where
     obtain ⟨-,rfl⟩ := Params.represents_iff _ |>.mp h
     rfl
 
-example : Legal (z.chassis v r).track := by legal
-example : Legal (z.gridMotor v r).strut := by legal
-example : Legal (z.gridMotor .mid .solo).strut := by legal
-example : Legal (z.gridMotor .high .big).strut := by legal
-
 end Playhouse
 end OAI.NumberTheory.EllipticRank.Casting

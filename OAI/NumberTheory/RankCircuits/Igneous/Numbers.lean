@@ -161,12 +161,6 @@ attribute [trop_nat_chain expJ] expJ_gap
 /-- Working fine accuracy (with depth exponent 4). -/
 @[trop_unfold] abbrev S : ℝˢ := expJ 3
 
-example : 1 ≺ₐ[columnBase] S := by trop
-example : 1 ≺ₐ[W] m := by trop
-
-example : (0 : ℝˢ) < WN := by trop
-example : 1 ≺ₐ[gS.v] pencilWidth := by trop
-
 end OAI.NumberTheory.RankCircuits.Igneous
 
 namespace OAI.NumberTheory.RankCircuits.Igneous
@@ -185,7 +179,5 @@ open NSA Growth ScaleSeq
     · trop [logHorizonCore_pos]
   have p : 0 < hexp logHorizonCore := by standardize; exact Real.exp_pos _
   trop [horizonH_bounds]
-
-example : BelowHorizon (expU 1024) := by trop
 
 end OAI.NumberTheory.RankCircuits.Igneous

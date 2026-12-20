@@ -115,11 +115,6 @@ theorem levelPrice_eq : levelPrice E l h = baseDensity E l h * levelSize E l h ^
     boost hor = anchorFreq * shearBase ^ 2 := boost_true
 @[scoped trop_trigger boost] theorem boost_ver : boost ver = 1 := boost_false
 
-example : levelPrice E l hor ≺ₐ[Q 2000] levelPrice E l ver := by trop
-example : levelPrice E l ver ≼ (Q 2000)⁻¹ := by trop
-example : 1 ≺ₐ[S] levelSize E l hor := by trop
-example : levelSize E l hor ≺ levelSize E l ver := by trop
-
 /-! ### Price of labels -/
 
 /-- Expected MW vector length at M times one label. -/

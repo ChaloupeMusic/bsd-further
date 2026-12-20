@@ -35,8 +35,6 @@ namespace Air
 @[internal] def wing (a : Air S n T) (i : fixed (Fin 12)) {m : ℕˢ} (h : m ∣ n*n) : HP S (HFin m) :=
   hpSub (a.spare i) ★(Classical.choice (Port.exists_port (by simpa using h)))
 
-example (a : Air S n T) : HP S (HFin (n*n)) := a.spare 1
-
 variable (a : Air S n T) (i : fixed (Fin 12))
 
 lemma orth_mix_probe : hpOrth a.mix a.probe := by

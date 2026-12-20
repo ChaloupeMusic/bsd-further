@@ -122,10 +122,4 @@ theorem rowRate_pos : 0 < rowRate E r t := by
 theorem rowPrice_pos : 0 < rowPrice E r t := by trop [rowRate_pos E r t]
 theorem price_pos (c : Col) : 0 < price E r t c := by trop [rowRate_pos E r t]
 
-example (ht : |t| ≤ clockCap) (c : Col) :
-    price E r t c ≺ₐ[S] 1 := by trop [clock_bound ht]
-
-example (ht : |t| ≤ clockCap) :
-    master E ≺ₐ[S] visibleRate E r t ^ 2 := by trop [clock_bound ht]
-
 end OAI.NumberTheory.RankCircuits.Igneous

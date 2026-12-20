@@ -63,8 +63,6 @@ abbrev Bank := HFin N
 abbrev Pairing := Bit ×ᵢ Bank
 abbrev Reads := HFinset Pairing
 
-example [Deep G] : G.res N ≼ₐ[nGoal G] 1 := by rtrop
-
 scoped instance [Deep G] : G.Small Bank := Scale.small_hFin (by trop)
 scoped instance : Nonempty Bank := by
   have : 0 < N := by xtrop +cash

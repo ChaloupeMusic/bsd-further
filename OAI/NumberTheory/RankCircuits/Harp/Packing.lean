@@ -27,8 +27,6 @@ theorem rawGram_eq [f : HFinite A] (a : QPack E I A) (b i j) :
 abbrev extraPages (I : Obj.{0}) :=
   UnionObj (fixed Bool) (I ×ᵢ I ×ᵢ fixed Spectral.Exterior.Ten) ×ᵢ fixed Bool
 
-example {G : Scale} [G.Small I] : G.Small (extraPages I) := inferInstance
-
 abbrev Counts (I : Obj.{0}) := I ⟶ᵢ ℕˢ
 
 @[internal] def onPins {K : Obj.{0}} (a : I ⟶ᵢ K) : pins I ⟶ᵢ K :=

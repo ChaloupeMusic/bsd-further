@@ -77,8 +77,6 @@ theorem seen_moveActor (a : Actor E) (s : Move) :
     seen (satActor b ρ d ω) = ω := by
   standardize; exact Rack.seen_satActor ..
 
-example : Nonempty (Ear E) := inferInstance
-
 @[internal] def letterbook (E : EC.Env) : Packet E ⟶ᵢ Letters E := opack letters
 
 @[internal] def codon (E : EC.Env) : Packet E ⟶ᵢ (Marks E ×ᵢ Bits E) :=

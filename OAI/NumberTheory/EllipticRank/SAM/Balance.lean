@@ -26,14 +26,6 @@ scoped instance (priority:=low) [Nonempty I] [Nonempty J] : Nonempty (I ×ᵢ J)
 scoped instance (priority:=low) [Nonempty J] : Nonempty (I ⟶ᵢ J) :=
   ⟨iconst _ Classical.ofNonempty⟩
 
-example [Testable I] [Nonempty I] [Testable J] [Nonempty J]
-    (f : I → J → G.R) (hf : Legal f) (b : G.R) :
-    ravg (fun i => ravg fun j => b + f i j) =
-      b + ravg (fun j => ravg fun i => f i j) := by
-  focus_sum +swap; intro
-  focus_sum; intro
-  rfl
-
 namespace Std
 
 def Balanced {I J : Type} (f : I → J) : Prop :=

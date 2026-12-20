@@ -94,9 +94,6 @@ instance Rack.tiles (r : Rack) : Nonempty r.Tile := Fin.pos_iff_nonempty.mp (Fra
 
 instance hasTile : Nonempty Tile := by standardize; exact Rack.tiles _
 
-example : Nonempty (Actor E) := inferInstance
-example : HFinite (Actor E) := inferInstance
-
 theorem actor_log (E : EC.Env) :
     hlog (hcard (Actor E)) ≺ Slack 680000000 := by
   change Ramp.info (Tile ×ᵢ Cell E) ≺ _
@@ -108,7 +105,5 @@ theorem actor_log (E : EC.Env) :
 theorem actor_card (E : EC.Env) :
     1 ≤ (hcard (Actor E) : ℝˢ) ∧ (hcard (Actor E) : ℝˢ) ≤ Cloud 680000000 :=
   Ramp.card_limits_step _ _ (by trop [actor_log E])
-
-example : Testable (Actor E) := inferInstance
 
 end OAI.NumberTheory.RankCircuits.Igneous

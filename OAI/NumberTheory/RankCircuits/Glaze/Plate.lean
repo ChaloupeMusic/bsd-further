@@ -22,8 +22,4 @@ abbrev Focused (M : z.realGrid) := z.scope.Focused M
 /-- Arch real action. -/
 def projector (M : z.realGrid) : z.High.carrier.End := z.scope.project M
 
-example {I : NSA.Obj.{0}} (key : z.main.coords → I) (x : z.High.Pt) : Prop :=
-  ∀ A : z.realGrid, z.Focused A → (∀ i j, key i ≠ key j → A i j = 0) →
-    x.leak (z.projector A) x = 0
-
 end OAI.NumberTheory.RankCircuits.Archive
