@@ -108,8 +108,6 @@ theorem fits (p : Stage) : Fits p.e p.stock where
   bricks
     | .inl y => Cable.good y
     | .inr y => Step.light_good ..
-  tag_h
-    | ⟨_,x,rfl⟩ => x.booth_zero
   shift_h
     | .inl y => Cable.zero y
     | .inr y => y.2.1.i.stripe_zero

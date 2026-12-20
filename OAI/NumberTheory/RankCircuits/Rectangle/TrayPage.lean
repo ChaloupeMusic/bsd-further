@@ -97,27 +97,4 @@ export TrayPage (free_Y₂_mass ey₂_wide roll_le_tray pour_surj pour_ker tray_
   pour_sub ey₂_vy₂ res₂_ey₂ pour_res pour_ver pour_ey pour_more)
 end Plates
 
-namespace Plates
-variable (z : Plates plain)
-
-/-- Intrinsic tail over a restriction, via mounting (in a general mode the
-kernel of hot restriction is not presumed to be the tail). -/
-def edge (s t : Slot) (p : HPrime) (m : Mode) : (z.Y s p m).Sub :=
-  (z.pour s p 0 m).image ((z.tray s p 0 m).inc.preimage (z.res₂ s t p).ker)
-
-@[legal] theorem legal_edge : Legal z.edge := by unfold edge; legal
-
-end Plates
-
-/-- Cleared flights preserve intrinsic tails. -/
-class EdgePage (z : Plates plain) : Prop where
-  fly_edge_cleared {s t p m n A} :
-    z.Live s → t ≤ s → z.Has p → z.Valid m → z.Valid n →
-    z.Flies s p m n A → z.Flies s p .canon .canon A →
-    (z.fly s p m n A).image (z.edge s t p m) ≤ z.edge s t p n
-
-namespace Plates
-export EdgePage (fly_edge_cleared)
-end Plates
-
 end OAI.NumberTheory.RankCircuits.Square

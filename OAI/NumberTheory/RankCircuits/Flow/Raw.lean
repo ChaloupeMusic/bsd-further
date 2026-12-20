@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Flow.Test
@@ -123,21 +124,8 @@ def Request.rebate (r : Request F) (c : Ctx F) {A : Type} (f : c.Ω → A) : ℝ
 /-- The kernel and (possibly blocked) image guarantees of grading. -/
 structure Grade (d : F.Desk) {A : Type} (f : F.Sym d → A) (r : Request F) (ε : ℝ) where
   I : Type
-  [fintype : Fintype I]
-  [inh : Nonempty I]
   k : Packet F (F.Sym d)
   y : Packet F (I → A)
-  k_dom : (Ctx.single k.desk).Dom k.signal (Ctx.single d) id
-  k_entropy : F.e k.desk = F.e d - (Ctx.single d).ent f
-  k_trivial : (Ctx.single k.desk).ent (f ∘ k.signal) = 0
-  y_dom : (Ctx.single y.desk).Dom y.signal
-    (.ofFamily (fun _ : I ↦ d)) (fun w i ↦ f (w i))
-  y_entropy : F.e y.desk = Fintype.card I * (Ctx.single d).ent f
-  budget :
-    F.ht k.desk + F.ht y.desk / (Fintype.card I : ℝ) + r.rebate (Ctx.single d) f ≤
-    F.ht d + ε
-
-attribute [instance] Grade.fintype Grade.inh
 
 class Laws (F : Flow) : Prop where
   weight_nonneg (v) : 0 ≤ F.weight v

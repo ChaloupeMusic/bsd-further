@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.Red
 public import OAI.NumberTheory.EllipticRank.Oracle.Context
@@ -146,7 +147,3 @@ theorem ker (hb : Framed b) (h : Wide E) {f : ∀ i, z.sig.Arr (a i) (b i)} (hf 
 
 theorem lockup (h : Wide E) : IsInternal (fun i => (E i).lockup) :=
   both_guard h.g (eye ha h.x (d := fun _ => 0) (by is_internal))
-
-theorem lost (h : Wide E) {d : I → Tick z.G} (hd : IsInternal (fun i => -(d i).val)) :
-    Wide (fun i => (E i).lost (d i)) :=
-  ⟨both_guard h.g (eye ha h.x hd),h.x⟩

@@ -210,9 +210,5 @@ theorem link (e : t.envelope.D x = 0) : t.Link x (t.ship x) :=
 theorem ship_box {x : V.Pt} {a} (h : x.box a) : (t.ship x).box a :=
   ((t.ticket x).box_iff _).mp (t.envelope.box h)
 
-theorem ship_d : (t.ship x).d (t.ship z) ≤ x.d z := by
-  rw [← (t.ticket x).d (t.ticket z)]
-  exact t.envelope.d ..
-
 end Tube
 end OAI.NumberTheory.RankCircuits.Arena

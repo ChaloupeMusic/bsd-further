@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Archive.Lane
@@ -77,7 +78,6 @@ def fixture : SQ.Fixture z.main where
   ne₀₁ := sepStd _ _ (by decide)
   ne₀₂ := sepStd _ _ (by decide)
   ne₁₂ := sepStd _ _ (by decide)
-  small := numStd _
   ram p h := by
     have hp := z.staff.ram p h
     have b : p.num ≤ std (z.E.C : ℝ) := by

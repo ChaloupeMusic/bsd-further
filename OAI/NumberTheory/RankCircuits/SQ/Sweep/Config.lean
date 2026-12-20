@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -164,7 +165,6 @@ def speeds : q.game.Speeds where
   κ := q.κ
   pos := by xrtrop only [q.κ_ok]
   small := by xrtrop only [q.κ_ok]
-  live := by xrtrop only [q.κ_ok]
   α := q.α
   move i := by xrtrop only [q.α_ok i]
 

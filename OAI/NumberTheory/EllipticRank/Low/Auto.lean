@@ -20,7 +20,7 @@ attribute [relay] fix0 fix1 fix2 Fix.add Fix.sub Fix.mul Fix.max Fix.min
 end Tune
 namespace Portal
 attribute [relay] prod top bot dim id zero fst snd
-attribute [relay] Gentle.roll Gentle.back Gentle.obj Gentle.quo
+attribute [relay] Gentle.roll Gentle.obj Gentle.quo
 namespace Matches
 attribute [relay] obj quo dim prod inf sup inc proj
 end Matches
@@ -31,7 +31,7 @@ end Maps
 end Portal
 namespace Render
 attribute [relay] V V₂ Vy Y₂ Y Lens
-  gentle_V₂ gentle_Vy gentle_Y₂ gentle_Y gentle_Lens
+  gentle_Vy gentle_Y₂ gentle_Y
   tray film cost double
   vx vy vy₂ ev br res rad ey resY radY fly ey₂
   ver₂ res₂ pour lo hi focus beam cut arc slice

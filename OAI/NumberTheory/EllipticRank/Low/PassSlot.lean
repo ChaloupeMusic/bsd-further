@@ -70,11 +70,6 @@ theorem getTrayPage : TrayPage o.out where
     intro s p q q' m h1 h2 h3 h4 h5 h6
     ferry F.tune using @TrayPage.pour_more false z _ s p q q' m h1 h2 h3 h4 h5 h6
 
-theorem getEdgePage : EdgePage o.out where
-  fly_edge_cleared := by
-    intro s t p m n A h1 h2 h3 h4 h5 h6 h7
-    ferry F.tune using @EdgePage.fly_edge_cleared false z _ s t p m n A h1 h2 h3 h4 h5 (F.flies.mpr h6) (F.flies.mpr h7)
-
 theorem getMaskPage : MaskPage o.out where
   emit_MM := by
     intro s p q x y m n A h1 h2 h3 h4 h5 h6 h7 h8 h9

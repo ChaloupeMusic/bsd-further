@@ -32,27 +32,15 @@ variable [PlaceAPI]
 
 variable [SQ.Passage] {X : Wind z} {Y : Snow z s}
 
-theorem dial_expense {a : Flank} (r : Region z a) {X} (grid : X.On dial)
-    (b : r.charge X ≤ Camp.main.G.res (Q 3100)) (t) :
-    r.expense (X.cut t) ≤ Camp.main.G.res (Q 3600) := by
-  rw [r.charge_eq] at b
-  exact dial_extract grid r.expense
-    (fun t => by trop -triggers only [r.expense_nonneg (X.cut t)])
-    (by trop -triggers only [r.expense_top])
-    (by rw [r.expense_bot]; simp) b t
-
 theorem Frost.forecast (y : Frost s X Y) (x : Sleet X)
     {o : Output z} (h : Y.Hazy mist (o.Y s)) :
     ∃ F, Forecast X o s F := by
   obtain ⟨p,cheap⟩ := cool_low dial y.low (box_dial y.box)
   refine ⟨Y.round p, {
     onDial := Y.round_on p
-    budget := fun t => ?_
     near := ((dial_hazy y.box p).symm.trans h).eq (mist_G z)
     optimal := fun T t => AlmostLE.trans (outlook_cool x.box y.box ?_ cheap) (y.optimal x t)
   }⟩
-  · have a : z.main.G.res (Q 3000) ≤ z.main.G.res (Q 3100) := by rtrop
-    exact (dial_expense (z.lReg y.low) (Y.round_on p) ((cheap.trans (y.height x)).trans a) t).trans (by rtrop)
   · rw [CutMap.map_round]
     exact dial_hazy (y.box.map (rise z s)) p
 

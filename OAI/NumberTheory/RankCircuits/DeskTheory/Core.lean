@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.API
@@ -174,23 +175,11 @@ abbrev packet (b : Block x f r ε) : Flow.Packet P.flow (b.I → A) where
   signal a i := (a i).val
   inj := fun _ _ h => funext fun i => Subtype.ext (congrFun h i)
 
-lemma ht_div (b : Block x f r ε) :
-    b.y.ht / (Fintype.card b.I : ℝ) ≤ r + ε :=
-  (div_le_iff₀' (by positivity)).mpr b.ht
-
 def grade [Grading P] (b : Block x f r ε) {k : Desk P α}
     (h : Kernel x f k r) (a : Request P.flow) : Flow.Grade x.bundle f a ε where
   I := b.I
   k := k.packet
   y := b.packet
-  k_dom := h.dom
-  k_entropy := h.e
-  k_trivial := h.trivial
-  y_dom := b.dom.comp (fun z i => (z i).val)
-  y_entropy := b.e
-  budget := by
-    change k.ht + b.y.ht / _ + a.rebate x.ctx f ≤ x.ht + ε
-    linarith only [b.ht_div, h.ht a]
 
 end Block
 

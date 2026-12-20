@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Theta
 public import OAI.NumberTheory.RankCircuits.Place
@@ -92,8 +93,6 @@ structure Base extends Geo where
   C_dom : r + Cgeo + bad.card + rad.natAbs ≤ C
   bad_le : ∀ p ∈ bad, p.val ≤ C
   dense : ∀ v, ∃ P ∈ seed, dist (vec P) v ≤ C
-  sep : ∀ p ∈ bad, ∀ (g : ℂ ≃+* Cp p) P, P ≠ 0 →
-    IsOfFinAddOrder P → 1 / (C : ℝ) ≤ delta (.fin g) P
 
 namespace Base
 

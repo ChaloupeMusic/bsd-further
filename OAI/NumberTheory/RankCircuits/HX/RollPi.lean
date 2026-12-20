@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.RollOps
@@ -27,17 +28,6 @@ namespace Obj.El
 @[simp] theorem eval_roll [G.Small I] (x : (Πₕ i, F i).El s) (t : G.R) (i : I) :
     (x.roll t).eval i = (x.eval i).roll t :=
   Hom.apply_roll _ x t
-
-theorem pi_roll [G.Small I] [s.q.Small I] {x : ∀ i, (F i).El s}
-    (hF : Legal F := by legal) (hx : Legal x := by legal) :
-    pi (fun i => (x i).roll t) = (pi x).roll t := by
-  ext; simp (disch := licit)
-
-theorem sum_roll [s.q.Small I] {x : I → X.El s} (hx : Legal x := by legal) :
-    (∑ₑ i, (x i).roll t) = (∑ₑ i, x i).roll t := by
-  have := s.small I
-  simp only [sum]
-  rw [pi_roll, Hom.apply_roll]
 
 end Obj.El
 

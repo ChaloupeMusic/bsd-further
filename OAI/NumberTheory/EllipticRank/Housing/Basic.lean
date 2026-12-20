@@ -152,7 +152,6 @@ losses. -/
 structure Fits (e : Env) (S : Stock e.d) : Prop where
   cells (c) : GoodCell e (S.cell c)
   bricks (y) : GoodBrick e (S.brick y)
-  tag_h (c) : (S.cell c).tag 0 = 0
   shift_h (y) : (S.brick y).shift 0 = 0
   inhabited : Nonempty S.slot
   count_brick : Nat.card S.Y ≤ e.M

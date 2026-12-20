@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Frames
 public import OAI.NumberTheory.EllipticRank.Rebase.Raw
@@ -47,7 +48,6 @@ variable [C.Rolls] [D.Rolls]
 
 structure Portal.Gentle (a : Portal t X x) : Prop where
   roll {U u T l} : a.Matches U u → t.Fix T l → a.Matches (U.roll T) (u.roll l)
-  back {U u T l} : a.Matches U u → t.Fix T l → a.Matches (U.back T) (u.back l)
 
 end
 
@@ -58,7 +58,6 @@ structure Render (z : Plates false) (r : Scope z.toParams) (b : KitParts r.drop)
   one : b.out.unit = 1
   V (x) : Portal tune (z.V x) (b.out.V x)
   V₂ (x p) : Portal tune (z.V₂ x p) (b.out.V₂ x p)
-  gentle_V₂ (x p) : (V₂ x p).Gentle
   Vy (x p) : Portal tune (z.Vy x p) (b.out.Vy x p)
   gentle_Vy (x p) : (Vy x p).Gentle
   Y₂ (s p) : Portal tune (z.Y₂ s p) (b.out.Y₂ s p)
@@ -66,7 +65,6 @@ structure Render (z : Plates false) (r : Scope z.toParams) (b : KitParts r.drop)
   Y (s p m) : Portal tune (z.Y s p m) (b.out.Y s p m)
   gentle_Y (s p m) : (Y s p m).Gentle
   Lens (s t p) : Portal tune (z.Lens s t p) (b.out.Lens s t p)
-  gentle_Lens (s t p) : (Lens s t p).Gentle
   tray (s p q m) : (Y₂ s p).Matches (z.tray s p q m) (b.out.tray s p q m)
   film (x p) : (V₂ x p).Matches (z.film x p) (b.out.film x p)
   cost (s p m) : tune.Span (z.cost s p m) (b.out.cost s p m)
