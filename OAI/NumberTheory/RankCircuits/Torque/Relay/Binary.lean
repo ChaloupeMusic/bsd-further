@@ -51,14 +51,14 @@ lemma Stacks.faint {b : Board S V} {z : G.R} (st : Stacks z b)
     (l : hexpect (HDist.unif S) (fun i => (f i - g i)^2) ≺ 1) :
     Ink.Blur X Y := by
   rw [x.eq (st.covers.stripe pf), y.eq (st.covers.stripe pg)]
-  have h := (st.parcel_stripe pf hf G.mod_one (by rw [Scale.res_one]; trop)).d_sq
-    (st.parcel_stripe pg hg G.mod_one (by rw [Scale.res_one]; trop))
-  have e i := d_const_sq_res v (f i) (g i) (by trop [hf i]) (by trop [hg i])
+  have h := (st.parcel_stripe pf hf G.mod_one (by rw [Scale.res_one]; xtrop)).d_sq
+    (st.parcel_stripe pg hg G.mod_one (by rw [Scale.res_one]; xtrop))
+  have e i := d_const_sq_res v (f i) (g i) (by xtrop [hf i]) (by xtrop [hg i])
   simp only [e] at h
   rw [rexpect, reval_res (G := G) (HDist.measure (HDist.unif S)) (g := fun i => (f i - g i)^2)
-    (by legal) (by intro i; trop [hf i,hg i])] at h
+    (by legal) (by intro i; xtrop [hf i,hg i])] at h
   rw [← hexpect] at h
-  rtrop
+  xrtrop
 
 end Pas
 
@@ -88,7 +88,7 @@ lemma half_abs (m) (i) : |halfBit m i| ≤ 1 := by
   standardize; dsimp; split <;> simp
 
 lemma half_print (m) : Printable G (halfBit m) := by
-  refine ⟨le_trans (b:=2) ?_ (by trop), fun i => by trop [half_abs m i]⟩
+  refine ⟨le_trans (b:=2) ?_ (by xtrop), fun i => by xtrop [half_abs m i]⟩
   standardize
   norm_cast
   apply le_trans _ ((Finset.card_insert_le (1:ℝ) {-1}).trans (by simp))
@@ -127,7 +127,7 @@ lemma Valid.faint {t} (h : D.Valid t) {b : Board S V} {z : G.R} (st : Stacks z b
       standardize
       apply FMeasure.nonneg
       intro i; exact sq_nonneg _
-    trop [h.brush_gap]
+    xtrop [h.brush_gap]
 
 omit [HIdx S] [Testable S] [Nonempty S] in
 lemma wink_order (i) {r} (hr : 0 ≤ r) :

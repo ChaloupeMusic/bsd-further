@@ -1,6 +1,7 @@
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Stove.Pan
 public import OAI.NumberTheory.RankCircuits.Ramp.Echo
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -37,9 +38,9 @@ theorem warp_dip (w : stoveS.Tiny (warp a b c d).val)
     stoveS.Tiny (dip a b c d).val := by
   have h := warp_mid a b c d
   let s := (mid a b).d (mid c d)
-  have h' : stoveS.Tiny (s - a.d c).val ∧ stoveS.Tiny (s - b.d d).val := by unfold s; rtrop
+  have h' : stoveS.Tiny (s - a.d c).val ∧ stoveS.Tiny (s - b.d d).val := by unfold s; xrtrop
   unfold dip; change stoveS.Tiny (_ - s^2).val
-  rtrop +ring [(s - a.d c)*(s + a.d c), (s - b.d d)*(s + b.d d)]
+  xrtrop [(s - a.d c)*(s + a.d c), (s - b.d d)*(s + b.d d)]
 
 theorem warp_echo (w : stoveS.Tiny (warp a b c d).val)
     (m : stoveS.Mod (a.d c).val) :
@@ -47,11 +48,11 @@ theorem warp_echo (w : stoveS.Tiny (warp a b c d).val)
   have h := warp_dip w m
   refine ⟨?_,fun t => ?_,fun t => ?_⟩
   · unfold AlmostEq; rw [sq_sub_sq]
-    rtrop [warp_col a b c d]
-  · rtrop [dip_tail a b c d t]
+    xrtrop [warp_col a b c d]
+  · xrtrop [dip_tail a b c d t]
   · have e := dip_tail c d a b t
     rw [show dip c d a b = dip a b c d by simp [dip,d_comm]] at e
-    rtrop
+    xrtrop
 
 /-- Four echoing points, with approximate diagonal variance identity. -/
 structure Plotter (g : Scale) (a b c d : V.Pt) : Prop where
@@ -63,7 +64,7 @@ theorem plotter (h : stoveS.Tiny (dip a b c d).val)
     (x : stoveS.Mod (a.d c).val) (y : stoveS.Mod (a.d b).val) :
     Plotter stoveS a b c d := by
   have g : stoveS.Tiny (warp a b c d).val := by
-    rtrop [warp_le a b c d,warp_nonneg a b c d]
+    xrtrop [warp_le a b c d,warp_nonneg a b c d]
   exact ⟨warp_echo g x,warp_echo (by rwa [warp_swap]) y,g⟩
 
 variable {g : Scale}
@@ -71,24 +72,24 @@ variable {g : Scale}
 theorem Plotter.diagonal (p : Plotter g a b c d) :
     (a.d d).val^2 + (b.d c).val^2 =ₐ[g.v] 2*((a.d b).val^2 + (a.d c).val^2) := by
   have h := p.gap; unfold warp at h
-  rtrop [p.row.dsq,p.col.dsq]
+  xrtrop [p.row.dsq,p.col.dsq]
 
 theorem Plotter.weaken (p : Plotter g a b c d) {h : Scale} (e : h ≤ g) :
     Plotter h a b c d :=
-  ⟨p.col.weaken e,p.row.weaken e,by trop [p.gap]⟩
+  ⟨p.col.weaken e,p.row.weaken e,by xtrop [p.gap]⟩
 
 theorem Plotter.near {a' b' c' d' : V.Pt}
     (p : Plotter g a b c d)
     (aa : a.Near g a') (bb : b.Near g b') (cc : c.Near g c') (dd : d.Near g d')
     (ab : g.Mod (a.d b).val) (ac : g.Mod (a.d c).val) :
     Plotter g a' b' c' d' := by
-  have bd : g.Mod (b.d d).val := by trop [p.col.dsq]
-  have cd : g.Mod (c.d d).val := by trop [p.row.dsq]
+  have bd : g.Mod (b.d d).val := by xtrop [p.col.dsq]
+  have cd : g.Mod (c.d d).val := by xtrop [p.row.dsq]
   refine ⟨(Echo.near aa cc ac).symm.trans (p.col.trans (Echo.near bb dd bd)),
     (Echo.near aa bb ab).symm.trans (p.row.trans (Echo.near cc dd cd)),?_⟩
 
-  have ad : g.Mod (a.d d).val := by trop [p.diagonal]
-  have bc : g.Mod (b.d c).val := by trop [p.diagonal]
+  have ad : g.Mod (a.d d).val := by xtrop [p.diagonal]
+  have bc : g.Mod (b.d c).val := by xtrop [p.diagonal]
   have h := p.gap; unfold warp at h ⊢
-  rtrop only [h,aa.d_sq bb ab,aa.d_sq cc ac,aa.d_sq dd ad,bb.d_sq cc bc,
+  xrtrop only [h,aa.d_sq bb ab,aa.d_sq cc ac,aa.d_sq dd ad,bb.d_sq cc bc,
     bb.d_sq dd bd,cc.d_sq dd cd]

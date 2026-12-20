@@ -29,13 +29,13 @@ def deep (i : Shore) := pencilWidthN / (QN 10000000)^3 * i.count
 variable (i : Shore)
 
 @[trop_trigger factor] lemma nearly : i.factor =ₐ[gS.v] 1 :=
-  by cases i <;> rw [factor] <;> trop
+  by cases i <;> rw [factor] <;> xtrop
 
 lemma cast_count : (i.count : ℝˢ) = Q 10000000 * i.factor := by
-  have p : Q 10000000 * wickRatio = 1 := mul_inv_cancel₀ (by trop)
+  have p : Q 10000000 * wickRatio = 1 := mul_inv_cancel₀ (by xtrop)
   cases i <;> rw [count,factor]
   · rw [mul_sub,p,mul_one]
-    have n : (1:ℝˢ) ≤ Q 10000000 := by trop
+    have n : (1:ℝˢ) ≤ Q 10000000 := by xtrop
     rw [← QN_cast] at n ⊢
     standardize with n; exact_mod_cast Nat.cast_sub (R:=ℝ) (by exact_mod_cast n)
   · push_cast
@@ -44,7 +44,7 @@ lemma cast_count : (i.count : ℝˢ) = Q 10000000 * i.factor := by
 @[trop_trigger hnatCast]
 lemma cast_deep : (i.deep : ℝˢ) = pencilWidth * (lampWidth * i.factor) := by
   have d : (QN 10000000)^3 ∣ pencilWidthN :=
-    ((TwoSize.qn _).pow _).dvd (TwoSize.qn _) (by push_cast; trop)
+    ((TwoSize.qn _).pow _).dvd (TwoSize.qn _) (by push_cast; xtrop)
   have c : ((pencilWidthN / (QN 10000000)^3 : ℕˢ) : ℝˢ) * ((QN 10000000 : ℕˢ) : ℝˢ)^3 =
       pencilWidthN := by
     standardize with d; exact_mod_cast Nat.div_mul_cancel d
@@ -60,13 +60,13 @@ attribute [local trop_trigger hintCast] hintCast_hnatCast
 
 lemma hold (z : Archive) {H : Slot} {p} (hs : H.Good gS) (hp : InPacket p) :
     Hold z H p i.deep :=
-  ⟨hs,hp,by trop only,by trop only⟩
+  ⟨hs,hp,by xtrop only,by xtrop only⟩
 
 lemma fare (z : Archive) (p : HPrime) :
     z.main.fare p i.deep = (lampWidth * i.factor) * p.log := by
   rw [Params.fare,z.main_n,pencilWidthN_cast]
   push_cast
-  rw [i.cast_deep,mul_assoc,mul_div_cancel_left₀ _ (by trop)]
+  rw [i.cast_deep,mul_assoc,mul_div_cancel_left₀ _ (by xtrop)]
 
 
 /-- Nominal volume. -/
@@ -74,12 +74,12 @@ def spaceDeep (H : Slot) (p : HPrime) :=
   lampWidth * H.nu * p.log
 
 lemma sized {H : Slot} {p} (hs : H.Good pin) (hp : InPacket p) :
-    Sized (spaceDeep H p) := by unfold spaceDeep; trop
+    Sized (spaceDeep H p) := by unfold spaceDeep; xtrop
 
 lemma space_props (z : Archive) {H : Slot} {p} (hs : H.Good pin) (hp : InPacket p) :
     0 < z.main.G.res (spaceDeep H p) ∧
     1 ≼ₐ[z.main.G.res pin.v] z.main.G.res (spaceDeep H p) ∧
-    z.main.G.Mod (spaceDeep H p) := by rtrop only [sized hs hp]
+    z.main.G.Mod (spaceDeep H p) := by xrtrop only [sized hs hp]
 
 
 lemma volume (z : Archive) {H : Slot} {p} (hs : H.Good gS) (hp : InPacket p) :
@@ -89,9 +89,9 @@ lemma volume (z : Archive) {H : Slot} {p} (hs : H.Good gS) (hp : InPacket p) :
     rw [i.fare,spaceDeep]; ring
   have r := (i.hold z hs hp).vaulted
   have w := space_props z r.good hp
-  rw [← Scale.res_mul (r.room.mf.mono (by trop only)) (by trop only [hs]),
-    c,Scale.res_mul (by trop only) w.2.2] at e
+  rw [← Scale.res_mul (r.room.mf.mono (by xtrop only)) (by xtrop only [hs]),
+    c,Scale.res_mul (by xtrop only) w.2.2] at e
   apply AlmostEq.trans (y := z.main.G.res i.factor)
   · rw [AlmostEq,div_sub' w.1.ne',mul_comm]
-    trop -triggers only [e,w.1,w.2.1,show z.main.G.res gS.v ≼ₐ[z.main.G.res pin.v] 1 by rtrop only]
-  · rtrop only
+    xtrop -triggers only [e,w.1,w.2.1,show z.main.G.res gS.v ≼ₐ[z.main.G.res pin.v] 1 by xrtrop only]
+  · xrtrop only

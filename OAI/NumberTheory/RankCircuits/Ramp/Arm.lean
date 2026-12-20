@@ -1,6 +1,7 @@
 module
 
 public import OAI.NumberTheory.RankCircuits.Ramp.Beacon
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -50,22 +51,22 @@ theorem rowSD_window {t s : ℝˢ} (tame : |t| ≤ clockCap)
     expJ 5 ≤ rowSD E r t s ∧
     rowSD E r t s * expJ 5 ≤ side E (rowLevel r) := by
   constructor
-  · rw [← Log.le (by trop) (by trop),log_expJ,log_rowSD]
+  · rw [← Log.le (by xtrop) (by xtrop),log_expJ,log_rowSD]
     change J^6 ≤ _
-    trop [price_small E r tame]
-  · rw [← Log.le (by trop) (by trop),Log.mul (by trop) (by trop),
+    xtrop [price_small E r tame]
+  · rw [← Log.le (by xtrop) (by xtrop),Log.mul (by xtrop) (by xtrop),
       log_expJ,rowSD_trial,trialP]
     simp only [Nat.reduceAdd]
-    trop [visible_log E r tame]
+    xtrop [visible_log E r tame]
 
 theorem rowSD_buffer (t s : ℝˢ) :
     rowSD E r t s ^ 2 * rowPrice E r t = markSD s ^ 2 * expU 9 := by
   have p := rowPrice_pos E r t
-  have a : 0 < rowSD E r t s ^ 2 * rowPrice E r t := by trop
-  have b : 0 < markSD s ^ 2 * expU 9 := by trop
+  have a : 0 < rowSD E r t s ^ 2 * rowPrice E r t := by xtrop
+  have b : 0 < markSD s ^ 2 * expU 9 := by xtrop
   have e : hlog (rowSD E r t s ^ 2 * rowPrice E r t)
       = hlog (markSD s ^ 2 * expU 9) := by
-    rw [Log.mul (by trop) p, Log.mul (by trop) (by trop),Log.sq,Log.sq,
+    rw [Log.mul (by xtrop) p, Log.mul (by xtrop) (by xtrop),Log.sq,Log.sq,
       log_expU,log_rowSD,log_markSD]
     change _ = _ + noiseCut
     ring

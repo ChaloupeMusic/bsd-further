@@ -79,11 +79,11 @@ lemma raw_square {X Y F : V.Flag} (r : Room g V)
     rw [Flag.nd_sq, ←r.unit_eq, div_mul_cancel₀ _ V.volumeUnit_pos.ne']
   rw [e, e]
   have gap : X.nd F =ₐ[G.res g.v] Y.nd F := by
-    rtrop only [h.nd r x y, X.abs_nd_sub Y F, r.small]
-  have xm : X.nd F ≼ₐ[G.res g.v] 1 := by rtrop only [x.nd f, r.small]
-  have dm : V.dim ≼ₐ[G.res g.v] 1 := by rtrop only [r.upper,r.small]
+    xrtrop only [h.nd r x y, X.abs_nd_sub Y F, r.small]
+  have xm : X.nd F ≼ₐ[G.res g.v] 1 := by xrtrop only [x.nd f, r.small]
+  have dm : V.dim ≼ₐ[G.res g.v] 1 := by xrtrop only [r.upper,r.small]
   rw [sq,sq]
-  exact (gap.mul gap xm xm).mul (by trop) (by trop) dm
+  exact (gap.mul gap xm xm).mul (by xtrop) (by xtrop) dm
 
 structure Ready (t : Roof G) (g : Scale) (q p : G.R) (s : Grain G) : Prop where
   le : g ≤ t.h
@@ -109,11 +109,11 @@ lemma value_turn {X Y : V.Flag} (r : Room g V)
   have dg := bu.dg_aut_lower b n m
   rw [mul_zero,add_zero] at dg
   have dg' := (show a.dg F.val ≤ₐ[G.res g.v] a.dg (u.move F.val)
-    from by rtrop only [dg,r.small]).mul_left_nonneg h.q_ok.1 h.q_ok.2
+    from by xrtrop only [dg,r.small]).mul_left_nonneg h.q_ok.1 h.q_ok.2
   have sq := raw_square r k (x.map u.cutMap) y (f.map u.cutMap)
   change (u.move X).d (u.move F.val)^2 =ₐ[_] Y.d (u.move F.val)^2 at sq
   simp only [Flag.d_sq_pair, u.pair_move] at sq ⊢
-  trop only [sq.mul_left h.p_ok.2,dg']
+  xtrop only [sq.mul_left h.p_ok.2,dg']
 
 
 local notation "π" => G.res g.v
@@ -134,10 +134,10 @@ lemma value_prod (X Y : V.Flag) :
     rw [e, mul_add]
     have dg := a.dg_prod a (F.2.within.fits lo hi) (T.2.within.fits lo hi)
     have dg' : (a ×ᵥ a).dg (F.val.prod T.val) =ₐ[π] a.dg F.val + a.dg T.val :=
-      by rtrop only [dg,h.le]
+      by xrtrop only [dg,h.le]
     have b := dg'.mul_left h.q_ok.2
     rw [mul_add] at b
-    trop only [b]
+    xtrop only [b]
   · let F := choice (a ×ᵥ a) q p s (X.prod Y)
     refine (AlmostLE.of_le (add_le_add (value_le _ _ _ _ h.q_ok.1 _ F.2.left)
       (value_le _ _ _ _ h.q_ok.1 _ F.2.right))).trans ?_
@@ -151,8 +151,8 @@ lemma value_prod (X Y : V.Flag) :
     rw [sub_add_sub_comm, ←mul_add, ←mul_add]
     have dg := a.dg_left_right a (F.2.within.fits lo hi)
     have dg' : (a ×ᵥ a).dg F.val ≤ₐ[π] a.dg F.val.left + a.dg F.val.right :=
-      by rtrop only [dg,h.le]
-    trop only [mul_le_mul_of_nonneg_left e h.p_ok.1,
+      by xrtrop only [dg,h.le]
+    xtrop only [mul_le_mul_of_nonneg_left e h.p_ok.1,
       dg'.mul_left_nonneg h.q_ok.1 h.q_ok.2]
 
 
@@ -178,8 +178,8 @@ theorem value_pack {X : (S ⟶ᵢ S) → V.Flag} (book : Book g b X)
       simpa only [add_zero] using!
         ((mask (toggle sw)).copair (mask sw)).pair ((mask sw).copair (mask (toggle sw)))
     have room : Room g (V ×ₕ V) :=
-      ⟨r.small, by rw [dim_prod]; rtrop only [r.small,r.lower],
-        by rw [dim_prod]; rtrop only [r.small,r.upper]⟩
+      ⟨r.small, by rw [dim_prod]; xrtrop only [r.small,r.lower],
+        by rw [dim_prod]; xrtrop only [r.small,r.upper]⟩
     have l (d e) :
         value a q p s (X (hsplice sw d e)) + value a q p s (X (hsplice sw e d))
           ≤ₐ[π] value a q p s (X d) + value a q p s (X e) :=

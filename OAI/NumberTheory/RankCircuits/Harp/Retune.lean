@@ -31,7 +31,7 @@ private theorem span_choice {D b : topS.R} (tiny : gS.Tiny D.val) (mod : gS.Mod 
       2*b ≤ topS.res r.endpt * topS.res a ∧
       gS.Tiny ((topS.res r.n * (topS.res r.endpt * D)).val) := by
   let y := (hsqrt (hsqrt (max |D.val| topS.v⁻¹)))⁻¹
-  have low : 1 ≤ y := by unfold y; trop
+  have low : 1 ≤ y := by unfold y; xtrop
   obtain ⟨n,le,lt⟩ :
       ∃ n : ℕˢ, ((2^n : ℕˢ) : ℝˢ) ≤ y ∧ y < ((2^n : ℕˢ) : ℝˢ)*2 := by
     standardize with low
@@ -39,13 +39,13 @@ private theorem span_choice {D b : topS.R} (tiny : gS.Tiny D.val) (mod : gS.Mod 
     refine ⟨n,?_,?_⟩
     · simpa using h
     · simpa [pow_succ] using g
-  let r : Span := ⟨n, by trop +zetaDelta⟩
+  let r : Span := ⟨n, by xtrop +zetaDelta⟩
   have le' : (r.endpt : ℝˢ) ≤ y := le
   have lt' : y < (r.endpt : ℝˢ)*2 := lt
   unfold y at le' lt'
   have rn := r.le
   have nr : (r.n : ℝˢ) ≤ r.endpt := by standardize with rn; exact_mod_cast rn
-  exact ⟨r, hsqrt (r.endpt : ℝˢ)⁻¹, by rtrop⟩
+  exact ⟨r, hsqrt (r.endpt : ℝˢ)⁻¹, by xrtrop⟩
 
 open Tally
 
@@ -58,7 +58,7 @@ private theorem envelope [gS.Small I] (f : I → topS.R)
   by_cases a : Nonempty I
   · obtain ⟨i,r⟩ := l.exists_max
     exact ⟨f i,h i,r⟩
-  exact ⟨0,by rtrop,fun i => (a ⟨i⟩).elim⟩
+  exact ⟨0,by xrtrop,fun i => (a ⟨i⟩).elim⟩
 
 omit [z.Ukulele] in
 private theorem close {L : Loss z.Z} (tiny : gS.Tiny (L P).val) :
@@ -67,7 +67,7 @@ private theorem close {L : Loss z.Z} (tiny : gS.Tiny (L P).val) :
   rw [fid_diag,fid_diag,Pt.d_self] at d
   have b : ((L.prox .unary (fun _ => P)).d P)^2 ≤ 2*L P := by cash
   apply Pt.Near.symm
-  rtrop
+  xrtrop
 
 /-- Raise a low batch of tiny offset debts to exact transmission,
 allowing a tiny positive clearance. -/
@@ -79,13 +79,13 @@ theorem retune (mild : z.Mellow c P) (fits : P.Fits gS)
     ∃ (Y : z.Z.Pt) (a : ℝˢ), Clear a ∧ P.Near gS Y ∧ z.Mellow c Y ∧
       (∀ i, z.Transmits (x i) Y (Y.shift (t i + topS.res a))) ∧
       ∀ u, Vivid u → z.noise u Y Y ≤ z.noise u P P := by
-  have tall : topS.Small I := sm.mono (by trop)
+  have tall : topS.Small I := sm.mono (by xtrop)
   obtain ⟨b,hb,mb,box⟩ : ∃ b : topS.R, 0 < b ∧ gS.Mod b.val ∧ P.box b := by
     obtain ⟨r,m,h⟩ := fits
-    exact ⟨max r 1,by rtrop,by rtrop,h.mono (le_max_left ..)⟩
+    exact ⟨max r 1,by xrtrop,by xrtrop,h.mono (le_max_left ..)⟩
   obtain ⟨D,d,e⟩ := envelope (fun i => z.noise (x i) P (P.shift (t i))) tiny
   obtain ⟨r,a,clr,far,cost⟩ := span_choice d mb
-  have ha : 0 ≤ topS.res a := by rtrop
+  have ha : 0 ≤ topS.res a := by xrtrop
   let s (i) := t i + topS.res a
   have ls : Legal s := by unfold s; legal
   have ns (i) : 0 ≤ s i := add_nonneg (nn i) ha
@@ -95,8 +95,8 @@ theorem retune (mild : z.Mellow c P) (fits : P.Fits gS)
   let L := (4*b) • Loss.rsum f
   have ml : Loss.Mute z.sounds L := (Loss.Mute.rsum mf).smul _
   let Y := L.prox .unary (fun _ => P)
-  have en : 0 ≤ topS.res r.endpt := by rtrop [r.mod]
-  have rn : 0 ≤ topS.res r.n := by rtrop [r.n_mod]
+  have en : 0 ≤ topS.res r.endpt := by xrtrop [r.mod]
+  have rn : 0 ≤ topS.res r.n := by xrtrop [r.n_mod]
   refine ⟨Y,a,clr, close ?_, Mellow.prox ml _ (fun _ => mild),
     fun i => ?_,fun u hu => mute_le_noise ml hu P⟩
   · unfold L
@@ -110,7 +110,7 @@ theorem retune (mild : z.Mellow c P) (fits : P.Fits gS)
         (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
           ((z.noise_mono _ le_rfl (Pt.shift_mono le_rfl (le_add_of_nonneg_right ha))).trans
             (e i)) en) rn)
-    rtrop only [bd,(Loss.rsum f).nonneg P,cost,sm.mod,tall.mod,mb]
+    xrtrop only [bd,(Loss.rsum f).nonneg P,cost,sm.mod,tall.mod,mb]
   · exact z.dyads_enforce r (v i) (ns i)
       (far.trans (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (nn i)) en))
       ((Loss.part_rsum mf lf i).smul (4*b)) (by cash) le_rfl hb.le _ (fun _ => box)

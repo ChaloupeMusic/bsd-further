@@ -1,6 +1,7 @@
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Piece
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -33,7 +34,7 @@ theorem integral_pulse (a b ma mb) (y : G.R) :
 
 theorem eq_zero_of_not_mod (F : Piece G) (t) (h : ¬ G.Mod t) : F t = 0 :=
   let ⟨_,_,s⟩ := F.support
-  s _ (by trop)
+  s _ (by xtrop)
 
 variable {F H : Piece G}
 
@@ -47,7 +48,7 @@ theorem integral_ale {s : G.R}
   · have : F.integral ≤ H.integral := by
       rw [integral_eq mb.neg mb sF,integral_eq mb.neg mb sH]
       focus_sum +ae; exact z
-    rtrop only [this]
+    xrtrop only [this]
   push Not at z
   obtain ⟨x,hx,px⟩ := z
   have : Testable (SupportObj μ) := SlimSupport.test
@@ -58,21 +59,21 @@ theorem integral_ale {s : G.R}
   have m (t) (ht : t ∈ supp μ) : F t - H t ≤ d := by
     simpa only [ival_isub] using mx (isub t (HFinset.mem_pred.mpr ht))
   have p : 0 < d := (sub_pos.mpr px).trans_le (m x hx)
-  have t : d ≺ₐ[s] 1 := by unfold d at *; rtrop only [p,h w]
+  have t : d ≺ₐ[s] 1 := by unfold d at *; xrtrop only [p,h w]
   let B := d.sqrt⁻¹
   have sp := d.sqrt_props
-  have g : (1 : G.R) ≺ₐ[s] B := by unfold B; trop only [sp,t,p]
-  have n : 0 ≤ B := by unfold B; trop only [sp]
-  have v : B*d ≺ₐ[s] 1 := by unfold B; trop only [sp,t,p]
+  have g : (1 : G.R) ≺ₐ[s] B := by unfold B; xtrop only [sp,t,p]
+  have n : 0 ≤ B := by unfold B; xtrop only [sp]
+  have v : B*d ≺ₐ[s] 1 := by unfold B; xtrop only [sp,t,p]
   let c := min b B.val
   have mc : G.Mod c := mb.min B.mod
   let K := pulse (-c) c mc.neg mc d
   have cb : c ≤ b := min_le_left ..
-  have sK : K.On (-b) b := fun x hx => ite_eq_right (by trop only [cb,hx])
+  have sK : K.On (-b) b := fun x hx => ite_eq_right (by xtrop only [cb,hx])
   have e : K.integral ≺ₐ[s] 1 := by
     rw [integral_pulse,Scale.res_neg]
-    have : G.res c ≤ B := by rtrop only [mc,show c ≤ B.val from min_le_right ..]
-    trop only [this,p,n,v]
+    have : G.res c ≤ B := by xrtrop only [mc,show c ≤ B.val from min_le_right ..]
+    xtrop only [this,p,n,v]
   have l : F.integral ≤ H.integral + K.integral := by
     rw [integral_eq mb.neg mb sF,integral_eq mb.neg mb sH,integral_eq mb.neg mb sK]
     focus_sum +ae
@@ -82,8 +83,8 @@ theorem integral_ale {s : G.R}
     · exact (sub_le_iff_le_add'.mp (m y hy))
     · rename_i z
       unfold c at z
-      rtrop only [Scale.line_supp hy,z,g,n,h y]
-  trop only [e,l]
+      xrtrop only [Scale.line_supp hy,z,g,n,h y]
+  xtrop only [e,l]
 
 namespace Layer
 
@@ -105,8 +106,8 @@ instance (s : G.R) : Rule (AlmostEq s) where
   Goal t x y := x = y ∨ (x =ₐ[s] y ∧ t ≼ₐ[s.val] 1)
   at_zero _ := Or.inl rfl
   up h := AlmostLE.antisymm
-    (integral_ale fun t => by rtrop only [h t])
-    (integral_ale fun t => by rtrop only [h t])
+    (integral_ale fun t => by xrtrop only [h t])
+    (integral_ale fun t => by xrtrop only [h t])
 
 def Check (R : G.R → G.R → Prop) [q : Rule R] (F H : Piece G) : Prop :=
   ∀ t, q.Goal t (F t) (H t)
@@ -166,7 +167,7 @@ integrals. `layer t m` for just t moderate (m: G.Mod t).
   conditions by `legal` (default transparency).
 * Once both sides are Piece.integral (or one of them zero), asks
   for a density comparison at t. Simplifies via `layer_val`.
-* For approximate comparisons à la trop: asks for either the exact
+* For approximate comparisons à la xtrop: asks for either the exact
   comparison, or an approximate comparison **and t moderate at
   that scale**.
 

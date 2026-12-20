@@ -22,14 +22,14 @@ theorem rebate_mod [SQ.Passage] {o : Output z} (d : Dawn o) (hs : s.Good gS) (t)
     gS.Mod (a.rebate a (z.main.br s (sign z)) U U) := by
   intro U a
   have high V : gS.Mod (max (a.d V : ℝˢ) 0) := by
-    trop (canonDepth := 1) +zetaDelta only [hs,z.vf.body_upper (s := s) (x := 0) (by trop) (by trop) V]
+    xtrop (canonDepth := 1) +zetaDelta only [hs,z.vf.body_upper (s := s) (x := 0) (by xtrop) (by xtrop) V]
   have du : gS.Mod (a.d U) := by
-    rtrop (canonDepth := 1) +zetaDelta only [hs,d.budget (s := s) (by trop) t, high U]
+    xrtrop (canonDepth := 1) +zetaDelta only [hs,d.budget (s := s) (by xtrop) t, high U]
   let f := z.main.br s (sign z)
   have pm : gS.Mod (a.pole a f) := by
-    rtrop (canonDepth := 1) +zetaDelta only [hs,(ok z).bill z.vf (s := s) (by trop), a.pole_nonneg a f]
-  rtrop (canonDepth := 1) +zetaDelta only [du, pm, high (f.stop U U), high (f.pass U U),
-    a.grade_rebate a f U U (by trop) (by trop) (by trop), a.rebate_nonneg a f U U]
+    xrtrop (canonDepth := 1) +zetaDelta only [hs,(ok z).bill z.vf (s := s) (by xtrop), a.pole_nonneg a f]
+  xrtrop (canonDepth := 1) +zetaDelta only [du, pm, high (f.stop U U), high (f.pass U U),
+    a.grade_rebate a f U U (by xtrop) (by xtrop) (by xtrop), a.rebate_nonneg a f U U]
 
 end Sign
 end OAI.NumberTheory.RankCircuits.Collision

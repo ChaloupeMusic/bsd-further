@@ -1,5 +1,6 @@
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Output
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -35,8 +36,8 @@ theorem mild {v w : Temp I} {A : Scale} (card : A.Mod (hcard I))
     (mv : ∀ i, A.Mod (v i)) (mw : ∀ i, A.Mod (w i)) :
     A.Mod (sigma v w) := by
   rcases bound v w with h | ⟨i,h⟩
-  · trop
-  · trop [mv i,mw i,hlog_two]
+  · xtrop
+  · xtrop [mv i,mw i,hlog_two]
 
 theorem lip_sq (v w v' w' : Temp I) :
     sigma v w = sigma v' w' ∨ ∃ i,
@@ -64,9 +65,9 @@ theorem stable {v w v' w' : Temp I} {A : Scale} (card : A.Mod (hcard I))
     (ev : ∀ i, v i =ₐ[A.v] v' i) (ew : ∀ i, w i =ₐ[A.v] w' i) :
     sigma v w =ₐ[A.v] sigma v' w' := by
   rcases lip_sq v w v' w' with h | ⟨i,h⟩
-  · trop
+  · xtrop
   · rw [sq_sub_sq,sq_sub_sq] at h
-    trop +ring [mv i,mw i,ev i,ew i,hlog_two,nn v w,nn v' w']
+    xtrop [mv i,mw i,ev i,ew i,hlog_two,nn v w,nn v' w']
 
 end Sigma
 end OAI.NumberTheory.RankCircuits.XTR

@@ -23,7 +23,7 @@ variable (M : Marker z m)
 
 theorem Board.Fair.good (q : Q.Fair ε) (w : Weather k m ε lam b) (i) :
     (Q.s i).Good m := by
-  trop only [q.freq i, q.broad i, q.thickness i, w.movement]
+  xtrop only [q.freq i, q.broad i, q.thickness i, w.movement]
 
 namespace Marker
 variable (hm : m < k.g)
@@ -32,37 +32,37 @@ include hm
 theorem radial {s} (hs : z.Live s) (t) :
     (z.rad s t).comp (M.atSlot s).hom = (M.atSlot s).hom.comp (z.rad s t) := by
   rw [M.eq_ver hs]
-  exact z.rad_ver hs (by trop only [M.cheap,hm]) t
+  exact z.rad_ver hs (by xtrop only [M.cheap,hm]) t
 
-theorem cheapJ : k.J.Mod (z.price M.matrix) := by trop only [M.cheap,hm]
-theorem cheapf : k.f.Mod (z.price M.matrix) := by trop only [M.cheap,hm]
+theorem cheapJ : k.J.Mod (z.price M.matrix) := by xtrop only [M.cheap,hm]
+theorem cheapf : k.f.Mod (z.price M.matrix) := by xtrop only [M.cheap,hm]
 
 theorem height_move {Z} {C} (box : Flag.box Z C) (c : m.Mod C) :
     (k.height ((M.glob k).move Z)).val =ₐ[m.v] (k.height Z).val := by
   have h := k.height_ver (M.cheapJ hm) (M.eq_ver k.live_B)
-    (box.fits (by trop only [c,hm]))
+    (box.fits (by xtrop only [c,hm]))
   xrtrop only [h,hm]
 
 theorem prox_move {Z} {C} (box : Flag.box Z C) (c : m.Mod C) (lam X) :
     prox k lam ((M.glob k).move X) ((M.glob k).move Z) =ₐ[m.v] prox k lam X Z := by
   unfold prox
   rw [Iso.nd_move]
-  trop -triggers only [M.height_move hm box c]
+  xtrop -triggers only [M.height_move hm box c]
 
 theorem portrait_move [Soundness] {s} (hs : s.Good k.f) (X U) :
     k.Portrait s ((M.glob k).move X) ((M.atSlot s).move U) ↔ k.Portrait s X U :=
   k.portrait_ver_iff hs (M.cheapf hm) (M.eq_ver k.live_B)
-    (M.eq_ver (by trop only [hs])) X U
+    (M.eq_ver (by xtrop only [hs])) X U
 
 theorem energy_move {s} (hs : s.Good m) {U} (box : Flag.box U m.v)
     (cost : m.Mod (k.energy s U).val) :
     m.Mod (k.energy s ((M.atSlot s).move U)).val := by
   have p : (k.body s 0).Budget z.u (k.body s 0) (M.atSlot s).hom
       (2 * z.price M.matrix * s.nu) := by
-    rw [M.eq_ver (by trop only [hs,hm])]
-    exact k.slot_ver_price (by trop only [hs,hm]) z.u.mod_zero k.ready_coat
-      (by trop only [M.cheap,hm])
-  have u := p.dg_aut box (by trop only) (by trop only [hm])
+    rw [M.eq_ver (by xtrop only [hs,hm])]
+    exact k.slot_ver_price (by xtrop only [hs,hm]) z.u.mod_zero k.ready_coat
+      (by xtrop only [M.cheap,hm])
+  have u := p.dg_aut box (by xtrop only) (by xtrop only [hm])
   unfold Setup.energy at *
   xrtrop only [hm,hs,M.cheap,u,cost]
 
@@ -79,8 +79,8 @@ theorem Prox.mark (hm : m < k.g) (h : Prox k m ε lam X Y) (box : Y.box m.v) :
   have fixed' : k.FixedFlag Z' :=
     (k.fixedFlag_ver_iff (M.cheapJ hm) (M.eq_ver k.live_B) _).mp (e.symm ▸ fixed)
   rw [← e]
-  trop -triggers only [h Z' box' fixed', M.prox_move hm box (by trop only) lam X,
-    M.prox_move hm box' (by trop only) lam X]
+  xtrop -triggers only [h Z' box' fixed', M.prox_move hm box (by xtrop only) lam X,
+    M.prox_move hm box' (by xtrop only) lam X]
 
 namespace Board
 
@@ -94,14 +94,14 @@ theorem Alignment.mark (h : Q.Alignment k m a X xa x)
   box := h.box.move _
   anchorBox := h.anchorBox.move _
   mainBox i := (h.mainBox i).move _
-  anchor := (M.portrait_move hm (by trop only [anchor.good]) _ _).mpr h.anchor
-  main i := (M.portrait_move hm (by trop only [good i,hm]) _ _).mpr (h.main i)
-  height := by trop -triggers only [M.height_move hm h.box (by trop only), h.height]
+  anchor := (M.portrait_move hm (by xtrop only [anchor.good]) _ _).mpr h.anchor
+  main i := (M.portrait_move hm (by xtrop only [good i,hm]) _ _).mpr (h.main i)
+  height := by xtrop -triggers only [M.height_move hm h.box (by xtrop only), h.height]
   cost i := M.energy_move hm (good i) (h.mainBox i) (h.cost i)
   pool i := by
-    have p := z.shift_pool_nd₁ (by trop only [hm]) (good i) anchor.deep
+    have p := z.shift_pool_nd₁ (by xtrop only [hm]) (good i) anchor.deep
       (cross i) (clear i) M.cheap (M.eq_ver (cross i).low) (M.eq_ver (cross i).high)
-      (h.anchorBox.fits (by trop only)) ((h.mainBox i).fits (by trop only))
+      (h.anchorBox.fits (by xtrop only)) ((h.mainBox i).fits (by xtrop only))
     dsimp only at p
     xrtrop only [p,h.pool i,hm]
 
@@ -159,7 +159,7 @@ theorem Echo.mark (l : Q.Echo k m ε lam b δ X Y y L) :
   rw [Iso.nd_move] at near ⊢
   rw [echoCost_mark M h]
   have cl := (k.cleanFlag_ver_iff (M.cheapf hm) (M.eq_ver k.live_B) c Z).mp clean
-  have ps i := (M.portrait_move hm (s := Q.s i) (by trop only [hm,h.fair.good h.weather i])
+  have ps i := (M.portrait_move hm (s := Q.s i) (by xtrop only [hm,h.fair.good h.weather i])
     Z (P i)).mp (portraits i)
   have cz : Z.box (20 * m.v) := by
     rw [← Iso.move_inv_move Z (M.glob k)]
@@ -169,8 +169,8 @@ theorem Echo.mark (l : Q.Echo k m ε lam b δ X Y y L) :
     exact (boxes i).move _
   have t := l.bound Z P cl ps cz cp near
   have inv : m.Mod (ε^2/b)⁻¹ := by xtrop only [h.weather.movement,h.weather.slow]
-  have z' := M.prox_move hm cz (by trop only) lam X
-  have y' := M.prox_move hm h.second.box (by trop only) lam X
+  have z' := M.prox_move hm cz (by xtrop only) lam X
+  have y' := M.prox_move hm h.second.box (by xtrop only) lam X
   xtrop -triggers only [t,z',y',inv]
 
 end Board
