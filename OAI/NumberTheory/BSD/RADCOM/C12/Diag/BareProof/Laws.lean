@@ -64,105 +64,16 @@ lemma plus (a : Bare Φ c P B) (b : Bare Φ c Q C) :
   obtain ⟨_, k⟩ := b.exists_slide
   exact (h.plus k).bare
 
-lemma price (a : Bare Φ c P B) (hx : P.Wit x) (rx : D.Reg (B z) x) (w) :
-    D.chart.deg (B w) x = (w.lim U).R / (z.lim U).R * D.chart.deg (B z) x := by
-  rw [chart_deg, div_mul_eq_mul_div, mul_div_assoc,
-    (cost a hx rx w).2, mul_div_cancel₀ _ (w.lim U).R_pos.ne']
-
-lemma price_d (a : Bare Φ c P B) (z w) :
-    D.chart.d (B w) = (w.lim U).R / (z.lim U).R * D.chart.d (B z) := by
-  rw [Chart.d, Chart.d, shell_eta, a.eta z, a.eta w]
-  exact price a P.wit_full ((a.eta z) ▸ D.chart_law.full (a.bundle z)) w
-
-lemma integral (a : Bare Φ c P B) (b : Bare Φ c Q C) (g : P.Graph Q f)
-    (i : D.chart.Integral (B z) (C z) f) (w) :
-    D.chart.Integral (B w) (C w) f := by
-  have r := (cost (plus a b) g.wit i.reg w).1
-  refine ⟨⟨a.bundle w, b.bundle w, ?_, r⟩, ?_⟩
-  · rw [shell_eta, a.eta, b.eta]
-    exact g.on
-  · rw [Chart.pole, shell_plus, price (plus a b) g.wit i.reg, price_d a z w, ← mul_sub]
-    exact mul_eq_zero_of_right _ i.pole_eq
-
-lemma tight (a : Bare Φ c P B) (b : Bare Φ c Q C) (g : P.Graph Q f)
-    (i : D.chart.Tight (B z) (C z) f) (w) :
-    D.chart.Tight (B w) (C w) f := by
-  refine ⟨integral a b g i.toIntegral w, ?_⟩
-  have t := a.nl.tight b.nl g
-  rw [price a t.ker (i.ker D.chart_law), price b t.im (i.im D.chart_law), ← mul_add,
-    i.deg_ker_im, price_d a z w]
-
 lemma reflexive (a : Bare Φ c P B) (z) :
     D.chart.Isom (B z) (B z) P.base.id := by
   rw [← a.eta z]
   exact D.chart_law.isom_id (a.bundle z)
 
-lemma unique (a : Bare Φ c P B) (b : Bare Φ c P C)
-    (e : B z = C z) : B = C := by
-  funext w
-  have i : D.chart.Isom (B z) (C z) P.base.id := by
-    rw [← e]
-    exact reflexive a z
-  apply D.chart_isom_eq
-  rw [a.eta]
-  exact ⟨tight a b (Pack.Isom.id P).graph i.toTight w, i.iso⟩
-
-lemma replace (a : Bare Φ c P B) (f : ZSeq G ι → ZSeq G ι) (f₁ : f 1 = 1)
-    (ae : ∀ z, ∀ᶠ i in U, f z i = z i) :
-    Bare Φ c P (B ∘ f) := by
-  obtain ⟨s, h⟩ := a.exists_slide
-  have dance {v} (d : Dancing Φ U s.host v) :
-      Dancing Φ U s.host (v ∘ f) := by
-    refine ⟨fun z => d.code _, fun z => ?_⟩
-    simp only [Function.comp_apply, f₁]
-    filter_upwards [ae z, d.tr (f z)] with i e t
-    rwa [← e]
-  let t := { s with slice := s.slice ∘ f, link := s.link ∘ f }
-  apply Slide.Shows.bare (s := t)
-  refine {
-    h with
-    bundle := fun _ => h.bundle _
-    eta := fun _ => h.eta _
-    host := fun _ => h.host _
-    sat := fun _ => h.sat _
-    lo := dance h.lo
-    hi := dance h.hi
-    tgt := fun _ => h.tgt _
-    align := fun _ => h.align _
-    src := fun z => ?_
-  }
-  filter_upwards [ae z, h.src (f z)] with i e q
-  unfold Slide.terms rotated
-  rw [← e]
-  exact q
-
-lemma congruent (a : Bare Φ c P B) (w) (e : ∀ᶠ i in U, z i = w i) : B z = B w := by
-  classical
-  have aux (z w : ZSeq G ι) (e : ∀ᶠ i in U, z i = w i) (hz : 1 ≠ z) : B z = B w := by
-    let f v := if v = z then w else v
-    have f₁ : f 1 = 1 := ite_eq_right hz
-    have ae (v) : ∀ᶠ i in U, f v i = v i := by
-      by_cases h : v = z
-      · simpa [f,h] using e.mono fun _ => Eq.symm
-      · simp [f,h]
-    have eq := unique (z := 1) a (replace a f f₁ ae) (by rw [Function.comp_apply, f₁])
-    simpa [f] using congrFun eq z
-  by_cases hz : 1 = z
-  · by_cases hw : 1 = w
-    · rw [← hz, ← hw]
-    exact (aux w z (e.mono fun _ => Eq.symm) hw).symm
-  exact aux z w e hz
-
 public theorem laws : Bare.Laws F L Φ where
   reg a hx rx w := (cost a hx rx w).1
-  deg a hx rx w := by simpa using price a hx rx w
   d a z := by
     rw [← (a.bundle z).slope_moment, bare_slope a, SLaw.moment_dilate, (a.bundle 1).slope_moment]
   slope := bare_slope
-  integral a b g i w := D.chart_integral.mp (integral a b g (D.chart_integral.mpr i) w)
-  tight := tight
-  unique := unique
-  eq_of_ae a e := congruent a _ e
 
 lemma sat (a : Bare Φ c P B) (hx : P.Wit x) (rx : D.Reg (B 1) x) :
     Bare Φ c (P.pre x) (fun z => D.pre (B z) x) ∧
