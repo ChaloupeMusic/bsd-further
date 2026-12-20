@@ -1,0 +1,54 @@
+name: Proof probe
+# For each module of a list, tests whether one standard tactic closes a proof earlier than the written proof
+# does, and keeps the shorter proof when the module still compiles. Each shard uploads a patch.
+on:
+  push:
+    branches: ['claude/probe/**']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: claude-probe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sweep:
+    name: Shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: cfg
+        run: |
+          echo "bases=$(grep -E '^[0-9]+$' scripts/claude/base-run 2>/dev/null | paste -sd' ' || true)" >> "$GITHUB_OUTPUT"
+          awk 'NF && $0 !~ /^#/ {print $1}' scripts/claude/probe.list | LC_ALL=C sort | awk -v s=${{ matrix.shard }} '(NR-1) % 12 == s' > "$RUNNER_TEMP/roots.txt"
+          wc -l < "$RUNNER_TEMP/roots.txt"
+      - uses: ./.github/actions/claude-build
+        with:
+          base-runs: ${{ steps.cfg.outputs.bases }}
+          minutes: '120'
+          roots-file: ${{ runner.temp }}/roots.txt
+      - name: Probe
+        run: |
+          export BSD_LEAN="$(command -v lean)"
+          export BSD_DEPS="$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
+          export BSD_PROBE_LIB="$RUNNER_TEMP/probe-lib"
+          mkdir -p "$BSD_PROBE_LIB"
+          (cd scripts/claude && lean -o "$BSD_PROBE_LIB/BsdProbe.olean" BsdProbe.lean)
+          python3 scripts/claude/sweep.py --list scripts/claude/probe.list --shard ${{ matrix.shard }} --of 12 --minutes 200 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: probe-${{ matrix.shard }}
+          path: |
+            probe.patch
+            probe-results.jsonl
+          retention-days: 14
