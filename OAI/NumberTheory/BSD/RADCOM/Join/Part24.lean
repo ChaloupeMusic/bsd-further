@@ -385,7 +385,6 @@ import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Limit
 import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Platen
 import OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Proof
 import OAI.NumberTheory.BSD.RADCOM.C10.PP.Diamond
-import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.IntervalTheorems
 import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Provider
 import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Assemble
 import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Moment
@@ -1480,7 +1479,7 @@ theorem Join.C10.Spine : @C10.Spine Sheet.upTheory :=
     (@C10.recoveryService C10.freezeService) C10.endpointService
     (@C10.varService C10.returnService C10.endpointService) C10.Isle.provideSites
     Join.C10.SlotTheory
-    (@C10.gatewayService C10.Transfer.intervalTheorems Join.Diag.BareTheory.{1} Coh.chartTheory)
+    (@C10.gatewayService Join.Diag.BareTheory.{1} Coh.chartTheory)
     (@C10.assembly
        (@Variation.matcher (@Variation.auditBound @Join.Variation.Variational.{1})
           @Variation.calc_service (@Variation.amplification @Join.Variation.Variational.{1})))

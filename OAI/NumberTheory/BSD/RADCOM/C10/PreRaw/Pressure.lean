@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.PressureDefs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductDefs
@@ -44,7 +45,6 @@ structure Freezes (X Y Z : G.Ob) (f : G.Arr)
   right_top : r Y.full
   right_le {b} : r b → b ≤ Y.full
   joint : g.Weak
-  joint_top : g.Reg Z.full
   joint_le {c} : g.Reg c → c ≤ Z.full
   rect {a b} : d.Reg a → r b →
     g.Reg (f.comap (a * b)) ∧ g.deg (f.comap (a * b)) = d.deg a * len b
@@ -67,12 +67,5 @@ def FreezesInside (f : G.Arr) (d : Deg G.Cut ℝ) (r : G.Cut → Prop)
     d.PBetween a₁ a₂ p t * (len b₂ - len b₁)
 
 end freeze
-
-class IntervalTheorems : Prop where
-  replayInside {G : Sheet} [G.Ab] [G.Length] [G.Complete] {X : G.Ob} {h v vis out} :
-    Replays X h v vis out → ReplayInside h v vis out
-  freezesInside {G : Sheet} [G.Ab] [G.Tensor] [G.Rectangle] [G.Length]
-      [G.Biexact] [G.ProductLength] [G.Complete] {X Y Z : G.Ob} {f d r g} :
-    Freezes X Y Z f d r g → FreezesInside f d r g
 
 end OAI.NumberTheory.BSD.RADCOM.C10.Transfer

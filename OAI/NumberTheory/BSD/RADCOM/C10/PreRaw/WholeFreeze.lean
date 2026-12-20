@@ -173,7 +173,6 @@ theorem wholeFreeze (y z : E.Φ.Link) {Y : HMat (J × L.σ)} (hY : 0 ≤ Y) :
   right_top := (L.reading_law z).ok_host
   right_le := (L.reading_law z).ok_le
   joint := L.wt_weak _ (HMat.pull_nonneg hY _)
-  joint_top := (L.reading_law _).ok_host
   joint_le := (L.reading_law _).ok_le
   rect ha hb := by
     have k := L.strips e le_rfl le_rfl ha ha hb hb Y
