@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Euler.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Family.Defs
@@ -38,8 +39,6 @@ class Laws [D.C.Linear KB] : Prop where
     D.Semi (F.obj u) ⟪u, (matrix F.supp v).cov⟫
   congr {F v w} : S.Shows F v → (∀ i ∈ F.supp, v i = w i) → S.Shows F w
   iso {F G v f} : S.Shows F v → F.Iso G f → G.Family → G.supp = F.supp → S.Shows G v
-  prod {F G v} : S.Shows F v → S.Shows G v → Disjoint F.supp G.supp →
-    S.Shows (F.prod G) v
   joint {F G H v} : S.Shows F v → S.Shows G v → Pen.Joint H F G → H.Family →
     S.Shows H v
   slice {F v s} : S.Shows F v → s ⊆ F.supp → S.Shows (F.slice s 0) v
@@ -52,7 +51,7 @@ structure Calibrated (Y : Tests T D.C) : Prop where
   gram {F v} : S.Shows F v → F.gram Y D.d 0 = (matrix F.supp v).cov
 
 namespace Shows
-export Laws (family axis rank neutral semi congr iso prod joint slice ren)
+export Laws (family axis rank neutral semi congr iso joint slice ren)
 
 end Shows
 

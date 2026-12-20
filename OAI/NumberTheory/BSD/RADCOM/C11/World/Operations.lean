@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Letter
 public import OAI.NumberTheory.BSD.RADCOM.C11.Word.Equiv
@@ -120,7 +121,7 @@ end Words
 
 theorem Vis.Valid.pull {v : Vis W} {w : Words W U}
     (h : v.Valid w) (f : V → U) : v.Valid (w.pull f) :=
-  ⟨fun {_ _ _ _ p} => h.reg (p := f ∘ p), h.le, h.inf, h.sup⟩
+  ⟨fun {_ _ _ _ p} => h.reg (p := f ∘ p), h.inf, h.sup⟩
 
 variable (J : Type) [Fintype J] [DecidableEq J] [Nonempty J]
 
@@ -199,7 +200,6 @@ theorem Vis.Valid.group {v : Vis W} {w : Words W U}
     (h : v.Valid w) : (v.group J).Valid (w.group J) where
   reg {_} _ _ _ {p A} :=
     h.reg (p := Function.uncurry p) (A := A.flatten (.refl _))
-  le {_} _ _ _ {A} := h.le (A := A.flatten (.refl _))
   inf {_} _ _ _ {A} := h.inf (A := A.flatten (.refl _))
   sup {_} _ _ _ {A} := h.sup (A := A.flatten (.refl _))
 

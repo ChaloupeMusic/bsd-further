@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Duo.Defs
@@ -37,15 +38,6 @@ structure Link (V : Vt W d Λ) (H : Hz W d Λ)
 /-- The dictionary for C14 consumers. No cone theorems among
 its prerequisites. -/
 class API : Prop where
-  rect {W : Coh} [W.Here] {Λ : Type} {d : ℕ}
-    {V : Vt W d Λ} {H : Hz W d Λ} {l : Loom W Λ} {y z : Fin d → ℕ}
-    (hv : V.Good) (hh : H.Good) (h : Link V H l y z)
-    (B : Box) (w : ℝ) (p : Pairing Λ) (s : Finset ℕ)
-    (hs : s = univ.image y) (hp : ∀ i, p.j (y i) = z i)
-    (r : Grant Λ) (hr : r.b ≤ B) :
-    (W.η.ob (l.obj B w)).perp ((l.net B w).rect p s r) =
-      V.raised (r.g ∘ y) (r.y ∘ y) r.b B w *
-      H.rect (fun i => p.tag (y i) (r.g (y i))) (r.z ∘ y)
   cone {W : Coh} [W.Here] {Λ : Type} [AddCommGroup Λ] {d : ℕ}
     {V : Vt W d Λ} {H : Hz W d Λ} {l : Loom W Λ} {y z : Fin d → ℕ}
     (hv : V.Good) (hh : H.Good) (h : Link V H l y z)

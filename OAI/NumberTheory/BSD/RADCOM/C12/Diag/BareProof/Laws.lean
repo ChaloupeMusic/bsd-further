@@ -64,11 +64,6 @@ lemma plus (a : Bare Φ c P B) (b : Bare Φ c Q C) :
   obtain ⟨_, k⟩ := b.exists_slide
   exact (h.plus k).bare
 
-lemma reflexive (a : Bare Φ c P B) (z) :
-    D.chart.Isom (B z) (B z) P.base.id := by
-  rw [← a.eta z]
-  exact D.chart_law.isom_id (a.bundle z)
-
 public theorem laws : Bare.Laws F L Φ where
   reg a hx rx w := (cost a hx rx w).1
   d a z := by
@@ -130,10 +125,7 @@ lemma of_epi (a : Bare Φ c P B) (q : Q.NL) (g : P.Graph Q f)
 
 public theorem closure : Bare.Closure F L Φ where
   plus := plus
-  same a q e := a.of_isom q e.isom (reflexive a)
   of_mono := of_mono
   of_epi := of_epi
-  pre a hx rx := (sat a hx rx).1
-  post a hx rx := (sat a hx rx).2
 
 end OAI.NumberTheory.BSD.RADCOM.Diag.BareProof

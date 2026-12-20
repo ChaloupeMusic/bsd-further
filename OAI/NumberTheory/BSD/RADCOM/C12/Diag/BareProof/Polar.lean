@@ -251,12 +251,7 @@ lemma total {I : Type} [Finite I] {P : I → Pack F L} {B : I → _}
 theorem readyLaws (M : Rig F L Φ) : Rig.Ready.Laws M where
   plus := plus
   same := same
-  of_mono := of_mono
-  of_epi := of_epi
   of_isom := of_isom
-  transport {P _ _ _} a e i :=
-    of_isom a (a.nl.transport e i) (P.isom_transport e i)
-      fun z => D.chart_full.move (a.bundle z) (e.trans (a.eta z).symm) i
   move a h := move a h
   shift a r := move a (tendsto_const_nhds.congr fun _ => (add_sub_cancel_left ..).symm)
   congr {_ c _ d} a e := by

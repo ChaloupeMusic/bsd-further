@@ -98,10 +98,6 @@ lemma packet_nonpos (hv : b.Row v) (hq : b.OK Q) {t : ℝ} (ht : t ≤ 0) :
 
 variable [BackAPI]
 
-lemma dualPacket_nonpos (hv : b.Row v) (hq : b.OK Q) {t : ℝ} (ht : t ≤ 0) :
-    M.dualPacket b Q v P t = ⊥ := by
-  rw [dualPacket, M.packet_nonpos P hv hq ht, Ob.perp_full]
-
 lemma dualPacket_rat (hv : b.Row v) (hr : 0 ≤ r)
     (hf : b.Fits Q (r • v.sq)) :
     M.dualPacket b Q v P r = (M.wallShort b Q v P r).ker := by
@@ -125,18 +121,5 @@ lemma dualPacket_add_rat (hv : b.Row v) (hr : 0 ≤ r) (hs : 0 ≤ s)
   simp [wallShort]
 
 end
-
-variable [W.Zonal] [M.Action] [M.Transfer] (P : T.E.dyadic)
-variable {p : Nat.Primes} {h : ℝ}
-
-lemma spec_packet_rat (hp : T.E.Good p) (hh : 0 ≤ h)
-    (hv : b.Row v) (hr : 0 ≤ r) (hf : b.Fits Q (r • v.sq)) :
-    (W.place p).spec h (M.obj b Q) (M.packet b Q v P r) =
-      (M.redMult (W.place p) h b Q (r • v.sq) (wall T.E .E v P.val r)).im := by
-  have t := M.spec_mult p hh hf (hv.adm P hr)
-  have j := t.spec_map_of_mono (W.extended p) (M.wall_red_mono P hp hh hv hr hf) le_rfl
-  rwₒ [Arr.map_full, (W.place p).spec_full hh t.left, Arr.map_full] at j
-  rw [M.packet_rat P hv hr hf]
-  exact j
 
 end OAI.NumberTheory.BSD.RADCOM.Mix

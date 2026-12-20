@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.Defs
@@ -198,14 +199,6 @@ public lemma same' {D'} (e : D.Same D') : L.Scored D' s where
   bound hu t := by
     have hu := (e.iff _).mpr hu
     exact (e.score t hu).symm.trans_le (h.bound hu t)
-
-public lemma sameLabel' {Y : C.Ob} {M : Label Y.End α} (e : L.Same M) : M.Scored D s := by
-  cases e using Same.recRefl
-  exact h
-
-public lemma uniq' {r} (hr : L.Scored D r) : s =ᵐ[L.law] r :=
-  h.integrable.ae_eq_of_forall_setIntegral_eq _ _ hr.integrable (fun _ he _ =>
-    (h.eq he).symm.trans (hr.eq he))
 
 public lemma map' {β : Type} [MeasurableSpace β] {f : α → β} {r}
     (hf : Measurable f) (hr : Measurable r) (e : s =ᵐ[L.law] (fun x => r (f x))) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Compare.View
 import OAI.NumberTheory.BSD.RADCOM.C06.Split.Return.View
@@ -29,7 +30,6 @@ public structure Subcarpet (P : Carpet (studio I)) (v : P.View A) : Prop where
   range (x) : Set.range (v.cut (x := x)) = M x
   reg {x} (u : P.Cut x) : W.Reg (A.bun x) (v.cut u) → P.Reg u
   pure : P.Pure
-  integral {x y} (f : OAI.NumberTheory.BSD.RADCOM.Log.Hom x y) : P.Integral f
   ready : A.DenseIn M → P.Ready
 
 namespace Sublattices
@@ -184,7 +184,6 @@ private theorem of_system {P : Carpet (studio I)} (v : Tail.View h.system P) :
       ⟨by rintro ⟨q, rfl⟩; exact v.mem q, fun h => v.surj h⟩
     reg := reg
     pure := pure
-    integral := v.integral
     ready := v.ready pure (grid_of_view _ reg)
   }
 

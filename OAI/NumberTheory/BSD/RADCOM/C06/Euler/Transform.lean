@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.SoundAPI
 public import OAI.NumberTheory.BSD.RADCOM.C06.Euler.Valid
@@ -30,12 +31,6 @@ lemma ep_over {D' : Set (HMat ℕ)}
     (F.over D').ep ν = F.ep ν :=
   (h.over hs hd hne).ep_congr hν h rfl fun _ _ => rfl
 
-lemma ep_slice (hs : S ⊆ F.supp) (hne : (F.slice S b).dom.Nonempty) (hu : u.On S) :
-    (F.slice S b).ep ν u = F.ep ν (u+b) :=
-  let g := h.slice hs hne
-  g.cone.eq_on (g.ink_ep hν) ((h.ink_ep hν).shift b)
-    (fun _ hw => (g.ep_eq hν hw).trans (h.ep_eq hν hw.2).symm) u hu
-
 lemma ep_shift (hb : b.Width F.supp) :
     (F.shift b).ep ν = Poly.shift b (F.ep ν) := by
   refine (h.shift hb).ep_eq_of hν ((h.pins_ep hν).shift b) ?_
@@ -48,23 +43,6 @@ lemma ep_pull (hq : FitsPull S F.supp Q) (hne : (F.pull S Q b).dom.Nonempty)
   let g := h.pull hq hne
   g.cone.eq_on (g.ink_ep hν) (((h.ink_ep hν).shift b).pull hq.allowed.tint)
     (fun _ hw => (g.ep_eq hν hw).trans (h.ep_eq hν hw.2).symm) u hu
-
-variable {f : ℕ → ℕ}
-
-lemma ep_renAdd (hf : ∀ i ∈ S, color (f i) = color i) (hm : Set.MapsTo f S F.supp)
-    (hne : (F.renAdd S f b).dom.Nonempty) (hu : u.On S) :
-    (F.renAdd S f b).ep ν u = F.ep ν (u.ren f + b) := by
-  have g := h.renAdd hf hm hne
-  rw [hu.ren_eq]
-  refine g.cone.eq_on (g.ink_ep hν) (((h.ink_ep hν).shift b).pull (.selectOn hf)) ?_ u hu
-  intro w hw
-  rw [← hw.1.on.ren_eq]
-  exact (g.ep_eq hν hw).trans (h.ep_eq hν hw.2).symm
-
-lemma ep_ren (hf : ∀ i ∈ S, color (f i) = color i) (hm : Set.MapsTo f S F.supp)
-    (hne : (F.ren S f).dom.Nonempty) (hu : u.On S) :
-    (F.ren S f).ep ν u = F.ep ν (u.ren f) := by
-  simpa using h.ep_renAdd hν hf hm (b := 0) (by simpa) hu
 
 end Sound
 

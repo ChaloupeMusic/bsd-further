@@ -179,11 +179,6 @@ theorem Law.reg_letter (h : w.Law) (u v : U) (A : W.Col) (x) :
     (w.letter u).Reg A x ↔ (w.letter v).Reg A x :=
   h.reg (fun _ => u) (fun _ => v) A.asWord x
 
-theorem Spectator.zero_letter [Zero U] (h : w.Spectator) {A : W.Col} {x}
-    (hx : (w.letter 0).Reg A x) :
-    (w.letter 0).deg A x = 0 :=
-  h.zero (A := A.asWord) hx
-
 
 theorem Law.unique [Subsingleton I] (h : w.Law) (p : I → U) (i : I) :
     (w.chart p).Same ((w.letter (p i)).rebase (W.word_unique I).symm) := by

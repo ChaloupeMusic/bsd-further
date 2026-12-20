@@ -115,7 +115,6 @@ lemma laws [T.Laws] [Pen.Laws] [Pen.FamilyAPI T W] [H.Laws]
     obtain ⟨d,h,k,f⟩ := hf
     exact ⟨d, h, k, fun i hi => by rw [f i hi, eq i hi]⟩
   iso hf := Exhibits.iso hf
-  prod hf := Exhibits.prod hf
   joint hf hg j hk := by
     have f := (Exhibits.diag hf).family
     have g := (Exhibits.diag hg).family

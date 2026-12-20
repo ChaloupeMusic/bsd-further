@@ -69,21 +69,6 @@ private lemma cylinder {G : Type*} [Monoid G] (F X : Frame a → HMat ℕ → G)
 
 variable {M : Mix T W a} [W.Zonal] [M.Laws]
 
-lemma PacketLaws.packet_sum (hp : M.PacketLaws)
-    (h : ∀ j ∈ s, (f j).OK (q j))
-    (hd : (s : Set ι).Pairwise fun j k => (f j).Apart (f k))
-    (hi : i ∈ s) {v} (hv : (f i).Row v) (P r) :
-    M.packet (s.sup f) (∑ j ∈ s, q j) v P r =
-      s.ten (fun j => if i = j then M.packet (f j) (q j) v P r
-        else (W.η.ob (M.obj (f j) (q j))).full) := by
-  refine cylinder (fun b u => (W.η.ob (M.obj b u)).full)
-    (fun b u => M.packet b u v P r) ?_ ?_ ?_ ?_ h hd hi
-  · rw [M.unit, W.η.ob_one, Ob.full_one]
-  · intro _ _ _ _ d a b
-    rw [M.obj_add d a b, W.η.ob_mul, Ob.full_mul] <;> wt
-  · exact fun d a b l => hp.packet_add_left d a b (hv.mono l.1)
-  · exact fun d a b l => hp.packet_add_right d a b (hv.mono l.1)
-
 variable [BackAPI]
 
 lemma PacketLaws.dualPacket_sum (hp : M.PacketLaws)
