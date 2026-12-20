@@ -2,7 +2,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.Tally.Arithmetic
 public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -52,7 +51,7 @@ theorem avg_perm [Testable I] (σ : I → I) (bij : Function.Bijective σ) (f : 
     rw [FProb.eval_uniform,FProb.eval_uniform]
     congr 1
     exact Equiv.sum_comp (Equiv.ofBijective s h) g
-  xrtrop only [e,avg_approx (by legal) h,avg_approx (by legal) (fun i => h (s i))]
+  rtrop only [e,avg_approx (by legal) h,avg_approx (by legal) (fun i => h (s i))]
 
 end
 
@@ -97,7 +96,7 @@ theorem resample [Testable J] [Testable (I ⟶ᵢ J)] [HFinite I] [HFinite J] [N
   have ec (α : I ⟶ᵢ J) : hexpect (HDist.unif J) (fun _ => g α) = g α := by
     standardize; simp
   simp_rw [ec] at e
-  xrtrop (canonDepth := 1) only [e, avg_approx (by legal) h,
+  rtrop (canonDepth := 1) only [e, avg_approx (by legal) h,
     avg_approx (by legal) (fun α => avg_approx (by legal) (fun j => h (replace α i j)))]
 
 end
@@ -113,12 +112,12 @@ theorem avg_range [Testable I] {f : I → G.R} (hf : Legal f) : ∃ i j, f i ≤
 theorem avg_grow [Testable I] {s x} {f : I → G.R} (h : ∀ i, f i ≼ₐ[s] x) (hf : Legal f := by legal) :
     avg f ≼ₐ[s] x := by
   obtain ⟨i,j,r⟩ := avg_range hf
-  xtrop only [h i,h j,r]
+  trop only [h i,h j,r]
 
 theorem avg_much [Testable I] {s x} {f : I → G.R} (h : ∀ i, f i ≺ₐ[s] x) (hf : Legal f := by legal) :
     avg f ≺ₐ[s] x := by
   obtain ⟨i,j,r⟩ := avg_range hf
-  xtrop only [h i,h j,r]
+  trop only [h i,h j,r]
 
 end
 

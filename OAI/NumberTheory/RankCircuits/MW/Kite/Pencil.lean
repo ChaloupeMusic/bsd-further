@@ -2,7 +2,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.MW.Kite.Split
 public import OAI.NumberTheory.RankCircuits.MW.Ticket.Pencil
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -97,7 +96,7 @@ theorem split_cost (H : Levy V)
     rw [cut_down,cut_up,Flag.cut_zero]
     split <;> simp [f,lo_bot,lo_top,hi_bot,hi_top]
   change _ ≤ₐ[B.r] 2 * (H.cost X + p * L.cost X)
-  suffices e : X.lift f ≤ₐ[B.r] 0 by xtrop (tier := 0) -triggers only [e,eq]
+  suffices e : X.lift f ≤ₐ[B.r] 0 by trop -triggers only [e,eq]
   apply H.test_le hx pos m cheap f fb ft
   intro U
   obtain ⟨g,c⟩ := h.cost U
@@ -108,14 +107,14 @@ theorem split_cost (H : Levy V)
   have r := rate (hi a.hom b.hom U)
   unfold f
   constructor
-  · xtrop (tier := 0) -triggers only [rate U,l,r,g,h.price_size,L.nn U]
+  · trop -triggers only [rate U,l,r,g,h.price_size,L.nn U]
   · intro u
     have fee : B.leak (b.image U) (a.image U) = L.rate U := by
       rw [Book.leak,h.leak_ratio U _ (ratio_id a b), ← normed]
       rfl
-    obtain ⟨_,_,e⟩ := c (by xtrop (tier := 0) -triggers only [rate U,u])
+    obtain ⟨_,_,e⟩ := c (by trop -triggers only [rate U,u])
     rw [fee] at e
-    xtrop (tier := 0) -triggers only [rate U,l,r,e]
+    trop +ring -triggers only [rate U,l,r,e]
 
 end Pencil
 end Book.Label

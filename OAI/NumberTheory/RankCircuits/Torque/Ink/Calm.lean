@@ -5,7 +5,6 @@ public import OAI.NumberTheory.RankCircuits.Torque.Ink.Potential
 public import OAI.NumberTheory.RankCircuits.Assembly.NearFlag
 public import OAI.NumberTheory.RankCircuits.Assembly.ExchangeCost
 public import OAI.NumberTheory.RankCircuits.WFlags.Wear
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -54,8 +53,8 @@ theorem replace (h : x.Calm b U) {L : X.Flag} (close : L.Close U)
   unit := h.unit
   vol := h.vol
   fits := close.fits h.fits
-  mod := by xrtrop (tier := 0) [h.guard close]
-  guard {M} mc := by xtrop (tier := 0) [h.guard (mc.trans close)]
+  mod := by rtrop [h.guard close]
+  guard {M} mc := by trop [h.guard (mc.trans close)]
 
 variable [C.Compact] [w.Graded]
 
@@ -65,15 +64,15 @@ theorem move (h : x.Calm b U) (u : X ≃ₕ Y)
   unit := h.unit
   vol := v
   fits := h.fits.map u.cutMap
-  mod := by xrtrop (tier := 0) [x.dg_move_mod y u h.fits t.fast (by xrtrop (tier := 0))]
+  mod := by rtrop [x.dg_move_mod y u h.fits t.fast (by rtrop)]
   guard {L} close := by
     have pi := x.pole_inverse y u.hom u.symm.hom (by ext; simp) (by ext; simp)
     obtain ⟨k,kp,kf,n⟩ := close
     have c := n.move u.symm
     rw [u.symm_move_move] at c
-    have d := x.dg_relative y (h.fits.up t.gaps.2.1.le) c u kp (by xtrop (tier := 0))
+    have d := x.dg_relative y (h.fits.up t.gaps.2.1.le) c u kp (by trop)
     rw [u.move_symm_move] at d
-    xrtrop (tier := 0) [h.guard (c.close kf)]
+    rtrop [h.guard (c.close kf)]
 
 
 theorem exchange (h : x.Calm b U) (g : y.Calm b V)
@@ -81,13 +80,13 @@ theorem exchange (h : x.Calm b U) (g : y.Calm b V)
     (cheap : (x ×ᵥ y).Cheap b Z)
     {k : ℝˢ} (p : 0 ≤ k) (f : k ≼ 1) :
     x.Calm b (fst U V Z k) ∧ y.Calm b (snd U V Z k) := by
-  have n := radius (X := U) (Y := V) (mk := show G.Mod k from by xtrop (tier := 0)) p bounds
+  have n := radius (X := U) (Y := V) (mk := show G.Mod k from by trop) p bounds
   have a := n.1.close f
   have c := n.2.close f
   have m := t.gaps.2.1.le
   have d := x.dg_exchange y (h.fits.up m) (g.fits.up m)
-    (bounds.fits (by xtrop (tier := 0)) (by xtrop (tier := 0))) p (by xtrop (tier := 0))
-  exact ⟨h.replace a (by xrtrop (tier := 0) [g.guard c]), g.replace c (by xrtrop (tier := 0) [h.guard a])⟩
+    (bounds.fits (by trop) (by trop)) p (by trop)
+  exact ⟨h.replace a (by rtrop [g.guard c]), g.replace c (by rtrop [h.guard a])⟩
 
 end Calm
 
@@ -100,35 +99,35 @@ theorem Cheap.close (cheap : x.Cheap b L) (U : X.Flag) : (U+L).Close U := by
   obtain ⟨c,f,b⟩ := cheap.boxed
   obtain ⟨l,r⟩ := (Flag.within_iff _ _ _).mp b
   rw [←Flag.zero_shift] at l r
-  simpa using ((Flag.Nudged.refl U).add (Flag.Nudged.of_bracket l r)).close (by xtrop (tier := 0))
+  simpa using ((Flag.Nudged.refl U).add (Flag.Nudged.of_bracket l r)).close (by trop)
 
 theorem Cheap.fits (cheap : x.Cheap b L) (g) : L.Fits g :=
-  let ⟨_,_,h⟩ := cheap.boxed; h.fits (by xtrop (tier := 0))
+  let ⟨_,_,h⟩ := cheap.boxed; h.fits (by trop)
 
 
 variable [C.Compact]
 
 theorem Cheap.scale (cheap : x.Cheap b L) {k : ℝˢ} (f : k ≼ 1) :
     x.Cheap b (L.scale k) where
-  boxed := let ⟨_,_,h⟩ := cheap.boxed; ⟨_, by xtrop (tier := 0), h.scale k⟩
-  low := by rw [dg_scale]; xrtrop (tier := 0)
+  boxed := let ⟨_,_,h⟩ := cheap.boxed; ⟨_, by trop, h.scale k⟩
+  low := by rw [dg_scale]; rtrop
 
 variable [w.Graded]
 
 theorem Calm.add (h : x.Calm b U) (cheap : x.Cheap b L) :
     x.Calm b (U+L) := by
   apply h.replace (cheap.close _)
-  xrtrop (tier := 0) [x.dg_add (h.fits.up t.gaps.2.1.le) (cheap.fits _)]
+  rtrop [x.dg_add (h.fits.up t.gaps.2.1.le) (cheap.fits _)]
 
 theorem Calm.cost (h : x.Calm b U) (cheap : x.Cheap b L) : x.dg L ≺ b := by
-  xrtrop (tier := 0) [x.dg_add (h.fits.up t.gaps.2.1.le) (cheap.fits _), h.guard (cheap.close U)]
+  rtrop [x.dg_add (h.fits.up t.gaps.2.1.le) (cheap.fits _), h.guard (cheap.close U)]
 
 
 theorem Calm.waived (h : x.Calm b U) (cheap : x.Cheap b L)
     {φ} (w : x.Waives φ) :
     max ((U+L).lift φ - U.lift φ - L.lift φ) 0 ≺ b := by
-  have d := w.add h.fits (cheap.fits _) h.mod (by xrtrop (tier := 0) [h.cost cheap]) (h.add cheap).mod
-  xrtrop (tier := 0) [h.guard (cheap.close U)]
+  have d := w.add h.fits (cheap.fits _) h.mod (by rtrop [h.cost cheap]) (h.add cheap).mod
+  rtrop [h.guard (cheap.close U)]
 
 
 /-- A cheap flag in an everywhere nonpositive section bill gives a
@@ -149,26 +148,26 @@ theorem Arrow.calm {f f'} (ar : x.Arrow y f f')
       layer r
       by_cases m : t.r.Mod r
       · right
-        refine ⟨?_, by xrtrop (tier := 0)⟩
+        refine ⟨?_, by rtrop⟩
         have z : x.d ((0 : X.Flag).cut r) = 0 := by
           rw [Flag.cut_zero]; split <;> simp [vol]
         have e := ar.grade (U.cut r) (L.cut r)
         rw [Hom.pass, ←push, sup_of_le_left (le r)] at e
-        xrtrop (tier := 0) [upper (f.stop (U.cut r) (L.cut r))]
+        rtrop [upper (f.stop (U.cut r) (L.cut r))]
       · left
         rw [fits.far m, fit.far m, fy.far m]; simp
-    xtrop (tier := 0)
+    trop
 
   refine ⟨p,unit,v,fy,?_,?_⟩
   · obtain ⟨r,n,m,w⟩ := fy.bound
     have l := main (Y.const (-r)) (Flag.fits_const m.neg) ((Flag.within_iff _ _ _).mp w).1
     rw [dg_const] at l
-    have a := y.dg_window_upper (by xtrop (tier := 0)) m.neg m w (by xtrop (tier := 0)) (k := t.fast)
-      (c := y.cap) (fun r _ _ => by xrtrop (tier := 0) [y.d_le_cap (V.cut r)])
-    xrtrop (tier := 0) [y.mod_cap]
+    have a := y.dg_window_upper (by trop) m.neg m w (by trop) (k := t.fast)
+      (c := y.cap) (fun r _ _ => by rtrop [y.d_le_cap (V.cut r)])
+    rtrop [y.mod_cap]
   · intro L cl
     have fit := cl.fits fy
     obtain ⟨k,_,m,n⟩ := cl
-    have a := main (L.shift (-k)) (fit.shift (by xtrop (tier := 0))) n.shift_le
+    have a := main (L.shift (-k)) (fit.shift (by trop)) n.shift_le
     rw [dg_shift] at a
-    xrtrop (tier := 0)
+    rtrop

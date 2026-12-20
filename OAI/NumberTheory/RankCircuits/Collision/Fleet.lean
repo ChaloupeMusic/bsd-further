@@ -29,14 +29,14 @@ theorem canopy_well (D : Dial) {ξ : ℝˢ} (sx : Size ξ (D.n:ℝˢ)⁻¹)
   shadow_part ℝˢ at h
   have sz : Size P.ℓ ξ := by
     change Size (std P.d / (D.n:ℝˢ)) ξ
-    xtrop (tier := 0) only [sx,h,D.large]
+    trop +ring only [sx,h,D.large]
   refine ⟨?_, ?_, ?_⟩
   · change Size (hexp (P.left a)) 1
     have := P.placement a
     have hl : 1 ≤ hexp (P.left a) ∧ hexp (P.left a) ≤ std (Real.exp P.d) := by
       have k := hs.1
       standardize with k this; exact ⟨Real.one_le_exp this.1, Real.exp_le_exp.mpr (by linarith)⟩
-    xtrop (tier := 0) only [hl]
+    trop only [hl]
   · change hexp (P.left a) < hexp (P.left a + P.ℓ)
     have := hs.1
     standardize with this
@@ -56,17 +56,17 @@ variable (R : Compass F ξ ε)
 
 include R in
 private lemma arc_round : ξ⁻¹ ≤ (hnceil ξ⁻¹ : ℝˢ) ∧ (hnceil ξ⁻¹ : ℝˢ) ≤ ξ⁻¹+1 := by
-  have h : 0 ≤ ξ⁻¹ := by xtrop (tier := 0) only [R.arc]
+  have h : 0 ≤ ξ⁻¹ := by trop only [R.arc]
   standardize with h; exact ⟨Nat.le_ceil _, (Nat.ceil_lt_add_one h).le⟩
 
 def dial (R : Compass F ξ ε) : Dial where
   n := hnceil ξ⁻¹
-  large := by xtrop (tier := 0) only [R.arc,R.arc_round]
+  large := by trop only [R.arc,R.arc_round]
 
-  test := by rw [testable_iff_card,hcard_hFin]; xtrop (tier := 0) only [R.arc,R.arc_round]
+  test := by rw [testable_iff_card,hcard_hFin]; trop only [R.arc,R.arc_round]
 
 lemma arc_size : Size ξ (R.dial.n:ℝˢ)⁻¹ := by
-  dsimp only [dial]; xtrop (tier := 0) only [R.arc,R.arc_round]
+  dsimp only [dial]; trop only [R.arc,R.arc_round]
 
 lemma well (p : Nat.Primes) (a : R.dial.Arc) :
     (canopy R.dial p a).Well ξ := canopy_well _ R.arc_size _ _

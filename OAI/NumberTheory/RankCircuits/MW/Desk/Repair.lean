@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.RankCircuits.MW.Desk.Levy
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Meets
 public import OAI.NumberTheory.RankCircuits.Flags.Mesh
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -45,7 +44,7 @@ theorem pull {U V} (v : U ≤ V) {P} (best : ∀ Q, A.receipt V Q ≤ A.receipt 
     apply mul_le_mul_of_nonneg_left _ D.slope_nn
     cash only [sort] unfold [delta]
   unfold receipt at *
-  xtrop (tier := 0) -triggers only [k,A.raw_super Q P, best (Q ⊔ P)]
+  trop -triggers only [k,A.raw_super Q P, best (Q ⊔ P)]
 
 theorem repair_cells (s : Grain G) (small : G.res (hcard s.cell) ≼ₐ[G.res t.h.v] 1)
     (F : X.Flag) :
@@ -75,9 +74,9 @@ theorem repair_cells (s : Grain G) (small : G.res (hcard s.cell) ≼ₐ[G.res t.
     focus_sum; intro j
     by_cases h : s.right j ≤ s.right i
     · rw [show p i j = v j by simp [p,h]]
-      xtrop (tier := 0) -triggers only [A.pull (F.antitone h) (b j) (v i ⊓ strip (p i) (past j))]
+      trop -triggers only [A.pull (F.antitone h) (b j) (v i ⊓ strip (p i) (past j))]
     · rw [show p i j = ⊤ by simp [p,h], inf_top_eq,sub_self]; exact .of_le le_rfl
-  xtrop (tier := 0) -triggers only [k]
+  trop -triggers only [k]
 
 /-- Raw normalized flag height as seen by this label. -/
 def cost (F : X.Flag) := -F.lift A.raw
@@ -101,11 +100,11 @@ theorem cost {F} {r} (hf : F.box r) (m : r ≼ₐ[D.r.val] 1) :
     rw [A.rate_top h.size]
     by_cases xlow : x ≤ -r
     · rw [hf.low xlow,A.rate_top h.size]; left; cash
-    · exact Or.inr ⟨by xtrop (tier := 0) -triggers only [h.raw_le (F.cut x), h.balanced.top],by xtrop (tier := 0)⟩
+    · exact Or.inr ⟨by trop -triggers only [h.raw_le (F.cut x), h.balanced.top],by trop⟩
   · rw [A.rate_bot,A.raw_bot]
     by_cases high : r < x
     · rw [hf.high high,A.rate_bot,A.raw_bot]; left; cash
-    · exact Or.inr ⟨by xtrop (tier := 0) -triggers only [h.raw_le (F.cut x)],by xtrop (tier := 0)⟩
+    · exact Or.inr ⟨by trop -triggers only [h.raw_le (F.cut x)],by trop⟩
 
 theorem repair_grid {s : Grain G} (small : G.res (hcard s.cell) ≼ₐ[G.res t.h.v] 1)
     {r : ℝˢ} (pos : 0 ≤ r) (m : r ≼ₐ[D.r.val] 1) (low : s.lo = -r) (high : s.hi = r)
@@ -128,23 +127,23 @@ theorem repair_grid {s : Grain G} (small : G.res (hcard s.cell) ≼ₐ[G.res t.h
           / D.unit := by
       rw [hf.cell ii,y.cell ii,mul_div_assoc]
       change _ ≤ₐ[D.r] A.receipt _ _
-      xrtrop (tier := 0) only [c i]
-    refine Or.inr ⟨?_,by xtrop (tier := 0) only [ii.inside,low,high,m]⟩
+      rtrop only [c i]
+    refine Or.inr ⟨?_,by trop only [ii.inside,low,high,m]⟩
     rw [Flag.cut_zero]
     dsimp only [levy]
     split
     · rw [A.rate_top h.size]
-      xtrop (tier := 0) -triggers only [tick,h.rate_eq (F.cut x),h.balanced.bump,h.balanced.top]
+      trop +ring -triggers only [tick,h.rate_eq (F.cut x),h.balanced.bump,h.balanced.top]
     · rw [A.rate_bot,A.raw_bot]
-      xtrop (tier := 0) -triggers only [tick,h.rate_eq (F.cut x),h.balanced.bump]
+      trop +ring -triggers only [tick,h.rate_eq (F.cut x),h.balanced.bump]
 
 omit h in
 private theorem grid {r : ℝˢ} (pos : 0 ≤ r) (m : r ≼ₐ[D.r.val] 1) :
     ∃ (s : Grain G), G.res (hcard s.cell) ≼ₐ[G.res t.h.v] 1 ∧
       s.lo = -r ∧ s.hi = r ∧ s.Fine ((D.slope.val ^ 2)⁻¹) := by
   let e := (D.slope.val ^ 2)⁻¹
-  have ep : 0 < e := by unfold e; xrtrop (tier := 0)
-  have me : t.h.Mod e⁻¹ := by unfold e slope; xrtrop (tier := 0)
+  have ep : 0 < e := by unfold e; rtrop
+  have me : t.h.Mod e⁻¹ := by unfold e slope; rtrop
   let s := Grain.mesh G (-r) r e (by cash) ep
   have hw : s.HasMesh (-r) r (min (r - -r) (e/2)) e := Grain.mesh_spec
   refine ⟨s, ?_,hw.lo,hw.hi,hw.fine⟩
@@ -154,7 +153,7 @@ private theorem grid {r : ℝˢ} (pos : 0 ≤ r) (m : r ≼ₐ[D.r.val] 1) :
     have fin := G.small_hFinite s.index
     standardize with fin
     exact_mod_cast Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
-  xrtrop (tier := 0) only [m,card,cc,ep,me]
+  rtrop only [m,card,cc,ep,me]
 
 
 /-- Lift reclipped costs back to raw ones (for height-bounded inputs, this
@@ -179,7 +178,7 @@ theorem repair {r} (pos : 0 ≤ r) (m : r ≼ₐ[D.r.val] 1) {F : X.Flag} (hf : 
     apply mul_le_mul_of_nonneg_left _ D.slope_nn
     rw [h.dim] at a ⊢
     cash only [a,F.d₁_triangle (F.round p) Y]
-  xrtrop (tier := 0) only [e,bill,c]
+  rtrop only [e,bill,c]
 
 end Home
 end Label

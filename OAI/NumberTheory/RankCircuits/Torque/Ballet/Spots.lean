@@ -79,7 +79,7 @@ lemma spot_zero (r D) : (p.sorted (nr r) D).npair (p.spot r c) ≺ 1 := by
   rw [show (-D.b Bin.store) = -(-D.b Bin.main) by rfl, cast_neg] at s
   rw [Play.sorted_duet,Play.spot,p.duet_pair _ _ _ hp.wide]
   rw [show (-D.b Bin.store) = -(-D.b Bin.main) by rfl]
-  xtrop (tier := 0) only [m,s]
+  trop +ring only [m,s]
 
 
 lemma pin_span (r i) {u u₀} (hu : HasSt u u₀)
@@ -121,7 +121,7 @@ omit live
 lemma centered {r W} (gw : p.Gate (nr r) W) :
     W.npair (p.spot r p.y) =ₐ[2] W.npair (p.spot r p.x) := by
   let D : Dir := ⟨1, fun _ => 1, Or.inl rfl, fun _ => Or.inl rfl⟩
-  xtrop (tier := 0) only [hp.spot_zero p.live_y r D,hp.spot_zero p.live_x r D,
+  trop only [hp.spot_zero p.live_y r D,hp.spot_zero p.live_x r D,
     gw.match_pair _ D _ _ (hp.spot_setting p.live_y r D) (hp.spot_setting p.live_x r D)]
 
 lemma compare_zero : p.compare 0 = p.ante none := by

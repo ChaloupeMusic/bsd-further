@@ -35,10 +35,10 @@ lemma play_gap {X' Y' Z'} (x : z.Plays u X X') (y : z.Plays u Y Y') (k : z.Plays
   rw [gap,Scale.res_std,miss,sub_div,sub_div,add_div]
   simp only [mul_div_assoc, ← div_pow]
   have sc {a b : G.R} (c : G.R) (m : c ≼ 1) (e : a =ₐ[2] b) : c*a =ₐ[2] c*b := by
-    xtrop (tier := 0) only [m,e,c*(a-b)]
+    trop +ring only [m,e,c*(a-b)]
   have m := (HasSt.ofReal G t).bdd
-  xtrop (tier := 0) only [d, sc (1-G.ofReal t) (by xtrop (tier := 0)) (x.sq y p.symm),
-    sc _ m (x.sq k q.symm), sc (G.ofReal t * (1-G.ofReal t)) (by xtrop (tier := 0)) (y.sq k (p.trans q.symm))]
+  trop only [d, sc (1-G.ofReal t) (by trop) (x.sq y p.symm),
+    sc _ m (x.sq k q.symm), sc (G.ofReal t * (1-G.ofReal t)) (by trop) (y.sq k (p.trans q.symm))]
 
 lemma play_duo {X' Y' Z' T' t err}
     (r : Resonant t err X' Y' Z' T')
@@ -52,19 +52,19 @@ lemma play_duo {X' Y' Z' T' t err}
   shadow_part G.R at e
   have a := ((y.seg k cs).nd (x.add w)).le.trans (Flag.unsquare_ale r.bleed e)
   constructor
-  · xrtrop (tier := 0) only [b]
-  xrtrop (tier := 0) only [a]
+  · rtrop only [b]
+  rtrop only [a]
 
 lemma play_trace {X' Y'} (x : z.Plays u X X') (y : z.Plays u Y Y')
     (h : X'.ntr =ₐ[2] Y'.ntr) :
     ((X.ntr - Y.ntr) / G.res ε).val =ₐ[2] 0 := by
-  rw [sub_div]; xrtrop (tier := 0) only [x.tr,y.tr,h]
+  rw [sub_div]; rtrop only [x.tr,y.tr,h]
 
 lemma play_tail {X' Y' d} (x : z.Plays u X X') (y : z.Plays u Y Y')
     (h : X'.Nudged Y' (std d)) :
     (X.ntail Y (-G.res (ε * std d)) / G.res ε).val =ₐ[2] 0 := by
-  rw [Scale.res_mul z.2.1 (by xtrop (tier := 0)), ← mul_neg]
-  xrtrop (tier := 0) only [x.ntail y (-G.res (std d)),tail_zero (by xtrop (tier := 0)) h]
+  rw [Scale.res_mul z.2.1 (by trop), ← mul_neg]
+  rtrop only [x.ntail y (-G.res (std d)),tail_zero (by trop) h]
 
 end
 
@@ -83,9 +83,9 @@ lemma play_test {t : Slot} {X' Y' B' O' T' fee}
   refine ⟨play_trace y x p.in_tr, play_trace k b p.temp_tr, ?_,
     play_tail b k n.symm, play_tail k b n, ?_⟩
   · apply AlmostLE.trans _ budget
-    xrtrop (tier := 0) only [(o.nowe k).le.trans p.owing]
+    rtrop only [(o.nowe k).le.trans p.owing]
   rw [sub_div,← div_pow,← div_pow]
-  xrtrop (tier := 0) only [x.sq y a.symm, b.sq k (audible n.symm),p.level]
+  rtrop only [x.sq y a.symm, b.sq k (audible n.symm),p.level]
 
 lemma play_tests {u v : Slot} {l h : Side s} {P Q : Phrase} {η : ℝ}
     {w : (r.chamber s).Aut} {base low high suffix X Y Z T}

@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Pack.Quant
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import OAI.NumberTheory.RankCircuits.NSA.Analytic
 public import OAI.NumberTheory.RankCircuits.HPerm
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -81,43 +80,43 @@ theorem pack {z : g.R} (ha : PackLog z A) {F : (A ⟶ᵢ I) → g.R} (hf : Legal
   obtain ⟨S,c,u,v,q⟩ := pack_hyper f
   have : SlimSupport (count S) := by
     rw [slim_iff, supp_count]
-    xtrop (tier := 0) [testable_card A]
+    trop [testable_card A]
   obtain ⟨G,hG⟩ := hf.approxRes_on (count S)
   rw [supp_count] at hG
   have p : G f =ₐ[z.val] hexpect (HDist.unif A) (fun a => G (iconst A (f a))) := by
     let B := hlog (hcard A) / std (Real.log 2) + 2
     have h2 : 0 < std (Real.log 2) := by standardize; exact Real.log_pos (by norm_num)
-    have hb : B ≼ₐ[z.val] 1 := by unfold PackLog at ha; unfold B; xtrop (tier := 0)
+    have hb : B ≼ₐ[z.val] 1 := by unfold PackLog at ha; unfold B; trop
     unfold AlmostEq
     set D := G f - _
     by_contra hn
     let ε := |D| / max 1 B / 2
-    have he : 0 < ε ∧ 1 ≼ₐ[z.val] ε := by unfold ε; xtrop (tier := 0) only [hn,hb]
+    have he : 0 < ε ∧ 1 ≼ₐ[z.val] ε := by unfold ε; trop only [hn,hb]
     have e : |D| ≤ B * ε := by
       refine q G ε he.1.le ?_ ?_
       · intro σ h
-        xrtrop (tier := 0) only [hp σ f, hG _ h,hG _ u,he]
+        rtrop only [hp σ f, hG _ h,hG _ u,he]
       · intro p x y hx hy ha hb
-        xrtrop (tier := 0) only [hs p x y,hG _ hx,hG _ hy,hG _ ha,hG _ hb,he]
+        rtrop only [hs p x y,hG _ hx,hG _ hy,hG _ ha,hG _ hb,he]
     have m : 0 < max 1 B := lt_of_lt_of_le zero_lt_one (le_max_left ..)
     have t : 2 * (max 1 B * ε) = |D| := by unfold ε; field_simp
-    xtrop (tier := 0) over ℝˢ only [t,m,e,he,(B-max 1 B)*ε]
+    trop +ring over ℝˢ only [t,m,e,he,(B-max 1 B)*ε]
   have m : hexpect (HDist.unif A) (fun a => G (iconst A (f a))) =ₐ[g.v]
       (rexpect (HDist.unif A) (fun a => F (iconst A (f a)))).val :=
     reval_approx (HDist.measure (HDist.unif A))
       (f := fun a => F (iconst A (f a)))
       (g := fun a => G (iconst A (f a)))
       (by legal) (fun a => hG _ (v a))
-  xrtrop (tier := 0) only [p,m,hG _ u]
+  rtrop only [p,m,hG _ u]
 
 theorem pack_exact (ha : g.Mod (hlog (hcard A))) {F : (A ⟶ᵢ I) → g.R} (hf : Legal F)
     (hp : ∀ σ f, F (hrotate σ f) = F f)
     (hs : ∀ p g h, F (hsplice p g h) + F (hsplice p h g) = F g + F h)
     (f : A ⟶ᵢ I) :
     F f = rexpect (HDist.unif A) (fun a => F (iconst A (f a))) := by
-  have hL : PackLog (g.res g.v) A := by unfold PackLog; xrtrop (tier := 0) only [ha]
-  have h := pack hL hf (fun σ f => by rw [hp]; xtrop (tier := 0) only)
-    (fun p f h => by rw [hs]; xtrop (tier := 0) only) f
-  xrtrop (tier := 0) only [h]
+  have hL : PackLog (g.res g.v) A := by unfold PackLog; rtrop only [ha]
+  have h := pack hL hf (fun σ f => by rw [hp]; trop only)
+    (fun p f h => by rw [hs]; trop only) f
+  rtrop only [h]
 
 end OAI.NumberTheory.RankCircuits.Pas

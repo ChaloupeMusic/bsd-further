@@ -1,7 +1,6 @@
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Reading
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -31,7 +30,7 @@ theorem Locked.lenShare (h : P.Locked g t U) (p : P.On s.a s.b)
   have l : (P.hard t U).dim ≤ _ := Obj.Sub.dim_mono (p.le_gain U t.lt.le)
   have r : _ ≤ (P.spread t U).dim := Obj.Sub.dim_mono (P.gain_le U t.a t.b)
   have e : (P.gain U t.a t.b).dim.val =ₐ[g.v] (P.spread t U).dim.val := by
-    xrtrop (tier := 0) only [l,r,h.close p]
+    rtrop only [l,r,h.close p]
   rw [RadialView.lenShare,← Scale.R.val_sub,p.len_increment U t.lt.le,div_eq_mul_inv,div_eq_mul_inv]
   exact e.mul_right m
 
@@ -44,7 +43,7 @@ theorem hl_length (p : P.Sized s k) (hs : s.Good g) (lt : g < G) (U : X.Sub) :
     (P.hl s U).val - s.nu * (U.dim.val / s.mu) ≼ s.nu * s.ell := by
   have r := Slot.RadSub.refl s
   have w : s.Warm g G := ⟨hs.1,lt⟩
-  have t := p.tight (by xtrop (tier := 0)) r (by xtrop (tier := 0)) (by xtrop (tier := 0)) (p.locked_full g U)
+  have t := p.tight (by trop) r (by trop) (by trop) (p.locked_full g U)
   have e := t.compare (p.hl_bracket w le_rfl r U) (p.len_bracket s U g)
   rwa [p.hlShare_full,p.lenShare_full,mul_div_cancel₀ _ s.nu_pos.ne',add_zero] at e
 
@@ -70,16 +69,16 @@ theorem total_length :
     (Scale.sumOn S f).val - hitVolume L H * (U.dim.val / L.mu)
     ≼ hitVolume L H * (L.ell + n.error L H) := by
   obtain ⟨_,sz⟩ := a.sized
-  have e := sz.hl_length a.cross.goodSlots.1 (by xtrop (tier := 0)) U
+  have e := sz.hl_length a.cross.goodSlots.1 (by trop) U
   have h := a.total
-  xtrop (tier := 0) only [e,h, ((P.hl L U).val - L.nu * (U.dim.val / L.mu)) * H.mu]
+  trop +ring only [e,h, ((P.hl L U).val - L.nu * (U.dim.val / L.mu)) * H.mu]
 
 theorem total_length_narrow (hn : n = .lo) :
     (Scale.sumOn S f).val - hitVolume L H * (U.dim.val / L.mu)
     ≼ hitVolume L H * n.error L H := by
   have : n.nar L H = L := by rw [hn]; rfl
   have eq : (n.nar L H).ell = L.ell := by rw [this]
-  xtrop (tier := 0) only [a.total_length,eq]
+  trop only [a.total_length,eq]
 
 end LowRead
 end Station

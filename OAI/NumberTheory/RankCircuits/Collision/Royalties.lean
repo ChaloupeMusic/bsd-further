@@ -26,7 +26,7 @@ lemma neighbor (x : z.Plays u X A) (y : z.Plays u Y A) :
     X.nd₁ Y / G.res ε ≺ 1 := by
   have a := x.nd y
   rw [Flag.nd_self] at a
-  xtrop (tier := 0) only [a,div_nonneg (X.nd₁_nonneg Y) z.pos.le,
+  trop only [a,div_nonneg (X.nd₁_nonneg Y) z.pos.le,
     div_le_div_of_nonneg_right (X.nd₁_le_nd Y) z.pos.le]
 
 lemma arrive_click
@@ -35,14 +35,14 @@ lemma arrive_click
     (p : Audible B A) (q : Audible D A) :
     ((X.nd Z)^2 + (Y.nd T)^2 - (Z.nd T)^2) / 2 / (G.res ε)^2 =ₐ[2] click A B D := by
   rw [click,div_right_comm,sub_div,add_div,← div_pow,← div_pow,← div_pow]
-  xtrop (tier := 0) only [x.sq l p.symm, y.sq h q.symm, l.sq h (p.trans q.symm)]
+  trop +ring only [x.sq l p.symm, y.sq h q.symm, l.sq h (p.trans q.symm)]
 
 lemma penance (x : z.Plays u X A) (y : z.Plays u Y A) (d e : ℝ) :
     2*(G.res (ε*std d) + G.res (ε*std e))*X.nd₁ Y / (G.res ε)^2 ≺ 1 := by
-  rw [Scale.res_mul z.2.1 (by xtrop (tier := 0)), Scale.res_mul z.2.1 (by xtrop (tier := 0)),
+  rw [Scale.res_mul z.2.1 (by trop), Scale.res_mul z.2.1 (by trop),
       ← mul_add, mul_left_comm,mul_assoc (G.res ε), sq,
       mul_div_mul_left _ _ z.pos.ne',mul_div_assoc]
-  xrtrop (tier := 0) only [neighbor x y]
+  rtrop only [neighbor x y]
 
 lemma price
     (x : z.Plays u X A) (y : z.Plays u Y A)
@@ -52,13 +52,13 @@ lemma price
       Board.polar (G.res (ε * std d)) (G.res (ε * std e))
         X.unitPt Y.unitPt Z.unitPt T.unitPt / (G.res ε)^2 := by
   apply AlmostLE.trans _ (.of_le (div_le_div_of_nonneg_right (le_max_right _ _) (sq_nonneg _)))
-  have a := (arrive_click x y (l.shift (std (-d)) (by xtrop (tier := 0)))
-    (h.shift (std (-e)) (by xtrop (tier := 0))) (p.tilt d) (q.tilt e)).symm.le
+  have a := (arrive_click x y (l.shift (std (-d)) (by trop))
+    (h.shift (std (-e)) (by trop)) (p.tilt d) (q.tilt e)).symm.le
   apply a.trans
   simp only [Flag.nd,Flag.unitPt_shift,
      show ∀ d : ℝ, std (-d) = -(std d) by intro; standardize; rfl, mul_neg, Scale.res_neg]
   rw [sub_div (_/2)]
-  xtrop (tier := 0) only [penance x y d e]
+  trop only [penance x y d e]
 
 end Zoom
 end OAI.NumberTheory.RankCircuits.Collision

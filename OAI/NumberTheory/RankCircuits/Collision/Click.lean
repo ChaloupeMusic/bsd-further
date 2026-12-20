@@ -3,7 +3,6 @@
 module
 
 public import OAI.NumberTheory.RankCircuits.Collision.Unison
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -39,7 +38,7 @@ lemma click_congr {X' Y' Z' : V.Flag}
     (p : Audible Y' X') (q : Audible Z' X') :
     click X Y Z =ₐ[2] click X' Y' Z' := by
   unfold click
-  xtrop (tier := 0) only [x.sq y p.symm, x.sq z q.symm, y.sq z (p.trans q.symm)]
+  trop +ring only [x.sq y p.symm, x.sq z q.symm, y.sq z (p.trans q.symm)]
 
 structure Below (X Y Ys : V.Flag) : Prop where
   le : Ys ≤ X
@@ -68,7 +67,7 @@ def tilt (d : ℝ) (X : V.Flag) := X.shift (std (-d))
 lemma Unison.tilt (p : Unison X Y) (d) : Unison (tilt d X) (tilt d Y) :=
   p.shift _
 
-lemma Audible.tilt (p : Audible X Y) (d) : Audible (tilt d X) Y := p.shift_left _ (by xtrop (tier := 0))
+lemma Audible.tilt (p : Audible X Y) (d) : Audible (tilt d X) Y := p.shift_left _ (by trop)
 
 lemma tilt_le {d} (p : X.Nudged Y (std d)) : tilt d X ≤ Y := by
   have n : std (-d) = -std d := by standardize; rfl

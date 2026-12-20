@@ -2,7 +2,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Recurrence.Cloud
 public import OAI.NumberTheory.RankCircuits.Pas.Recurrence.Return
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -106,23 +105,23 @@ lemma speed_all (hj : r.has j) {k} (hk : r.arc j k ≼ 1)
   have he : std (4*r.C) = 4 * std r.C := std_mul ..
   rw [he]
   rcases hd with hw | ⟨k, rfl⟩
-  · xtrop (tier := 0) only [hn, h.speed _ hw _ hk, std r.C * |r.arc j k|]
+  · trop +ring only [hn, h.speed _ hw _ hk, std r.C * |r.arc j k|]
   rw [h.arc_p hj] at hk ⊢
   have ht : |(r.a:ℝˢ)/hsqrt r.p| ≤ 3 := by
     have b : |2 * Real.cos r.θ| < 3 := by
       rw [abs_mul, abs_of_pos (show (0:ℝ)<2 by norm_num)]
       linarith [Real.abs_cos_le_one r.θ]
     shadow_part ℝˢ [h.phase] at b
-    xtrop (tier := 0) only [b]
+    trop only [b]
   have hm : |r.arc (j+1) (r.a*k)| ≤ 3 * |r.arc (j+2) k| := by
     rw [h.arc_a hj, abs_mul]
     exact mul_le_mul_of_nonneg_right ht (abs_nonneg _)
-  have sp := h.speed _ hj.next _ (show r.arc (j+1) (r.a*k) ≼ 1 by xtrop (tier := 0) only [hm,hk])
-  have sq := h.speed _ hj.next₂ (-k) (by rw [arc_neg]; xtrop (tier := 0) only [hk])
+  have sp := h.speed _ hj.next _ (show r.arc (j+1) (r.a*k) ≼ 1 by trop only [hm,hk])
+  have sq := h.speed _ hj.next₂ (-k) (by rw [arc_neg]; trop only [hk])
   rw [arc_neg, abs_neg] at sq
   have t := h.fog.tri (r.M (j+1) (r.a*k) (r.M (j+2) (-k) r.o)) (r.M (j+1) (r.a*k) r.o) r.o
   rw [h.iso _ hj.next.has] at t
-  xtrop (tier := 0) only [sp,sq,t,
+  trop +ring only [sp,sq,t,
     h.fog.tri (r.M j (r.p*k) r.o) (r.M (j+1) (r.a*k) (r.M (j+2) (-k) r.o)) r.o,
     h.relation _ hj _ hk, mul_le_mul_of_nonneg_left hm hn]
 
@@ -136,7 +135,7 @@ structure Shot (r : Rotor X) (j : ℤ) (k : ℤˢ) (x : ℝ) : Prop where
 variable {k l : ℤˢ} {x y : ℝ}
 
 lemma Shot.fin (p : r.Shot j k x) : r.arc j k ≼ 1 := by
-  xtrop (tier := 0) only [p.st]
+  trop only [p.st]
 
 lemma Shot.add (p : r.Shot j k x) (q : r.Shot j l y) :
     r.Shot j (k+l) (x+y) where
@@ -157,11 +156,11 @@ variable (h : r.Good)
 include h
 
 lemma finite (p : r.Shot j k x) : r.d (r.M j k r.o) r.o ≼ 1 := by
-  xtrop (tier := 0) only [p.fin, h.speed_all p.hj p.fin p.dvd, h.fog.nonneg (r.M j k r.o) r.o]
+  trop only [p.fin, h.speed_all p.hj p.fin p.dvd, h.fog.nonneg (r.M j k r.o) r.o]
 
 lemma zero (p : r.Shot j k 0) : r.d (r.M j k r.o) r.o ≺ 1 := by
   have hz : r.arc j k =ₐ[2] 0 := p.st
-  xtrop (tier := 0) only [hz,h.speed_all p.hj p.fin p.dvd,h.fog.nonneg (r.M j k r.o) r.o]
+  trop only [hz,h.speed_all p.hj p.fin p.dvd,h.fog.nonneg (r.M j k r.o) r.o]
 
 lemma exists_shot (hj : r.has j) (x : ℝ) : ∃ k, r.Shot j k x := by
   obtain ⟨k,hk⟩ : ∃ k, |r.arc (j+2) k - std x| ≤ r.step (j+2) := by
@@ -175,7 +174,7 @@ lemma exists_shot (hj : r.has j) (x : ℝ) : ∃ k, r.Shot j k x := by
     rw [abs_le]; constructor <;> linarith
   refine ⟨r.p*k, hj, ?_, .inr (dvd_mul_right ..)⟩
   rw [h.arc_p hj]
-  xtrop (tier := 0) only [hk,h.step_tiny _ hj.next₂.has]
+  trop only [hk,h.step_tiny _ hj.next₂.has]
 
 abbrev Dome := CloudFog.Cloud h.fog r.o
 
@@ -214,7 +213,7 @@ lemma swing_comm {i : ℤ} (p : r.Shot i k x) (q : r.Shot j l y)
   unfold swing
   simp only [CloudFog.via_drop, CloudFog.drop_eq]
   rw [h.comm i j hi p.hj q.hj _ _ p.fin q.fin, h.fog.self]
-  xtrop (tier := 0)
+  trop
 
 open scoped Classical in
 /-- Choose lifts; dummy identity outside the model. -/
@@ -275,7 +274,7 @@ theorem roll : Roll h.base h.ray r.θ (4*r.C) where
       unfold base
       have hst : HasSt (std (4*r.C)) (4*r.C) := by
         change std (4*r.C) =ₐ[2] std (4*r.C)
-        xtrop (tier := 0)
+        trop
       shadow_part ℝˢ [h.fog.has_dist (h.finite p) (h.fog.self_finite _), hst, p.st]
       exact h.speed_all hj p.fin p.dvd
     · simpa only [ray,dite_eq_right hj,id_eq,dist_self] using

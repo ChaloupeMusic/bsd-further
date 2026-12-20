@@ -4,7 +4,6 @@ public import OAI.NumberTheory.RankCircuits.MW.Desk.Align
 public import OAI.NumberTheory.RankCircuits.MW.Ticket.Span
 public import OAI.NumberTheory.RankCircuits.Square.WC.Shrink
 public import OAI.NumberTheory.RankCircuits.Tally.NSA
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -47,7 +46,7 @@ variable {i : ∀ v, B.hot v ⟶ₕ A.hot v} {j : ∀ v, B'.hot v ⟶ₕ A.hot v
 theorem Belt.flow (h : A.Belt B p s v) (hs : Enough D s) : B.Flow A (Hom.id X) := by
   obtain ⟨_,_,e,i,l,_⟩ := h
   rw [Flow,dress_eq _ _ _ (Hom.id X) (by simp [e])]
-  xrtrop (tier := 0) -triggers only [l.pole_zero,hs.1,hs.2]
+  rtrop -triggers only [l.pole_zero,hs.1,hs.2]
 
 theorem shrink_ok (l : A.a.Shrink B.a i s) (e : B.frame = A.frame) (U) :
     B.Ok U ↔ A.Ok U := by
@@ -59,18 +58,18 @@ theorem shrink_raw (l : A.a.Shrink B.a i s) (hs : Enough D s)
     B.raw U =ₐ[D.r] A.raw U - D.mult * A.a.fee i (A.frame.image U) := by
   rw [raw,e,raw,← mul_sub]
   have x := l.degree ((A.ok_iff U).mp u)
-  xrtrop (tier := 0) -triggers only [x.mul_left hs.2,hs.1]
+  rtrop -triggers only [x.mul_left hs.2,hs.1]
 
 
 theorem Belt.align (h : A.Belt B p s v) (hs : Enough D s) : A.Align B (.refl X) (-p) := by
   obtain ⟨_,m,e,i,l,_,f⟩ := h
-  refine ⟨by xtrop (tier := 0) only [m],fun U => ?_,fun {U} u => ?_⟩
+  refine ⟨by trop only [m],fun U => ?_,fun {U} u => ?_⟩
   · rw [Iso.image_refl,shrink_ok l e]
   · rw [Iso.image_refl]
     have k := f (A.frame.image U)
     rw [len_iso] at k
     rw [neg_mul]
-    xtrop (tier := 0) -triggers only [k,shrink_raw l hs e u]
+    trop -triggers only [k,shrink_raw l hs e u]
 
 def anti (X : C.Obj) := (Hom.id X).pair (-Hom.id X)
 
@@ -136,12 +135,12 @@ theorem anti_raw
     refine z.le.trans ((k.upper T).add ?_)
     have le := fees.symm.le.trans (.of_le low)
     change - (D.mult * (A.a ×ᵥ A.a).fee (fun w => (i w).prod (j w)) ((A.product A).frame.image T)) ≤ₐ[D.r] _
-    xtrop (tier := 0) -triggers only [le]
+    trop -triggers only [le]
   · have h' : ¬(B.product B').Ok T :=
       fun k => h ((shrink_ok (A:=A.product A) (B:=B.product B') (L.prod R)
         (product_frame eb eb') T).mp k)
     exact .of_le ((B.product B').not_ok h' _ (by
-      xrtrop (tier := 0) only [pm,qm,a.price,a.len_mod ((anti X).preimage T),k.len_mod T]))
+      rtrop only [pm,qm,a.price,a.len_mod ((anti X).preimage T),k.len_mod T]))
 
 def seam (X : C.Obj) := ((Hom.id X).copair (Hom.id X)).ker
 
@@ -176,14 +175,14 @@ theorem anti_bound
     (a : A.Balanced c) :
     (B.product B').deg (seam X) ≤ₐ[D.r] (c-(p+q)) * D.len (⊤ : X.Sub) := by
   obtain ⟨T,h⟩ := (B.product B').recovery (seam X)
-  have sl : |c| + p + q ≤ D.slope := by xtrop (tier := 0) only [l.2.1,r.2.1,a.price]
+  have sl : |c| + p + q ≤ D.slope := by trop only [l.2.1,r.2.1,a.price]
   have lip : c * D.len T - (p+q) * D.len ((anti X).preimage T) -
       D.slope * D.delta (seam X) T ≤ (c-(p+q)) * D.len (⊤ : X.Sub) := by
     have d := D.len_delta (seam X) T
     rw [seam_len] at d
     cash only [sl,d,seam_pre D T,l.1,r.1]
   unfold Reaches at h
-  xtrop (tier := 0) only [h,(B.product B').bump_nn, anti_raw l r hs ne a T, lip]
+  trop only [h,(B.product B').bump_nn, anti_raw l r hs ne a T, lip]
 
 
 abbrev tag (A : D.Label X) : D.book.Label X := A
@@ -198,7 +197,7 @@ theorem belt_crt
     A.tag.CRT B.tag B'.tag := by
   refine Book.Label.crt_from_diag (l.flow hs) (r.flow hs) ?_
   change (B.product B').deg (seam X) ≤ₐ[D.r] B.deg ⊤ + B'.deg ⊤ - A.deg ⊤
-  xtrop (tier := 0) only [a.vol,(a.align (l.align hs)).vol,(a.align (r.align hs)).vol,
+  trop +ring only [a.vol,(a.align (l.align hs)).vol,(a.align (r.align hs)).vol,
     anti_bound l r hs ne a]
 
 
@@ -206,10 +205,10 @@ theorem Balanced.solid (a : A.Balanced c) : A.tag.Solid where
   len := a.len
   upper U := by
     change (max (A.deg U) 0) ≼ₐ[D.r] 1
-    xtrop (tier := 0) only [a.bound U, a.price, a.len_mod U]
+    trop only [a.bound U, a.price, a.len_mod U]
   top := by
     change A.deg ⊤ ≼ₐ[D.r] 1
-    xtrop (tier := 0) only [a.vol, a.price, a.len]
+    trop only [a.vol, a.price, a.len]
 
 /-- Shrinkage cost for tickets. -/
 theorem drop (a : A.Balanced c) (tint : B.Tint A q)
@@ -224,7 +223,7 @@ theorem drop (a : A.Balanced c) (tint : B.Tint A q)
   twist {U} hu := by
     have e := tint.eq ((tint.cheap U).mpr hu)
     change A.deg U - B.deg U =ₐ[D.r] p * D.len U
-    xtrop (tier := 0) only [e,cost.mul_right (a.len_mod U)]
+    trop only [e,cost.mul_right (a.len_mod U)]
 
 end Label
 end Desk

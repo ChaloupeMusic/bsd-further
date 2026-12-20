@@ -39,15 +39,15 @@ include a
 
 theorem ax_scale (hx : g.Mod (hvnorm x)) {c : ℝˢ} (hc : g.Mod c) :
     (z.rowAx r t (c • x) X).val =ₐ[g.v] c^2 * (z.rowAx r t x X).val := by
-  refine (a.costs_ax (by xtrop (tier := 0))).eq ((a.costs_ax hx).scale _) fun b i j => ?_
-  simp only [aim_smul]; xtrop (tier := 0) only
+  refine (a.costs_ax (by trop)).eq ((a.costs_ax hx).scale _) fun b i j => ?_
+  simp only [aim_smul]; trop +ring only
 
 theorem ax_para (hx : g.Mod (hvnorm x)) (hy : g.Mod (hvnorm y)) :
     (z.rowAx r t (x+y) X).val + (z.rowAx r t (x-y) X).val =ₐ[g.v]
       2 * (z.rowAx r t x X).val + 2 * (z.rowAx r t y X).val := by
-  refine ((a.costs_ax (by xtrop (tier := 0))).add (a.costs_ax (by xtrop (tier := 0)))).eq
+  refine ((a.costs_ax (by trop)).add (a.costs_ax (by trop))).eq
     (((a.costs_ax hx).scale _).add ((a.costs_ax hy).scale _)) fun b i j => ?_
-  simp only [aim_add, aim_sub]; xtrop (tier := 0) only
+  simp only [aim_add, aim_sub]; trop +ring only
 
 /-- A Euclidean motions criterion. -/
 theorem trace_orthogonal (A : HGL Col ℝ) (n : g.Mod (hfrob (hm A)))
@@ -57,11 +57,11 @@ theorem trace_orthogonal (A : HGL Col ℝ) (n : g.Mod (hfrob (hm A)))
   refine (a.costs_columns (C:=fun b => htrans (hm (brace b)) * htrans (hm A))
     ?_).eq a.costs_trace ?_
   · intro k
-    refine (a.costs_ax (by unfold Freeze.swing; xtrop (tier := 0))).atMatrix fun b i j => ?_
+    refine (a.costs_ax (by unfold Freeze.swing; trop)).atMatrix fun b i j => ?_
     have e (i) : aim (Freeze.swing A (hsingle k 1)) b i =
         (htrans (hm (brace b)) * htrans (hm A) : Gram) i k := by
       standardize; rw [Matrix.mulVec_mulVec]; simp
-    rw [e,e]; xtrop (tier := 0)
+    rw [e,e]; trop
   · intro b i j
     rw [show htrans (hm (brace b)) * htrans (hm A) *
         htrans (htrans (hm (brace b)) * htrans (hm A)) = covary b by
@@ -69,7 +69,7 @@ theorem trace_orthogonal (A : HGL Col ℝ) (n : g.Mod (hfrob (hm A)))
       simp only [Matrix.transpose_mul,Matrix.transpose_transpose]
       rw [Matrix.mul_assoc, ← Matrix.mul_assoc (Matrix.transpose A.val),orth,
         Matrix.one_mul]]
-    xtrop (tier := 0)
+    trop
 
 theorem sum_motion {s : Move} {A : HGL Col ℝ} (u : Realizes s A) (n : g.Mod (hfrob (hm A)))
     (orth : htrans (hm A) * hm A = (1 : Gram)) :
@@ -77,7 +77,7 @@ theorem sum_motion {s : Move} {A : HGL Col ℝ} (u : Realizes s A) (n : g.Mod (h
   have : Scale.sum (fun i => z.rowAx r t (hsingle i 1) (z.motion s X)) =ₐ[g.v]
       Scale.sum (fun i => z.rowAx r t (Freeze.swing A (hsingle i 1)) X) := by
     have := a.zone.small
-    vfocus_sum; intro i; exact a.ax_motion u n (by xtrop (tier := 0))
+    vfocus_sum; intro i; exact a.ax_motion u n (by trop)
   xtrop only [this,(a.carry u n).trace, a.trace_orthogonal A n orth,a.zone]
 
 end Recital

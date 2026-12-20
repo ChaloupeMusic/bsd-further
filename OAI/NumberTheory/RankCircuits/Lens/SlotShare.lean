@@ -1,6 +1,5 @@
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Tiles
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -32,19 +31,19 @@ variable {s : Slot} {g : Scale} {m p q w : ℝˢ}
 theorem TightShare.cost (t : s.TightShare g m p) (b : s.ShareBracket g m p q w) :
     w ≼ s.nu * (1+q) := by
   rcases t with ⟨_,_,_,_⟩
-  xtrop (tier := 0) [s.b_le,s.nu_bounds]
+  trop [s.b_le,s.nu_bounds]
 
 
 theorem TightShare.at_left (t : s.TightShare g m p) (b : s.ShareBracket g m p q w) :
     s.a*w - p ≼ s.mu * (s.ell+q) := by
   have := t.cost b
   rcases t with ⟨_,_,_,_⟩
-  xtrop (tier := 0) [s.b_le,s.nu_bounds,s.rel_width,(s.b-s.a)*w,q*p,q*m]
+  trop +ring [s.b_le,s.nu_bounds,s.rel_width,(s.b-s.a)*w,q*p,q*m]
 
 theorem TightShare.compare (t : s.TightShare g m p) (b : s.ShareBracket g m p q w)
     {w' : ℝˢ} (b' : s.ShareBracket g m p 0 w') :
     w - w' ≼ s.nu * (s.ell+q) := by
-  xtrop (tier := 0) [t.at_left b,t.at_left b',s.b_le,s.nu_bounds,s.a*(w-w')]
+  trop +ring [t.at_left b,t.at_left b',s.b_le,s.nu_bounds,s.a*(w-w')]
 
 /-- Convert an ordinary length target into a horizontal share witness. -/
 theorem ShareBracket.from_rank {r : ℝˢ} (nr : 0 ≤ r) (l : m ≤ r) (u : r ≤ p) :
@@ -55,7 +54,7 @@ theorem ShareBracket.from_rank {r : ℝˢ} (nr : 0 ≤ r) (l : m ≤ r) (u : r �
   have : m ≤ s.b * (s.nu * (r/s.mu)) ∧ s.a * (s.nu * (r/s.mu)) ≤ p := by
     constructor <;> cash [s.mu_pos]
   rw [ShareBracket,sub_zero,add_zero,one_mul,one_mul]
-  xtrop (tier := 0)
+  trop
 
 
 theorem TightShare.estimate (t : s.TightShare g m p) {K z D : ℝˢ}
@@ -64,7 +63,7 @@ theorem TightShare.estimate (t : s.TightShare g m p) {K z D : ℝˢ}
     (hr : s.ShareBracket g m p 0 (s.nu * r)) :
     z - D*r ≼ D * (s.ell+q) := by
   rw [defD,show z - K*s.nu*r = K*(z/K - s.nu*r) by cash]
-  xtrop (tier := 0) [t.compare b hr]
+  trop [t.compare b hr]
 
 end Slot
 end OAI.NumberTheory.RankCircuits.Square

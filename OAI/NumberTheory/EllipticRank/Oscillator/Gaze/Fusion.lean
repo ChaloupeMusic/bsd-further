@@ -3,7 +3,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Gaze.Fruit
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gaze.Crazing
 public import OAI.NumberTheory.RankCircuits.Ramp.Blink
 public import OAI.NumberTheory.RankCircuits.Crystal.Flyer
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -26,9 +25,9 @@ private theorem uireflect {X Y X' Y' : V.Pt} (h : Echo rakuS X Y X' Y') (w : X'.
     X.UI Y := by
   constructor
   · intro a p q
-    xrtrop [w.pos p q,h.tail (-a)]
+    rtrop [w.pos p q,h.tail (-a)]
   · intro a p q
-    xrtrop [w.neg p q,h.flip (-a)]
+    rtrop [w.neg p q,h.flip (-a)]
 
 namespace Console
 
@@ -41,17 +40,17 @@ theorem fruit_snap (h : ∀ j, |x j| ≤ U)
     (c.fruit (dil (annotate x) * frame b)).Near rakuS ((c.urn e).shifted g b) := by
   rw [Pot.shifted,urn_fruit]
   refine c.fruit_link (by brief [terse_annotate h]) (by brief) (by brief) (by standardize; rfl)
-    (by xtrop) (by xtrop) fun j => (crazing ..).trans ?_
-  obtain ⟨z,t,k⟩ := blink E r n (stamp j) (by xtrop [stamp_bounds j]) (by xtrop [stamp_bounds j])
-  exact ⟨z,by xtrop,k⟩
+    (by trop) (by trop) fun j => (crazing ..).trans ?_
+  obtain ⟨z,t,k⟩ := blink E r n (stamp j) (by trop [stamp_bounds j]) (by trop [stamp_bounds j])
+  exact ⟨z,by trop,k⟩
 
 theorem urn_chimes (p : c.Placed) : (c.urn e).Chimes where
   turn {g F d} r t {b} n := by
     rw [Pot.shifted,urn_fruit,urn_fruit]
-    refine c.fruit_link (by brief) (by brief) (by brief) (by standardize; rfl) (by xtrop) (by xtrop)
+    refine c.fruit_link (by brief) (by brief) (by brief) (by standardize; rfl) (by trop) (by trop)
       fun j => ?_
     rw [← beacon_turn E t]
-    exact blink E r n _ (by xtrop [stamp_bounds j]) (by xtrop [stamp_bounds j])
+    exact blink E r n _ (by trop [stamp_bounds j]) (by trop [stamp_bounds j])
   resonates := by
     obtain ⟨f,place⟩ := p
     refine ⟨f,?_⟩
@@ -59,12 +58,12 @@ theorem urn_chimes (p : c.Placed) : (c.urn e).Chimes where
     rw [c.urn_fruit]
     obtain ⟨k,m⟩ := c.scat (F:=frame b) (G:=dil (annotate x) * frame b) (by brief)
       (by brief [terse_annotate h])
-    have echo := (Echo.near (.refl _) (c.fruit_snap e h r n) (by xtrop [m])).symm.trans
-      (k.weaken (by xtrop))
+    have echo := (Echo.near (.refl _) (c.fruit_snap e h r n) (by trop [m])).symm.trans
+      (k.weaken (by trop))
     have law := place (x := -x) (fun j => by simpa using h j) b
     rw [reflect,neg_neg] at law
     constructor
-    · rw [← f.sum_neg]; xtrop [echo.dsq,law.1]
+    · rw [← f.sum_neg]; trop [echo.dsq,law.1]
     · intro l; exact uireflect echo (law.2 (by simpa using l))
 
 theorem fuse (t : c.Tested) (p : c.Placed) : Glost c.toHorn := by

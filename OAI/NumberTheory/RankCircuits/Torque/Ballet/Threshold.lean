@@ -87,23 +87,23 @@ lemma mesh (g : ⊥ < G) (x y : G.R) :
     ∃ d : ℝˢ, 0 < d ∧ G.Mod d ∧ G.Mod d⁻¹ ∧ G.res d ≺ 1 ∧
       x * G.res d ≺ 1 ∧ y * G.res d ≺ 1 := by
   let u := (G.res G.v * (1 + |x| + |y|))⁻¹
-  have big : 1 ≺ G.res G.v ∧ 0 < G.res G.v := by xrtrop (tier := 0)
+  have big : 1 ≺ G.res G.v ∧ 0 < G.res G.v := by rtrop
   have h : 0 < u ∧ u ≺ 1 ∧ x*u ≺ 1 ∧ y*u ≺ 1 := by
-    xtrop (tier := 0) +zetaDelta
-  refine ⟨u.val, by xrtrop (tier := 0), u.mod, ?_, ?_⟩
-  · xrtrop (tier := 0)
+    trop +zetaDelta
+  refine ⟨u.val, by rtrop, u.mod, ?_, ?_⟩
+  · rtrop
   rw [Scale.res_val]
   exact h.2
 
 lemma nudge_d {d : ℝˢ} (md : G.Mod d) (h : X.Nudged Y d) : X.nd Y ≼ G.res d := by
-  xtrop (tier := 0) only [h.nd₁ md,h.nd_sq md]
+  trop only [h.nd₁ md,h.nd_sq md]
 
 lemma square {W : V.Flag} {d : ℝˢ} (md : G.Mod d) (tiny : G.res d ≺ 1)
     (h : W.Nudged Y d) (y : Jog Y X r) (U : V.Flag) (k : X.nd U * G.res d ≺ 1) :
     W.nd U ^ 2 =ₐ[2] Y.nd U ^ 2 := by
   have eq : W.nd U - Y.nd U ≼ G.res d := by
-    xtrop (tier := 0) only [W.unitPt.abs_d_sub Y.unitPt U.unitPt,nudge_d md h]
-  xtrop (tier := 0) only [tiny,eq,k,y.span,nd_triangle Y X U,
+    trop only [W.unitPt.abs_d_sub Y.unitPt U.unitPt,nudge_d md h]
+  trop +ring only [tiny,eq,k,y.span,nd_triangle Y X U,
     (W.nd U - Y.nd U) * (W.nd U + Y.nd U)]
 
 variable [C.Compact] [w.Graded]
@@ -113,7 +113,7 @@ lemma fee_mesh {d : ℝˢ} (md : G.Mod d) (h : X.Nudged Y d)
     (k : slope V ε * t.fast.rate * V.dim * G.res d ≺ 1) :
     fee a ε X =ₐ[2] fee a ε Y := by
   rw [Floor.fee_eq, Floor.fee_eq]
-  xtrop (tier := 0) only [a.dg_lip X Y, h.d₁ md, k, X.d₁_nonneg Y, (a.dg X - a.dg Y) * slope V ε]
+  trop +ring only [a.dg_lip X Y, h.d₁ md, k, X.d₁_nonneg Y, (a.dg X - a.dg Y) * slope V ε]
 
 lemma best (a : w.Bundle V V') (hr : 0 ≤ r) (X P U : V.Flag)
     (base : G.R) (bound : ℝ) (m : ℝ) (ε : ℝˢ) (seq : ℕ → V.Flag) :
@@ -127,7 +127,7 @@ lemma best (a : w.Bundle V V') (hr : 0 ≤ r) (X P U : V.Flag)
     have : Legal V' := a.legal_hot
     legal
   obtain ⟨d,hd,md,nd,tiny,fine,charge⟩ :=
-    mesh (by xtrop (tier := 0) [t.gaps]) (X.nd U) (slope V ε * t.fast.rate * V.dim)
+    mesh (by trop [t.gaps]) (X.nd U) (slope V ε * t.fast.rate * V.dim)
   obtain ⟨Z,j,opt⟩ := sturdy obj X hr hd md nd l seq
   refine ⟨Z,j,?_⟩
   intro n Y y
@@ -155,8 +155,8 @@ lemma close {P U : V.Flag} {base : G.R} {bound : ℝ}
     have g : G.ofReal (c/2) < G.ofReal c := cast_lt _ _ _ |>.mpr (by linarith)
     rw [cast_div,cast_ofNat] at g
     rw [Span,Capped,EmbedStd.residue,cast_div,cast_ofNat] at d
-    xtrop (tier := 0) only [opt n y,d,k,g]
+    trop only [opt n y,d,k,g]
   refine ⟨Z,z,?_⟩
-  xtrop (tier := 0) only [tiny]
+  trop only [tiny]
 
 end Recovery

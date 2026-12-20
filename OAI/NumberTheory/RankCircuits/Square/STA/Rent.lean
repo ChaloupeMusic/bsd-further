@@ -1,7 +1,6 @@
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.STA.Ascend
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -81,15 +80,15 @@ theorem shift_under (hm : z.Worn M) (hn : z.Worn N) (h : z.Under s M N) :
     rw [wear,(a.deck N).red_top hp]
   have e := shr.volume
   rw [eq] at e
-  xrtrop (tier := 0) -triggers only [e,z.gaps]
+  rtrop -triggers only [e,z.gaps]
 
 theorem shift (hm : z.Worn M) (hn : z.Worn N) :
     (a.deck M).vol - z.index s M =ₐ[z.r.v] (a.deck N).vol - z.index s N := by
   obtain ⟨O,ho,h,k⟩ := common_upper s hm hn
-  xrtrop (tier := 0) -triggers only [a.shift_under hm ho h,a.shift_under hn ho k]
+  rtrop -triggers only [a.shift_under hm ho h,a.shift_under hn ho k]
 
 def rent : z.G.R :=
-  a.base - z.G.res' (x * s.nu) (by xtrop (tier := 0))
+  a.base - z.G.res' (x * s.nu) (by trop)
 
 omit a in
 @[legal] theorem legal_rent : Legal (@rent z) := by unfold rent base; legal
@@ -103,7 +102,7 @@ theorem rent_add : a.rent + z.G.res (x*s.nu) = a.base := sub_add_cancel ..
 theorem rent_upper : a.rent ≤ z.G.res (z.K0 * s.self) := by
   have h : a.base ≤ z.G.res (x*s.nu + z.K0 * s.self) :=
     (a.straight.vol_le z.roof.fast).trans a.height_bound
-  rw [Scale.res_add (by xtrop (tier := 0)) (by xtrop (tier := 0)), add_comm,← a.rent_add] at h
+  rw [Scale.res_add (by trop) (by trop), add_comm,← a.rent_add] at h
   exact le_of_add_le_add_right h
 
 theorem vol_canon :
@@ -111,39 +110,39 @@ theorem vol_canon :
   have e := a.shift z.worn_canon (z.worn_canon.untwist a.seat)
   rw [index_untwist a.live a.seat z.worn_canon,z.index_canon a.live,
     zero_add,← base,← a.rent_add] at e
-  xrtrop (tier := 0) [z.gaps]
+  rtrop [z.gaps]
 
 theorem vol (hm : z.Worn M) :
     (a.deck M).vol =ₐ[z.r.v] a.rent + (x - z.fare z.q i) * s.nu + z.index s M := by
   have e := a.shift hm z.worn_canon
   rw [z.index_canon a.live] at e
   rw [sub_mul]
-  xrtrop (tier := 0) -triggers only [a.vol_canon,e,z.gaps]
+  rtrop -triggers only [a.vol_canon,e,z.gaps]
 
 omit a in
 private theorem byCosts {a b c d v w : ℝˢ}
     (ec : a =ₐ[z.r.v] c + v) (ed : b =ₐ[z.r.v] d + w)
     (h : v =ₐ[z.G.v] w) (le : a ≤ₐ[z.h.v] b) :
-    c ≤ₐ[z.r.v] d := by xtrop (tier := 0)
+    c ≤ₐ[z.r.v] d := by trop
 
 omit a in
 private theorem spread {x y n k : ℝˢ} {G : Scale} (h : k =ₐ[G.v] y - x) (hn : G.Mod n) :
     x*n =ₐ[G.v] y*n - k*n := by
-  xtrop (tier := 0) [(k - (y - x))*n]
+  trop +ring [(k - (y - x))*n]
 
 theorem rent_mono (b : z.Ticket s y j) (h : x ≤ y) :
     a.rent ≤ₐ[z.r.v] b.rent := by
   let k := z.step z.q (y-x)
   have hk := z.step_approx z.q_mem (sub_nonneg.mpr h)
   have c : z.Ticket s x 0 := ⟨a.live,a.wide,z.seat_zero⟩
-  have d : z.Ticket s y k := ⟨b.live,b.wide,by unfold k; xtrop (tier := 0)⟩
+  have d : z.Ticket s y k := ⟨b.live,b.wide,by unfold k; trop⟩
   have zero : z.fare z.q (0:ℕˢ) = 0 := by rw [hnatCast_zero, z.fare_zero_exp]
-  have ar := c.ascend d (by standardize; simp) (by rw [zero]; unfold k; xtrop (tier := 0)) z.worn_canon
+  have ar := c.ascend d (by standardize; simp) (by rw [zero]; unfold k; trop) z.worn_canon
   have le := ar.grade ⊤ ⊥
   rw [Hom.id_stop,Hom.id_pass] at le
   simp at le
   rw [a.rent_eq c,b.rent_eq d]
-  have he : x*s.nu =ₐ[z.G.v] y*s.nu - z.fare z.q k * s.nu := spread hk (by xtrop (tier := 0))
+  have he : x*s.nu =ₐ[z.G.v] y*s.nu - z.fare z.q k * s.nu := spread hk (by trop)
   have ec := c.vol_canon
   rw [zero, zero_mul, sub_zero] at ec
   have ed := d.vol_canon
@@ -152,9 +151,9 @@ theorem rent_mono (b : z.Ticket s y j) (h : x ≤ y) :
 
 theorem rent_lower : -(s.mu * s.nu) ≤ₐ[z.r.v] a.rent := by
   let k := z.step z.q (x-s.mu)
-  have hk := z.step_approx z.q_mem (show 0 ≤ x-s.mu by xtrop (tier := 0))
-  have c : z.Ticket s x k := ⟨a.live,a.wide,by unfold k; xtrop (tier := 0)⟩
-  have ar := c.arrow_ev a.live.mu (by unfold k; xtrop (tier := 0))
+  have hk := z.step_approx z.q_mem (show 0 ≤ x-s.mu by trop)
+  have c : z.Ticket s x k := ⟨a.live,a.wide,by unfold k; trop⟩
+  have ar := c.arrow_ev a.live.mu (by unfold k; trop)
   rw [z.ev_self a.live] at ar
   have le := ar.grade ⊤ ⊥
   rw [Hom.id_stop,Hom.id_pass] at le
@@ -162,8 +161,8 @@ theorem rent_lower : -(s.mu * s.nu) ≤ₐ[z.r.v] a.rent := by
   rw [a.rent_eq c]
   have ed := c.vol_canon
   rw [add_sub_assoc] at ed
-  exact byCosts (z := z) (a := 0) (v := s.mu * s.nu) (by xtrop (tier := 0)) ed
-    (spread hk (by xtrop (tier := 0))) le
+  exact byCosts (z := z) (a := 0) (v := s.mu * s.nu) (by trop) ed
+    (spread hk (by trop)) le
 
 end Station.Ticket
 end OAI.NumberTheory.RankCircuits.Square

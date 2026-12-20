@@ -27,7 +27,7 @@ include h
 theorem diag_mid :
     Close fine (center m) (mid x.1 y.2) ∧ Close fine (center m) (mid x.2 y.1) := by
   refine And.intro (Close.symm ?_) (Close.symm ?_) <;>
-    xtrop [cn x.1 y.2 (center m), cn x.2 y.1 (center m),
+    trop [cn x.1 y.2 (center m), cn x.2 y.1 (center m),
       h.left.center_sum,h.right.center_sum,h.xy.diag,h.left.len_sq,h.flat]
 
 end Straight
@@ -46,10 +46,10 @@ theorem Straight.bend {k l x m y : Rod V} (h : Straight x m y)
     (a : Aligned m k) (b : Aligned m l) :
     flux k l x m ≤ₐ[fine] flux k l m y := by
   obtain ⟨u,v⟩ := h.diag_mid
-  have k1 := u.sq (Close.refl k.1) (by xtrop [a.center_bound])
-  have l1 := v.sq (Close.refl l.1) (by xtrop [b.center_bound])
+  have k1 := u.sq (Close.refl k.1) (by trop [a.center_bound])
+  have l1 := v.sq (Close.refl l.1) (by trop [b.center_bound])
   unfold flux
-  xtrop [cn x.1 y.2 k.1,cn x.2 y.1 l.1,a.cn_tight,b.cn_tight,h.xy.diag,h.left.len_sq]
+  trop [cn x.1 y.2 k.1,cn x.2 y.1 l.1,a.cn_tight,b.cn_tight,h.xy.diag,h.left.len_sq]
 
 /-- Continuity at endpoints through the coarser scale. -/
 theorem flux_small {k l x y : Rod V}
@@ -57,11 +57,11 @@ theorem flux_small {k l x y : Rod V}
     (a : Aligned x k) (b : Aligned x l) :
     flux k l x y =ₐ[sharp] flux k l x x ∧
     flux k l x y =ₐ[sharp] flux k l y y := by
-  have d : Close sharp x.2 y.2 := by xtrop [h.base]
+  have d : Close sharp x.2 y.2 := by trop [h.base]
   unfold flux
-  xtrop [c.sq (Close.refl l.1) (by xtrop [b.base_bound]),
-    c.sq (Close.refl k.1) (by xtrop [a.base_bound]),
-    d.sq (Close.refl k.1) (by xtrop [a.bound]),
-    d.sq (Close.refl l.1) (by xtrop [b.bound])]
+  trop [c.sq (Close.refl l.1) (by trop [b.base_bound]),
+    c.sq (Close.refl k.1) (by trop [a.base_bound]),
+    d.sq (Close.refl k.1) (by trop [a.bound]),
+    d.sq (Close.refl l.1) (by trop [b.bound])]
 
 end OAI.NumberTheory.RankCircuits.Dynamo.RP

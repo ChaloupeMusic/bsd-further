@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.RankCircuits.MW.Kite.Root
 public import OAI.NumberTheory.RankCircuits.MW.Kite.Quad
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Bill
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -58,7 +57,7 @@ include c
 theorem det (U) :
     z.det U =ₐ[z.b] z.a.d U + Scale.sum (fun i => k.w i * k.r i * mom (F i) U) := by
   simp only [Mill.det,c.r]
-  xtrop (tier := 0) only [c.moment _ k.legal_r (fun i => (c.good.r i).2) U]
+  trop only [c.moment _ k.legal_r (fun i => (c.good.r i).2) U]
 
 theorem kol (q : k.I → G.R) (lq : Legal q) (mq : ∀ i, q i ≼ₐ[z.b] 1) (U) :
     z.M * avg (fun i => q (c.addr i) * B.kol U (z.refCut i)) =ₐ[z.b]
@@ -75,12 +74,12 @@ theorem pair_flag (q : k.I → G.R) (lq : Legal q) (mq : ∀ i, q i ≼ₐ[z.b] 
     z.M * avg (fun i => q (c.addr i) * (mom X (z.refCut i) - mom X ⊤)) =ₐ[z.b]
       Scale.sum (fun i => k.w i * q i * dot X (F i)) := by
   have : Legal F := c.legal_flags
-  have ma : G.Mod a := by xrtrop (tier := 0) only [m]
+  have ma : G.Mod a := by rtrop only [m]
   simp_rw [Quad.tail a ma hx p, dot_lift, fun i => lift_neg_window hx p (mom (F i))]
   unfold avg; layer t
   split
   · simp only [z.defect_eq,sup_comm _ (X.cut t)]
-    exact Or.inr ⟨c.kol q lq mq _,by xrtrop (tier := 0)⟩
+    exact Or.inr ⟨c.kol q lq mq _,by rtrop⟩
   · left
     tally_cash
 
@@ -99,8 +98,8 @@ theorem interaction {a} (p : a ≤ 0) (m : a ≼ₐ[z.b.val] 1)
         k.w j * k.t (c.addr i) j * (mom (F j) (z.refCut i) - mom (F j) ⊤)) := by
       focus_sum; intro i
       have e := (c.kol (k.t (c.addr i)) (by legal) (fun _ => (c.good.t ..).2)
-        (z.refCut i)).mul_left (show z.M/2 ≼ₐ[z.b] 1 by xtrop (tier := 0))
-      xtrop (tier := 0) only [e]
+        (z.refCut i)).mul_left (show z.M/2 ≼ₐ[z.b] 1 by trop)
+      trop +ring only [e]
     _ =ₐ[z.b] _ := by
       unfold Kite.interaction
       focus_sum +swap [Scale.sum (I := k.I)]
@@ -114,7 +113,7 @@ theorem chi_lower (pay : z.PaysFor H E bank) {a} (p : a ≤ 0) (m : a ≼ₐ[z.b
     (hf : ∀ i, (F i).Within a 0) :
     k.interaction (fun i j => dot (F i) (F j)) - bank ≤ₐ[z.b] z.chi := by
   unfold chi
-  xtrop (tier := 0) only [c.interaction p m hf,pay.fee]
+  trop only [c.interaction p m hf,pay.fee]
 
 end Code
 
@@ -143,10 +142,10 @@ include c
 theorem sale (pay : z.PaysFor H E bank) {V} (cheap : z.a.Cheap V) :
     z.sale V ≤ₐ[z.b] -E.rate V + Scale.sum (fun i =>
       k.w i * (mom (F i) V - mom (F i) ⊤)) := by
-  have e := c.kol (fun _ => 1) (by legal) (fun _ => by xtrop (tier := 0)) V
+  have e := c.kol (fun _ => 1) (by legal) (fun _ => by trop) V
   simp only [one_mul,mul_one] at e
   unfold Mill.sale
-  xtrop (tier := 0) only [e,pay.energy V cheap]
+  trop only [e,pay.energy V cheap]
 
 variable (pay : z.PaysFor H E bank)
 variable {l : ℝˢ} {X : V.Flag} (st : z.StairFlag k.bid l X)
@@ -154,7 +153,7 @@ include pay st
 
 theorem earn : z.chi ≤ₐ[z.b] k.bid * (-E.cost X + k.hit F X) := by
   refine st.bill.trans (AlmostLE.mul_left_nonneg ?_ c.good.bid.1 c.good.bid.2)
-  have ml : G.Mod l := by xrtrop (tier := 0) only [st.small]
+  have ml : G.Mod l := by rtrop only [st.small]
   have : Legal F := c.legal_flags
   simp_rw [Kite.hit, Levy.cost, dot_lift, lift_neg_window st.fits st.low z.sale,
     lift_neg_window st.fits st.low E.rate, fun i => lift_neg_window st.fits st.low (mom (F i))]
@@ -162,13 +161,13 @@ theorem earn : z.chi ≤ₐ[z.b] k.bid * (-E.cost X + k.hit F X) := by
   split
   · rename_i ht
     rw [sale_top, E.top, sub_zero, sub_zero]
-    exact Or.inr ⟨c.sale pay (st.cheap ht.1 ht.2),by xtrop (tier := 0) only [ht,st.small]⟩
+    exact Or.inr ⟨c.sale pay (st.cheap ht.1 ht.2),by trop only [ht,st.small]⟩
   · left
     tally_cash
 
 theorem prox {Y} (hy : Y.Within l 0) :
     k.potential F H X ≤ₐ[z.b] k.potential F H Y := by
-  have ml : G.Mod l := by xrtrop (tier := 0) only [st.small]
+  have ml : G.Mod l := by rtrop only [st.small]
   have : Legal F := c.legal_flags
   unfold Kite.potential Levy.cost
   rw [Quad.norm l ml st.fits st.low,Quad.norm l ml hy st.low]
@@ -176,7 +175,7 @@ theorem prox {Y} (hy : Y.Within l 0) :
   layer t
   split
   · rename_i ht
-    refine Or.inr ⟨?_,by xtrop (tier := 0) only [ht,st.small]⟩
+    refine Or.inr ⟨?_,by trop only [ht,st.small]⟩
     rw [Quad.weight_eq l ml ht.1 ht.2, z.defect_eq, z.defect_eq]
     tally_trop +ring only [c.det (X.cut t),c.det (Y.cut t),
       pay.height (X.cut t),pay.height (Y.cut t),st.det ht.1 ht.2 (Y.cut t)]

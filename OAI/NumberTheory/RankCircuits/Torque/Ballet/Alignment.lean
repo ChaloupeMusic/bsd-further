@@ -34,20 +34,20 @@ arbitrary one with matching pair change and smaller norm. -/
 lemma replace (a : Aligned X Y r W)
     (d : U.npair X - U.npair Y =ₐ[2] W.npair X - W.npair Y)
     (n : U.npair U ≤ₐ[2] W.npair W) : Aligned X Y r U := by
-  have d' := d.mul_left (show G.ofReal r ≼ 1 by xtrop (tier := 0))
+  have d' := d.mul_left (show G.ofReal r ≼ 1 by trop)
   have n' : G.ofReal r ^ 2 * (U.npair U - W.npair W) ≤ₐ[2] 0 := by xtrop only [n]
-  xtrop (tier := 0) only [a,d',n']
+  trop +ring only [a,d',n']
 
 lemma span (a : Aligned X Y r W) (nn : 0 ≤ r) : Span (X + W.scale (std r)) Y 0 := by
   apply Span.of_tiny
-  xtrop (tier := 0) only [a,lift_sq X Y W nn]
+  trop only [a,lift_sq X Y W nn]
 
 lemma duet (p : Play d q ε V) (hv : Wide V) (j)
     {F J Q : Bin → V.Flag} (a : ∀ i, Aligned (F i) (J i) r (Q i)) :
     Aligned (p.duet j F) (p.duet j J) r (p.duet j Q) := by
   rw [Aligned,p.duet_nd_sq _ _ _ hv]
   simp only [p.duet_pair _ _ _ hv]
-  xtrop (tier := 0) only [a .main,a .store]
+  trop +ring only [a .main,a .store]
 
 
 open Arena

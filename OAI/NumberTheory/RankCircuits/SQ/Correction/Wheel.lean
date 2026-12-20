@@ -3,7 +3,6 @@ module
 
 public import OAI.NumberTheory.RankCircuits.HX.Iso
 public import OAI.NumberTheory.RankCircuits.SQ.Correction.Curve
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -112,7 +111,7 @@ theorem cost_orbit (i : q.samples) (hi : Shiftable w.turn i) :
   have key :
       G.res G.v * (G.res G.v * w.cost A (w.orbit M i) - G.res G.v * w.cost A M) ≤
       P.total.dim := by cash only [gap]
-  xrtrop (tier := 0) only [key,P.mod_total]
+  rtrop only [key,P.mod_total]
 
 theorem price_floor : q.c * A.dim ≤ w.price A := by
   refine le_trans ?_ (penalty_floor q.nn q.le_one (w.orbit A) (by legal))
@@ -122,7 +121,7 @@ theorem price_floor : q.c * A.dim ≤ w.price A := by
 
 theorem price_le_cost : w.price A ≤ₐ[t.h.v] w.cost A M := by
   unfold price cost
-  xrtrop (tier := 0) only [penalty_le q.c (w.orbit A) (by legal) M, P.tiny_error]
+  rtrop only [penalty_le q.c (w.orbit A) (by legal) M, P.tiny_error]
 
 /-- Negligible movement under dependency on arbitrary rotation. -/
 def Still (s : Scale) (M : P.total.Sub) : Prop :=
@@ -131,12 +130,12 @@ def Still (s : Scale) (M : P.total.Sub) : Prop :=
 theorem still_bot (s : Scale) : w.Still s ⊥ := by
   intro i
   simp [orbit]
-  xrtrop (tier := 0)
+  rtrop
 
 theorem still_top (s : Scale) : w.Still s ⊤ := by
   intro i
   rw [Sub.leak_top]
-  xrtrop (tier := 0)
+  rtrop
 
 namespace Still
 
@@ -144,30 +143,30 @@ variable {w M N} {s : Scale}
 
 theorem mono {s' : Scale} (hm : w.Still s M) (h : s' ≤ s) : w.Still s' M := by
   intro i
-  xrtrop (tier := 0) only [hm i,h]
+  rtrop only [hm i,h]
 
 theorem inf (hm : w.Still s M) (hn : w.Still s N) : w.Still s (M ⊓ N) := by
   intro i
   rw [orbit, Iso.image_inf]
   change s.Tiny ((w.orbit M i ⊓ w.orbit N i).leak (M ⊓ N))
-  xrtrop (tier := 0) only [hm i, hn i, Sub.leak_inf_le (w.orbit M i) (w.orbit N i) M N]
+  rtrop only [hm i, hn i, Sub.leak_inf_le (w.orbit M i) (w.orbit N i) M N]
 
 theorem sup (hm : w.Still s M) (hn : w.Still s N) : w.Still s (M ⊔ N) := by
   intro i
   rw [orbit, Hom.image_sup]
   change s.Tiny ((w.orbit M i ⊔ w.orbit N i).leak (M ⊔ N))
-  xrtrop (tier := 0) only [hm i, hn i, Sub.leak_sup_le (w.orbit M i) (w.orbit N i) M N]
+  rtrop only [hm i, hn i, Sub.leak_sup_le (w.orbit M i) (w.orbit N i) M N]
 
 theorem congr (hm : w.Still s M) (h : s.Tiny (M.delta N)) : w.Still s N := by
   intro i
   unfold Sub.delta at h
-  xrtrop (tier := 0) only [hm i, h,
+  rtrop only [hm i, h,
     (w.orbit N i).leak_triangle (w.orbit M i) N,
     w.leak_orbit N M i, (w.orbit M i).leak_triangle M N]
 
 theorem orbit_leak (hm : w.Still s M) (i : q.samples) :
     (w.orbit A i).leak M =ₐ[s.v] A.leak M := by
-  xrtrop (tier := 0) only [w.leak_orbit A M i, hm i, w.turn_leak_symm M i,
+  rtrop only [w.leak_orbit A M i, hm i, w.turn_leak_symm M i,
     (w.orbit A i).leak_triangle M (w.orbit M i), (w.orbit A i).leak_triangle (w.orbit M i) M]
 
 theorem cost_eq (hm : w.Still s M) : w.cost A M =ₐ[s.v] toll q.c A M := by
@@ -175,17 +174,17 @@ theorem cost_eq (hm : w.Still s M) : w.cost A M =ₐ[s.v] toll q.c A M := by
   vfocus_sum
   intro i
   unfold toll
-  xrtrop (tier := 0) only [hm.orbit_leak A i]
+  rtrop only [hm.orbit_leak A i]
 
 theorem price_le (hm : w.Still s M) (hs : s ≤ t.h) :
     w.price A ≤ₐ[s.v] toll q.c A M := by
-  xrtrop (tier := 0) only [hs, w.price_le_cost A M, hm.cost_eq A]
+  rtrop only [hs, w.price_le_cost A M, hm.cost_eq A]
 
 theorem price_eq (hm : w.Still s M) (hs : s ≤ t.h) :
     w.price M =ₐ[s.v] q.c * M.dim := by
   have upper := hm.price_le M hs
   rw [toll, Sub.leak_self, zero_add] at upper
-  xrtrop (tier := 0) only [upper,w.price_floor M]
+  rtrop only [upper,w.price_floor M]
 
 end Still
 
@@ -206,7 +205,7 @@ theorem Best.congr (hm : w.Best A M) (h : t.h.Tiny (M.delta N)) : w.Best A N := 
   have p := hm.price_eq
   unfold toll at *
   unfold Sub.delta at h
-  xrtrop (tier := 0) only [p,h,q.nn,q.le_one,A.leak_triangle M N,A.leak_triangle N M,
+  rtrop +ring only [p,h,q.nn,q.le_one,A.leak_triangle M N,A.leak_triangle N M,
     M.dim_le_add_leak N,N.dim_le_add_leak M, q.c * (M.dim-N.dim)]
 
 end Wheel

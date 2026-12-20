@@ -23,10 +23,10 @@ theorem unscale {G} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj} {a b : ℝˢ} {m
   rw [Flag.cut_scale pb,Flag.cut_scale pa,← div_mul_eq_div_div,e,div_one]
 
 lemma Rad.good (h : Rad ε) (q : Strip) : (q.slot ε).Good gR :=
-  q.slot_good h.1 (by xtrop (tier := 0)) h.2.2
+  q.slot_good h.1 (by trop) h.2.2
 
 lemma Rad.spot (h : Rad ε) (q : Strip) : Spot ε y₀ (q.slot ε) :=
-  ⟨by xtrop (tier := 0), ns_std _, by xtrop (tier := 0) only [h.good q]⟩
+  ⟨by trop, ns_std _, by trop only [h.good q]⟩
 
 lemma width (d : Recipe) (q : Strip) :
     0 < std (halfWidth d q) ∧
@@ -37,7 +37,7 @@ lemma width (d : Recipe) (q : Strip) :
       simpa [mul_comm,mul_assoc,mul_left_comm] using
         mul_lt_mul_of_pos_right (show 10 * (2*q.C) < q.b by linarith [q.bank,q.clip]) (q.δ_pos d)⟩
   shadow_part ℝˢ at a
-  xtrop (tier := 0)
+  trop +ring
 
 end Collision
 
@@ -64,11 +64,11 @@ lemma wavy [SQ.Passage] (h : Rad ε) (χ) :
   let s := q.slot ε
   have spot : Spot ε y₀ s := h.spot q
   have good : s.Good gR := h.good q
-  have live : z.main.Live s := by xtrop (tier := 0)
-  have dim : gR.Mod (z.main.X s).dim := by rw [z.main.dim_X live]; xrtrop (tier := 0)
-  obtain ⟨A,n,dark,steady⟩ := castVote (g := gS) (by xtrop (tier := 0) only) (by xtrop (tier := 0) only) dim
+  have live : z.main.Live s := by trop
+  have dim : gR.Mod (z.main.X s).dim := by rw [z.main.dim_X live]; rtrop
+  obtain ⟨A,n,dark,steady⟩ := castVote (g := gS) (by trop only) (by trop only) dim
     ((F.page_near d q j spot).move (F.twist χ s))
-    (Dark.of_smul _ (F.twist_hears spot χ)) (by xtrop (tier := 0) only [width d q]) (by xtrop (tier := 0) only)
+    (Dark.of_smul _ (F.twist_hears spot χ)) (by trop only [width d q]) (by trop only)
 
   refine ⟨A.scale ε, ?_, ?_, ?_⟩
   · have l := (n.mono (width d q).2).scale ε
@@ -79,8 +79,8 @@ lemma wavy [SQ.Passage] (h : Rad ε) (χ) :
     refine ⟨fun r => Sub.leAt_eye.mpr (steady _ (F.page_hears d q j spot spot χ
       (F.stage_rad spot r) (link_rad z live r)) _), ?_⟩
     intro c hc
-    have m : gS.Mod (z.main.price (z.main.scalar c)) := by xtrop (tier := 0)
-    have cheap : z.main.Cheap (z.main.scalar c) := by xtrop (tier := 0)
+    have m : gS.Mod (z.main.price (z.main.scalar c)) := by trop
+    have cheap : z.main.Cheap (z.main.scalar c) := by trop
     exact Sub.leAt_eye.mpr (steady _ (F.page_hears d q j spot spot χ (F.stage_scalar spot m)
       ⟨live, live, fun hb => (z.main.br_scalar_comm live cheap hb).symm⟩) _)
   · intro m

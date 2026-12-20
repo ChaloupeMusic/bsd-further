@@ -75,8 +75,8 @@ theorem floor.step {s} (h : floor P c (insert i m) F k) (e : i ∉ m)
   fun _ _ b l => h _ _ b (l.prefix f e)
 
 theorem Fuel.ready (h : Fuel P c F) (i : ι) : R.Ready (P.x i) F where
-  height := by xtrop (tier := 0) -triggers only [h.cheap]
-  pulse b := by xtrop (tier := 0) -triggers only [h.mild i b]
+  height := by trop -triggers only [h.cheap]
+  pulse b := by trop -triggers only [h.mild i b]
 
 theorem y_price (P : Palette R ι) (i : ι) : HasSt (R.charge (P.y i)) P.ρ := by
   simpa [mass,unit,Pi.single_apply] using
@@ -88,10 +88,10 @@ variable {A N : S.V.Flag}
 theorem twin (d : R.Deal (P.x i) c (P.y i) F A N) (h : Fuel P c F) :
     Fuel P c A ∧ Fuel P c N := by
   have p (j b) : R.pulse (P.x j) b A ≼ 1 ∧ R.pulse (P.x j) b N ≼ 1 := by
-    xtrop (tier := 0) -triggers only [observer_pulse (R:=R) d.leak (P.x j) b,h.mild j b,
+    trop -triggers only [observer_pulse (R:=R) d.leak (P.x j) b,h.mild j b,
       R.pulse_nn (P.x j) b A,R.pulse_nn (P.x j) b N]
   have q : S.height A ≼ 1 ∧ S.height N ≼ 1 := by
-    xtrop (tier := 0) -triggers only [d.main,h.cheap,h.mild i false,S.height_nn A,S.height_nn N,
+    trop -triggers only [d.main,h.cheap,h.mild i false,S.height_nn A,S.height_nn N,
       (y_price P i).bdd]
   exact ⟨⟨d.plus.box,q.1,fun j b => (p j b).1⟩,⟨d.minus.box,q.2,fun j b => (p j b).2⟩⟩
 
@@ -126,7 +126,7 @@ theorem run (cap : R.Cap c) (f : Fuel P c F) (low : floor P c m F k) :
     · simpa using l.prefix (s:=true) (F:=F) d.plus.near e
     · have cc := (budget d e).mul_left_nonneg
         (show (0:C.G.R) ≤ 2 ^ m.card by positivity) (((HasSt.ofNat 2).pow m.card).bdd)
-      xtrop (tier := 0) -triggers only [cc,c₁,c₂,n Z _ t r]
+      trop +ring -triggers only [cc,c₁,c₂,n Z _ t r]
     · intro g w
       rw [mul_assoc]
       refine (v g w).trans (mul_le_mul_of_nonneg_left ?_ (by positivity))

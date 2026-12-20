@@ -1,7 +1,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Local
 public import OAI.NumberTheory.EllipticRank.Rebase.Contract
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -29,7 +28,7 @@ theorem muOn : S.muOn s.a s.b = s.mu := by
 
 theorem nuOn : S.nuOn s.a s.b = s.nu := by rw [h.cell.nuOn,← h.t,nu]
 
-theorem mod {g : Scale} (hg : S.Mod g) : s.Mod g := by xtrop (tier := 0) [s.lt,S.b_le]
+theorem mod {g : Scale} (hg : S.Mod g) : s.Mod g := by trop [s.lt,S.b_le]
 
 omit h
 
@@ -80,29 +79,29 @@ theorem tight_interval {a b : ℝˢ} (ha : G.Mod a) (hb : G.Mod b) (hab : a < b)
     (legal_start : Legal (f a) := by legal) :
     0 ≤ f a b := by
   let u (x y : ℝˢ) := if x < y then -(f x y) else 0
-  have e := telescope_quadratic (f := u) le_rfl hab.le (by xtrop (tier := 0))
-    C.val (by xtrop (tier := 0))
+  have e := telescope_quadratic (f := u) le_rfl hab.le (by trop)
+    C.val (by trop)
     (fun x y i j k => by
       unfold u
       rcases i.eq_or_lt with rfl | i'
       · rw [ite_eq_right (lt_irrefl a)]
-        xrtrop (tier := 0)
+        rtrop
       rcases j.eq_or_lt with rfl | j'
       · rw [ite_eq_right (lt_irrefl x)]
-        xrtrop (tier := 0)
+        rtrop
       rw [ite_eq_left (i'.trans j'),ite_eq_left i',ite_eq_left j']
-      xrtrop (tier := 0) only [add x y i' j' k])
+      rtrop only [add x y i' j' k])
     (fun x y i j k => by
       unfold u
       rcases j.eq_or_lt with rfl | j'
       · rw [ite_eq_right (lt_irrefl _),sub_self]
-        xrtrop (tier := 0)
+        rtrop
       rw [ite_eq_left j']
-      rw [← Scale.res_le_iff (by xtrop (tier := 0)) (by xtrop (tier := 0)),Scale.res_mul (by xtrop (tier := 0)) (by xtrop (tier := 0)),Scale.res_val,Scale.res_val]
+      rw [← Scale.res_le_iff (by trop) (by trop),Scale.res_mul (by trop) (by trop),Scale.res_val,Scale.res_val]
       exact step x y i j' k)
   unfold u at e
   rw [ite_eq_left hab] at e
-  xrtrop (tier := 0) only [e]
+  rtrop only [e]
 
 namespace Slot
 
@@ -122,10 +121,10 @@ private theorem quad {s m : Slot} (h : m.Carve s) :
     _ ≤ m.mu / m.a - m.mu / m.b := sub_le_sub_right m.nu_bounds.2 _
     _ = m.mu * (m.b-m.a) / (m.a*m.b) := by field_simp [m.a_pos.ne',m.b_pos.ne']
     _ ≤ (s.t/s.a * (m.b-m.a)) * (m.b-m.a) / (s.a*s.a) := by
-      have d : 0 < m.b-m.a := by xtrop (tier := 0)
+      have d : 0 < m.b-m.a := by trop
       have e : 0 < s.a := s.a_pos
       have f : 0 < s.t := s.t_pos
-      gcongr <;> xtrop (tier := 0)
+      gcongr <;> trop
     _ = _ := by field_simp [s.a_pos.ne']
 
 theorem tighten {s : Slot} (hs : s.Mod G)
@@ -135,13 +134,13 @@ theorem tighten {s : Slot} (hs : s.Mod G)
     (hf : Legal f := by legal) :
     d * G.res s.nu ≤ f s := by
   rw [← sub_nonneg,← (Carve.refl s).trim_eq_self]
-  refine tight_interval (by xtrop (tier := 0)) (by xtrop (tier := 0)) s.lt
-    (fun x y => f (s.trim x y) - d * G.res' (s.trim x y).nu (by xtrop (tier := 0) [hs.trim x y]))
+  refine tight_interval (by trop) (by trop) s.lt
+    (fun x y => f (s.trim x y) - d * G.res' (s.trim x y).nu (by trop [hs.trim x y]))
     (d * G.res (s.t/s.a^3)) ?_ ?_
   · intro x y i j k
     have w := s.split_trim le_rfl i j k
     unfold Scale.res'
-    rw [← w.nu,Scale.res_add (by xtrop (tier := 0) [hs.trim s.a x]) (by xtrop (tier := 0) [hs.trim x y]),mul_add]
+    rw [← w.nu,Scale.res_add (by trop [hs.trim s.a x]) (by trop [hs.trim x y]),mul_add]
     linarith only [add _ _ _ (Carve.trim ..) w]
   intro x y i j k
   have t := hs.trim x y
@@ -151,9 +150,9 @@ theorem tighten {s : Slot} (hs : s.Mod G)
   rw [l,r] at q
   have u : G.res (s.trim x y).nu - G.res ((s.trim x y).mu / y) ≤
       G.res (s.t/s.a^3)*G.res ((y-x)^2) := by
-    rw [← Scale.res_sub (by xtrop (tier := 0)) (by xtrop (tier := 0)),← Scale.res_mul (by xtrop (tier := 0)) (by xtrop (tier := 0)),
-      Scale.res_le_iff (by xtrop (tier := 0)) (by xtrop (tier := 0))]
-    xtrop (tier := 0) only [q]
+    rw [← Scale.res_sub (by trop) (by trop),← Scale.res_mul (by trop) (by trop),
+      Scale.res_le_iff (by trop) (by trop)]
+    trop only [q]
   have v := step _ h
   rw [r] at v
   unfold Scale.res'

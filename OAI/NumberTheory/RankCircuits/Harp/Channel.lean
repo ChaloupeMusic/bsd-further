@@ -26,10 +26,10 @@ theorem htune_sum {I : Obj.{0}} {g G : Scale} [HFinite I] [g.Small I] [G.Small I
   have : hsum (fun i => a i) =ₐ[g.v] hsum v := by
     have m : (hcard I : ℝˢ) ≼ₐ[g.v] 1 := g.small_mod I
     focus_sum
-    intro i; xrtrop only [lg,h i,e i]
+    intro i; rtrop only [lg,h i,e i]
   have m := Scale.sum_approx (g:=fun i => a i) (f:=f) (by legal) h
   refine AlmostEq.trans ?_ this
-  xrtrop only [lg,m]
+  rtrop only [lg,m]
 
 variable {E : EC.Env} {q b b' : ℝˢ}
 
@@ -41,24 +41,24 @@ theorem emit_reach (E : EC.Env) (hq : 0 < q) (b) :
   by_contra! h
   have f : octaveTotal E q b / octaveTotal E q b =ₐ[gS.v] 0 := by
     nth_rw 1 [octaveTotal]
-    have : (hcard (Rung E) : ℝˢ) ≼ₐ[gS.v] 1 := by xtrop
+    have : (hcard (Rung E) : ℝˢ) ≼ₐ[gS.v] 1 := by trop
     focus_sum; intro i
     split
-    · rename_i e; xtrop [h i e]
-    · xtrop
-  xtrop
+    · rename_i e; trop [h i e]
+    · trop
+  trop
 
 open Archive
 
 theorem fine_total (hq : (master E)⁻¹ ^ 2 ≤ q) (t : gS.Tiny q)
     (h : Thin b) : Fine E gS (octaveTotal E q b) := by
-  xtrop [octaveTotal_ge E (show 0 ≤ q by xtrop) b,octaveTotal_upper E q b]
+  trop [octaveTotal_ge E (show 0 ≤ q by trop) b,octaveTotal_upper E q b]
 
 theorem spread_total (hq : (master E)⁻¹ ^ 2 ≤ q)
     (_ : Thin b) (h' : Thin b') (w : b ≼ₐ[gS.v] b' + (master E)⁻¹ ^ 2) :
     octaveTotal E q b ≼ₐ[gS.v] octaveTotal E q b' := by
-  have p : 0 ≤ q := by xtrop
-  xtrop [octaveTotal_ge E p b,octaveTotal_ge E p b',
+  have p : 0 ≤ q := by trop
+  trop [octaveTotal_ge E p b,octaveTotal_ge E p b',
     octaveTotal_lower E hq b',octaveTotal_upper E q b]
 
 end Harp
@@ -90,7 +90,7 @@ theorem volume_chord (s q hq b) :
   congr 1; funext i
   rw [Instrument.band_partChord,channel]
   split
-  · have := octaveTotal_ge z.E (show 0 ≤ q by xtrop) b
+  · have := octaveTotal_ge z.E (show 0 ≤ q by trop) b
     exact (z.duet_eq _ (literal_total _ hq _) b).symm
   · ext; rw [Loss.smul_apply,Loss.zero_apply,mul_zero]
 
@@ -112,23 +112,23 @@ theorem volume_chord_value (X) (hq) (u : ℝˢ)
     z.volume (chord s q hq) b X =ₐ[gS.v] u := by
   rw [volume_chord,Loss.rsum_apply (by legal)]
   have eq : hsum (fun i => (emittedRate z.E q b i / octaveTotal z.E q b) * u) = u := by
-    have p := octaveTotal_ge z.E (show 0 ≤ q by xtrop) b
+    have p := octaveTotal_ge z.E (show 0 ≤ q by trop) b
     calc
       _ = (hsum (emittedRate z.E q b) / octaveTotal z.E q b) * u := by focus_sum; intro; rfl
       _ = u := by
         change (octaveTotal z.E q b / _) * u = u
-        rw [div_self (by xtrop),one_mul]
+        rw [div_self (by trop),one_mul]
   rw [← eq]
-  refine htune_sum (by xtrop) (by legal) (by legal) (fun i => ?_)
+  refine htune_sum (by trop) (by legal) (by legal) (fun i => ?_)
   rw [channel, emittedRate]
   split
   · apply h; assumption
-  · rw [Loss.zero_apply,zero_div,zero_mul]; xrtrop
+  · rw [Loss.zero_apply,zero_div,zero_mul]; rtrop
 
 theorem broadcast_chord [z.PitchEngine] (s q hq) (t : gS.Tiny q) :
     z.Broadcast (chord s q hq) := by
   intro b b' h h' c Z v L e w
-  have p : 0 < q := by xtrop
+  have p : 0 < q := by trop
   obtain ⟨d,ed,r⟩ := emit_reach z.E p b
   have chamber' (i) (hi : i ≤ hval d) :
       z.Resonates gS (solo (up s i) (octaveTotal z.E q b)) (L.prox w Z) := by
@@ -140,8 +140,8 @@ theorem broadcast_chord [z.PitchEngine] (s q hq) (t : gS.Tiny q) :
       (m : octaveTotal z.E q b ≼ₐ[gS.v] octaveTotal z.E q a) :
       z.volume (chord s q hq) a (L.prox w Z) =ₐ[gS.v] u := by
     refine z.volume_chord_value _ _ _ (fun i hi => y _ (fine_total hq t ha) m _ ?_)
-    xtrop only [p, le_octaveTotal z.E p.le hi]
-  exact (price b' h' (spread_total hq h h' c)).trans (price b h (by xtrop)).symm
+    trop only [p, le_octaveTotal z.E p.le hi]
+  exact (price b' h' (spread_total hq h h' c)).trans (price b h (by trop)).symm
 
 end Archive
 end OAI.NumberTheory.RankCircuits

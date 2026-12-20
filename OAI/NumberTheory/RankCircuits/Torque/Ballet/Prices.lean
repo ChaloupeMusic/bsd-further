@@ -45,14 +45,14 @@ lemma fee_eq (X : V.Flag) : fee a ε X = -(a.dg X * slope V ε) := by
 lemma fee_add (x : X.Fits t.h) (y : Y.Fits t.h) :
     fee a ε (X+Y) ≤ₐ[2] fee a ε X + fee a ε Y := by
   simp only [fee_eq,← neg_add,← add_mul]
-  xtrop (tier := 0) only [f.slope_mul (a.dg_add x y)]
+  trop only [f.slope_mul (a.dg_add x y)]
 
 lemma fee_mid (x : X.Fits t.h) (y : Y.Fits t.h) :
     fee a ε (X.seg Y (std (1/2:ℝ))) ≤ₐ[2] (fee a ε X + fee a ε Y)/2 := by
   have e := f.slope_mul (a.dg_seg x y (u:=std (1/2:ℝ)) (by xrtrop +cash) (by xrtrop +cash))
   rw [Scale.res_std, cast_div,cast_one,cast_ofNat] at e
   simp only [fee_eq]
-  xtrop (tier := 0) only [e]
+  trop +ring only [e]
 
 omit f [w.Graded] in
 lemma fee_scale (X : V.Flag) {r : ℝ} (hr : 0 ≤ r) :
@@ -78,12 +78,12 @@ lemma fee_prod (x : X.Fits t.h) (y : Y.Fits t.h) :
     fee (a ×ᵥ a) ε (X.prod Y) =ₐ[2] (fee a ε X + fee a ε Y)/2 := by
   simp only [fee_eq,f.duo_slope]
   have h := a.dg_prod a x y
-  xtrop (tier := 0) only [f.slope_mul h.le,f.slope_mul h.symm.le]
+  trop +ring only [f.slope_mul h.le,f.slope_mul h.symm.le]
 
 lemma fee_grade {Z : (V ×ₕ V).Flag} (z : Z.Fits t.h) :
     (fee a ε Z.left + fee a ε Z.right)/2 ≤ₐ[2] fee (a ×ᵥ a) ε Z := by
   simp only [fee_eq, f.duo_slope]
-  xtrop (tier := 0) only [f.slope_mul (a.dg_left_right a z)]
+  trop +ring only [f.slope_mul (a.dg_left_right a z)]
 
 lemma cost_mid (mp : 0 ≤ m) (x : X.Fits t.h) (y : Y.Fits t.h) (W : V.Flag) :
     cost a ε m (X.seg Y (std (1/2:ℝ))) W ≤ₐ[2] (cost a ε m X W + cost a ε m Y W)/2 := by
@@ -97,13 +97,13 @@ lemma cost_prod (x : X.Fits t.h) (y : Y.Fits t.h) (U W : V.Flag) :
     cost (a ×ᵥ a) ε m (X.prod Y) (U.prod W) =ₐ[2]
       (cost a ε m X U + cost a ε m Y W)/2 := by
   rw [cost,f.wide.nd_sq,cost,cost]
-  xtrop (tier := 0) only [f.fee_prod a x y]
+  trop +ring only [f.fee_prod a x y]
 
 lemma cost_grade (mp : 0 ≤ m) {Z : (V ×ₕ V).Flag} (z : Z.Fits t.h) (U W : V.Flag) :
     (cost a ε m Z.left U + cost a ε m Z.right W)/2 ≤ₐ[2]
       cost (a ×ᵥ a) ε m Z (U.prod W) := by
   unfold cost
-  xtrop (tier := 0) only [f.fee_grade a z,
+  trop +ring only [f.fee_grade a z,
     mul_le_mul_of_nonneg_left (f.wide.seat_bound U W Z)
       (show 0 ≤ G.ofReal (m/2) by xrtrop +cash only [mp])]
 
@@ -111,7 +111,7 @@ lemma cost_drag (mp : 0 ≤ m) (x : X.Fits t.h) (y : Y.Fits t.h) (U : V.Flag) :
     cost a ε m (X+Y) (U+Y) ≤ₐ[2] cost a ε m X U + fee a ε Y := by
   have nn : 0 ≤ G.ofReal (m/2) := by xrtrop +cash
   unfold cost
-  xtrop (tier := 0) only [mul_le_mul_of_nonneg_left
+  trop only [mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (Arena.Pt.d_nonneg ..) (nd_add X U Y) 2) nn, f.fee_add a x y]
 
 end Floor
@@ -131,7 +131,7 @@ lemma centered (k : Key a ε S T F W) (hx : Span X S B) (hy : Span Y T B) :
     Capped (W.npair X - W.npair Y) (4*B+4*B) := by
   have x := k.jog.drift hx.cap
   have y := k.jog.drift hy.symm.cap
-  exact (x.add y).down (by xtrop (tier := 0) only [k.center])
+  exact (x.add y).down (by trop only [k.center])
 
 omit [C.Compact] [w.Graded] in
 lemma gain (k : Key a ε S T F W) (hx : Span X S B) (hy : Span Y T B)
@@ -157,14 +157,14 @@ lemma step (k : Key a ε S T F W) (f : Floor t V ε) (mp : 0 ≤ m)
   refine (((k.cap.scale lo).add ((k.gain hx hy lo hi).scale
     (show 0 ≤ m/2 by positivity))).mono (le_of_eq (by ring))).down ?_
   rw [EmbedStd.residue, EmbedStd.residue]
-  xtrop (tier := 0) only [h]
+  trop +ring only [h]
 
 lemma pair (f : Floor t V ε)
     {S' T' W' : V.Flag} (k : Key a ε S T F W) (l : Key a ε S' T' F W') :
     Key (a ×ᵥ a) ε (S.prod S') (T.prod T') F (W.prod W') where
   jog := by rw [← HX.Obj.Flag.prod_zero]; exact k.jog.prod l.jog
-  center := by rw [f.wide.npair,f.wide.npair]; xtrop (tier := 0) only [k.center,l.center]
-  cap := by xtrop (tier := 0) only [f.fee_prod a (k.jog.fits HX.Obj.Flag.fits_zero) (l.jog.fits HX.Obj.Flag.fits_zero), k.cap,l.cap]
+  center := by rw [f.wide.npair,f.wide.npair]; trop only [k.center,l.center]
+  cap := by trop only [f.fee_prod a (k.jog.fits HX.Obj.Flag.fits_zero) (l.jog.fits HX.Obj.Flag.fits_zero), k.cap,l.cap]
 
 omit [C.Compact] [w.Graded] in
 lemma zero (nn : 0 ≤ F) : Key a ε S T F 0 where

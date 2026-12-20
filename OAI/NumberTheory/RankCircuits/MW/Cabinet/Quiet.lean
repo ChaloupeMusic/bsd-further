@@ -4,7 +4,6 @@ module
 public import OAI.NumberTheory.RankCircuits.MW.Cabinet.Box
 public import OAI.NumberTheory.RankCircuits.MW.Stage.Tariff
 public import OAI.NumberTheory.RankCircuits.Spectral.Price
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -40,18 +39,18 @@ theorem Quiet.bound (hx : C.Quiet g x) :
   exact ⟨_,hx i,h⟩
 
 theorem quiet_of_bound {H : ℝˢ} (m : g.Mod (H / C.n)) (h : ∀ i, logHt (x i) ≤ H) :
-    C.Quiet g x := by intro i; xtrop [logHt_nn (x i), h i]
+    C.Quiet g x := by intro i; trop [logHt_nn (x i), h i]
 
 theorem Sign.quiet {D} (s : C.Sign D x) (m : g.Mod (D.posD.deg / C.n)) : C.Quiet g x :=
   quiet_of_bound m (fun i => (s i).ht)
 
-theorem Quiet.mono (hx : C.Quiet g x) (e : g ≤ g') : C.Quiet g' x := by intro i; xtrop [hx i]
+theorem Quiet.mono (hx : C.Quiet g x) (e : g ≤ g') : C.Quiet g' x := by intro i; trop [hx i]
 
 
 theorem Quiet.mul (hx : C.Quiet g x) (hy : C.Quiet g y) : C.Quiet g (x*y) := by
   intro i
   rw [show (x*y) i = x i * y i by standardize; rfl]
-  xtrop [logHt_mul (x i) (y i), logHt_nn (x i * y i),hx i,hy i]
+  trop [logHt_mul (x i) (y i), logHt_nn (x i * y i),hx i,hy i]
 
 theorem Quiet.inv (hx : C.Quiet g x) : C.Quiet g x⁻¹ := by
   intro i
@@ -69,7 +68,7 @@ theorem Quiet.add (hx : C.Quiet g x) (hy : C.Quiet g y) : C.Quiet g (x+y) := by
   intro i
   have h : logHt ((x+y) i) ≤ logHt (x i) + logHt (y i) + std (Real.log 2) := by
     standardize; exact ht_add_le ..
-  xtrop [hx i,hy i,logHt_nn ((x+y) i)]
+  trop [hx i,hy i,logHt_nn ((x+y) i)]
 
 theorem Quiet.sub (hx : C.Quiet g x) (hy : C.Quiet g y) : C.Quiet g (x-y) := by
   rw [show x-y = x + -y by standardize; rw [sub_eq_add_neg]]
@@ -79,34 +78,34 @@ theorem Quiet.sub (hx : C.Quiet g x) (hy : C.Quiet g y) : C.Quiet g (x-y) := by
 theorem Quiet.pow (hx : C.Quiet g x) {n : ℕˢ} (hn : g.Mod n) : C.Quiet g (x^n) := by
   intro i
   rw [show logHt ((x^n) i) = n * logHt (x i) by standardize; simp]
-  xtrop [hx i]
+  trop [hx i]
 
 variable (C)
 
 theorem quiet_zero : C.Quiet g 0 := by
-  intro i; rw [show logHt ((0 : C.Line) i) = 0 by standardize; simp]; xtrop
+  intro i; rw [show logHt ((0 : C.Line) i) = 0 by standardize; simp]; trop
 
 theorem quiet_one : C.Quiet g 1 := by
-  intro i; rw [show logHt ((1 : C.Line) i) = 0 by standardize; simp]; xtrop
+  intro i; rw [show logHt ((1 : C.Line) i) = 0 by standardize; simp]; trop
 
 theorem quiet_const {a} (h : g.Mod (logHt a / C.n)) : C.Quiet g (C.const a) := by
   intro i; rw [show C.const a i = a by standardize; rfl]; exact h
 
 theorem hurdle_tiny : C.G.Tiny (hurdle C.k / C.n) := by
   rw [show hurdle C.k = 100*(1+hlog C.z.k.dg)^2 + C.z.k.rd by standardize; rfl]
-  xtrop [C.z.fits.log_dg,C.z.fits.rd]
+  trop [C.z.fits.log_dg,C.z.fits.rd]
 
-theorem clear_one : C.Clear 1 := by unfold Clear; rw [mat_one]; xtrop
+theorem clear_one : C.Clear 1 := by unfold Clear; rw [mat_one]; trop
 
 variable {C}
 
 theorem Clear.mul (hx : C.Clear x) (hy : C.Clear y) : C.Clear (x*y) := by
   unfold Clear at *
-  rw [mat_mul]; xtrop
+  rw [mat_mul]; trop
 
 theorem Clear.add (hx : C.Clear x) (hy : C.Clear y) : C.Clear (x+y) := by
   unfold Clear at *
-  rw [mat_add]; xtrop
+  rw [mat_add]; trop
 
 
 attribute [local instance] Fintype.ofFinite
@@ -120,15 +119,15 @@ theorem Sign.price (h : C.Sign D x) (n : 0 ≤ D) :
     standardize with h n
     classical
     exact Spectral.Spectrum.price_bound _ _ _ n h
-  replace b := div_le_div_of_nonneg_right b (by xtrop : (0:ℝˢ) ≤ C.n)
+  replace b := div_le_div_of_nonneg_right b (by trop : (0:ℝˢ) ≤ C.n)
   rw [add_div, add_div, mul_div_assoc] at b
   unfold Params.price
-  xtrop [C.hurdle_tiny,C.loss]
+  trop [C.hurdle_tiny,C.loss]
 
 theorem Sign.clear (h : C.Sign D x) (m : C.u.Mod (D.posD.deg / C.n)) : C.Clear x := by
   have : C.Sign D.posD x := fun i => (h i).mono D.le_posD
   unfold Clear
-  xtrop [this.price D.posD_nn]
+  trop [this.price D.posD_nn]
 
 theorem clear_const (C : Cabinet) {a} (h : C.u.Mod (logHt a / C.n)) :
     C.Clear (C.const a) := by
@@ -175,5 +174,5 @@ theorem Quiet.reads [PlaceAPI] (s : C.Soft x) : C.Reads x (C.mask x) := by
     · rw [max_eq_left n,posD_eq (arch_nn n),deg_arch]
     · have : D ≤ 0 := by rw [← arch_zero]; exact arch_mono n
       rw [max_eq_right n, (posD_le this le_rfl).antisymm D.posD_nn, deg_zero]
-  have : C.u.Mod (D.posD.deg / C.n) := by rw [r]; xtrop [C.hurdle_tiny]
+  have : C.u.Mod (D.posD.deg / C.n) := by rw [r]; trop [C.hurdle_tiny]
   exact ⟨p.1,p.2.1.clear this,p.2.2.clear this⟩

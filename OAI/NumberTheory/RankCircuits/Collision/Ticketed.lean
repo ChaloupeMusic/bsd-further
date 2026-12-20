@@ -49,14 +49,14 @@ lemma point_nn {a} (h : C.Hit a) : 0 ≤ R.point C d j χ h :=
   div_nonneg (le_max_left ..) (sq_nonneg _)
 
 lemma cents_nn (a) : 0 ≤ R.cents C a := by
-  have e : 0 < z.main.G.res ε := by xrtrop (tier := 0) [R.tangent]
-  have w : 0 < z.main.G.res C.mesh.ℓ := by xrtrop (tier := 0) [R.arc,R.arc_width C]
+  have e : 0 < z.main.G.res ε := by rtrop [R.tangent]
+  have w : 0 < z.main.G.res C.mesh.ℓ := by rtrop [R.arc,R.arc_width C]
   have q := C.q.α_pos
   have r := C.r.α_pos
   shadow_part z.main.G.R at q
   shadow_part z.main.G.R at r
   unfold cents
-  xtrop (tier := 0) [(z.main.Lens (C.lowSlot ε a) (C.highSlot ε a) C.prime).dim_nonneg]
+  trop [(z.main.Lens (C.lowSlot ε a) (C.highSlot ε a) C.prime).dim_nonneg]
 
 def postFee (x : C.Post) := R.cents C (ival x) * R.point C d j χ (C.posted x)
 
@@ -94,7 +94,7 @@ lemma Ticketed.harvest [z.main.G.Small R.dial.Arc] (tk : R.Ticketed C d j χ hp)
 
   apply (s.yield C _ _ _ _ _ c).trans
   change _ * rexpect (HDist.unif _) W ≤ₐ[2] R.cents C (ival x) * R.point C d j χ (C.posted x)
-  xtrop (tier := 0) only [bill,c,R.cents_nn C (ival x),
+  trop +ring only [bill,c,R.cents_nn C (ival x),
     R.cents C (ival x) * (rexpect (HDist.unif _) W - R.point C d j χ (C.posted x))]
 
 

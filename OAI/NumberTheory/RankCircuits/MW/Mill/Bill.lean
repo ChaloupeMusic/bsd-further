@@ -2,7 +2,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Core
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Record
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -36,12 +35,12 @@ theorem pot_step (δ t : G.R) {U V : X.Sub}
     (u : z.a.Cheap U) (v : z.a.Cheap V) (h : U ≤ V) :
     z.pot δ (t+δ) V - z.pot δ t U ≤ₐ[B.r] δ * (z.Q V - z.Q ⊤) := by
   have f := (z.sweep best u v h).mul_right_nonneg
-    (inv_nonneg.mpr z.T_pos.le) (by xtrop (tier := 0))
+    (inv_nonneg.mpr z.T_pos.le) (by trop)
   have g := (best' U).mul_left_nonneg z.p_pos.le Good.p_mod
   unfold score at f
   unfold value at g
   unfold pot F Q
-  xtrop (tier := 0) only [f,g]
+  trop +ring only [f,g]
 
 
 namespace Stairs
@@ -70,7 +69,7 @@ theorem total :
     z.chi ≤ₐ[z.b] δ * d.N * avg (fun i => z.Q (st.cut (d.right i)) - z.Q ⊤) := by
   have h := st.pot_total step
   simp only [pot, len_bot, Good.len z] at h
-  xtrop (tier := 0) only [h,z.F_top,z.F_bot,step.fine]
+  trop only [h,z.F_top,z.F_bot,step.fine]
 
 
 /-- Bill coverage. Use with `staircase`: it supplies such stairs exist.
@@ -82,10 +81,10 @@ theorem bill :
   calc
     _ ≤ₐ[z.b] (1 + z.M / z.p) * z.chi := by
       rw [add_mul]
-      xtrop (tier := 0) only [z.chi_size]
+      trop only [z.chi_size]
     _ ≤ₐ[z.b] _ := by
       refine ((st.total step).mul_left_nonneg
-        (show 0 ≤ 1 + z.M / z.p by xtrop (tier := 0)) (by xtrop (tier := 0))).trans ?_
+        (show 0 ≤ 1 + z.M / z.p by trop) (by trop)).trans ?_
       rw [mul_left_comm]
       refine AlmostLE.mul_left_nonneg ?_ (mul_nonneg step.nn d.N_pos.le) step.cap
       focus_sum

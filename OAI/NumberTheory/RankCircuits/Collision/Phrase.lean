@@ -43,7 +43,7 @@ lemma limits :
   refine ⟨by standardize; exact P.amp_nn,
     by standardize; exact P.amp_le, ?_⟩
   unfold H D
-  xtrop (tier := 0) only [width P.d P.q]
+  trop +ring only [width P.d P.q]
 
 end Phrase
 
@@ -66,16 +66,16 @@ def vote (P : Phrase) (s : Slot) :=
 variable {s : Slot} (h : Sector ξ ε s) (P : Phrase)
 include R
 
-lemma eps : Eps ε := by xtrop (tier := 0) [R.tangent]
+lemma eps : Eps ε := by trop [R.tangent]
 
-lemma invMod : z.main.G.Mod ε⁻¹ := by xtrop (tier := 0) [R.tangent]
+lemma invMod : z.main.G.Mod ε⁻¹ := by trop [R.tangent]
 
 lemma y_eq (s) : R.y s = (F.lamp s y₀).scale ε⁻¹ R.invMod :=
   F.base_eq R.eps _ _
 
 include h
 
-lemma spot : Spot ε y₀ s := ⟨R.eps, ns_std _, by xtrop (tier := 0) [R.good h]⟩
+lemma spot : Spot ε y₀ s := ⟨R.eps, ns_std _, by trop [R.good h]⟩
 
 lemma audible : (R.stage s).Sound gS := F.sound (R.spot h)
 lemma venue : Venue gS (F.board s) := F.venue (R.spot h).good

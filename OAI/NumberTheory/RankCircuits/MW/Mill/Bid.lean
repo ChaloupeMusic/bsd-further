@@ -1,7 +1,6 @@
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Meets
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -49,9 +48,9 @@ variable [z.Good]
 
 
 theorem budget_size : 0 ≤ z.budget ∧ z.budget ≼ₐ[z.b] 1 := by
-  have le : 0 ≤ avg z.r := by focus_sum; intro; xtrop (tier := 0)
+  have le : 0 ≤ avg z.r := by focus_sum; intro; trop
   unfold budget
-  xtrop (tier := 0) only [le, avg_grow (fun i : z.I => (Good.r_cost i).2)]
+  trop only [le, avg_grow (fun i : z.I => (Good.r_cost i).2)]
 
 namespace Bounds
 attribute [scoped trop_trigger budget] budget_size
@@ -66,7 +65,7 @@ theorem bid_le_d (U) : z.bid U ≤ₐ[B.r] z.a.d U := by
     intro j
     exact pen_nn
   unfold bid
-  xtrop (tier := 0)
+  trop
 
 theorem bid_bot : z.bid ⊥ =ₐ[B.r] 0 := by
   have := z.I_mod
@@ -77,7 +76,7 @@ theorem bid_bot : z.bid ⊥ =ₐ[B.r] 0 := by
   focus_sum
   intro j
   have : z.fee i j ⊥ =ₐ[B.r] 0 := pen_eq bot_le
-  xtrop (tier := 0)
+  trop
 
 theorem bid_top :
     z.bid ⊤ =ₐ[B.r] -(z.M * avg fun i => z.r i * (1 - B.len (z.A i))) := by
@@ -92,7 +91,7 @@ theorem bid_top :
     rw [mul_div_right_comm, ← Good.opp_len, ← Good.len z]
     exact (Good.drop i j).pen_cost (Good.opp_cheap i) z.base.top le_top
   unfold bid
-  xtrop (tier := 0) only [e,Good.d_top (z:=z)]
+  trop only [e,Good.d_top (z:=z)]
 
 
 /-- Fee upper slope on the whole cut. -/
@@ -112,7 +111,7 @@ theorem bid_slope {U} (u : z.a.Cheap U) :
     rw [leak_inf, top_inf_eq, Good.len z] at h
     exact h
   unfold bid
-  xtrop (tier := 0) only [e,Good.d_upper (z:=z) U,Good.d_top (z:=z)]
+  trop only [e,Good.d_upper (z:=z) U,Good.d_top (z:=z)]
 
 /-! ## Supermodularity -/
 
@@ -121,7 +120,7 @@ open Ticket
 private theorem gap {R : C.Obj} (U V P Q D E : B.Ticket R)
     (u : U ≤ Q) (v : V ≤ Q) (s : P ≤ U) (t : P ≤ V) (d : E ≤ D) :
     P.m D + Q.m D - (U.m D + V.m D) ≤ₐ[B.r] Q.m (U ⊔ V ⊔ E) := by
-  xtrop (tier := 0) only [Ticket.split (supLE u v) D,
+  trop only [Ticket.split (supLE u v) D,
     diminish Q (lub (le_refl (U ⊔ V)) d), chain U V D,
     diminish U (lub t (le_refl D)), Ticket.split s D]
 
@@ -142,7 +141,7 @@ theorem bid_super {U V} (u : z.a.Cheap U) (v : z.a.Cheap V) :
     intro i
     exact gap _ _ _ _ _ _ (z.a.cut_mono le_sup_left) (z.a.cut_mono le_sup_right)
       (z.a.cut_mono inf_le_left) (z.a.cut_mono inf_le_right) sub₂
-  xtrop (tier := 0) only [e,Good.batch_records (z:=z) (fun _ => j) (by legal) (z.base.sup u v)
+  trop only [e,Good.batch_records (z:=z) (fun _ => j) (by legal) (z.base.sup u v)
     (z.a.cut U ⊔ z.a.cut V), z.a.join_defect U V]
 
 /-! ## Comparison -/
@@ -173,27 +172,27 @@ private theorem ref_fee {U} (u : z.a.Cheap U) (low : z.a.d U ≺ₐ[z.b] z.p) (i
     focus_sum
     intro j
     unfold d
-    xtrop (tier := 0) only [(Good.drop i j).discount (show z.a.Cheap V from z.cheap_ref i) u]
+    trop only [(Good.drop i j).discount (show z.a.Cheap V from z.cheap_ref i) u]
   have tiny : Scale.sum d ≺ₐ[z.b] z.p := by
-    xtrop (tier := 0) only [lo, up, low, low', Good.d_upper (z:=z) (U ⊓ V), Good.d_upper (z:=z) (U ⊔ V)]
+    trop only [lo, up, low, low', Good.d_upper (z:=z) (U ⊓ V), Good.d_upper (z:=z) (U ⊔ V)]
   rw [sum_avg d] at tiny
   have tiny' : z.T * avg d ≺ₐ[z.b] 1 := by
     have wEq : z.w = G.res (hcard z.J) / 2 := rfl
-    xtrop (tier := 0) only [tiny,z.p_mul_T,wEq]
+    trop only [tiny,z.p_mul_T,wEq]
 
   have e : z.T * avg d = z.r i * B.leak U (z.refCut i) -
       avg (fun j => z.T * z.a.pen (z.edge i j) (z.refCut i) U) := by
     focus_sum
     intro j
     cash only
-  xtrop (tier := 0) only [e,tiny']
+  trop only [e,tiny']
 
 private theorem replace_fee (i : z.I) (j : z.J) (U : X.Sub) :
     z.T * z.fee i j U =ₐ[z.b]
     z.T * z.a.pen (z.edge i j) (z.refCut i) U := by
   have tiny : z.T * (z.fee i j U - z.a.pen (z.edge i j) (z.refCut i) U) ≺ₐ[z.b] 1 := by
     unfold fee
-    xtrop (tier := 0) only [(Good.drop i j).lip_opp U (Good.opp_cheap i) (z.cheap_ref i),
+    trop only [(Good.drop i j).lip_opp U (Good.opp_cheap i) (z.cheap_ref i),
       (Good.drop i j).lip_opp U (z.cheap_ref i) (Good.opp_cheap i), Good.opp_close i]
   rwa [mul_sub] at tiny
 
@@ -210,10 +209,10 @@ theorem bid_det {U} (low : z.a.d U ≺ₐ[z.b] z.p) : z.bid U =ₐ[z.b] z.det U 
   intro i
   have h : avg (fun j => z.T * z.fee i j U)
       =ₐ[z.b] z.r i * B.leak U (z.refCut i) := by
-    apply AlmostEq.trans _ (z.ref_fee (by xtrop (tier := 0)) low i)
+    apply AlmostEq.trans _ (z.ref_fee (by trop) low i)
     focus_sum
     exact fun j => z.replace_fee i j U
-  xtrop (tier := 0) only [h, z.M * (avg (fun j => z.T * z.fee i j U)
+  trop +ring only [h, z.M * (avg (fun j => z.T * z.fee i j U)
     - z.r i * B.leak U (z.refCut i))]
 
 end Mill

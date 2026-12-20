@@ -31,7 +31,7 @@ theorem OK.backlight (h : r.OK z) (gf : g < f) (fu : f ≤ z.u)
     (pm : g.Mod r.p.num) (wm : g.Mod r.w) (wn : ¬g.Tiny r.w)
     (hm : g.Mod r.h) (rm : ¬g.Tiny r.mass) (narrow : r.b ≤ 2*r.a) :
     ∃ s : Slot, s.Good f ∧ r.Backlit z g s := by
-  obtain ⟨k,low,high,pos⟩ := place r.a f.v⁻¹ r.p.num h.pos (by xtrop) (by xtrop)
+  obtain ⟨k,low,high,pos⟩ := place r.a f.v⁻¹ r.p.num h.pos (by trop) (by trop)
 
   have ab : r.a < r.b := by
     apply h.le.lt_of_ne
@@ -40,23 +40,23 @@ theorem OK.backlight (h : r.OK z) (gf : g < f) (fu : f ≤ z.u)
     rw [Aperture.mass, ←e, div_self h.pos.ne']
     have : hlog 1 = 0 := by standardize; exact Real.log_one
     rw [this]
-    xtrop
+    trop
   let I := HB.mk (r.a * r.p.num ^ k) (r.b * r.p.num ^ k)
     (mul_pos h.pos pos) (mul_lt_mul_of_pos_right ab pos)
   let s := Slot.mk I ((r.w + r.h * I.b) / r.p.log)
-    (by xtrop only [h,wn])
+    (by trop only [h,wn])
     (by simp only [I,HB.a_mk,HB.b_mk]; rw [←mul_assoc]; exact mul_le_mul_of_nonneg_right narrow pos.le)
   have sa : s.a = r.a*r.p.num ^ k := by simp [Slot.a,s,I]
   have sb : s.b = r.b*r.p.num ^ k := by simp [Slot.b,s,I]
   have al : r.Aligned s := ⟨k,sa,sb⟩
   have eq : s.t = (r.w + r.h*s.b)/r.p.log := by simp [s, Slot.b]
   rw [←sa] at low high
-  have good : s.Good f := by xtrop only [eq,h,wn,low,high,al.mass,gf,wm,hm,pm,rm]
-  refine ⟨s,good, ⟨h, by xtrop only [good,fu], al, ?_⟩, gf.le.trans fu, wm, hm, ?_⟩
-  · rw [eq,div_mul_cancel₀ _ (by xtrop : r.p.log ≠ 0)]
+  have good : s.Good f := by trop only [eq,h,wn,low,high,al.mass,gf,wm,hm,pm,rm]
+  refine ⟨s,good, ⟨h, by trop only [good,fu], al, ?_⟩, gf.le.trans fu, wm, hm, ?_⟩
+  · rw [eq,div_mul_cancel₀ _ (by trop : r.p.log ≠ 0)]
   · rw [Slot.mu,eq,al.mass]
     rw [div_mul_eq_mul_div, mul_div_assoc, add_mul]
-    xtrop only [low,hm,gf]
+    trop only [low,hm,gf]
 
 
 namespace Backlit
@@ -65,8 +65,8 @@ theorem fits (h : r.Backlit z g s) : r.Fits z s := h.1
 
 theorem crop (h : r.Backlit z g s) {t} (t0 : 0 ≤ t) (tr : t ≤ r.h) :
     (r.crop r.w t).Backlit z g s := by
-  have c : r.CanTrim z r.w t := ⟨h.1.1, by xtrop⟩
-  have m : g.Mod t := by xtrop
+  have c : r.CanTrim z r.w t := ⟨h.1.1, by trop⟩
+  have m : g.Mod t := by trop
   exact ⟨c.crop_fits h.1, h.2.1, h.2.2.1, m, h.2.2.2.2⟩
 
 
@@ -86,7 +86,7 @@ theorem φCut_dim (h : r.Backlit z g s) (U) :
   rw [top, Obj.Sub.top_leak, Obj.Sub.top_leak] at y
   rw [bot, Obj.Sub.leak_bot, Obj.Sub.leak_bot] at x
   rw [mul_sub] at y
-  xrtrop only [x,y,h.dim,h.2.1]
+  rtrop only [x,y,h.dim,h.2.1]
 
 end Backlit
 end Aperture

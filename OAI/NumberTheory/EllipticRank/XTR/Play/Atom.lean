@@ -35,13 +35,13 @@ theorem sign_rev (s) : sign (rev s) = - sign s := by
 
 theorem weigh_gap (x y : ℝˢ) :
     |weigh x - weigh y| ≤ 2*(clip*K)*|x-y| := by
-  have t : 0 ≤ clip*K := by xtrop (tier := 0)
+  have t : 0 ≤ clip*K := by trop
   unfold weigh
   rw [sq_sub_sq, abs_mul]
   refine mul_le_mul ?_ ?_ (abs_nonneg _) (by positivity)
   · rw [abs_of_nonneg (by positivity)]
     linarith [min_le_right |x| (clip*K), min_le_right |y| (clip*K)]
-  · xtrop (tier := 0)
+  · trop +ring
 
 theorem effect_mono (c s) : Monotone (effect c s) := by
   intro x y h
@@ -63,13 +63,13 @@ theorem effect_mod (c s) {x p : ℝˢ} (m : K ≼ₐ[p] 1)
 
 theorem effect_raw (c s) {x : ℝˢ} (h : |x| ≤ rawRad) :
     |effect c s x| ≤ atomRad := by
-  xtrop +cash [effect_mod c s (p := Q 507100000) (by xtrop (tier := 0)) (x := x) (by xtrop +cash)]
+  xtrop +cash [effect_mod c s (p := Q 507100000) (by trop) (x := x) (by xtrop +cash)]
 
 variable {G : Scale} [Deep G]
 def dial (G : Scale) [Deep G] (c : Cell) (s : Bit) : Curve G where
   run := effect c s
   mono := effect_mono c s
-  mod _ h := effect_mod c s (by xtrop (tier := 0)) h
+  mod _ h := effect_mod c s (by trop) h
   legal := by legal
 
 @[legal] theorem legal_dial : Legal (dial G) := by unfold dial; legal
@@ -80,7 +80,7 @@ theorem dial_rev (c s) : dial G c (rev s) = (dial G c s).flip := by
   exact funext (effect_flip c s)
 
 theorem dial_tame (c s) : (dial G c s).Tame (peak G) := by
-  intro x h; exact effect_mod c s (by xrtrop (tier := 0)) h
+  intro x h; exact effect_mod c s (by rtrop) h
 
 theorem dial_whole (c s) : (dial G c s).Whole := by
   intro x

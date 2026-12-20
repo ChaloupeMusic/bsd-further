@@ -29,7 +29,7 @@ theorem step (supply : Supply c V) (vol : V.dim ≼ₐ[c.d] 1)
     (win : Can c I D V P ε m) :
     Can c I D V P ε (c.q*m) := by
   intro _
-  have : G.Small (HFin c.q) := Scale.small_hFin (by xtrop)
+  have : G.Small (HFin c.q) := Scale.small_hFin (by trop)
   obtain ⟨T,w⟩ := win
   obtain ⟨s,g,bal⟩ := supply T.slim
   obtain ⟨μ⟩ := s.march (icomp T.read g)
@@ -42,7 +42,7 @@ omit [c.Fast] in
 theorem powers (a : ℕ) :
     (1 : ℝˢ) ≤ (c.q^a:ℕˢ) ∧ ((c.q^a:ℕˢ) : ℝˢ) ≼ₐ[(c.q:ℝˢ)] 1 := by
   rw [hnatCast_pow]
-  exact ⟨one_le_pow₀ (by xtrop), pow_mod _ _⟩
+  exact ⟨one_le_pow₀ (by trop), pow_mod _ _⟩
 
 theorem run (ok : OK c P) (i : Short c I) (d : Short c D)
     (supply : Supply c V) (vol : V.dim ≼ₐ[c.d] 1)
@@ -55,7 +55,7 @@ theorem run (ok : OK c P) (i : Short c I) (d : Short c D)
   | succ a ih =>
     rw [pow_succ']
     have : G.Small (HFin (c.q^a)) :=
-      Scale.small_hFin (by xtrop only [(powers (c:=c) a).2])
+      Scale.small_hFin (by trop only [(powers (c:=c) a).2])
     intro _
     exact ih.step supply vol
 
@@ -81,17 +81,17 @@ theorem Cue.cash [Testable A] [Nonempty A]
   have t := pay ⊤ (Beat.stable_top _) (finalStop k)
   rw [g] at t
   unfold S at e
-  xtrop only [e,t]
+  trop only [e,t]
 
 theorem sampling (c : Clock G) (V : C.Obj) : Sampling c V := by
   intro _ port vol I D _ _ ii dd ni nd P p2 pm ε pos low a _
   have n := Can.powers (c:=c) a
   let j := G.res (c.q^a : ℕˢ)
-  have jp : 0 < j := by unfold j; xrtrop only [n]
-  have jm : j ≼ₐ[c.d] 1 := by unfold j; xrtrop only [n]
+  have jp : 0 < j := by unfold j; rtrop only [n]
+  have jm : j ≼ₐ[c.d] 1 := by unfold j; rtrop only [n]
   let δ := ε / 2 / j
   obtain ⟨T,w⟩ := Can.run (c:=c) (ε:=δ) ⟨p2,pm⟩ ⟨ii,ni⟩ ⟨dd,nd⟩ (port.supply vol) vol
-    (by unfold δ; positivity) (by unfold δ; xtrop only [low,jp,jm]) a
+    (by unfold δ; positivity) (by unfold δ; trop only [low,jp,jm]) a
   refine ⟨⟨T.U, T.read⟩,?_⟩
   intro k _ X Z r p h L len f hf b nn sq
   change ∃ s, (r.run k (T.read s)).ker.dim ≤ j*h+b*X.dim+ε
@@ -103,6 +103,6 @@ theorem sampling (c : Clock G) (V : C.Obj) : Sampling c V := by
   have g : j*h+b*X.dim+ε ≤ ravg fun s => (r.run k (T.read s)).ker.dim := by
     focus_sum; intro; exact (bad _).le
   unfold j at g
-  xtrop only [pos,low,g,t]
+  trop only [pos,low,g,t]
 
 end OAI.NumberTheory.EllipticRank.SAM

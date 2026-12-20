@@ -27,13 +27,13 @@ private theorem clash {a b n} {s}
     (d : |s-t| ≤ 2*T)
     (relay : ∀ r, r < n → Tight M (v.spread e i t j (a+r)) →
       Tight M (v.defect e (len i) (b+r) s)) : False := by
-  have p := h.thick (by xtrop) k peak
+  have p := h.thick (by trop) k peak
   obtain ⟨r,u,l,_⟩ := p.pick big left
   have q := h.thick d (by xrtrop +cash only [right,u]) (relay r u l)
   obtain ⟨r',u',⟨l',_⟩,_,tiny⟩ := p.pair q big left right
   have z := relay r' u' l'
   unfold Tight at z
-  xtrop over 𝕜 only [tiny,z,h.pos]
+  trop over 𝕜 only [tiny,z,h.pos]
 
 theorem consistency (k : j ≤ len i) :
     ¬ Tight M (v.defect e (len i) j t) := by
@@ -41,18 +41,18 @@ theorem consistency (k : j ≤ len i) :
   obtain ⟨n,big,p⟩ : ∃ n, len i ≤ 8*n ∧ 8*n < len i + 8 := by
     refine ⟨(len i + 7)/8,?_⟩
     standardize; push_cast; omega
-  have d : |t-t| ≤ 2*T := by xtrop
+  have d : |t-t| ≤ 2*T := by trop
   by_cases g : 2*j ≤ len i
   · have c := tick_bound (k.trans (len_bounds _).2)
     refine h.clash (a:=j) (b:=0) (s:=t+j*tick) k peak big
-      (by xrtrop +cash) (by xrtrop +cash) (by xtrop) ?_
+      (by xrtrop +cash) (by xrtrop +cash) (by trop) ?_
     intro r u z
     rw [show 0+r = j+r-j by xrtrop +cash]
     exact ((h.across d (by xrtrop +cash) (by xrtrop +cash)).2 z).1
       (by xrtrop +cash)
   have c := tick_bound (show len i-j ≤ spanMax by xrtrop +cash)
   refine h.clash (a:=j-n) (b:=len i - n) (s:=t-((len i-j:ℕˢ):ℝˢ)*tick) k peak big
-    (by xrtrop +cash) (by xrtrop +cash) (by xtrop) ?_
+    (by xrtrop +cash) (by xrtrop +cash) (by trop) ?_
   intro r u z
   rw [show len i-n+r = j-n+r+(len i-j) by xrtrop +cash]
   rw [spread_comm] at z

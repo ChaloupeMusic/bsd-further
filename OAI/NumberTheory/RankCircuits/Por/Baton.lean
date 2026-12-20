@@ -34,14 +34,14 @@ variable (s : Span F ξ ε) {a b : Slot}
 
 def desk : Board z.main.G where
   g := gS
-  gap := by xtrop
+  gap := by trop
   m := z.main.G.res (ε*ξ)
-  size := by xrtrop [s.e,s.xi]
+  size := by rtrop [s.e,s.xi]
   K := Baton
   dir := Baton.dir
   onto := by
     rintro ⟨x,y⟩
-    exact ⟨.tap (std x) (by xtrop) y, Prod.ext ((has_sts (by xtrop)).unique (by xtrop)) rfl⟩
+    exact ⟨.tap (std x) (by trop) y, Prod.ext ((has_sts (by trop)).unique (by trop)) rfl⟩
   o := .zero
   dir_o := rfl
 
@@ -67,7 +67,7 @@ def choir (ha : Sector ξ ε a) : Body s.desk (z.main.X a) where
   size := by
     rw [Board.Sized,z.main.dim_X (s.coldLive ha)]
     dsimp only [desk]
-    xrtrop [s.e,s.xi]
+    rtrop [s.e,s.xi]
   run := s.run a
   fit
     | .zero => s.cold_fits a
@@ -80,7 +80,7 @@ lemma cold_res (ha : Sector ξ ε a) (hb : Sector ξ ε b) (i : b.I = a.I) (l : 
     Bridge (s.choir ha) (s.choir hb) (z.main.res a b) := by
   have e (t) : (z.main.res a b).image ((s.cold a).cut t) = (s.cold b).cut t := by
     rw [s.cut_cold,s.cut_cold]
-    exact s.dawn.res (by xtrop [s.slot ha]) (by xtrop [s.slot hb]) l _
+    exact s.dawn.res (by trop [s.slot ha]) (by trop [s.slot hb]) l _
   refine ⟨z.main.res_surj (s.coldLive ha) l, fun k t => ?_⟩
   apply (show ∀ {U V : (z.main.X b).Sub}, U = V → U ≡ₐ[gS] V by rintro _ _ rfl; exact .refl _)
   match k with

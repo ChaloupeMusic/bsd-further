@@ -4,7 +4,6 @@ module
 public import OAI.NumberTheory.RankCircuits.Igneous.Giant
 
 public import OAI.NumberTheory.EllipticRank.Oscillator.Radio
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 /-!
 Information contents for the Activation packet.
@@ -97,20 +96,20 @@ private theorem pi_bound_std {I : Type} {X : I → Type}
 
 theorem info_letters_bound : info (Letters E) ≺ Q 451 := by
   have l (r : Row) : info (Letter E (rowLevel r)) ≤ Q 201 := by
-    rw [info_letter]; xtrop (tier := 0)
+    rw [info_letter]; trop
   have upper : info (Letters E) ≤ hcard Row * Q 201 := by
     standardize with l
     exact pi_bound_std l
   rw [row_card,hnatCast_mul,hnatCast_mul] at upper
   norm_num at upper
-  xtrop (tier := 0) [info_nonneg (Letters E)]
+  trop [info_nonneg (Letters E)]
 
 theorem info_bits_bound : info (Bits E) ≺ Q 500 ^ 8 := by
   have n : (hcard Bit : ℝˢ) = slotCount * maskCount * batchCount * 2 := by
     standardize
     simp [mul_assoc]
   rw [info_bits,n]
-  xtrop (tier := 0)
+  trop
 
 open Radio
 
@@ -119,7 +118,7 @@ theorem fin_card (n : ℕˢ) : hcard (HFin n) = n := by standardize; simp
 theorem info_packet_bound : info (Packet E) ≺ Q 891 := by
   rw [info_packet, Annex, info_prod, info_marks, info_dummy, Soundings,
     info_array (HFin Radio.echoes), info_zmod, master_cast, fin_card]
-  xtrop (tier := 0) [info_bits_bound E,info_letters_bound E]
+  trop [info_bits_bound E,info_letters_bound E]
 
 theorem info_pow_two (n : ℕˢ) : info (HFin (2 ^ n)) = n * hlog 2 := by
   standardize; simp [Real.log_pow]
@@ -130,7 +129,7 @@ theorem info_bank : info Bank = Radio.slips * ((flips * hlog 2) * 4) := by
 
 theorem info_feed : info (Feed E) ≺ Q 1101000 := by
   rw [Feed, info_prod, info_bank]
-  xtrop (tier := 0) [hlog_two,info_packet_bound E]
+  trop [hlog_two,info_packet_bound E]
 
 theorem info_stock_eq :
     info (Feedstock E) = info (Feed E) + rooms * info (Feed E) := by
@@ -138,7 +137,7 @@ theorem info_stock_eq :
   standardize; rfl
 
 theorem info_stock : info (Feedstock E) ≺ Q 1200000 := by
-  rw [info_stock_eq]; xtrop (tier := 0) [hlog_two,info_feed E]
+  rw [info_stock_eq]; trop [hlog_two,info_feed E]
 
 theorem wordLength_eq :
     wordLength E = hnceil
@@ -150,21 +149,21 @@ private theorem ceil_add_one {x : ℝˢ} (h : 0 ≤ x) : (hnceil x : ℝˢ) ≤ 
 
 theorem wordLength_bound : (wordLength E : ℝˢ) ≺ Q 1401000 := by
   have p : 0 ≤ (aepBatch : ℝˢ) * (info (Feedstock E) / hlog 2) + hsqrt aepBatch := by
-    xtrop (tier := 0) [hlog_two,info_nonneg (Feedstock E)]
+    trop [hlog_two,info_nonneg (Feedstock E)]
   have n : 0 ≤ (wordLength E : ℝˢ) := by standardize; positivity
   rw [wordLength_eq] at *
-  xtrop (tier := 0) [hlog_two,ceil_add_one p,info_stock E]
+  trop [hlog_two,ceil_add_one p,info_stock E]
 
 theorem info_reel : info (Radio.Reel E) ≺ Slack 689000000 := by
   have b : info XTR.Bit = hlog 2 := by standardize; simp
   rw [Radio.Reel, XTR.Lane, info_array, info_prod, XTR.Packet, info_array, b,
     Button, fin_card, fin_card]
-  xtrop (tier := 0) [hlog_two,wordLength_bound E]
+  trop [hlog_two,wordLength_bound E]
 
 theorem info_pod : info (Pod E) ≺ Slack 688000000 := by
   rw [show info (Pod E) = info (Dirt ×ᵢ Radio.Reel E) by standardize; rfl, info_prod,
     Dirt, info_pow_two]
-  xtrop (tier := 0) [hlog_two,info_reel E]
+  trop [hlog_two,info_reel E]
 
 theorem info_registry : info (Registry E) ≺ Q 502 := by
   rw [Registry, GridM, info_array, info_grid, master_cast]
@@ -172,10 +171,10 @@ theorem info_registry : info (Registry E) ≺ Q 502 := by
     standardize; rw [Nat.card_prod,Nat.cast_mul]
   have rn : 0 ≤ (hcard Row : ℝˢ) := by standardize; positivity
   have cn : 0 ≤ (hcard Col : ℝˢ) := by standardize; positivity
-  xtrop (tier := 0) [row_card_bound, col_card_bound]
+  trop [row_card_bound, col_card_bound]
 
 theorem info_cell : info (Cell E) ≺ Slack 687000000 := by
-  rw [Cell, info_prod]; xtrop (tier := 0) [info_registry E,info_pod E]
+  rw [Cell, info_prod]; trop [info_registry E,info_pod E]
 
 theorem card_limits_step (i : ℕ) (A : Obj) [fa : HFinite A] [na : Nonempty A]
     (h : info A ≤ Slack i) :
@@ -187,48 +186,48 @@ theorem card_limits_step (i : ℕ) (A : Obj) [fa : HFinite A] [na : Nonempty A]
 
 theorem info_testable {A : Obj} [HFinite A] [Nonempty A] (h : info A ≤ Slack 1) :
     Testable A := by
-  rw [testable_iff_card]; xtrop (tier := 0) [card_limits_step _ A h]
+  rw [testable_iff_card]; trop [card_limits_step _ A h]
 
 instance : Testable (Packet E) :=
-  info_testable (by xtrop (tier := 0) [info_packet_bound E])
+  info_testable (by trop [info_packet_bound E])
 
 instance : Testable (Marks E) :=
-  info_testable (by xtrop (tier := 0) [info_marks E])
+  info_testable (by trop [info_marks E])
 
 instance : Testable (Bits E) :=
-  info_testable (by xtrop (tier := 0) [info_bits_bound E])
+  info_testable (by trop [info_bits_bound E])
 
 instance : Testable (Letters E) :=
-  info_testable (by xtrop (tier := 0) [info_letters_bound E])
+  info_testable (by trop [info_letters_bound E])
 
 instance : Testable (Dummy E) :=
-  info_testable (by xtrop (tier := 0) [info_dummy E])
+  info_testable (by trop [info_dummy E])
 
 instance : Testable (GridM E) :=
-  info_testable (by rw [GridM,info_grid,master_cast]; xtrop (tier := 0))
+  info_testable (by rw [GridM,info_grid,master_cast]; trop)
 
 instance : Testable (HZMod (masterN E)) :=
-  info_testable (by rw [info_zmod,master_cast]; xtrop (tier := 0))
+  info_testable (by rw [info_zmod,master_cast]; trop)
 
 instance : Testable (Registry E) :=
-  info_testable (by xtrop (tier := 0) [info_registry E])
+  info_testable (by trop [info_registry E])
 
 instance : Testable (Pod E) :=
-  info_testable (by xtrop (tier := 0) [info_pod E])
+  info_testable (by trop [info_pod E])
 
 instance : Testable Dirt :=
-  info_testable (by xtrop (tier := 0) [info_pow_two dirty,hlog_two])
+  info_testable (by trop [info_pow_two dirty,hlog_two])
 
 instance : Testable Coin :=
-  info_testable (by xtrop (tier := 0) [info_pow_two flips,hlog_two])
+  info_testable (by trop [info_pow_two flips,hlog_two])
 
 instance : Testable Bank :=
-  info_testable (by xtrop (tier := 0) [info_bank,hlog_two])
+  info_testable (by trop [info_bank,hlog_two])
 
 instance : Testable (Feedstock E) :=
-  info_testable (by xtrop (tier := 0) [info_stock E])
+  info_testable (by trop [info_stock E])
 
 instance : Testable (Radio.Reel E) :=
-  info_testable (by xtrop (tier := 0) [info_reel E])
+  info_testable (by trop [info_reel E])
 
 end OAI.NumberTheory.RankCircuits.Ramp

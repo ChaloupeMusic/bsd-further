@@ -23,11 +23,11 @@ variable {z : Station} (k : Setup z) {y : ℝˢ}
 by grading evaluation (B's tax vanishes at our scale). -/
 theorem dry (hy : z.Width y) (my : k.T.Mod y) :
     k.W.Mod ((z.sec y).d (z.ev k.B y).ker) := by
-  have s : z.u.Mod y := by xtrop (tier := 0) only [my]
-  have g := (z.slot_ev k.size_B hy s (by xtrop (tier := 0) only)).grade ⊤ ⊥
+  have s : z.u.Mod y := by trop only [my]
+  have g := (z.slot_ev k.size_B hy s (by trop only)).grade ⊤ ⊥
   have e : (z.ev k.B y).stop ⊤ ⊥ = (z.ev k.B y).ker := top_inf_eq _
   rw [e, Bundle.d_top, Bundle.d_bot, z.sec_vol] at g
-  xrtrop (tier := 0) -triggers only [k.gaps,my,k.tiny_B_tax,k.tiny_B_nu,g,
+  rtrop -triggers only [k.gaps,my,k.tiny_B_tax,k.tiny_B_nu,g,
     z.slot_upper_canon k.size_B s ((z.ev k.B y).pass ⊤ ⊥),
     z.sec_upper (z.ev k.B y).ker]
 
@@ -44,14 +44,14 @@ theorem collect_grade (hy : z.Width y) (my : k.T.Mod y)
     ((z.sec y).d (z.ev k.B y).ker + E.d U +
       ((k.screen s).dim - (k.read s U).dim)).val ≤ₐ[z.u.v] E.d ⊤ := by
   dsimp only
-  have md : z.d.Mod (z.fare k.p₀ e) := by xtrop (tier := 0) only [he,z.gaps]
-  have b := k.drop_budget (s := s) (by xtrop (tier := 0) only [hs]) he hy hx pay
+  have md : z.d.Mod (z.fare k.p₀ e) := by trop only [he,z.gaps]
+  have b := k.drop_budget (s := s) (by trop only [hs]) he hy hx pay
   have g := (z.sec y).grade_rebate _ _ (z.ev k.B y).ker U
-    (by xtrop (tier := 0) -triggers only [dry k hy my,k.gaps,z.gaps]) u (b.afford (by xtrop (tier := 0) only))
+    (by trop -triggers only [dry k hy my,k.gaps,z.gaps]) u (b.afford (by trop only))
   have pass : (k.drop s e y).pass (z.ev k.B y).ker U = ⊤ := by
     rw [Hom.pass, hs.poured md hy len, top_sup_eq]
   rw [pass] at g
-  xrtrop (tier := 0) -triggers only [z.gaps,g,b, hs.collect md hy len x U, z.sec_upper ((k.drop s e y).stop (z.ev k.B y).ker U)]
+  rtrop -triggers only [z.gaps,g,b, hs.collect md hy len x U, z.sec_upper ((k.drop s e y).stop (z.ev k.B y).ker U)]
 
 omit hs in
 private theorem floor_estimate {f W T u r : Scale}
@@ -67,7 +67,7 @@ private theorem floor_estimate {f W T u r : Scale}
     (lo : f.Mod low) (hi : f.Mod high) (top : high =ₐ[u.v] ν) :
     low ≤ₐ[W.v] mass / span := by
   have l : W.Mod (max (span*low-mass) 0) := by
-    xtrop (tier := 0) [span*(high-ν), W.v*(high-low)]
+    trop +ring [span*(high-ν), W.v*(high-low)]
   xtrop only [gaps,bounds,l]
 
 /-- First lower bound on screen mass: via the cheaper hl' side. -/
@@ -76,7 +76,7 @@ theorem floor {x} (hx : k.f.Mod x)
     (z.rad s).hl' s U ≤ₐ[k.W.v] (k.read s U).dim.val / k.len := by
   let y := k.len + k.W.v
   let e := z.step k.p₀ (k.len + 2*k.W.v)
-  have eq : z.fare k.p₀ e =ₐ[z.G.v] k.len + 2*k.W.v := z.step_approx k.has₀ (by xtrop (tier := 0) only)
+  have eq : z.fare k.p₀ e =ₐ[z.G.v] k.len + 2*k.W.v := z.step_approx k.has₀ (by trop only)
   obtain ⟨q,he,wy,my,len,mx,me,pay,gaps,size⟩ :
       (z.fare k.p₀ e =ₐ[z.r.v] k.len + 2*k.W.v) ∧
       z.d.Mod (z.fare k.p₀ e) ∧ z.Width y ∧ k.T.Mod y ∧
@@ -85,9 +85,9 @@ theorem floor {x} (hx : k.f.Mod x)
       (k.f ≤ k.W ∧ k.W < k.T ∧ k.T ≤ z.u ∧ z.u ≤ z.r) ∧
       (k.T.v ≤ k.len ∧ k.T.Mod k.len) := by
     unfold y
-    have little : k.f.Mod s.mu := by xtrop (tier := 0) only [hs]
+    have little : k.f.Mod s.mu := by trop only [hs]
     xtrop only [little,hx,eq]
-  have a := (hs.pad_shrink he x).mod_degree U |>.mp (by xtrop (tier := 0) -triggers only [u,k.gaps,z.gaps])
+  have a := (hs.pad_shrink he x).mod_degree U |>.mp (by trop -triggers only [u,k.gaps,z.gaps])
   have g := hs.collect_grade wy my len mx me pay a
   dsimp only at g
   have top : z.r.Mod ((z.slot s x (k.pad e)).d ⊤) := by

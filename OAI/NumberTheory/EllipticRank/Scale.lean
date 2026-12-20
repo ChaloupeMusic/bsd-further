@@ -1,7 +1,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.ScaleSeq
 import all OAI.NumberTheory.RankCircuits.ScaleSeq
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 public section
 noncomputable section
@@ -19,14 +18,14 @@ theorem Slackbits_formula (i : ℕ) : Slackbits i = Qbits 510000000 / idx ^ i :=
 
 @[trop_trigger hnatCast] theorem idx_growth :
     0 < (idx : ℝˢ) ∧ 1 ≺ (idx : ℝˢ) ∧ 1 ≺ₐ[(idx : ℝˢ)] hlog (Q 0) := by
-  xtrop (tier := 0) [idx_big,bits_est 0]
+  trop [idx_big,bits_est 0]
 
 private theorem idxpow (i : ℕ) :
     1 ≤ (idx : ℝˢ)^i ∧ ((idx : ℝˢ)^i ≼ₐ[(idx : ℝˢ)] 1) := by
-  refine ⟨one_le_pow₀ (by xtrop (tier := 0)), ?_⟩
+  refine ⟨one_le_pow₀ (by trop), ?_⟩
   refine ⟨i,?_⟩
   rw [abs_pow, abs_one, mul_one,
-    max_eq_right (by xtrop (tier := 0))]
+    max_eq_right (by trop)]
 
 theorem Slack_exp (i : ℕ) :
     hexp ((Slackbits i : ℝˢ) * hlog 2) = Slack i := by
@@ -46,7 +45,7 @@ theorem ln_Slack_bound (i : ℕ) :
     hlog (Q 510000000)/(idx : ℝˢ)^i < hlog (Slack i)+1 := by
   rw [hlog_Slack,hlog_Q, Slackbits_formula]
   have hh := hlog_two
-  have hx : 0 < (idx : ℝˢ)^i := by xtrop (tier := 0) [idxpow i]
+  have hx : 0 < (idx : ℝˢ)^i := by trop [idxpow i]
   generalize Qbits 510000000 = b
   generalize idx = x at *
   standardize with hh hx
@@ -74,9 +73,9 @@ theorem Slackbits_growth (i : ℕ) :
     (Slackbits i : ℝˢ) ≤ 2*hlog (Slack i) := by
   rw [hlog_Slack]
   constructor
-  · exact mul_le_of_le_one_right (by xtrop (tier := 0)) hlog_two.2
+  · exact mul_le_of_le_one_right (by trop) hlog_two.2
   · rw [mul_left_comm]
-    exact le_mul_of_one_le_right (by xtrop (tier := 0)) (by xtrop (tier := 0) [hlog_two])
+    exact le_mul_of_one_le_right (by trop) (by trop [hlog_two])
 
 theorem exp_ln_Slack (i : ℕ) : hexp (hlog (Slack i)) = Slack i := by
   rw [hlog_Slack,Slack_exp]
@@ -89,9 +88,9 @@ theorem Slack_positive (i : ℕ) : 0 < Slack i := by
 theorem Q_Slack_gap (i : ℕ) : 1 ≺ₐ[Q 509999999] Slack i := by
   rw [← Q_exp, ← exp_ln_Slack]
   apply hexp_gap
-  · rw [Q_exp]; xtrop (tier := 0)
-  · xtrop (tier := 0) [idxpow i]
-  · rw [← hlog_Q]; xtrop (tier := 0) [idxpow i]
+  · rw [Q_exp]; trop
+  · trop [idxpow i]
+  · rw [← hlog_Q]; trop [idxpow i]
 
 theorem Slack_zero : Slack 0 = Q 510000000 := by
   simp [Slack, SlackN, Slackbits, Q, QN]
@@ -102,15 +101,15 @@ theorem ln_Slack_gap {i j : ℕ} (h : i < j) :
     hlog (Slack j) ≺ hlog (Slack i) := by
   have g : (idx : ℝˢ)^i * (idx : ℝˢ) ≤ (idx : ℝˢ)^j := by
     rw [← pow_succ]
-    exact pow_le_pow_right₀ (by xtrop (tier := 0)) h
-  xtrop (tier := 0) [idxpow i,idxpow j]
+    exact pow_le_pow_right₀ (by trop) h
+  trop [idxpow i,idxpow j]
 
 theorem Slack_gap {i j : ℕ} (h : i < j) :
     1 ≺ₐ[Slack j] Slack i := by
   rw [← exp_ln_Slack, ← exp_ln_Slack i]
   apply hexp_gap _ _ _ _ (ln_Slack_gap h)
-  · rw [exp_ln_Slack]; xtrop (tier := 0) [Q_Slack_gap j,Slack_positive j]
-  · xtrop (tier := 0) [idxpow i]
+  · rw [exp_ln_Slack]; trop [Q_Slack_gap j,Slack_positive j]
+  · trop [idxpow i]
 
 @[trop_trigger Slack]
 theorem Slack_growth (i : ℕ) :
@@ -119,14 +118,14 @@ theorem Slack_growth (i : ℕ) :
   refine ⟨Slack_positive i, Q_Slack_gap i, ?_, Slack_zero⟩
   rcases (Nat.zero_le i).eq_or_lt with h | h
   · rw [h]
-  · xtrop (tier := 0) [Slack_gap h,Slack_positive 0]
+  · trop [Slack_gap h,Slack_positive 0]
 
 attribute [trop_nat_chain Slack] Slack_gap
 
 @[trop_trigger hnatCast] theorem SlackN_cast (i : ℕ) :
     (SlackN i : ℝˢ) = Slack i := rfl
 
-theorem Slack_below (i : ℕ) : BelowHorizon (Slack i) := by xtrop (tier := 0) [Q_below 510000000]
+theorem Slack_below (i : ℕ) : BelowHorizon (Slack i) := by trop [Q_below 510000000]
 
 @[expose] def SlackS (i : ℕ) : Scale := .of (Slack i) (Slack_below i)
 
@@ -134,12 +133,12 @@ theorem Slack_below (i : ℕ) : BelowHorizon (Slack i) := by xtrop (tier := 0) [
     ((SlackS i).v ≼ₐ[Slack i] 1) ∧ (Slack i ≼ₐ[(SlackS i).v] 1) :=
   Scale.v_of _ _
 
-example : 1 ≺ₐ[Slack 690000000] Slack 689000000 := by xtrop (tier := 0)
-example : Q 509999999 ^ 100 ≤ Slack 100000000000 := by xtrop (tier := 0)
-example : Slack 1 ≺ Q 510000000 := by xtrop (tier := 0)
-example : hlog (Slack 700000000) ≺ hlog (Slack 699999999) := by xtrop (tier := 0)
-example : hlog (Q 509999999) ≺ hlog (Slack 700000000) := by xtrop (tier := 0)
-example : SlackS 400 < SlackS 300 := by xtrop (tier := 0)
+example : 1 ≺ₐ[Slack 690000000] Slack 689000000 := by trop
+example : Q 509999999 ^ 100 ≤ Slack 100000000000 := by trop
+example : Slack 1 ≺ Q 510000000 := by trop
+example : hlog (Slack 700000000) ≺ hlog (Slack 699999999) := by trop
+example : hlog (Q 509999999) ≺ hlog (Slack 700000000) := by trop
+example : SlackS 400 < SlackS 300 := by trop
 
 /-- Cloud cardinal surrogate with slack bits in its logarithm. -/
 @[expose] def Cloud (i : ℕ) : ℝˢ := hexp (Slack i)
@@ -154,39 +153,39 @@ theorem Cloud_pos (i : ℕ) : 0 < Cloud i := by
 theorem Q_Cloud_gap (j i : ℕ) : 1 ≺ₐ[Q j] Cloud i := by
   rw [← Q_exp]
   apply hexp_gap
-  · rw [Q_exp]; xtrop (tier := 0)
-  · xtrop (tier := 0)
-  · rw [← hlog_Q]; xtrop (tier := 0)
+  · rw [Q_exp]; trop
+  · trop
+  · rw [← hlog_Q]; trop
 
 @[trop_nat_chain Cloud]
 theorem Cloud_gap {i j : ℕ} (h : i < j) :
     1 ≺ₐ[Cloud j] Cloud i := by
   apply hexp_gap
-  · change 2 ≤ Cloud j; xtrop (tier := 0) [Cloud_pos j,Q_Cloud_gap 0 j]
-  · xtrop (tier := 0)
-  · xtrop (tier := 0) [Slack_gap h]
+  · change 2 ≤ Cloud j; trop [Cloud_pos j,Q_Cloud_gap 0 j]
+  · trop
+  · trop [Slack_gap h]
 
 theorem Slack_horizon_gap {i : ℕ} (h : 0 < i) : 1 ≺ₐ[Slack i] logHorizonCore := by
   rw [← exp_ln_Slack]
   apply hexp_gap
-  · rw [exp_ln_Slack]; xtrop (tier := 0)
-  · xtrop (tier := 0)
-  · have g := ln_Slack_gap h; rw [Slack_zero] at g; xtrop (tier := 0)
+  · rw [exp_ln_Slack]; trop
+  · trop
+  · have g := ln_Slack_gap h; rw [Slack_zero] at g; trop
 
 theorem Cloud_below {i : ℕ} (h : 0 < i) : BelowHorizon (Cloud i) := by
   have g : 1 ≺ₐ[Cloud i] hexp logHorizonCore := by
     apply hexp_gap
-    · change 2 ≤ Cloud i; xtrop (tier := 0) [Cloud_pos i,Q_Cloud_gap 0 i]
+    · change 2 ≤ Cloud i; trop [Cloud_pos i,Q_Cloud_gap 0 i]
     · exact logHorizonCore_pos
-    · xtrop (tier := 0) [Slack_horizon_gap h]
+    · trop [Slack_horizon_gap h]
   have p : 0 < hexp logHorizonCore := by standardize; exact Real.exp_pos _
-  xtrop (tier := 0) [horizonH_bounds]
+  trop [horizonH_bounds]
 
 @[trop_trigger Cloud]
 theorem Cloud_growth (i : ℕ) :
     0 < Cloud i ∧ 1 ≺ₐ[Q 1000000000000] Cloud i ∧ BelowHorizon (Cloud 1) :=
   ⟨Cloud_pos _,Q_Cloud_gap _ _,Cloud_below (by decide)⟩
 
-example : BelowHorizon (Cloud 200) ∧ 1 ≺ₐ[Slack 40] Cloud 200 := by xtrop (tier := 0)
+example : BelowHorizon (Cloud 200) ∧ 1 ≺ₐ[Slack 40] Cloud 200 := by trop
 
 end OAI.NumberTheory.RankCircuits.ScaleSeq

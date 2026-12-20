@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.RankCircuits.HX.Iso
 public import OAI.NumberTheory.RankCircuits.Square.WC.Reclip
 public import OAI.NumberTheory.RankCircuits.MW.Ticket.Book
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -147,7 +146,7 @@ open scoped Bounds
 
 theorem scale_le {x y : G.R} (h : x ≤ₐ[t.h.v] y) :
     D.mult * x ≤ₐ[D.r] D.mult * y := by
-  xrtrop (tier := 0) only [h,D.mult*(x-y)]
+  rtrop +ring only [h,D.mult*(x-y)]
 
 theorem scale_eq {x y : G.R} (h : x =ₐ[t.h.v] y) :
     D.mult * x =ₐ[D.r] D.mult * y :=
@@ -159,7 +158,7 @@ theorem scale_split {x y z : G.R} (h : x ≤ₐ[t.h.v] y + z) :
 
 theorem scale_strip {x y z : G.R} (hz : D.mult * z ≤ₐ[D.r] 0) (h : x ≤ₐ[t.h.v] y + z) :
     D.mult * x ≤ₐ[D.r] D.mult * y := by
-  xtrop (tier := 0) -triggers only [hz,D.scale_split h]
+  trop -triggers only [hz,D.scale_split h]
 
 variable {D}
 namespace Label

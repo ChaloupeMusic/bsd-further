@@ -57,11 +57,11 @@ theorem Plays.model (p : d.Plays) (m : d.Free) (g v s i)
 variable {f : Fuel} {i : Bank} {Z : (room Ω pos).Ray}
 
 theorem Late.X_j {d : Deck E} (l : d.Late f) (u s) :
-    (d.X u s).Mild (jGoal G) := by xrtrop only [l.mild u s]
+    (d.X u s).Mild (jGoal G) := by rtrop only [l.mild u s]
 
 theorem Late.W_j {d : Deck E} (l : d.Late f) (u s) :
     (d.Wind u s).Mild (jGoal G) := by
-  xrtrop only [d.wind_energy u s,l.mild u s]
+  rtrop only [d.wind_energy u s,l.mild u s]
 
 /-- In pairing with tester, replace current item by active-bank
 average (`prefix_avg` then pairing formula). -/
@@ -75,10 +75,10 @@ theorem Predict.avgX (h : d.Predict i Z) (l : d.Late f)
     · intro k ge
       obtain ⟨a,y,b⟩ := h.moves k ge
       rw [← Ray.pull_pair a]
-      xrtrop only [(b.X s).pair y (pull_mild (d.X_beam ..).fst.mild _) (pull_mild h.cal.mild _)]
+      rtrop only [(b.X s).pair y (pull_mild (d.X_beam ..).fst.mild _) (pull_mild h.cal.mild _)]
     · legal
-    · intro k; xtrop only [(d.X (ipair live k) s).cs Z,l.X_j (ipair live k) s,z]
-  xrtrop only [eq,l.plays.M_pair live s h.cal]
+    · intro k; trop only [(d.X (ipair live k) s).cs Z,l.X_j (ipair live k) s,z]
+  rtrop only [eq,l.plays.M_pair live s h.cal]
 
 theorem Predict.avgWind (h : d.Predict i Z) (l : d.Late f)
     (n : (hval i : ℝˢ) ≼ₐ[Q 505000000] 1)
@@ -90,10 +90,10 @@ theorem Predict.avgWind (h : d.Predict i Z) (l : d.Late f)
     · intro k ge
       obtain ⟨a,y,b⟩ := h.moves k ge
       rw [← Ray.pull_pair a]
-      xrtrop only [(b.Wind s).pair y (pull_mild (d.Wind_beam ..).fst.mild _) (pull_mild h.cal.mild _)]
+      rtrop only [(b.Wind s).pair y (pull_mild (d.Wind_beam ..).fst.mild _) (pull_mild h.cal.mild _)]
     · legal
-    · intro k; xtrop only [(d.Wind (ipair live k) s).cs Z,l.W_j (ipair live k) s,z]
-  xrtrop only [eq,l.plays.V_pair live s h.cal]
+    · intro k; trop only [(d.Wind (ipair live k) s).cs Z,l.W_j (ipair live k) s,z]
+  rtrop only [eq,l.plays.V_pair live s h.cal]
 
 /-- First moment prediction: zero through J. -/
 theorem Predict.first (h : d.Predict i Z) (l : d.Late f)
@@ -101,11 +101,11 @@ theorem Predict.first (h : d.Predict i Z) (l : d.Late f)
     (z : Z.Mild (jGoal G)) (s) :
     (d.X (ipair live i) s).pair Z =ₐ[jGoal G] 0 := by
   have e := (l.mean s).pair_l z
-  rw [Ray.zero_pair] at e; xtrop only [e,h.avgX l n z s]
+  rw [Ray.zero_pair] at e; trop only [e,h.avgX l n z s]
 
 /-- Response of clipped square (without sign). -/
 def sqTap (d : Deck E) (u : Pairing) (s : Bit) (Y : E.Ray) :=
-  G.res' (sign s) (by unfold sign; split <;> xtrop) * d.tap u s Y
+  G.res' (sign s) (by unfold sign; split <;> trop) * d.tap u s Y
 
 /-- Second moment (clipped) prediction through accuracy:
 use Vane as for avgX, linear correction negligible by first
@@ -114,9 +114,9 @@ theorem Predict.second (h : d.Predict i Z) (l : d.Late f)
     (n : (hval i : ℝˢ) ≼ₐ[Q 505000000] 1)
     (p : Pale Z) (s) :
     d.sqTap (ipair live i) s Z =ₐ[aim G] G.res f.val * Z.tr := by
-  have z : Z.Mild (jGoal G) := by xtrop [p.value]
-  have e := l.vane.pair_l (show Z.Mild (aim G) by xtrop [p.value])
-  rw [show (f.constant _).pair Z = G.res' f.val (by xtrop) * Z.tr by
+  have z : Z.Mild (jGoal G) := by trop [p.value]
+  have e := l.vane.pair_l (show Z.Mild (aim G) by trop [p.value])
+  rw [show (f.constant _).pair Z = G.res' f.val (by trop) * Z.tr by
     unfold Fuel.constant; pilot (room Ω pos); intro w; stage (Z w) (Z w); intros; ring] at e
   have u : d.tap (ipair live i) plus Z =ₐ[aim G] G.res f.val * Z.tr := by
     unfold tap

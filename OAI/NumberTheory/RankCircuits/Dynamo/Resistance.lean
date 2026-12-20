@@ -40,12 +40,12 @@ variable {t : ℝˢ} {c : 𝕜}
 
 theorem resists_curve (b : Midwatch t) : v.Resists t τ (v.curve t) where
   watch := b
-  cost := by xtrop (tier := 0)
-  fired := ⟨_, v.fired (by xtrop (tier := 0))⟩
-  price := show v.a t ≼ _ from by xtrop (tier := 0)
+  cost := by trop
+  fired := ⟨_, v.fired (by trop)⟩
+  price := show v.a t ≼ _ from by trop
   resists Y := by
     change _ + _ * v.a t ≤ _
-    xtrop (tier := 0) only [v.euler' b Y]
+    trop only [v.euler' b Y]
 
 
 theorem melt_upper (t) (p : 0 ≤ c) (Y) :
@@ -56,13 +56,13 @@ theorem melt_upper (t) (p : 0 ≤ c) (Y) :
 
 theorem kmin_le (t X) : v.kmin t ≤ v.kin t X := by
   unfold kmin arcD
-  have g := (v.curve (t+tick)).d_seg_sq (v.curve (t-tick)) X (t:=leanR) (by xtrop (tier := 0)) (by xtrop (tier := 0))
+  have g := (v.curve (t+tick)).d_seg_sq (v.curve (t-tick)) X (t:=leanR) (by trop) (by trop)
   rw [kin_pair,Pt.d_comm X,Pt.d_comm X]
   cash
 
 theorem kmin_eq (t) : v.kin t (v.between t) = v.kmin t := by
-  rw [kin_pair,between,Pt.d_seg_start _ _ (by xtrop (tier := 0)) (by xtrop (tier := 0)),
-    Pt.d_seg_end _ _ (by xtrop (tier := 0)) (by xtrop (tier := 0))]
+  rw [kin_pair,between,Pt.d_seg_start _ _ (by trop) (by trop),
+    Pt.d_seg_end _ _ (by trop) (by trop)]
   unfold kmin arcD
   ring
 
@@ -73,13 +73,13 @@ include p b
 
 theorem cost_between : v.loss t (v.between t) ≼ 1 + v.a t := by
   have g := (v.loss t).convex (v.curve (t+tick)) (v.curve (t-tick))
-    (t:=leanR) (by xtrop (tier := 0)) (by xtrop (tier := 0))
+    (t:=leanR) (by trop) (by trop)
   rw [← between] at g
-  have plus := v.loss_curve (t:=t) (s:=t+tick) (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0))
-  have minus := v.loss_curve (t:=t) (s:=t-tick) (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0))
+  have plus := v.loss_curve (t:=t) (s:=t+tick) (by trop) (by trop) (by trop)
+  have minus := v.loss_curve (t:=t) (s:=t-tick) (by trop) (by trop) (by trop)
 
   have h (s) (u : |s| ≤ 1) : cold s ≼ 1 := by xrtrop [cold_taylor u]
-  xtrop (tier := 0) [p.prices b,h (t-(t+tick)) (by xtrop (tier := 0)),h (t-(t-tick)) (by xtrop (tier := 0))]
+  trop [p.prices b,h (t-(t+tick)) (by trop),h (t-(t-tick)) (by trop)]
 
 theorem resists_melt (w : τ^3 ≤ c ∧ c ≤ τ) : v.Resists t c (v.melt t c) where
   watch := b
@@ -87,16 +87,16 @@ theorem resists_melt (w : τ^3 ≤ c ∧ c ≤ τ) : v.Resists t c (v.melt t c) 
   fired := by
     have d : BurnOK c.val := by unfold BurnOK; xrtrop unfold [τ]
     refine ⟨c.val, weights, v.neighbors t, ?_, ?_, ?_⟩
-    · simp [perm,f,d]; xtrop (tier := 0)
+    · simp [perm,f,d]; trop
     · intro i
-      cases i <;> exact (v.fired (by xtrop (tier := 0))).output
+      cases i <;> exact (v.fired (by trop)).output
     rw [v.D.cost_burn _ d]
     simp; rfl
   price := by
-    have u := v.melt_upper t (c:=c) (by xtrop (tier := 0)) (v.between t)
+    have u := v.melt_upper t (c:=c) (by trop) (v.between t)
     rw [kmin_eq] at u
     xtrop [v.kmin_le t (v.melt t c),p.cost_between b]
-  resists Y := (v.melt_upper t (by xtrop (tier := 0)) Y).trans (by xtrop (tier := 0))
+  resists Y := (v.melt_upper t (by trop) Y).trans (by trop)
 
 end Regular
 end Voice

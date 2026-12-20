@@ -4,7 +4,6 @@ module
 public import OAI.NumberTheory.RankCircuits.Assembly.Gauge
 public import OAI.NumberTheory.RankCircuits.Assembly.ExchangeCost
 public import OAI.NumberTheory.RankCircuits.Assembly.NearFlag
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 noncomputable section
 
@@ -83,7 +82,7 @@ private theorem nudge_close (u : V.Aut) (X Y X' : V.Flag)
     X'.unitPt.d (X.unitPt.grab (view u Y.unitPt) (G.res k)) ≺ 1 := by
   have n' : (X.shift (-k) ⊔ u.move Y ⊓ X.shift k).Nudged X k :=
     Flag.Nudged.of_bracket (mk:=m) le_sup_left
-      (sup_le (Flag.shift_mono le_rfl (by xtrop (tier := 0))) inf_le_right)
+      (sup_le (Flag.shift_mono le_rfl (by trop)) inf_le_right)
   have h := ((n.close f).trans (n'.symm.close f)).tiny_nd d
   rwa [Flag.nd,Flag.unitPt_sup,Flag.unitPt_inf,Flag.unitPt_shift,Flag.unitPt_shift,
     Scale.res_neg, ← view_unitPt] at h
@@ -101,24 +100,24 @@ theorem good [C.Compact] [w.Graded]
   have b := div_le_div_of_nonneg_right (approx (mk:=m) (Z:=Z) X Y u p)
     V.volumeUnit_pos.le
   rw [add_div,← Flag.nd₁_eq, ← Flag.nd₁_eq, mul_div_assoc] at b
-  have km : G.res k ≼ 1 := by xrtrop (tier := 0)
+  have km : G.res k ≼ 1 := by rtrop
   refine ⟨l,r,?_,?_,?_⟩
   · rw [← view_symm]
     apply nudge_close _ _ _ _ p f m l
-    xtrop (tier := 0) only [b,zd,km]
+    trop only [b,zd,km]
   · apply nudge_close _ _ _ _ p f m r
-    xtrop (tier := 0) only [b,zd,km]
+    trop only [b,zd,km]
   have g := t.gaps
   have i := a.dg_exchange a (x.up g.2.1.le) (y.up g.2.1.le)
-    (z.fits t.h.mod_zero t.h.mod_one) p.le (by xtrop (tier := 0))
-  have j := i.mul_right_nonneg (inv_pos.mpr V.volumeUnit_pos).le (by xrtrop (tier := 0) [q.floor])
+    (z.fits t.h.mod_zero t.h.mod_one) p.le (by trop)
+  have j := i.mul_right_nonneg (inv_pos.mpr V.volumeUnit_pos).le (by rtrop [q.floor])
 
   have v := q.vol
-  have kn : 0 ≤ G.res k := by xrtrop (tier := 0)
+  have kn : 0 ≤ G.res k := by rtrop
   simp only [Bundle.height, div_eq_mul_inv] at v zf ⊢
   have e := zf.mul_left_nonneg kn km
-  have vp : G.res k * (a.vol * V.volumeUnit⁻¹) ≺ 1 := by xtrop (tier := 0) only [v,km]
-  xrtrop (tier := 0) only [j,e,vp,g]
+  have vp : G.res k * (a.vol * V.volumeUnit⁻¹) ≺ 1 := by trop only [v,km]
+  rtrop +ring only [j,e,vp,g]
 
 
 end Exchange
@@ -131,4 +130,4 @@ theorem Gauge.steers [C.Compact] [w.Graded]
   refine ⟨u,c,fun X Y x y => ?_⟩
   shadow_part ℝˢ at pk
   rw [← Scale.res_std k]
-  exact ⟨_,_,Exchange.good q u z d f x y pk (by xtrop (tier := 0)) (by xtrop (tier := 0))⟩
+  exact ⟨_,_,Exchange.good q u z d f x y pk (by trop) (by trop)⟩

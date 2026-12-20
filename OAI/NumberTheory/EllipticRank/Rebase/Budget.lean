@@ -2,7 +2,6 @@
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Offer
 public import OAI.NumberTheory.RankCircuits.Rectangle.Standard
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -28,7 +27,7 @@ theorem OkB.booked {z : Params} {A} (h : z.OkB A) : z.OkB (z.booked A) :=
 
 theorem htB_mul (A B) : z.htB (A*B) ≤ z.htB A + z.htB B := by
   rw [htB,htB,htB,← add_div]
-  apply div_le_div_of_nonneg_right _ (by xtrop)
+  apply div_le_div_of_nonneg_right _ (by trop)
   zstd z
   apply ciSup_le
   intro σ
@@ -50,12 +49,12 @@ theorem ledge_gaps :
     (1 ≺ₐ[z.floorWide] z.basic.v) ∧
     (1 ≺ₐ[z.basic.v] z.ledge) ∧
     (1 ≺ₐ[z.ledge] z.loft) := by
-  unfold floorWide ledge loft; xtrop
+  unfold floorWide ledge loft; trop
 
 @[trop_trigger loft]
 theorem loft_gaps :
     1 < z.loft ∧ (1 ≺ₐ[z.basic.v] z.loft) ∧ (1 ≺ₐ[z.loft] z.bigger.v) := by
-  unfold loft; xtrop
+  unfold loft; trop
 
 theorem d_roomy (r : z.roomy = true) : z.d = z.bigger := by rw [d,r]; rfl
 theorem d_small (r : z.roomy = false) : z.d = z.basic := by rw [d,r]; rfl
@@ -69,7 +68,7 @@ attribute [local trop_unfold] Client
 theorem Client.wide (h : z.Client c) (r : z.roomy = true) : z.Wide c.x ∧ z.Wide c.y := by
   unfold Wide Width
   rw [z.d_roomy r]
-  xtrop
+  trop
 
 theorem Buys.ok (a : z.Buys c A) : z.OkB A := by
   rcases a with rfl | ⟨_,rfl,_,h,_⟩
@@ -78,12 +77,12 @@ theorem Buys.ok (a : z.Buys c A) : z.OkB A := by
 
 theorem Buys.ht (a : z.Buys c A) (h : z.Client c) : z.htB A ≤ c.y := by
   rcases a with rfl | ⟨B,rfl,_,_,_⟩
-  · rw [z.htB_zero]; xtrop
-  · linarith [z.booking_ht B, show 0 ≤ c.x by xtrop, show 0 < (Ej 0)⁻¹ by xtrop]
+  · rw [z.htB_zero]; trop
+  · linarith [z.booking_ht B, show 0 ≤ c.x by trop, show 0 < (Ej 0)⁻¹ by trop]
 
 theorem Buys.cheap (a : z.Buys c A) (h : z.Client c) (w : z.Wide c.y) :
     z.CheapB A := by
-  xtrop [z.priceB_le a.ok,a.ht h]
+  trop [z.priceB_le a.ok,a.ht h]
 
 end Params
 

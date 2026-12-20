@@ -2,7 +2,6 @@
 module
 
 public import OAI.NumberTheory.RankCircuits.Collision.Venue
-public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -38,7 +37,7 @@ lemma mul {a : G.R} (m : a ≼ 1) : Track (fun j => a * x j) := by
   have lx := p.reg
   refine ⟨by legal,?_⟩
   rw [rexpect,reval_mul _ _ p.rail,← rexpect]
-  xtrop (tier := 0) only [m,p.fold,a * (x (iid S) - rexpect (HDist.unif S) (fun i => x (iconst _ i)))]
+  trop +ring only [m,p.fold,a * (x (iid S) - rexpect (HDist.unif S) (fun i => x (iconst _ i)))]
 
 variable (q : Track y)
 include q
@@ -63,14 +62,14 @@ lemma add : Track (fun j => x j + y j) := by
   have ly := q.reg
   refine ⟨by legal, ?_⟩
   rw [rexpect,reval_add _ p.rail q.rail,← rexpect, ← rexpect]
-  xtrop (tier := 0) only [p.fold,q.fold]
+  trop only [p.fold,q.fold]
 
 lemma sub : Track (fun j => x j - y j) := by
   have lx := p.reg
   have ly := q.reg
   refine ⟨by legal, ?_⟩
   rw [rexpect,reval_sub _ p.rail q.rail,← rexpect, ← rexpect]
-  xtrop (tier := 0) only [p.fold,q.fold]
+  trop only [p.fold,q.fold]
 
 end Track
 
@@ -80,7 +79,7 @@ variable (v : Venue g b)
 include v
 
 omit v [HIdx S] [Nonempty S.El] in
-lemma relax {x y : G.R} (h : x =ₐ[G.res g.v] y) : x =ₐ[2] y := by xrtrop (tier := 0) only [h]
+lemma relax {x y : G.R} (h : x =ₐ[G.res g.v] y) : x =ₐ[2] y := by rtrop only [h]
 
 lemma ntr (p : Book g b X) : Track (fun j => (X j).ntr) :=
   have : Legal X := p.reg
@@ -94,7 +93,7 @@ lemma sq (p : Book g b X) (q : Book g b Y) : Track (fun j => (X j).nd (Y j) ^ 2)
 lemma nowe (p : Book g b X) (q : Book g b Y) : Track (fun j => (X j).nowe (Y j) 0) :=
   have : Legal X := p.reg
   have : Legal Y := q.reg
-  ⟨by legal, relax ((p.parcel v).owe (q.parcel v) (by xtrop (tier := 0)))⟩
+  ⟨by legal, relax ((p.parcel v).owe (q.parcel v) (by trop))⟩
 
 end Venue
 end OAI.NumberTheory.RankCircuits.Collision
