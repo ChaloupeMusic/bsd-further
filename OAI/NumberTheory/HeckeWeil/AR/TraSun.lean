@@ -43,8 +43,6 @@ end
 
 /-- Geometry of the longitudinal slides (glides). -/
 class LongitudeTheory {X : Type*} [Cat X] (D : Tits X) : Prop where
-  longitude_lim {p : ℝ → X} {a : Tra D} (hp : Lim p a) :
-    Tendsto (fun t => rayPair D (p t) - t * size (D 1) ^ 2) atTop (𝓝 (longitude a))
   longitude_proj (x : X) : longitude (proj D x) = rayPair D x
   longitude_slide (a : Tra D) (s : ℝ) :
     longitude (slide a s) = longitude a + s * size (D 1) ^ 2
@@ -54,7 +52,7 @@ class LongitudeTheory {X : Type*} [Cat X] (D : Tits X) : Prop where
   pair_slide (a b : Tra D) (s : ℝ) :
     pair (slide a s) b = pair a b + s * longitude b
 
-export LongitudeTheory (longitude_lim longitude_proj longitude_slide dist_sq_slide pair_slide)
+export LongitudeTheory (longitude_proj longitude_slide dist_sq_slide pair_slide)
 
 /-- Solar structure at the transverse space: when the lit points are dense,
 the map `sun` between the corresponding transverse spaces is itself solar,

@@ -74,7 +74,6 @@ lemma slide_size (a : Tra D) (s : ℝ) :
   simpa only [dist_origin, longitude_origin, sub_zero] using slide_distance a 0 s
 
 lemma longitudeTheory (D : Tits X) : LongitudeTheory D where
-  longitude_lim := Lim.longitude_limit
   longitude_proj x := by
     apply tendsto_nhds_unique (lim_proj D x).longitude_limit
     refine tendsto_const_nhds.congr' ?_
