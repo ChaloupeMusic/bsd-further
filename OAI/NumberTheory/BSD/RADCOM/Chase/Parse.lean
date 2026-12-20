@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public meta import OAI.NumberTheory.BSD.RADCOM.Chase.Attrs
 public meta import OAI.NumberTheory.BSD.RADCOM.Chase.Diagram
@@ -20,9 +21,7 @@ structure Config where
   delay : Nat := 64
   nodes : Nat := 1200
   zeta : Bool := true
-  unify : Bool := true
   typing : Bool := false
-  biproducts : Bool := false
   projections : Bool := false
 
 structure Premise where
@@ -342,7 +341,6 @@ private def knownApp? (k : Kind) (e : Expr) : M (Option App) := do
 /-- Intern opaque functions modulo definitional equality in each argument
 of a common head. -/
 private def intern (s : Shape) (f : Expr) : M Expr := do
-  if !(← read).cfg.unify then return f
   if let some g := (← get).canonical[(s,f)]? then return g
   let key := (s,f.getAppFn)
   let fs := (← get).fns.getD key []
@@ -400,9 +398,7 @@ private def addApp (i : Idx) (k : Kind) (e : Expr) (a : App) : M Unit := do
     hypothesis (← inferType h) h
 
   -- Bring the whole biproduct structure into play.
-  let cfg := (← read).cfg
   let biprod := match a.op with
-    | .plus => cfg.biproducts
     | .fst | .snd | .inl | .inr => true
     | _ => false
   if biprod then

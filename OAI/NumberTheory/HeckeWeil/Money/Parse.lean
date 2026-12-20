@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Translate
 
@@ -23,18 +24,12 @@ open Lean Meta Qq
 structure ParseConfig where
   /-- Unfold local context let-declarations at the head when parsing. -/
   zeta : Bool := true
-  /-- Compare atoms by definitional equality (within a head symbol). -/
-  defeq : Bool := true
   /-- Transparency for atom comparison. -/
   transparency : TransparencyMode := .reducible
   /-- Use unit-gap rules near zero at integer terms. -/
   units : Bool := true
-  /-- Try to infer nonnegativity of norm/distance atoms. -/
-  norms : Bool := true
   /-- Enable `money_add` triggers. -/
   triggers : Bool := true
-  /-- Unfold reducible constants at unknown heads. -/
-  unfoldReducible : Bool := false
   deriving Inhabited
 
 inductive Domain where | real | nat | int
@@ -157,7 +152,7 @@ def atom (d : Domain) (e : Expr) : P Reduction := do
     | f => f
   let cfg ← read
   let before := (← get).arena.terms.size
-  let r : Term ← if cfg.defeq then do
+  let r : Term ← do
     let ts := (← get).atoms.getD key []
     let reuse ← withTransparency cfg.transparency do
       ts.findM? fun (d', e', _) => do
@@ -167,8 +162,7 @@ def atom (d : Domain) (e : Expr) : P Reduction := do
       let t ← build (Build.mk (.atom (liftE d e)))
       modify fun s => { s with atoms := s.atoms.insert key ((d, e, t) :: ts) }
       pure t
-  else build (Build.mk (.atom (liftE d e)))
-  if r.id >= before && d == .real && cfg.norms then normSign r
+  if r.id >= before && d == .real then normSign r
   return .refl r
 
 /-- Head administrative reductions, shared on terms and propositions. -/
@@ -197,10 +191,6 @@ def head? (e : Expr) : P (Option Expr) := do
   | return none
   -- Zeta or projection reduction can expose assigned metavariables.
   return some (← instantiateMVars h)
-
-def reducible? (e : Expr) : P (Option Expr) := do
-  unless (← read).unfoldReducible && e.getAppFn.isConst do return none
-  withTransparency .reducible do unfoldDefinition? e
 
 def domain? (type : Expr) : P (Option Domain) := do
   let fromHead (t : Expr) : Option Domain :=
@@ -358,9 +348,7 @@ partial def parse (d : Domain) (e : Expr) : P Reduction := withIncRecDepth do
   if let some r := (← get).cache[e]? then return r
   let r ← if let some e' ← head? e then parse d e' else
     match ← action d e with
-    | .atom =>
-      if let some e' ← reducible? e then parse d e'
-      else atom d e
+    | .atom => atom d e
     | .cast a x => parse a x
     | .num n =>
       let t ← build (Build.rat (n : Rat))
@@ -439,7 +427,7 @@ def propStep? (type : Expr) : P (Option Expr) := do
       let t ← withTransparency .all do whnf type
       if t.isAppOf ``And then return some t
     return none
-  | _ => reducible? type
+  | _ => return none
 
 partial def conjunction? (type : Expr) : P (Option (Expr × Expr)) := withIncRecDepth do
   if let some t ← propStep? type then conjunction? t

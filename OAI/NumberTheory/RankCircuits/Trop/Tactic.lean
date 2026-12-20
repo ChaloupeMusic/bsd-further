@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Trop.Basic
@@ -25,9 +26,6 @@ public structure Config extends Parse.Config where
   ring : Bool := false
   powLimit : Nat := 6
   ringSteps : Nat := 500
-  -- Optional extra sanity check on proof generation (not needed for
-  -- soundness: like other tactic proofs these go through the kernel).
-  check : Bool := false
 
 private declare_config_elab elabConfig Config
 
@@ -74,9 +72,6 @@ public def proveMeta (hook : Parse.Hook) (config : Config) (auto : Bool) (goal :
   let mctx ← getMCtx
   if (proof.findLevelMVar? fun u => (mctx.findLevelDecl? u).isNone).isSome then
     throwError "trop: unresolved level metavariables"
-  if config.check then
-    Meta.check proof
-    unless ← isDefEq (← inferType proof) goal do throwError "trop: invalid proof type"
   return proof
 
 public def evalTropWith (hook : Parse.Hook) : Tactic := fun stx => withMainContext do

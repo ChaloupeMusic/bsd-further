@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public meta import OAI.NumberTheory.RankCircuits.XTrop.Scalar
 
@@ -204,7 +205,7 @@ private def process (goal goalNeg : Expr) (facts : Array (Expr × Expr))
     for task in todo do poll task
   for (p,h) in (← NatChain.facts (← get).chain) do addFact p h
   let s ← get
-  return (← Label.finish s.dag c.setup s.labels c.flags.integers s.extra,hs)
+  return (← Label.finish s.dag c.setup s.labels s.extra,hs)
 
 def run (ctx : Context) (goal goalNeg : Expr) (facts : Array (Expr × Expr))
     (hints : Array Expr) : MetaM (Sheet × Ks) :=

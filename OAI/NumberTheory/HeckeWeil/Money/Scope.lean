@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Parse
 
@@ -149,11 +150,11 @@ def full (a : Arena) (fs : Array Input) : Scope :=
   ⟨"full", fs, profile a xs⟩
 
 /-- Increasing scopes; the last can include unrelated contradictions. -/
-def portfolio (p : Problem) (prune : Bool) : Array Scope := Id.run do
+def portfolio (p : Problem) : Array Scope := Id.run do
   let a := p.arena
   let fs := dedup p.inputs
   let all := full a fs
-  if !prune || (fs.size <= 6 && all.profile.size <= 32) then return #[all]
+  if fs.size <= 6 && all.profile.size <= 32 then return #[all]
   let es := fees a.terms.size (edges a fs)
   let ranked := order es
   let core := select "core" a ranked es 18 52

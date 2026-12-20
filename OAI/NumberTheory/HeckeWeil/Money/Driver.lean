@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Oracle
 public import OAI.NumberTheory.HeckeWeil.Money.Boost
@@ -13,8 +14,6 @@ structure Config extends ParseConfig where
   aux : Bool := true
   /-- Search budget (approximate work units; 0 to disable solver). -/
   budget : Nat := 160000
-  /-- Use hypothesis pruning. -/
-  prune : Bool := true
   /-- Use logarithmic rules. -/
   logs : Bool := true
   /-- Solver selection: 0 automatic; 1 base only; 2 with product expansion;
@@ -82,7 +81,7 @@ def Candidate.name (c : Candidate) : String :=
 
 def plan (p : Problem) (cfg : Config) : Array Candidate := Id.run do
   let mut out := #[]
-  for (scope, i) in (Scopes.portfolio p cfg.prune).zipIdx do
+  for (scope, i) in (Scopes.portfolio p).zipIdx do
     let prof := scope.profile
     let logs := cfg.logs && prof.nonlinear > 0
     let lag := if i == 0 then 0 else

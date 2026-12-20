@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.Basic
@@ -388,9 +389,6 @@ def mulRight (t : Op) (c : Expr) (a : Cert) : Cert :=
 def div (t : Op) (c : Expr) (a : Cert) : Cert :=
   ⟨mkApp2 t.s.div a.body c, mkApp2 t.s.div a.val c,
     t.form ``Sums.div #[c,a.family t,a.val,a.pf]⟩
-
-def eq (t : Op) (a : Cert) : Rewrite :=
-  ⟨t.apply a.body, a.val, some (t.form ``Sums.eq #[a.family t,a.val,a.pf])⟩
 
 end Op
 

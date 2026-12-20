@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public meta import OAI.NumberTheory.RankCircuits.Cash.L.Points
@@ -220,17 +221,9 @@ def extra : Track Unit := do
     ps.theory.registerTangent p
     ps.theory.registerTangent (ps.theory.neg p)
 
-def dense : Track Unit := do
-  for i in [:ps.all.size] do
-    let x := ps.all[i]!.x
-    for j in [:i] do
-      compare ps x ps.all[j]!.x
-      compare ps x (-ps.all[j]!.x)
-
 /-- Search knobs. -/
 structure Params where
   tier : Nat := 4
-  allPairs : Bool := false
   splits : Nat := 80
   effort : Nat := 400000
 
@@ -239,7 +232,6 @@ def escalate (tier : Nat) (s : Input) (cfg : Params) : Track Unit :=
   | 0 => setup ps s
   | 1 => do
     extra ps
-    if cfg.allPairs then dense ps
     touch
   | 2 => touch
   | 3 => do

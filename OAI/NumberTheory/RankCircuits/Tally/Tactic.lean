@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.Focus
@@ -29,36 +30,20 @@ between sums (linear operator `op`). Also accepts membership or eventually
 if supported by `Ascend`. -/
 scoped syntax:max (name := summedTerm) "summed[" term "] " term:max : term
 
-/-- `atomized% h`: push sums as `atom_sum` in a proof of `R lhs rhs`. -/
-scoped syntax:max (name := atomTerm) "atomized% " term:max : term
-
-/-- `pulled[op] x`: proof of `x = op ...` by pulling out the sum, as `focus_sum`. -/
-scoped syntax:max (name := pulledTerm) "pulled[" term "] " term:max : term
-
-/-- Single side-goal tactic extension point. Default: assumption. -/
-scoped syntax (name := singleTac) &"tally_side" : tactic
-
-/-- Batched side-goals tactic. Defaults to `tally_side` on each. -/
+/-- Batched side-goals tactic. Defaults to assumption on each. -/
 scoped syntax (name := batchTac) &"tally_batch" : tactic
 
 declare_config_elab elabConfig Engine.Config
 
 namespace Engine
 
-@[tactic singleTac]
-def singleFallback : Tactic := fun _ =>
-  liftMetaTactic fun g => g.withContext do
-    if ← withReducibleAndInstances <| g.assumptionCore then return []
-    throwError "failed tally side condition (`+side` to expose):{indentExpr (← g.getType)}"
-
 def solveSingles : TacticM Unit := do
-  let tac ← `(tactic| tally_side)
-  let mut out := #[]
   for g in ← getUnsolvedGoals do
     unless ← g.isAssigned do
-      for g' in ← evalTacticAt tac g do
-        out := out.push g'
-  setGoals out.toList
+      g.withContext do
+        unless ← withReducibleAndInstances <| g.assumptionCore do
+          throwError "failed tally side condition (`+side` to expose):{indentExpr (← g.getType)}"
+  setGoals []
 
 @[tactic batchTac]
 def batchFallback : Tactic := fun _ => solveSingles
@@ -207,30 +192,6 @@ def evalAtomTac : Tactic
   | _ => throwUnsupportedSyntax
 
 /-! ## Terms -/
-
-@[term_elab atomTerm]
-def elabAtomTerm : Term.TermElab
-  | `(atomized% $p), _ => do
-    let h ← completeTerm p
-    let r ← Rel.parse (← inferType h)
-    let (w,sides) ← run (← r.getScalars) {} (rewriteRelation r)
-    solveSides sides
-    return w.castProof h
-  | _, _ => throwUnsupportedSyntax
-
-@[term_elab pulledTerm]
-def elabPulled : Term.TermElab
-  | `(pulled[$op] $e), _ => do
-    let x ← completeTerm e
-    let s ← Scalars.load (← inferType x)
-    let o ← elabOp op s
-    let (p,sides) ← run s {} do
-      let t ← loadOp o
-      let w := t.eq (← pull t x)
-      return mkApp4 (mkConst ``Eq.symm [s.u.succ]) s.K w.start x (w.proof s)
-    solveSides sides
-    return p
-  | _, _ => throwUnsupportedSyntax
 
 /-- Read enough of a pointwise theorem to determine indexing type and
 pointwise relation, and flag to try `Along`. `lhs` and `rhs` of relation
