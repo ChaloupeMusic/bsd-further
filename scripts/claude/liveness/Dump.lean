@@ -363,6 +363,8 @@ unsafe def analyse (c : Ctx) (id : Nat) (n : Name) (ci : ConstantInfo) : M Unit 
     coarse c ci.type
     modify fun s => { s with inValue := true }
     if let some v := val? then coarse c v
+    -- the walk stopped early, so uses of this constant's own parameters may have been missed
+    for j in [0:np] do addUse 0 (paramKey id j)
 
 unsafe def run (root : Name) (out : System.FilePath) : IO Unit := do
   initSearchPath (← findSysroot)

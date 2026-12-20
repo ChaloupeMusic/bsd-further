@@ -66,7 +66,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download "$(cat scripts/claude/tools-run)" --repo "$GITHUB_REPOSITORY" --name out --dir "$RUNNER_TEMP/o"
+          r="$(cat scripts/claude/tools-run)"
+          bash scripts/claude/fetch.sh artifact "${r##*:}" "$RUNNER_TEMP/o"
           tar -I zstd -xf "$RUNNER_TEMP/o/out.tar.zst"
           rm -rf "$RUNNER_TEMP/o"
           find out -name '*.olean' | wc -l
@@ -114,7 +115,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download "$(cat scripts/claude/tools-run)" --repo "$GITHUB_REPOSITORY" --name out --dir "$RUNNER_TEMP/o"
+          r="$(cat scripts/claude/tools-run)"
+          bash scripts/claude/fetch.sh artifact "${r##*:}" "$RUNNER_TEMP/o"
           tar -I zstd -xf "$RUNNER_TEMP/o/out.tar.zst"
           rm -rf "$RUNNER_TEMP/o"
           find out -name '*.olean' | wc -l
