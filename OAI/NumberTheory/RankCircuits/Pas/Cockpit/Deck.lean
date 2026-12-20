@@ -45,10 +45,6 @@ instance : AllLegal (Deck z p X) := ⟨fun d => d.legal⟩
   legal_intro I p hp X hX d hd
   exact hd
 
-@[legal] theorem legal_mk : Legal (@Deck.mk z) := by
-  legal_intro I p hp X hX d hd a ha b hb c hc e he f hf
-  exact hd
-
 variable (K : Deck z p X)
 variable {A B : z.main.localMat p}
 
@@ -122,8 +118,6 @@ def retag (j : ℤˢ) : Deck z p X where
   spin_one := by rw [z.main.retag_one,K.spin_one]
   spin_add ha hb := by rw [z.main.retag_add,K.spin_add (ha.retag _) (hb.retag _)]
   spin_mul ha hb := by rw [z.main.retag_mul,K.spin_mul (ha.retag _) (hb.retag _)]
-
-@[legal] theorem legal_retag : Legal (@retag z _) := by unfold retag; legal
 
 lemma retag_spin (j) (A : z.main.localMat p) :
     (K.retag j).spin A = K.spin (z.main.retag j A) := rfl
@@ -227,8 +221,6 @@ def down (K : Deck z p X) {f : X ⟶ₕ Y} (h : f.Surjective) (c : K.Closed f.ke
     rw [K.downSpin_apply h c (ha.mul hb),Hom.mul_apply,K.downSpin_apply h c hb,
       K.downSpin_apply h c ha,K.spin_mul ha hb,Hom.mul_apply]
 
-@[legal] theorem legal_down : Legal (@down z) := by unfold down; legal
-
 lemma link_down : K.Link (K.down h c) f := by
   intro A ha
   ext x
@@ -238,8 +230,6 @@ end
 
 def quo (U : X.Sub) (c : K.Closed U) : Deck z p U.quo :=
   K.down U.proj_surjective (U.proj_ker.symm ▸ c)
-
-@[legal] theorem legal_quo : Legal (@quo z) := by unfold quo; legal
 
 lemma link_quo (U : X.Sub) (c : K.Closed U) : K.Link (K.quo U c) U.proj :=
   K.link_down ..

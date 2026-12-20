@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Deck.Wind
@@ -38,8 +39,6 @@ lemma debt_eval (K L : z.soil p) : z.debt K L = heval (z.cloud p) (z.delta K L) 
 lemma debt_eq (h : K ≤ L) : z.debt K L = z.vol K L := by rw [debt,z.vol_zero h,sub_zero]
 
 lemma debt_nonneg (h : K ≤ L) : 0 ≤ z.debt K L := by rw [z.debt_eq h]; exact z.vol_nonneg ..
-
-lemma debt_neg (K L : z.soil p) : -z.debt K L = z.debt L K := neg_sub ..
 
 lemma debt_self (K : z.soil p) : z.debt K K = 0 := sub_self _
 

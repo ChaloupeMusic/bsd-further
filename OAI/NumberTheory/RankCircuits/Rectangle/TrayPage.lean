@@ -61,11 +61,6 @@ class TrayPage (z : Plates plain) : Prop where
     z.Live s → z.Has p → z.Seat q →
     z.tray s p q (z.unwind p q .canon) = (z.Y₂ s p).rollIm (z.B/2)
 
-  tray_dim_mass {s p q m} :
-    z.Live s → z.Has p → z.Seat q → z.Valid m →
-    (z.tray s p q m).dim = (3*z.B/2) * (z.unit * z.G.res s.mu) +
-      z.cost s p m - (if p = z.q then (z.unit * z.G.res (z.fare z.q q * s.nu)) else 0)
-
   pour_sub {s p q m n} :
     z.Live s → z.Has p → z.Seat q → z.Valid m → z.Valid n → z.Sub s p m n →
     Mounts (Hom.id _) (z.changeY s p m n) (z.pour s p q m) (z.pour s p q n)
@@ -98,7 +93,7 @@ class TrayPage (z : Plates plain) : Prop where
       (z.pour s p q m) (z.pour s p q' m)
 
 namespace Plates
-export TrayPage (free_Y₂_mass ey₂_wide roll_le_tray pour_surj pour_ker tray_unwind tray_dim_mass
+export TrayPage (free_Y₂_mass ey₂_wide roll_le_tray pour_surj pour_ker tray_unwind
   pour_sub ey₂_vy₂ res₂_ey₂ pour_res pour_ver pour_ey pour_more)
 end Plates
 

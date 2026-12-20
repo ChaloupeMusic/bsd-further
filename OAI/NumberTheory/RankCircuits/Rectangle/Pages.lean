@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Film
@@ -86,12 +87,6 @@ theorem dim_changeY {s p m n} :
 theorem free_Y₂ {s p} :
     z.Live s → z.Has p → (z.Y₂ s p).Free (2*z.B) (z.G.res s.mu) := by
   simpa only [unit_eq, one_mul, mul_one] using z.free_Y₂_mass (s := s) (p := p)
-
-theorem tray_dim {s p q m} :
-    z.Live s → z.Has p → z.Seat q → z.Valid m →
-    (z.tray s p q m).dim = (3*z.B/2) * (z.G.res s.mu) +
-      z.cost s p m - (if p = z.q then (z.G.res (z.fare z.q q * s.nu)) else 0) := by
-  simpa only [unit_eq, one_mul, mul_one] using z.tray_dim_mass (s := s) (p := p) (q := q) (m := m)
 
 theorem arc_free {p x a b} :
     z.Has p → z.Width x → 0 < a → a ≤ b → b ≤ a*p.num →
