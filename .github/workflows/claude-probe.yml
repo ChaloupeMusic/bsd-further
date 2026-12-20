@@ -29,7 +29,7 @@ jobs:
       - id: cfg
         run: |
           echo "run=$(cat scripts/claude/base-run 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
-          echo "roots=$(awk -v s=${{ matrix.shard }} 'NF && $0 !~ /^#/ {print $1}' scripts/claude/probe.list | sort | awk -v s=${{ matrix.shard }} '(NR-1) % 12 == s' | paste -sd' ')" >> "$GITHUB_OUTPUT"
+          echo "roots=$(awk -v s=${{ matrix.shard }} 'NF && $0 !~ /^#/ {print $1}' scripts/claude/probe.list | LC_ALL=C sort | awk -v s=${{ matrix.shard }} '(NR-1) % 12 == s' | paste -sd' ')" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/claude-build
         with:
           from-run: ${{ steps.cfg.outputs.run }}
