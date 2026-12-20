@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C15.Propagation.Move
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Rectangle
@@ -59,7 +60,7 @@ private lemma match_grid {b : Frame a} {A : HMat ℕ} {v : QRow ℕ} {e : ℚ}
   have match_result := WallGeometry.imgLE_matched T.E Finset.Subset.rfl fit.valid.color_mark
     hv.integral hv.cols hv.ne .zero (fun _ _ => .zero) (T.E.matches_origin ..)
     he hd sum (mpd fit.ok) (mpd_sub fit) (mpd_sub hsum)
-  exact (M.im_le fit (hv.adm 0 he) (fun i => hf _ i.prop)
+  exact (Transfer.im_le (M := M) fit (hv.adm 0 he) (fun i => hf _ i.prop)
       (fun i => (fit.valid.row_unitRow i.prop).adm 0 (hd _ i.prop)) match_result).trans
     (Finset.sup_le fun i _ => hu _ i.prop)
 

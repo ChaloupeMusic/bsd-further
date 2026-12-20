@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C15.Endpoint.Desk
 import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Saturation
@@ -142,7 +143,7 @@ lemma ex {S} (ho : b.OK S) : (pen).ExAt S Δ (φ false) (φ true) :=
 
 lemma stationary {S} (hs : b.Fits S Δ) (i) :
     M.mult b S Δ (ψ i) = W.η.arr ((pen).map (S-Δ) S (φ i)) :=
-  M.mult_baseMult hs (r.mem i)
+  Mix.Core.mult_baseMult (M := M) hs (r.mem i)
 
 /-- Marker maps span at the quotient width. -/
 lemma span :
@@ -173,7 +174,7 @@ lemma cover_one (i) :
   have aa : ∀ j, Adm (also d L j) (also m (τ i) j)
     | none => r.admτ i
     | some j => (r.support j).adm
-  refine (M.im_le r.f2 (r.admψ i) ff aa (k.cover i)).trans (Finset.sup_le ?_)
+  refine (Mix.Transfer.im_le (M := M) r.f2 (r.admψ i) ff aa (k.cover i)).trans (Finset.sup_le ?_)
   rintro (_|j) -
   · exact le_sup_left
   · exact (r.support j).kill.trans le_sup_right
@@ -195,7 +196,7 @@ lemma vanishing {x y : LitMult T.E}
     (hv : ImgLE (A.onSet b.mark) (L+Δ) (x-y) d m) :
     π ⊚ M.mult b A (L+Δ) x = π ⊚ M.mult b A (L+Δ) y := by
   have hl : (M.mult b A (L+Δ) (x-y)).im ≤ (π).ker :=
-    (M.im_le r.f3 (hx.sub hy)
+    (Mix.Transfer.im_le (M := M) r.f3 (hx.sub hy)
       (fun i => (r.support i).fits) (fun i => (r.support i).adm) hv).trans
       (Finset.sup_le fun i _ => (r.support i).kill)
   have hz := (comp_eq_zero_iff (by rw [tgt_mult, W.η.src_arr, t.on.src])).mpr hl

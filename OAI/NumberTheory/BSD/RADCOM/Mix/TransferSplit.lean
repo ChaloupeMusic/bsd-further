@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.TransferAPI
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Split
@@ -43,7 +44,7 @@ structure TransferAt [W.Zonal] (b : Frame a) (Q : HMat ℕ) : Prop where
 lemma transfer_iff [W.Zonal] : M.Transfer ↔ ∀ {b Q}, Frame.OK b Q → M.TransferAt b Q := by
   constructor
   · intro h b Q _
-    exact ⟨M.im_le, M.wall_mono, M.im_le_at, M.wall_red_mono⟩
+    exact ⟨h.im_le, h.wall_mono, h.im_le_at, h.wall_red_mono⟩
   · intro h
     exact {
       im_le hf := (h hf.ok).im_le hf

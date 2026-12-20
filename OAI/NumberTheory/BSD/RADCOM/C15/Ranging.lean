@@ -154,7 +154,7 @@ lemma Bond.disjoint [BackAPI] (bond : b.Bond P U) (hz : k.OK P w)
   have g := bond h
   have g' : M.Align k f P (b.courtF N).shape (U ⊓ (M.test k P d α e).ker) (b.final N) 1 :=
     ⟨g.apart, inf_le_left.trans g.le, g.right, (mul_le_mul' inf_le_left le_rfl).trans g.kill⟩
-  simpa using g'.force ne inf_le_right hz (b.okF h) zero_lt_one he
+  simpa using Alignment.align_force g' ne inf_le_right hz (b.okF h) zero_lt_one he
     (by linarith) (by linarith only [b.twentyF h])
 end
 

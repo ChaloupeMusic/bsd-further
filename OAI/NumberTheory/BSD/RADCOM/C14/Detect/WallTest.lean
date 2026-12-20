@@ -148,7 +148,7 @@ private theorem test [Fintype ι] [Nonempty ι] {d m} {e : ι → HMat ℕ} {n :
       (M.mult b Q d m).im ≤ (W.η.ob (M.obj b Q)).orth X := by
     rw [Mix.short, ← (M.mult_on ..).perp_im]
     exact Ob.le_perp_iff (by simpa using (M.mult b Q d m).im_le_full) xt
-  exact (iff ..).mpr ((M.im_le hd had he hae hit).trans
+  exact (iff ..).mpr ((Mix.Transfer.im_le (M := M) hd had he hae hit).trans
     (Finset.sup_le fun i _ => (iff ..).mp (hx i)))
 
 variable [T.Laws] [M.Laws] [M.Energy] [PacketAPI]

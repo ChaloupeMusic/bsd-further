@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.PacketLength
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Pull
@@ -73,6 +74,6 @@ lemma packet_lexCut (hb : b.Valid) (hv : b.Row v) :
     · have on : d.Width b.axes := by simpa using ((M.mem_dom hb).mp hw).width.sub hf.ok.width
       have k := M.packet_le_im _ _ _ P h hle (hf.add_nonneg on hd.nonneg)
       exact (inf_le_inf (Arr.comap_mono _ k) (Arr.comap_mono _ k)).trans
-        (M.detect_mult (hv.adm P h) (M.wall_mono P hv h) hf on hd hp)
+        (M.detect_mult (hv.adm P h) (Transfer.wall_mono (M := M) P hv h) hf on hd hp)
 
 end OAI.NumberTheory.BSD.RADCOM.Mix
