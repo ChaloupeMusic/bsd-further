@@ -1,0 +1,59 @@
+name: Tools
+# Runs analysis programs from scripts/claude/liveness on the objects of a finished full build
+# (run id in scripts/claude/tools-run, artifact `out`).
+on:
+  push:
+    branches: ['claude/tools-run']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: claude-tools
+  cancel-in-progress: true
+
+jobs:
+  shapes:
+    name: Shapes
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst
+          echo '47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib objects
+        run: |
+          for i in 1 2 3; do lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 && break; tail -5 "$RUNNER_TEMP/cache.log"; sleep 30; done
+          tail -2 "$RUNNER_TEMP/cache.log"
+      - name: Objects of the full build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$(cat scripts/claude/tools-run)" --repo "$GITHUB_REPOSITORY" --name out --dir "$RUNNER_TEMP/o"
+          tar -I zstd -xf "$RUNNER_TEMP/o/out.tar.zst"
+          rm -rf "$RUNNER_TEMP/o"
+          find out -name '*.olean' | wc -l
+          df -h / | tail -1
+      - name: Shapes of statements and definitions
+        run: |
+          (cd scripts/claude/liveness && lake build shapes)
+          export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
+          ulimit -s unlimited || ulimit -s 1000000 || true
+          scripts/claude/liveness/.lake/build/bin/shapes OAI.NumberTheory.BSD.WeakBSD "$RUNNER_TEMP/shapes.txt"
+          wc -l "$RUNNER_TEMP/shapes.txt"
+          zstd -T0 -9 --rm "$RUNNER_TEMP/shapes.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: shapes
+          path: ${{ runner.temp }}/shapes.txt.zst
+          compression-level: 0
+          retention-days: 30
