@@ -1,0 +1,77 @@
+name: Build stage
+description: Compile as much of the import cone as fits in the time limit, on top of the previous stage's objects.
+inputs:
+  minutes:
+    description: Minutes after which no new module is started
+    default: '280'
+  roots:
+    description: Root modules
+    default: OAI.NumberTheory.BSD.WeakBSD
+  from-run:
+    description: Run id to take the starting objects from (default, this run)
+    default: ''
+outputs:
+  finished:
+    description: true when every module of the cone has been compiled or has failed
+    value: ${{ steps.build.outputs.finished }}
+runs:
+  using: composite
+  steps:
+    - name: Free disk space
+      shell: bash
+      run: |
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+        df -h / | tail -1
+    - name: Install Lean
+      shell: bash
+      working-directory: ${{ runner.temp }}
+      run: |
+        curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst
+        echo '47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  lean.tar.zst' | sha256sum --check
+        tar --zstd -xf lean.tar.zst
+        rm lean.tar.zst
+        echo "$PWD/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+    - name: Fetch Mathlib objects
+      shell: bash
+      run: |
+        for i in 1 2 3; do lake exe cache get && break; sleep 30; done
+        ls -d .lake/packages/*/.lake/build/lib/lean
+        du -sh .lake | cut -f1
+    - name: Restore earlier objects
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      continue-on-error: true
+      with:
+        name: out
+        path: ${{ runner.temp }}/prev
+        run-id: ${{ inputs.from-run || github.run_id }}
+        github-token: ${{ github.token }}
+    - name: Build
+      id: build
+      shell: bash
+      run: |
+        mkdir -p out
+        if [ -f "$RUNNER_TEMP/prev/out.tar.zst" ]; then
+          tar --zstd -xf "$RUNNER_TEMP/prev/out.tar.zst"
+          rm -f "$RUNNER_TEMP/prev/out.tar.zst"
+          echo "restored $(find out -name '*.stamp' | wc -l) modules"
+        fi
+        export BSD_LEAN="$(command -v lean)"
+        export BSD_DEPS="$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
+        python3 scripts/claude/build.py . out --jobs 4 --threads 2 --min-mem 2 --deadline ${{ inputs.minutes }} ${{ inputs.roots }} | tail -50 || true
+        python3 scripts/claude/summary.py out >> "$GITHUB_STEP_SUMMARY" 2> "$RUNNER_TEMP/fin.txt"
+        cat "$RUNNER_TEMP/fin.txt"
+        tail -1 "$RUNNER_TEMP/fin.txt" >> "$GITHUB_OUTPUT"
+        df -h / | tail -1
+    - name: Pack
+      shell: bash
+      run: |
+        tar -I 'zstd -T0 -6' -cf "$RUNNER_TEMP/out.tar.zst" out
+        ls -la "$RUNNER_TEMP/out.tar.zst"
+    - name: Upload objects
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: out
+        path: ${{ runner.temp }}/out.tar.zst
+        overwrite: true
+        compression-level: 0
+        retention-days: 14

@@ -1,0 +1,7 @@
+name = "liveness"
+defaultTargets = ["dump"]
+
+[[lean_exe]]
+name = "dump"
+root = "Dump"
+supportInterpreter = true
