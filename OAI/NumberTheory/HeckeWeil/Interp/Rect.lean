@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.WBT
@@ -108,7 +109,6 @@ variable {K : Type} [Field K] [NumberField K] {A : Geo K}
 theorem spec_rect [AngleAPI.{1, 0}] (v : PrimeOne K) (x : A.L) :
     Rect (A.spec v x) (len x) where
   cap ht := (A.isSpec v).cap x ht
-  length ht := (A.isSpec v).len x ht
   lower := (A.isSpec v).inf_anchor x
   upper := (A.isSpec v).sup_anchor x
 

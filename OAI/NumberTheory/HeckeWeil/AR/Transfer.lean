@@ -1,4 +1,3 @@
-/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.UltraCost
@@ -41,13 +40,27 @@ end Rescale
 
 /-- Compatibility of height data with metric rescaling. Proved in `RescaleCost`. -/
 class RescaleAPI : Prop where
+  charge_map (c : ℝ) {X Y : Type u} [Cone X] [Cat Y] {R : X → Y} (hR : IsSolar R)
+      (x : Rescale c X) (y : Rescale c Y) :
+    charge (Rescale.map c R) x y = Rescale.factor c ^ 2 * charge R x.val y.val
+
+  good_height (c : ℝ) {P : Type} {ν : P → ℝ} {X : Type u} [AxialCone X]
+      {Y : P → Type u} [∀ v, Axial (Y v)] {R : ∀ v, X → Y v} {h : X → WithTop ℝ}
+      (H : GoodHeight ν R h) :
+    GoodHeight ν (fun v => Rescale.map c (R v)) (Rescale.cost c h)
   arithmetic (c : ℝ) {P : Type} {ν : P → ℝ} {X : Type u} [BTCone X]
       {Y : P → Type u} [∀ v, WBT (Y v)] {R : ∀ v, X → Y v} {h : X → WithTop ℝ}
       (H : Arithmetic ν R h) :
     Arithmetic ν (fun v => Rescale.map c (R v)) (Rescale.cost c h)
+  hn_aug (c : ℝ) {P : Type} {ν : P → ℝ} {X : Type u} [AxialCone X]
+      {Y : P → Type u} [∀ v, Axial (Y v)] {R : ∀ v, X → Y v} {h : X → WithTop ℝ}
+      (H : GoodHeight ν R h) (s : Finset P)
+      (z : ∀ v, Rescale c (Y v)) (f : Rescale c X) :
+    hn (aug ν (fun v => Rescale.map c (R v)) (Rescale.cost c h) s z f) =
+      rescale c (hn (aug ν R h s (fun v => (z v).val) f.val))
 
 namespace Rescale
-export RescaleAPI (arithmetic)
+export RescaleAPI (charge_map good_height arithmetic hn_aug)
 end Rescale
 
 /-- Compatibility of good heights with ultralimits: with countably incomplete

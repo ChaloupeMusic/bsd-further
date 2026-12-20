@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Spec
 
@@ -31,7 +32,6 @@ structure Frame (k : ℕ) where
   h : ℕ
   /-- Chain size. -/
   m : ℕ
-  M_pos : 0 < M
   L_pos : 0 < L
   h_pos : 0 < h
   m_pos : 0 < m

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
@@ -26,9 +27,6 @@ def u := Real.exp I.lo
 /-- Exponential integral -/
 def mass := Real.exp I.hi - I.u
 
-/-- Positive length. -/
-def Valid := I.lo < I.hi
-
 /-- Endpoint order for containment. -/
 def sub := J.lo ≤ I.lo ∧ I.hi ≤ J.hi
 
@@ -44,14 +42,11 @@ def shift : Band := ⟨I.lo + c, I.hi + c⟩
 /-- Interval of length `l` starting at `a`. -/
 def fromLen (a l : ℝ) : Band := ⟨a, a + l⟩
 
-@[simp] theorem pos_len : 0 < I.len ↔ I.Valid := sub_pos
 theorem pos_u : 0 < I.u := Real.exp_pos _
-@[simp] theorem pos_mass : 0 < I.mass ↔ I.Valid := sub_pos.trans Real.exp_lt_exp
 
 @[simp] theorem shift_lo : (I.shift c).lo = I.lo + c := rfl
 @[simp] theorem shift_hi : (I.shift c).hi = I.hi + c := rfl
 @[simp] theorem shift_len : (I.shift c).len = I.len := by simp [len]
-@[simp] theorem shift_valid : (I.shift c).Valid ↔ I.Valid := by simp [Valid]
 @[simp] theorem shift_sub : (I.shift c).sub (J.shift c) ↔ I.sub J := by simp [sub]
 @[simp] theorem shift_apart : (I.shift c).Apart (J.shift c) ↔ I.Apart J := by simp [Apart]
 

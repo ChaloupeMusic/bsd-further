@@ -177,6 +177,16 @@ lemma h_line (A : S.F) (u : ℝ) : (f.stage hd).h (f.gx.glide (f.X.o A) u) = 0 :
   rw [Horizon.project_zero, S.h_zero] at h
   exact h.antisymm ((f.stage hd).h_nonneg _)
 
+lemma h_glide (a : f.X A) (u : ℝ) :
+    (f.stage hd).h (f.gx.glide a u) = (f.stage hd).h a := by
+  have aux (a : f.X A) (u : ℝ) : (f.stage hd).h (f.gx.glide a u) ≤ (f.stage hd).h a := by
+    have h := (f.stage hd).h_cadd a (f.gx.glide (f.X.o A) u)
+    rw [f.h_line hd, add_zero] at h
+    rw [Horizon.glide, slide_eq_cadd]
+    exact h
+  exact (aux a u).antisymm (by
+    simpa [Horizon.glide, slide_slide] using aux (f.gx.glide a u) (-u))
+
 end Focus
 
 lemma _root_.OAI.NumberTheory.HeckeWeil.AR.Tra.dense {X : Type*} [Cat X] {d : Tits X}

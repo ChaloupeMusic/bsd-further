@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
@@ -34,8 +35,6 @@ namespace Interp
 structure System where
   ref : PrimeOne K
   ref_ge : 5 ≤ ref.p
-  split (v : OAI.NumberTheory.Transcendence.Arith.FinPlace K) :
-    v.resPrime = ref.1.resPrime → v.deg = 1
 
 /-- Target total rank for entropy geometry on tile of width `D`. -/
 def ambient (D : ℝ) := absDeg K * D
