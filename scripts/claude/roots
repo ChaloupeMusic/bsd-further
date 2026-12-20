@@ -1,4 +1,8 @@
 OAI.NumberTheory.BSD.RADCOM.C10.Close.Runs
+OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Critical
+OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Plate
+OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Service
+OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Tray
 OAI.NumberTheory.BSD.RADCOM.C10.PP.Covariance
 OAI.NumberTheory.BSD.RADCOM.C10.PP.Diamond
 OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Cylinder
@@ -19,5 +23,7 @@ OAI.NumberTheory.BSD.RADCOM.C10.Rec.Recovery
 OAI.NumberTheory.BSD.RADCOM.C10.Slots.Record
 OAI.NumberTheory.BSD.RADCOM.C10.Slots.RunOK
 OAI.NumberTheory.BSD.RADCOM.C10.Var.Law
+OAI.NumberTheory.BSD.RADCOM.C10.Wing.Loss
+OAI.NumberTheory.BSD.RADCOM.C10.Wing.Zip
 OAI.NumberTheory.BSD.RADCOM.Join.Part24
 OAI.NumberTheory.BSD.WeakBSD

@@ -383,7 +383,6 @@ import OAI.NumberTheory.BSD.RADCOM.C10.Geo.Tower
 import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Harness
 import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Limit
 import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Platen
-import OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Proof
 import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Provider
 import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Assemble
 import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Moment
@@ -1434,7 +1433,7 @@ theorem Join.C09.Spine : @C09.Spine Coh.Place.Evaluation.eval Sheet.upTheory :=
        (@C10.Calib.provide C10.Sweep.service))
 
 theorem Join.C10.QueryService : C10.QueryService :=
-  @C10.queryService (@C10.Kernel.service C10.Sweep.service)
+  @C10.queryService C10.Sweep.service
     (@C10.Room.signalStep tensorPressureTheory) C10.Room.recoveryStep
 
 theorem Join.Diag.Pack.Theory.{u} : Diag.Pack.Theory.{u} :=
