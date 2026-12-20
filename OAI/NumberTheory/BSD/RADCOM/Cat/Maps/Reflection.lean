@@ -72,11 +72,6 @@ theorem cut_inj (l : F.Link) (u : U ≤ l.src.full) (v : V ≤ l.src.full) :
   ⟨fun h => le_antisymm ((l.cut_le_cut u).mp h.le) ((l.cut_le_cut v).mp h.ge),
     congrArg l.cut⟩
 
-theorem mono_arr_iff (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
-    (l.arr m f).Mono ↔ f.Mono := by
-  unfold Mono
-  rwₒ [← cut_ker, ← l.cut_bot, cut_inj]
-
 theorem epi_arr_iff (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
     (l.arr m f).Epi ↔ f.Epi := by
   unfold Epi

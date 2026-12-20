@@ -313,10 +313,6 @@ namespace Term
 
 variable [s.PPLaw] {P : Pins I} {Q : Pins J}
 
-theorem eval_atom_eq (hb : B.Clean) (c : Ctx P) :
-    (atom s P B).eval c = c.sectionCut s c.incl.anc B :=
-  eval_atom s hb (c.joint _ _ (hb.sep _))
-
 end Term
 
 /-! ## Restricting the atom -/

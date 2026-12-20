@@ -192,12 +192,6 @@ theorem eq_of_mono (h : l.src = m.src) (i : l.Arr n f a) (j : m.Arr n f a)
   · exact (tgt_iso l).trans i.src.symm
   · exact (tgt_iso m).trans j.src.symm
 
-theorem Arr.cmp (i : l.Arr m f a) (j : n.Arr p f b) :
-    b ⊚ l.cmp n = m.cmp p ⊚ a := by
-  rw [← i.transport, ← j.transport, UPLink.cmp, UPLink.cmp,
-    Link.arr_cmp _ _ _ (i.up_on.src.symm.trans j.up_on.src),
-    Link.cmp_arr _ _ _ i.up_on.tgt]
-
 section
 open Sheet.Arr Ob
 
@@ -387,16 +381,6 @@ theorem eq (h : l.Same m) (e : l.src = m.src) : l = m :=
 theorem arr (h : l.Same m) (k : n.Same p) : l.arr n = m.arr p := by
   funext f
   rw [arr_def, arr_def, h.toLink, k.toLink]
-
-theorem plus (h : l.Same m) (k : n.Same p) : (l.plus n).Same (m.plus p) := by
-  unfold Same
-  rw [toLink_plus, toLink_plus, h.toLink, k.toLink]
-
-theorem cut [F.PP] (h : l.Same m) : l.cut = m.cut := by
-  funext A
-  unfold UPLink.cut
-  rw [h.toLink]
-  exact congrArg _ (UP.cut_congr (h.src.mono fun i ei => by rw [ei]))
 
 variable [∀ i, (C i).Tensor] [∀ i, (C i).Rectangle] [∀ i, (C i).ProductLength]
 variable [∀ i, (C i).Reg] [D.Tensor] [F.Sym]

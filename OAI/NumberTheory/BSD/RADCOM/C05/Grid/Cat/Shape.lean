@@ -23,11 +23,6 @@ variable {T : Tower} {C : Sheet} {D : GridDom}
   {W V : Grid T C} {f g : Face → HMat ℕ → C.Arr}
   {F G : Face} {A B : HMat ℕ} {e : Grid.Edge T} {p : Wall ℤ}
 
-theorem GridDom.Closed.mark (d : D.Closed) : D.toWallDom.MarkClosed D.Allows where
-  zero := d.zero
-  add := d.add
-  valid := d.valid_add
-
 variable {E E' : GridDom}
 
 theorem GridDom.Subdom.shift_zero (h : D ≤ E) : D.Shift 0 E where

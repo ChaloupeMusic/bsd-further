@@ -89,25 +89,3 @@ theorem sub {g : X ⟶ₕ Y} (hf : Clean f) (hg : Clean g)
     Clean (f-g) := by
   rw [sub_eq_add_neg]
   exact hf.add (hg.neg hx hy) hx hy
-
-theorem charge_image (h : Clean f) (hf : f.Injective) (U : X.Sub) :
-    charge m (f.image U) = charge m U :=
-  le_antisymm (h.charge_image_le U) (by
-    have s := h.charge_preimage_le (f.image U)
-    rwa [hf.preimage_image] at s)
-
-theorem charge_preimage (h : Clean f) (hf : f.Surjective) (V : Y.Sub) :
-    charge m (f.preimage V) = charge m V :=
-  le_antisymm (h.charge_preimage_le V) (by
-    have s := h.charge_image_le (f.preimage V)
-    rwa [hf.image_preimage] at s)
-
-theorem bare_src (h : Clean f) (hf : f.Injective) : Bare X := by
-  have s := h.charge_image hf ⊥
-  rw [Hom.image_bot,h.zero_den] at s
-  exact ⟨h.zero_num,s.symm⟩
-
-theorem bare_dst (h : Clean f) (hf : f.Surjective) : Bare Y := by
-  have s := h.charge_preimage hf ⊤
-  rw [Hom.preimage_top,h.zero_num] at s
-  exact ⟨s.symm,h.zero_den⟩

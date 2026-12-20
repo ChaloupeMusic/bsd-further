@@ -97,9 +97,6 @@ lemma exists_plan [Nontrivial E] {U : Set E} (h : IsCell U) : ∃ s, Plan U s :=
 def Guard (c : E → S.Site) (r : Asset S p A) (s : Gates E) (x : A) :=
   ∀ f ∈ s, ∃ o h, Free (tap p ((f.atLine o h).map c) x) r
 
-lemma at_zero (f : Fence E) (c : E → S.Site) (h : ℝ) :
-    (f.atLine 0 h).map c = f.line c h := by simp [Fence.atLine]; rfl
-
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 

@@ -161,9 +161,6 @@ theorem trans (h : Align l s m t) (k : Align m t n u) : Align l s n u := by
   obtain ⟨p, _, j⟩ := r.meet_left.exists_left b.src
   exact ⟨_, _, j.trans a, ((j.trans b).cancel_right c r.meet_right).trans d⟩
 
-theorem unique (h : Align l s m t) (k : Align l s n t) : m.Same n :=
-  (h.symm.trans k).same_link
-
 theorem lower (h : Align l s m t) (d : Lane U u s) (e : Lane U u t) :
     ∃ n : F.UPLink, n.src = (fun i => (u i).obj) ∧ Under n u l s ∧ Under n u m t := by
   obtain ⟨n, sn, a⟩ := d.exists_left h.src

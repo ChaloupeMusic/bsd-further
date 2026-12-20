@@ -41,13 +41,6 @@ lemma ms : (flagLaw x).ms = size x ^ 2 :=
 
 lemma call_eq : (flagLaw x).call t = call 0 x t := displ_call ..
 
-lemma put_eq : (flagLaw x).put t = call x 0 (-t) := by
-  have h := (flagLaw x).parity t
-  rw [call_eq, moment, mass] at h
-  have h' := call_sub_rev 0 x t
-  rw [rate_F, len_zero] at h'
-  linarith
-
 lemma call_dist : |(flagLaw x).call t - (flagLaw y).call t| ≤ d1 x y := by
   simpa [call_eq] using call_distance 0 x 0 y t
 

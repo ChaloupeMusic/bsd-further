@@ -21,14 +21,6 @@ variable {f : ∀ i, (W i).C.Arr} {g : V.C.Arr} {h k s t l m u : ℝ}
 section
 variable [L.FractionLaws]
 
-theorem TLink.Cut.shift [L.CutLaws] (t : ℝ) {A B} (c : x.Cut A B) :
-    (p.shiftT t x).Cut (fun i => (v i).shiftCut t (A i)) (w.shiftCut t B) :=
-  c.mulLeft _
-
-theorem TLink.Arr.shift [L.ArrowLaws] (t : ℝ) (c : x.Arr y f g) :
-    (p.shiftT t x).Arr (p.shiftT t y) (fun i => (v i).shiftArr t (f i)) (w.shiftArr t g) :=
-  c.mulLeft (BLink.Arr.id _)
-
 end
 
 variable [∀ i, (W i).Strict] [V.Strict]

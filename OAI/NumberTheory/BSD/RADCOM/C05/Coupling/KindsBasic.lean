@@ -225,12 +225,6 @@ theorem dom_le_axes (k : Kinds) (s : Finset ℕ) (rw : Bool) :
   ray h := h.axes rw
   scalar := id
 
-theorem dom_le_real (k : Kinds) (s : Finset ℕ) (rw : Bool) :
-    k.dom s rw ≤ k.dom s true where
-  valid h := h.real
-  ray := id
-  scalar _ := trivial
-
 theorem Mono.dom_eq (rw : Bool) (hs : k.Mono c s) : k.dom s rw = WallDom.axes s rw := by
   have ha : (k.dom s rw).Valid = (WallDom.axes s rw).Valid := by
     funext A

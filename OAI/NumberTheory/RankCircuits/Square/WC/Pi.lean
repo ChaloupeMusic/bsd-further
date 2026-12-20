@@ -70,19 +70,6 @@ theorem arrow_single (i : I)
 
 variable [W.Sound]
 
-theorem spec_eval (hp : p ∈ t.primes) (i : I)
-    (hA : Legal A := by legal) (hA' : Legal A' := by legal)
-    (hα : Legal α := by legal) :
-    (pi α hA hA' hα).Spec (α i) p (Hom.eval A i) (Hom.eval _ i) := by
-  exact (arrow_eval α i).spec hp
-
-theorem spec_single (hp : p ∈ t.primes) (i : I)
-    (hA : Legal A := by legal) (hA' : Legal A' := by legal)
-    (hα : Legal α := by legal) :
-    (α i).Spec (pi α hA hA' hα) p (Hom.single A i)
-      (Hom.single (fun j => A' j p) i) := by
-  exact (arrow_single α i).spec hp
-
 variable (β)
 
 variable (I)

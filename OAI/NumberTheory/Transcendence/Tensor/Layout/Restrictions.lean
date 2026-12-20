@@ -294,22 +294,6 @@ theorem Res.tmul [Finite X] [Finite X']
   exact Finset.sum_congr rfl fun _ _ =>
     Finset.sum_congr rfl fun _ _ => mul_mul_mul_comm ..
 
-theorem res_tpi [Fintype I] {X Y : I → Type} [∀ i, Finite (X i)]
-    {L : ∀ i, Layout S (X i)} {M : ∀ i, Layout S (Y i)}
-    {T : ∀ i, X i → K} {U : ∀ i, Y i → K}
-    (h : ∀ i, (L i).Res (T i) (M i) (U i)) :
-    (pi L).Res (tpi T) (pi M) (tpi U) := by
-  classical
-  let (i : I) := Fintype.ofFinite (X i)
-  simp only [res_iff] at h ⊢
-  obtain ⟨f,hf⟩ := Classical.axiomOfChoice h
-  let a (i : I) (p : (∀ j, X j) × (∀ j, Y j)) := (p.1 i, p.2 i)
-  have ha (i : I) : ((pi L).prod (pi M)).Local ((L i).prod (M i)) (a i) :=
-    fun _ _ _ h => ⟨h.1 i, h.2 i⟩
-  refine ⟨fun p => ∏ i, f i (a i p), pure_prod (fun i _ => (hf i).1.pull (ha i)), ?_⟩
-  intro y
-  simp only [tpi_apply, fun i => (hf i).2, Fintype.prod_sum, Finset.prod_mul_distrib, a]
-
 theorem Pure.res [Finite X] (h : L.Pure T) (k : L.Res T M U) : M.Pure U := by
   let := Fintype.ofFinite X
   rw [res_iff] at k

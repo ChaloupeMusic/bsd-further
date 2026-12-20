@@ -28,13 +28,7 @@ theorem depth_mono (e : U ≤ V) (t : G.R) : U.depth t ≤ V.depth t := by
   rw [depth_ker,depth_ker]
   exact dim_mono (inf_le_inf_right _ e)
 
-theorem depth_mono_time (U : X.Sub) (e : s ≤ t) : U.depth s ≤ U.depth t :=
-  sub_le_sub le_rfl (dim_mono (U.roll_anti e))
-
 theorem depth_nonneg (U : X.Sub) (t : G.R) : 0 ≤ U.depth t := by rw [depth_ker]; exact dim_nonneg _
-
-theorem depth_le (U : X.Sub) (t : G.R) : U.depth t ≤ U.dim :=
-  sub_le_self _ (dim_nonneg _)
 
 theorem depth_zero (U : X.Sub) : U.depth 0 = 0 := by simp [depth]
 

@@ -52,12 +52,6 @@ theorem widen (p : l' ≤ l) (q : u ≤ u') : v.Bound l' u' A B :=
   ⟨p.trans (b.le.trans q), b.bundle, (v.shift_mono p b.bundle).trans b.lo,
     b.hi.trans (v.shift_mono q b.bundle)⟩
 
-theorem symm : v.Bound (-u) (-l) B A where
-  le := neg_le_neg b.le
-  bundle := b.right
-  lo := by simpa using b.hi.shift v (-u)
-  hi := by simpa using b.lo.shift v (-l)
-
 theorem trans (d : v.Bound l' u' B C) :
     v.Bound (l+l') (u+u') A C where
   le := add_le_add b.le d.le
@@ -65,26 +59,12 @@ theorem trans (d : v.Bound l' u' B C) :
   lo := by rw [add_comm, shift_add]; exact (b.lo.shift v l').trans d.lo
   hi := by rw [add_comm, shift_add]; exact d.hi.trans (b.hi.shift v u')
 
-theorem shift (w : W.Place) (t) :
-    v.Bound l u (w.shift t A) (w.shift t B) where
-  le := b.le
-  bundle := b.bundle.shift w t
-  lo := by rw [shift_comm]; exact b.lo.shift w t
-  hi := by rw [shift_comm]; exact b.hi.shift w t
-
 theorem mul (d : v.Bound l' u' C D) :
     v.Bound (l+l') (u+u') (A * C) (B * D) where
   le := add_le_add b.le d.le
   bundle := b.bundle.mul d.bundle
   lo := by rw [← shift_mul_shift]; exact b.lo.mul d.lo
   hi := by rw [← shift_mul_shift]; exact b.hi.mul d.hi
-
-theorem plus (d : v.Bound l u C D) :
-    v.Bound l u (A ⊞ C) (B ⊞ D) where
-  le := b.le
-  bundle := b.bundle.plus d.bundle
-  lo := by rw [shift_plus]; exact b.lo.plus d.lo
-  hi := by rw [shift_plus]; exact b.hi.plus d.hi
 
 theorem tag (r) : v.Bound l u (A.tag r) (B.tag r) where
   le := b.le

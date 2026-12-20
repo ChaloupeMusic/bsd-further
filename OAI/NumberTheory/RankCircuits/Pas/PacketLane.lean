@@ -17,11 +17,6 @@ lemma InPacket.has (hp : InPacket p) : z.main.Has p :=
 lemma InPacket.test (hp : InPacket p) : Igneous.TestPrime z.E p :=
   z.main_test p (hp.has z) (by trop)
 
-lemma InPacket.ne (hp : InPacket p) (q : Nat.Primes) : p ≠ std q := by
-  intro e; subst p
-  have : HPrime.num (std q) = std (q.val : ℝ) := by standardize; rfl
-  trop
-
 lemma Pool.has (h : Pool S) : S ⊆ z.main.primes :=
   fun _ hp => (h.inPacket hp).has z
 

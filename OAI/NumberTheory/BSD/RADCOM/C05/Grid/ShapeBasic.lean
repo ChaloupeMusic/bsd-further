@@ -162,9 +162,6 @@ theorem face_empty (s : Shape k) : s.IsFace ∅ where
 
 theorem IsFace.step' (h : s.IsFace F) (hp : p ∈ F) : s.Step false p := h.step hp
 
-theorem IsFace.step_bool (rw : Bool) (h : s.IsFace F) (hp : p ∈ F) : s.Step rw p :=
-  (h.step' hp).ofRat rw
-
 theorem IsFace.mono_fits (h : s.IsFace F) (hst : s.Fits t) : t.IsFace F :=
   ⟨fun _ hp => (h.step' hp).mono_fits hst, h.pos, h.rank⟩
 

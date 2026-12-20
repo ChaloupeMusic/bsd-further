@@ -306,14 +306,6 @@ theorem tendsto_dot (ha : Tendsto a l (𝓝 A)) (hb : Tendsto b l (𝓝 C)) :
   have t := (hg.tendsto (A,C)).comp h
   exact t
 
-theorem tendsto_nhds_iff_probe :
-    Tendsto a l (𝓝 A) ↔
-      ∀ p : Probe v, Tendsto (fun s => p.sq.dot (a s)) l (𝓝 (p.sq.dot A)) := by
-  let g : Form v →ₗ[ℝ] Probe v → ℝ := LinearMap.pi fun p => p.sq.dot
-  have hi : Function.Injective g := fun _ _ h => ext_probe (congrFun h)
-  exact (LinearMap.isClosedEmbedding_of_injective
-    (LinearMap.ker_eq_bot.mpr hi)).isEmbedding.tendsto_nhds_iff.trans tendsto_pi_nhds
-
 end Form
 
 namespace Euler

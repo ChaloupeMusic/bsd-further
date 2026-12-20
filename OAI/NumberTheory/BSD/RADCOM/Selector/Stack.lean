@@ -204,11 +204,5 @@ variable {K : Type*} [Field K] [C.Linear K]
 
 variable {P} (ι)
 
-theorem Intertwines.colsMap {Q : Selector Y.End α} {f : C.Arr}
-    (h : P.Intertwines Q f) :
-    (P.cols ι).Intertwines (Q.cols ι) (X.colsMap Y ι f) :=
-  (X.colsStack ι).intertwines_diag (Y.colsStack ι) (P := fun _ => P) (Q := fun _ => Q)
-    (fun _ => h)
-
 end Selector
 end OAI.NumberTheory.BSD.RADCOM

@@ -92,11 +92,6 @@ theorem map_inf (hu : SplitsAt x y u) :
   rw [f.map_sup] at he
   rw [← he, sup_inf_assoc_of_le _ ((f.map_mono inf_le_right).trans h.left), hd, sup_bot_eq]
 
-theorem map_splits (hu : SplitsAt x y u) :
-    SplitsAt x' y' (f.map u) := by
-  apply SplitsAt.mk' (h.target.inf.le.trans bot_le)
-  rw [← h.map_inf hu, ← h.symm.map_inf hu.symm, ← f.map_sup, hu.sup]
-
 theorem map :
     f.map x = f.im ⊓ x' := by
   simpa only [inf_eq_right.mpr h.source.left.2, Arr.map_full h.typed.src] using
@@ -147,12 +142,6 @@ theorem splitMap {s t : Finset Λ} {d e : Λ → ℝ} (hdj : Disjoint s t)
       (packetMeet Y.full Q s d) (packetMeet Y.full Q t e) :=
   ⟨h.typed, h.source.compl (.mk hdj hd he htot), h.target.compl (.mk hdj hd he htot),
     h.map_packetMeet_le .., h.map_packetMeet_le ..⟩
-
-theorem map_stable (hu : FanStable ⊥ X.full a P u) :
-    FanStable ⊥ Y.full a Q (f.map u) := by
-  refine ⟨⟨bot_le, h.typed.tgt ▸ f.map_le_full _⟩, ?_⟩
-  rintro x y ⟨_, _, _, _, hj, hd, he, ht, rfl, rfl⟩
-  exact (h.splitMap hj hd he ht).map_splits (hu.splits (.mk hj hd he ht))
 
 theorem comap_stable (hv : FanStable ⊥ Y.full a Q v) :
     FanStable ⊥ X.full a P (f.comap v) := by
@@ -221,11 +210,6 @@ include h
 theorem fan {i} (hi : i ∈ s) :
     FanMap X Y f (a i) (P i) (Q i) :=
   ⟨h.typed, h.source.fan hi, h.target.fan hi, h.map_le hi⟩
-
-theorem map_stable (hu : FamStable ⊥ X.full s a P u) :
-    FamStable ⊥ Y.full s a Q (f.map u) :=
-  ⟨⟨bot_le, h.typed.tgt ▸ f.map_le_full _⟩,
-    fun hi => (h.fan hi).map_stable (hu.stable hi)⟩
 
 theorem comap_stable (hv : FamStable ⊥ Y.full s a Q v) :
     FamStable ⊥ X.full s a P (f.comap v) :=

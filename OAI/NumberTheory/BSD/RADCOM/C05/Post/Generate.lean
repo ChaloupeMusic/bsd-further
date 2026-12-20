@@ -46,12 +46,6 @@ theorem valid (h : Generates k t S A) : k.Valid t true A := by
   | add _ _ a b => exact a.add b
   | ray r => exact (r.sq.ofRat true).real_smul _
 
-theorem nonneg (h : Generates k t S A) : 0 ≤ A := by
-  induction h with
-  | zero => exact le_rfl
-  | add _ _ a b => exact add_nonneg a b
-  | @ray v _ _ _ x => exact smul_nonneg x.le v.sq_nonneg
-
 theorem smul (h : Generates k t S A) {x : ℝ} (hx : 0 ≤ x) :
     Generates k t S (x • A) := by
   rcases hx.eq_or_lt with rfl|hx

@@ -427,9 +427,6 @@ lemma Iso.scaled {a : XReel C Ω α} {b : XReel C Ω' β}
     Scaled x a r :=
   ⟨g.port_eq h p.port,fun hs => by rw [g.shot,h.shot,p.eq hs,XShot.pull_scale]⟩
 
-lemma Iso.hom (h : x.Iso y e E) (hy : y.Hom) : x.Hom :=
-  fun _ hr _ hs => (h.scaled h (hy.scaled hr)).eq hs
-
 variable [Finite Ω] [Nonempty Ω] [Finite Ω'] [Nonempty Ω']
 
 lemma Iso.pulse (h : x.Iso y e E) (hy : y.Pulse) : x.Pulse := by

@@ -89,10 +89,6 @@ lemma mem_of_lt {z : Amb p D} (h : ∀ a, Attain p a → a < b → z ∈ r.ker a
 lemma sized (a : ℝ) : Sized (r.ker a) ⊤ :=
   cell_sized.comap _
 
-lemma tight [Module.Finite (Ainf p) (Amb p D)] (ha : Attain p a) :
-    Tight (r.ker a) ⊤ :=
-  (cell_tight ha).comap _
-
 lemma gap (hab : a ≤ b) : len (r.ker b) (r.ker a) ≤ r.k * (b - a) := by
   refine le_trans ?_ (cell_gap p r.k hab)
   refine ((cell_sized.below bot_le).embed (r.readLin b) (r.ker_anti hab) ?_

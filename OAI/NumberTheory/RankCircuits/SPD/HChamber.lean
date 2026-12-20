@@ -57,22 +57,10 @@ theorem Diagonal.eq {p : Panel n} (h : p.Diagonal) : diag p.a p.b p.logDiag = p 
   refine Panel.ext rfl rfl ?_
   simp [logDiag, hw, SPD.logm_diagE]
 
-theorem chord_diag (a b : ℝ) (w : n → ℝ) (c d : ℝ) (v : n → ℝ) (t : ℝ) :
-    (diag a b w).chord (diag c d v) t =
-      diag ((1-t)*a+t*c) ((1-t)*b+t*d) ((1-t) • w + t • v) :=
-  Panel.ext rfl rfl (SPD.chord_diagE ..)
-
-theorem Diagonal.chord {p q : Panel n} (hp : p.Diagonal) (hq : q.Diagonal) (t : ℝ) :
-    (p.chord q t).Diagonal := by rw [← hp.eq, ← hq.eq, chord_diag]; exact diagonal_diag ..
-
 theorem flow_diag (a b : ℝ) (w : n → ℝ) (i : n) (t : ℝ) :
     (diag a b w).flow (Pi.single i 1) t =
       diag a (b+t) (w+Pi.single i (2*t)) :=
   Panel.ext rfl rfl (SPD.arrow_diagE ..)
-
-theorem Diagonal.flow {p : Panel n} (hp : p.Diagonal) (i : n) (t : ℝ) :
-    (p.flow (Pi.single i 1) t).Diagonal := by
-  rw [← hp.eq, flow_diag]; exact diagonal_diag ..
 
 omit [Fintype n] in
 theorem Diagonal.swap {p : Panel n} (hp : p.Diagonal) : p.swap.Diagonal := hp

@@ -45,9 +45,6 @@ lemma Same.energy (h : d.Same e) : d.energy = e.energy := by
 
 lemma Same.s (h : d.Same e) : d.s = e.s := congrArg EReal.toReal h.energy
 
-lemma Same.sigma (h : d.Same e) : d.sigma = e.sigma :=
-  congrArg (fun r => √(2*r)) h.s
-
 lemma sigma_nonneg (d : Deg L ℝ) : 0 ≤ d.sigma := Real.sqrt_nonneg _
 
 lemma energy_le_of_growth {c : ℝ} (h : ∀ x, d.FinReg x → d.fd x ≤ c * size x) :

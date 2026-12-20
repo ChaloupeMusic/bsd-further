@@ -110,17 +110,6 @@ theorem zpow {u : X.Fnˣ} (h : L.Rigid o u) (n : ℤ) : (n • L).Rigid o ↑(u 
     apply inv
     simpa only [natCast_zsmul, zpow_natCast, Units.val_pow_eq_pow_val] using h.pow (n+1)
 
-theorem prod {S : Finset ι} {L : ι → Line X} {s : ι → X.Fn}
-    (h : ∀ i ∈ S, (L i).Rigid o (s i)) :
-    (∑ i ∈ S, L i).Rigid o (∏ i ∈ S, s i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simpa only [Finset.sum_empty, Finset.prod_empty] using (one (o := o))
-  | @insert i S hi ih =>
-    rw [Finset.sum_insert hi, Finset.prod_insert hi]
-    exact (h i (Finset.mem_insert_self ..)).mul
-      (ih fun _ hx => h _ (Finset.mem_insert_of_mem hx))
-
 theorem comap (h : L.Rigid o s) (f : Y ⟶ X) (hf : y ≫ f = o) :
     (L.pull f).Rigid y (f.comap s) :=
   ⟨L.comap_mem f h.mem, h.isUnit.map _, by rw [← comp_comap, hf, h.comap_eq]⟩

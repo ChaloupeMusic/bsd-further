@@ -90,18 +90,6 @@ theorem redArr (h f) : F.c.arr (v.redArr h f) = w.redArr h (F.c.arr f) := by
   unfold Place.redArr
   rw [F.c.arr_mulT, F.c.arr_idT, p.tape]
 
-theorem down (h k A) : F.c.arr (v.down h k A) = w.down h k (F.c.ob A) := by
-  unfold Place.down
-  rw [p.reduce, p.red]
-
-theorem up (h k A) : F.c.arr (v.up h k A) = w.up h k (F.c.ob A) := by
-  apply (F.c.epi_arrT (v.epi_shiftArr_of_epi (h-k) (v.epi_reduce h A))).cancel (by wt)
-  · rw [p.shiftArr, p.reduce]
-    wt
-  · have e : -(k-h) = h-k := neg_sub ..
-    rwₒ [← F.c.arr_compT, v.up_reduce, F.c.arr_compT,
-         p.reduce, p.incoming, p.shiftArr, p.reduce, w.up_reduce]
-
 theorem killed_iff {h} : w.Killed h (F.c.ob A) ↔ v.Killed h A := by
   have e : w.power h (F.c.ob A) = ⊥ ↔ v.power h A = ⊥ := by
     rw [← F.c.cut_injT (v.power_le h A) bot_le, F.c.cut_bot, p.power]
@@ -129,11 +117,6 @@ theorem spec_reg {h} (e : 0 ≤ h) (x : W.Reg A X) :
   rw [v.spec_reg e x, w.spec_reg e (F.reg x),
     ← Place.tape, ← Place.tape, F.c.cut_mul, F.c.cut_fullT, p.tape, F.cut_sat x]
 
-theorem win (l u A) :
-    F.c.ob (v.win l u A) = w.win l u (F.c.ob A) := by
-  unfold Place.win
-  rw [p.shift, p.red]
-
 theorem winProj (l u A) :
     F.c.arr (v.winProj l u A) = w.winProj l u (F.c.ob A) := by
   unfold Place.winProj
@@ -150,11 +133,6 @@ theorem bound {l u} (b : v.Bound l u A B) :
   bundle := F.bundle b.bundle
   lo := p.shift l A ▸ F.below b.lo
   hi := p.shift u A ▸ F.below b.hi
-
-theorem lat (b : v.Lat A B) :
-    w.Lat (F.c.ob A) (F.c.ob B) := by
-  obtain ⟨l,u,b⟩ := b
-  exact ⟨l,u,p.bound b⟩
 
 theorem latticeOf {l u U} (e : U ≤ (v.win l u A).full) :
     F.c.ob (v.latticeOf l u A U) = w.latticeOf l u (F.c.ob A) (F.c.cut U) := by

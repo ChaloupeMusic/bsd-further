@@ -111,13 +111,5 @@ theorem tensorRight_id (ha : s.BlockDiag t f a) (X : C.Ob) :
     (s.tensorRight X).BlockDiag (t.tensorRight X) (fun i => f i * X.id) (a * X.id) :=
   ha.tensorRight (by wt)
 
-theorem tensorLeft (ha : s.BlockDiag t f a) (hb : b :ₒ X ⟶ Y) :
-    (s.tensorLeft X).BlockDiag (t.tensorLeft Y) (fun i => b * f i) (b * a) :=
-  ⟨by wt, by rw [tensorLeft_diag s t ha.part hb, ha.diag]⟩
-
-theorem tensorLeft_id (ha : s.BlockDiag t f a) (X : C.Ob) :
-    (s.tensorLeft X).BlockDiag (t.tensorLeft X) (fun i => X.id * f i) (X.id * a) :=
-  ha.tensorLeft (by wt)
-
 end BlockDiag
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Stack

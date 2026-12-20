@@ -88,11 +88,6 @@ omit [W.Strict] in
 theorem inf_ells : X*Y' ⊓ X'*Y = X*Y := by
   rw [Cut.mul_inf_mul_cut x.le x'.le y'.le y.le, inf_eq_left.mpr a, inf_eq_right.mpr b]
 
-theorem inf_ells_sat :
-    W.sat A X * W.sat B Y' ⊓ W.sat A X' * W.sat B Y = W.sat A X * W.sat B Y := by
-  rw [← x.sat_mul y', ← x'.sat_mul y, ← x.sat_mul y,
-    ← (x.mul y').sat_inf (x'.mul y), x.inf_ells x' y y' a b]
-
 end Reg
 
 namespace Saturated

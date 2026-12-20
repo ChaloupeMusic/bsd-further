@@ -44,9 +44,6 @@ theorem shift_add (A) :
     v.shift t (v.shift (-t) A) = A := by
   rw [← shift_add, add_neg_cancel, shift_zero]
 
-theorem shift_injective : Function.Injective (v.shift t) :=
-  Function.LeftInverse.injective (v.shift_neg_shift t)
-
 theorem shift_mul (A B : W.C.Ob) :
     v.shift t (A * B) = v.shift t A * B :=
   (mul_assoc ..).symm

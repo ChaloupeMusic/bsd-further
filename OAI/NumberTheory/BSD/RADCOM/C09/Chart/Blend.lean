@@ -148,31 +148,5 @@ theorem full [G.Ab] {q} (hs : ∀ i, (cs i).Full q) : c.Full q where
 
 variable [G.Length] [G.Tensor] [G.Rectangle]
 
-theorem boxed {T R : Shell G} {P : S.Box T R}
-    {d : Chart T ℝ} {ds : ι → Chart T ℝ}
-    {e : Chart R ℝ} {es : ι → Chart R ℝ}
-    (k : d.Blend w ds) (l : e.Blend w es)
-    (hs : ∀ i, (cs i).Boxed (ds i) (es i) P) :
-    c.Boxed d e P := by
-  have reg {A B X Y} (hx : c.Reg A X) (hy : d.Reg B Y) : e.Reg (P.box A B) (X * Y) :=
-    (l.reg i₀).mpr ((hs i₀).reg_mul ((h.reg _).mp hx) ((k.reg _).mp hy))
-  refine ⟨reg, ?_, ?_,
-    fun a b c => l.match fun i => (hs i).plusMul a b c,
-    fun a b c => l.match fun i => (hs i).mulPlus a b c⟩
-  · intro A B X Y hx hy
-    rw [l.deg (reg hx hy), h.deg hx, k.deg hy, Finset.sum_mul, Finset.mul_sum,
-      ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun i _ => by
-      rw [(hs i).deg_mul ((h.reg i).mp hx) ((k.reg i).mp hy)]
-      ring
-  · intro A B X X' Y Y' hx' hx x hy' hy y
-    have g := reg hx' hy
-    have f := reg hx hy'
-    rw [l.deg (reg hx' hy'), l.deg (l.law.sup g f), l.deg g, l.deg f,
-      ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun i _ => by
-      rw [← mul_add, ← mul_add, (hs i).strips ((h.reg i).mp hx') ((h.reg i).mp hx) x
-        ((k.reg i).mp hy') ((k.reg i).mp hy) y]
-
 end Blend
 end OAI.NumberTheory.BSD.RADCOM.Chart

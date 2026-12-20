@@ -87,12 +87,6 @@ def act (σ : ι ≃ κ) (g : ι → (A ⟶ᵍ B)) (x : Tile W A ι) : Tile W B 
 @[simp] lemma act_zero (σ : ι ≃ κ) (g : ι → (A ⟶ᵍ B)) :
     act σ g (0 : Tile W A ι) = 0 := by ext; simp
 
-lemma act_seq (σ : ι ≃ κ) (g : ι → (A ⟶ᵍ B)) (e : κ ≃ τ) (f : κ → (B ⟶ᵍ C))
-    (x : Tile W A ι) :
-    act e f (act σ g x) = act (σ.trans e) (fun i => g i ≫ᵍ f (σ i)) x := by
-  ext
-  rw [row_act, row_act, row_act, ← Web.act_seq, Row.deco_seq]
-
 def perm (σ : ι ≃ κ) (x : Tile W A ι) : Tile W A κ :=
   act σ (fun _ => F.id A) x
 

@@ -276,19 +276,12 @@ namespace Same
 theorem refl (a : L.BLink) : a.Same a :=
   ⟨.of_forall fun _ => rfl, rfl, rfl⟩
 
-theorem symm (h : a.Same b) : b.Same a :=
-  ⟨h.src.mono fun _ hi => hi.symm, h.tgt.symm, h.g.symm⟩
-
 theorem trans (h : a.Same b) (k : b.Same c) : a.Same c :=
   ⟨(h.src.and k.src).mono fun _ ⟨hi,ki⟩ => hi.trans ki, h.tgt.trans k.tgt, h.g.trans k.g⟩
 
 theorem mul (h : a.Same c) (k : b.Same d) : (a * b).Same (c * d) :=
   ⟨(h.src.and k.src).mono fun _ ⟨hi,ki⟩ => congrArg₂ _ hi ki,
    congrArg₂ _ h.tgt k.tgt, h.g.mul k.g⟩
-
-theorem arr (h : a.Same c) (k : b.Same d) : a.arr b = c.arr d := by
-  unfold BLink.arr
-  rw [h.tgt,k.tgt,h.g.arr k.g]
 
 end Same
 
@@ -336,14 +329,6 @@ theorem transport_cmp [V.Strict] :
   (isom_cmp h).transport_eq
 
 end
-
-theorem Arr.cmp (h : a.Arr b f f') (k : c.Arr d f g') :
-    g' ⊚ a.cmp c = b.cmp d ⊚ f' := by
-  have e := h.host.and k.host
-  have s := e.mono fun _ ⟨hi,ki⟩ => hi.src.symm.trans ki.src
-  have t := e.mono fun _ ⟨hi,ki⟩ => hi.tgt.symm.trans ki.tgt
-  exact (k.comp (arr_cmp s)).eq_of ((arr_cmp t).comp h)
-    (h.host.mono fun _ hi => by rw [Sheet.Arr.comp_id hi.src, Sheet.Arr.id_comp hi.tgt])
 
 end BLink
 

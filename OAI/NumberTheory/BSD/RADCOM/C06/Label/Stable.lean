@@ -333,17 +333,6 @@ lemma law_ge (h : L.Intertwines M f) (e : f.Epi) : M.law ≤ L.law := by
 lemma law_eq (h : L.Intertwines M f) (hi : f.Iso) : L.law = M.law :=
   le_antisymm (h.law_le hi.mono) (h.law_ge hi.epi)
 
-lemma law_add (h : L.Intertwines M f) (k : M.Intertwines N g)
-    (mf : f.Mono) (eg : g.Epi) (ex : f.im = g.ker) :
-    M.law = L.law + N.law := by
-  refine Measure.ext fun s hs ↦ ?_
-  rw [Measure.add_apply, M.law_apply hs, L.law_apply hs, N.law_apply hs,
-    L.rr_event, M.rr_event, N.rr_event, ← L.len_cut, ← M.len_cut, ← N.len_cut,
-    ← ENNReal.ofReal_add (Cut.len_nonneg _) (Cut.len_nonneg _), add_comm,
-    ← h.len_inf_cut mf, ex, inf_comm, ← k.map_cut_epi eg, g.len_map_add]
-  rw [k.on.src]
-  exact M.cut_le_full _
-
 end Intertwines
 
 lemma isClosed_stable (L : Label X.End α) : IsClosed {U | L.Stable U} := by

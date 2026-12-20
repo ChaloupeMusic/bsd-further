@@ -68,14 +68,6 @@ end grid
 
 variable {S : Finset ℕ} {q : ℚ} {u v d : HMat ℕ} {ι : Type} {c : ι → T.A}
 
-lemma Cover.next (hc : Cover T S d c)
-    (hf : Domain F.supp F.dom) (hs : S ⊆ F.supp)
-    (hu : u ∈ F.dom) (he : v-u = d) : v ∈ F.dom := by
-  subst d
-  exact hf.upper hu
-    (by simpa using (hc.width.mono hs).add (hf.width hu))
-    (sub_nonneg.mp hc.nonneg)
-
 variable [C.Reg] [T.BasicLaws]
 
 lemma GenCover.generate [Fintype ι] (hc : GenCover T S q d c) (hx : F.FlatCut X)

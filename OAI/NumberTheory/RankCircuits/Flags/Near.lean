@@ -36,12 +36,6 @@ theorem weaken (h : X.Near g Y) {k} (w : k ≤ g) : X.Near k Y := by rtrop
 theorem add (h : X.Near g Y) (k : Z.Near g W) : (X+Z).Near g (Y+W) := by
   rtrop [d_add X Y Z W]
 
-theorem smul (h : X.Near g Y) {a : G.R} (m : g.Mod a.val) :
-    (a • X).Near g (a • Y) := by
-  unfold Near
-  rw [d_smul]
-  rtrop
-
 theorem iso (h : X.Near g Y) {B : Arena G} {U : B.Obj} (i : V.Iso U) :
     (i X).Near g (i Y) := by unfold Near; rw [i.d]; exact h
 

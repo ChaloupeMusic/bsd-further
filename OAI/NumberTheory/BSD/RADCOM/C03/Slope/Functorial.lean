@@ -24,8 +24,6 @@ theorem reg_lo (t) : W.Reg A (W.lo A t) := h.good.lo_reg t
 
 theorem hi_le_full (t) : W.hi A t ≤ (W.η.ob A).full := (h.reg_hi t).le
 
-theorem lo_le_full (t) : W.lo A t ≤ (W.η.ob A).full := (h.reg_lo t).le
-
 theorem slope_Ici (t) : (W.slope A).μ.real (Set.Ici t) = len (W.hi A t) := h.fullOn.Ici t
 
 theorem lower_iff_hi : (W.slope A).Lower t ↔ W.hi A t = (W.η.ob A).full :=
@@ -70,9 +68,6 @@ theorem map_hi (t) : f.map (W.hi A t) ≤ W.hi B t :=
 theorem lo_le_comap (t) : W.lo A t ≤ f.comap (W.lo B t) :=
   (i.left.good.lo_le
     (i.opt (i.left.good.lo_opt t) (i.right.good.lo_opt t)).1).trans inf_le_right
-
-theorem map_lo (t) : f.map (W.lo A t) ≤ W.lo B t :=
-  Arr.map_le_iff_inf_le_comap.mpr (inf_le_left.trans (i.lo_le_comap t))
 
 theorem tailLE (m : f.Mono) : (W.slope A).TailLE (W.slope B) := by
   intro t

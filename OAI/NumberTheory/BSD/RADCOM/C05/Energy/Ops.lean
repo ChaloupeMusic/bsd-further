@@ -101,9 +101,6 @@ end EFin
 lemma EGood.add (h : d.EGood) (k : e.EGood) : (d + e).EGood :=
   ⟨h.toEFin.add k.toEFin, (h.full.add k.full).closed⟩
 
-lemma EGood.smul (h : d.EGood) (ha : 0 < a) : (a • d).EGood :=
-  ⟨h.toEFin.smul ha.le, (h.full.smul ha).closed⟩
-
 namespace EBase
 variable (h : d.EBase)
 include h

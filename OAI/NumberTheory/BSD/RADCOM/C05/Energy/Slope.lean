@@ -45,7 +45,4 @@ lemma Full.small_iff_square (h : d.Full) : d.Small ↔ d.slope.Square :=
 lemma Full.eGood_of_square (h : d.Full) (hs : d.slope.Square) : d.EGood :=
   h.eGood (h.small_iff_square.mpr hs)
 
-lemma EFin.energy_eq (h : d.EFin) : d.energy = ↑(d.slope.moment2 / 2 : ℝ≥0∞) :=
-  energy_eq_of_slope h.toEBase h.feasible h.slope_call h.slope_put
-
 end OAI.NumberTheory.BSD.RADCOM.Deg

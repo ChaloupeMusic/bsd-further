@@ -158,18 +158,6 @@ theorem sub_of_tight (h : c.Tight B A ((S.η A).incl X)) (x : c.Reg A X) :
     (fun n => (n g.left).elim)
   simpa only [W.src_lift, src_incl, Coh.pre] using congrArg Arr.src e
 
-theorem quot_of_tight (h : c.Tight A B ((S.η A).proj X)) (x : c.Reg A X) :
-    r.send B = W.post (r.send A) X := by
-  have u := (r.reg h.ok_src).mpr x
-  rw [← r.eta h.ok_src] at h
-  have g := r.integral h.toIntegral
-  have ep := r.epi_lift h (epi_proj ..)
-  have k := g.right.sat_ker (W.lift_on (r.send A) (r.send B) ((W.η.ob (r.send A)).proj X))
-  rw [g.eta_lift, ker_proj u.le] at k
-  have e := W.force_proj (W.lift_on ..) ep k.symm (by rw [u.eta_sat, g.eta_lift])
-    (fun n => (n g.right).elim)
-  simpa only [W.tgt_lift, tgt_proj, Coh.post] using congrArg Arr.tgt e
-
 variable {q : S.Shapes}
 
 theorem sub (hf : c.Full q) (x : c.Reg A X) :

@@ -198,10 +198,6 @@ variable {p a : Finset ℕ} {W Y : PadGrid T C}
   cases W
   simp [after, freeze]
 
-theorem after_after (W : PadGrid T C) (L R : Slot k) :
-    (W.after L).after R = W.after (L+R) := by
-  simp [after, freeze, Grid.freeze_freeze, Finset.union_assoc, add_assoc]
-
 variable [C.Tensor]
 
 theorem Split.rebase (g : W.Split s rw p Y) (h : s.Same t) : W.Split t rw p Y where

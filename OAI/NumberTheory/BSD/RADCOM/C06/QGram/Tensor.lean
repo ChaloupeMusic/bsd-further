@@ -82,13 +82,6 @@ lemma bind (hs : Fresh s S) : Tensorial J (s ∪ footprint S) (P.bind S) where
 lemma bind_single (he : Disjoint s e.supp) : Tensorial J (s ∪ e.supp) (P.bind {e}) := by
   simpa using h.bind (Fresh.singleton.mpr he)
 
-lemma shift (hu : U.On s) : Tensorial J s (P.shift U) where
-  shell ht := (h.shell ht).shift _
-  split hs ht hw hv := by
-    simp only [PSys.shift_apply, Poly.shift_apply]
-    rw [add_right_comm]
-    exact h.split hs ht (hw.add (hu.mono Finset.subset_union_left)) hv
-
 lemma op (ha : A.On s) : Tensorial J s (A • P) where
   shell ht := (h.shell ht).op _
   split hs ht hw hu :=
@@ -137,9 +130,6 @@ lemma d (hu : 0 ≤ U) : PositiveAt s (d U • P) W :=
   ⟨h.on, fun hs => (h.sunny hs).d (hp.shell hs) hu⟩
 
 lemma ux (x : QRow ℕ) : PositiveAt s (ux x • P) W := h.d hp x.sq_nonneg
-
-lemma shift_sub (hu : 0 ≤ U) : PositiveAt s (P.shift U - P) W :=
-  ⟨h.on, fun hs => (h.sunny hs).shift_sub (hp.shell hs) hu⟩
 
 end PositiveAt
 

@@ -60,10 +60,6 @@ theorem assoc (h : s.Apart t) (g : (s + t).Apart u) : s.Apart (t + u) :=
 theorem assoc' (h : s.Apart (t + u)) (g : t.Apart u) : (s + t).Apart u :=
   (apart_assoc.mpr ⟨h, g⟩).2
 
-theorem eq_zero (h : s.Apart t) {ι : Type} {X : QMat ι ℕ}
-    (hs : X.RowLE s.I.mat) (ht : X.RowLE t.I.mat) : X = 0 :=
-  QMat.rowSpace_eq_bot.mp (bot_unique (h hs.space_le ht.space_le))
-
 theorem padding {p : Finset ℕ} (h : s.Apart (k.coord p)) {a b : Finset ℕ}
     (ha : a ⊆ p) (hb : b ⊆ p) (hd : Disjoint a b) :
     (s + k.coord a).Apart (k.coord b) := by

@@ -65,10 +65,6 @@ lemma SplitMono.cancel (h : SplitMono f) {a b : Matrix m p R} (e : f*a=f*b) : a=
   let ⟨r,s⟩ := h
   by simpa only [← Matrix.mul_assoc, s, Matrix.one_mul] using congrArg (r * ·) e
 
-lemma SplitEpi.cancel (h : SplitEpi f) {a b : Matrix p n R} (e : a*f=b*f) : a=b :=
-  let ⟨r,s⟩ := h
-  by simpa only [Matrix.mul_assoc, s, Matrix.mul_one] using congrArg (· * r) e
-
 lemma SplitMono.transpose (h : SplitMono f) : SplitEpi fᵀ :=
   let ⟨r,s⟩ := h
   ⟨rᵀ, by rw [← Matrix.transpose_mul, s, Matrix.transpose_one]⟩

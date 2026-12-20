@@ -39,11 +39,6 @@ include h
 theorem pull (hu : W.Saturated s.obj U) : W.Saturated s.host (s.pull U) :=
   (hu.comap h.valid.p).map_of_mono h.valid.i h.valid.mono h.im_i
 
-theorem push (hu : W.Saturated s.host U) (hl : s.lo ≤ U) :
-    W.Saturated s.obj (s.push U) :=
-  (hu.comap h.valid.i).map_of_epi h.valid.p h.valid.epi
-    (by rw [← h.valid.comap_lo]; exact s.i.comap_mono hl)
-
 omit h in
 theorem of_endpoints (v : s.Valid) (a : W.Bundle s.host)
     (l : W.Saturated s.host s.lo) (u : W.Saturated s.host s.hi) : W.Sat s :=
@@ -150,11 +145,6 @@ theorem hi_eq (e : s.host = t.host)
     (g : (W.η.slice s).hi = (W.η.slice t).hi) : s.hi = t.hi := by
   rw [← h.sat_hi, ← k.sat_hi, e, g]
 
-theorem hi_le (e : s.host = t.host)
-    (g : (W.η.slice s).hi ≤ (W.η.slice t).hi) : s.hi ≤ t.hi := by
-  rw [k.hi.le_iff (by rw [← e]; exact h.hi.le), h.eta_hi, k.eta_hi]
-  exact g
-
 theorem exists_over_iso (e : s.host = t.host)
     (l : (W.η.slice s).lo = (W.η.slice t).lo)
     (u : (W.η.slice s).hi = (W.η.slice t).hi) :
@@ -243,10 +233,6 @@ theorem hi_slice : (W.slice A Y X).hi = W.sat A X := Ob.hi_slice x.sat_le
 
 variable (y : W.Reg A Y)
 include y
-
-theorem eta_slice [W.Strict] :
-    W.η.slice (W.slice A X Y) = (W.η.ob A).slice X Y := by
-  rw [Coh.slice, W.η.slice_slice x.sat_le y.sat_le, x.eta_sat, y.eta_sat]
 
 variable (l : X ≤ Y)
 include l

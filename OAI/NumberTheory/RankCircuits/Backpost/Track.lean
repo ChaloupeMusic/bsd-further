@@ -82,9 +82,6 @@ theorem d : x.d x' = y.d y' := by
   apply le_antisymm <;> apply Pt.d_le_of_owe_le <;> intro a _
   all_goals simp only [h.owe k,k.owe h,le_rfl]
 
-theorem d₁ : x.d₁ x' = y.d₁ y' := by
-  unfold Pt.d₁; rw [h.owe k,k.owe h]
-
 theorem le_iff : x ≤ x' ↔ y ≤ y' := by
   simpa using (show x.owe x' 0 = 0 ↔ y.owe y' 0 = 0 by rw [h.owe k])
 

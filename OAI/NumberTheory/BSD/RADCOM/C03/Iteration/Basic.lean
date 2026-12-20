@@ -81,12 +81,6 @@ theorem exists_flat (hm : ∀ᶠ i in U, (l i).tgt = m.src i) :
     (.of_forall fun i => .of_forall (hA i))
   exact ⟨n,h⟩
 
-theorem exists_outer (hs : ∀ᶠ i in U, ∀ᶠ j in V i, n.src (z i j) = (l i).src j) :
-    ∃ m, ν.Glue l m n := by
-  obtain ⟨m,h,-⟩ := ν.exists_outer_of l n hs (B := fun i => (l i).tgt)
-    (.of_forall fun _ => rfl)
-  exact ⟨m,h⟩
-
 end
 
 namespace BMGlue
@@ -105,14 +99,6 @@ theorem mul (h' : ν.BMGlue l' b' c') : ν.BMGlue (l * l') (b * b') (c * c') :=
   ν.bm_mul h h'
 
 variable {d : ∀ ω, (W ω).G.Cut} {e : ∀ i, (X i).G.Cut} {f : Y.G.Cut} {t : ℝ}
-
-theorem price
-    (hde : ∀ᶠ i in U, (l i).Cut (fun j => d (z i j)) (e i))
-    (ev : ∀ᶠ ω in fubiniOn U V z, (W ω).Reg (c.src ω) (d ω))
-    (lim : Tendsto (fun ω => (W ω).deg (c.src ω) (d ω)) (fubiniOn U V z) (𝓝 t)) :
-    (∀ᶠ i in U, (X i).Reg (b.src i) (e i)) ∧
-      ∃ r, Tendsto (fun i => (X i).deg (b.src i) (e i)) U (𝓝 r) ∧ t ≤ r :=
-  ν.bm_price h hde ev lim
 
 end BMGlue
 

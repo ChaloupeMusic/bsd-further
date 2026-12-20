@@ -30,9 +30,6 @@ lemma scalar_mem (x : KB) : algebraMap KB T.A x ∈ T.H 0 :=
 
 lemma one_mem : (1 : T.A) ∈ T.H 0 := by simpa using T.scalar_mem 1
 
-lemma H_mul_le (W V : HMat ℕ) : T.H W * T.H V ≤ T.H (W+V) :=
-  Submodule.mul_le.mpr fun _ hs _ ht => T.mul_mem hs ht
-
 lemma pow_mem (hs : s ∈ T.H W) (n : ℕ) : s ^ n ∈ T.H (n • W) := by
   induction n with
   | zero => simpa using T.one_mem
@@ -106,14 +103,6 @@ lemma symm (h : T.Bpf s t) : T.Bpf t s := fun p hp => (h p hp).symm
 
 lemma one_right : T.Bpf s 1 := fun _ _ => Or.inr (by simp)
 lemma one_left : T.Bpf 1 t := one_right.symm
-
-lemma mul_left {u : T.A} (hs : T.Bpf s u) (ht : T.Bpf t u) : T.Bpf (s*t) u := by
-  intro p hp
-  by_cases h : p u ≠ 0
-  · exact Or.inr h
-  · left
-    rw [map_mul]
-    exact mul_ne_zero ((hs p hp).resolve_right h) ((ht p hp).resolve_right h)
 
 lemma pow_left (h : T.Bpf s t) (n : ℕ) : T.Bpf (s ^ n) t := by
   intro p hp

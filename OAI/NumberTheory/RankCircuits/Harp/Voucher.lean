@@ -22,9 +22,6 @@ variable {E : Env} {C : Obj.{0}}
 @[internal] def Distinct (T H : Pick E) :=
   ★(pr T.label ≠ pr H.label)
 
-theorem Distinct.symm {T H : Pick E} (h : Distinct T H) : Distinct H T := by
-  standardize with h; exact ne_comm.mp h
-
 theorem voucher_probe_smul (T : Pick E) (c : ToneSpace E ⟶ᵢ C) (s t : Rod E)
     (a : ℤˢ) :
     Voucher c s t (2*★(a.natAbs^2)) 0 0 0 (probeLine (a • s) T) := by

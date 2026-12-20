@@ -157,15 +157,6 @@ theorem Iso.functor (h : W.Iso D V f) (d : D.Closed) (w : W.Typed D) (v : V.Type
   toHom := h.toHom.functor φ d w v
   iso n a := φ.iso_arrT (h.iso n a)
 
-theorem Stable.functor [φ.PP] {U} (u : W.Stable D U) (w : W.Typed D) :
-    (W.map φ).Stable D (fun F A => φ.cut (U F A)) where
-  le n a := φ.cut_le_fullT (u.le n a)
-  map a := by
-    rw [map_arrow, ← φ.cut_mapT]
-    · exact φ.cut_mono (u.map a)
-    · rw [(w a).src]
-      exact u.le a.srcF a.srcA
-
 theorem Cuts.map [φ.MidExact] (c : W.Cuts D) : (W.map φ).Cuts D := by
   intro F A p n m a s i
   exact ⟨φ.mono_arrT (c n m a s i).1, φ.exact_arrT (c n m a s i).2⟩

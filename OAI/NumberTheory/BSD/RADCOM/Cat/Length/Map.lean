@@ -43,10 +43,6 @@ theorem link_arr (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
   rw [← r.im, ← l.cut_im m h]
   exact p.link m (h.tgt ▸ f.im_le_full)
 
-theorem link_gap (l : F.Link) (u : U ≤ l.src.full) (V : C.Cut) :
-    r.gap (l.cut U) (l.cut V) = q.gap U V := by
-  rw [Charge.gap, ← l.cut_inf, p.link l u, p.link l (inf_le_left.trans u), Charge.gap]
-
 omit p
 
 theorem of_obj [C.Reg] [F.ClosedSub]
@@ -123,10 +119,6 @@ theorem rk_tgt (l : F.Link) : l.tgt.rk = l.src.rk :=
 theorem len_arr (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
     len (l.arr m f) = len f :=
   F.preserves_length.link_arr l m h
-
-theorem gap_cut (l : F.Link) (u : U ≤ l.src.full) (V : C.Cut) :
-    gap (l.cut U) (l.cut V) = gap U V :=
-  F.preserves_length.link_gap l u V
 
 end Link
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map

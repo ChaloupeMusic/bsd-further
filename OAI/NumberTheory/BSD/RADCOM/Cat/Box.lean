@@ -84,20 +84,12 @@ theorem box_full_left (V : C.Cut) : X.box Y X.full V = (X.snd Y).comap V := by
   · exact comap_le_full (X.snd Y) _
   · rfl
 
-theorem box_inf_full_left (U V : C.Cut) :
-    X.box Y (U ⊓ X.full) V = X.box Y U V := by
-  erw [box, box, map_inf_src (X.inl Y)]
-
 theorem map_fst_box (U V : C.Cut) :
     (X.fst Y).map (X.box Y U V) = U ⊓ X.full := by
   simp [box, map_sup, ← map_comp, map_id]
 
 @[simp] theorem mono_inl : (X.inl Y).Mono := mono_of_left_inv (fst_inl ..)
 @[simp] theorem epi_fst : (X.fst Y).Epi := epi_of_right_inv (fst_inl ..)
-
-theorem box_inf_full_right (U V : C.Cut) :
-    X.box Y U (V ⊓ Y.full) = X.box Y U V := by
-  erw [box, box, map_inf_src (X.inr Y)]
 
 theorem map_snd_box (U V : C.Cut) :
     (X.snd Y).map (X.box Y U V) = V ⊓ Y.full := by

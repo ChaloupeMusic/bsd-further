@@ -185,15 +185,6 @@ theorem map_rmul_le {f g : C.Back.Arr} (hu : U ≤ f.src.full) (hv : V ≤ g.src
   exact sup_le_sup (mul_le_mul' inf_le_right (map_le_full ..))
     (mul_le_mul' (map_le_full ..) inf_le_right)
 
-theorem comap_rmul_le {f g : C.Back.Arr} (U V : C.Back.Cut) :
-    f.comap U ⊛ g.comap V ≤ (f*g).comap (U ⊛ V) := by
-  rw [← map_le_iff_le_comap]
-  · apply (map_rmul_le (comap_le_full ..) (comap_le_full ..)).trans
-    rw [map_comap, map_comap]
-    exact rmul_mono inf_le_right inf_le_right
-  rw [src_mul]
-  exact rmul_le_full (comap_le_full ..) (comap_le_full ..)
-
 theorem Mono.comap_rmul_full {g : C.Back.Arr} (hg : g.Mono) {f : C.Back.Arr}
     (hu : U ≤ f.tgt.full) :
     (f*g).comap (U ⊛ g.tgt.full) = f.comap U ⊛ g.src.full := by

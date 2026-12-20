@@ -138,11 +138,6 @@ lemma Apart.mark_sup (hd : b.Apart c) (h : Q.On b.axes) (k : R.On c.axes) :
     (Q + R).onSet (b⊔c).mark = Q.onSet b.mark + R.onSet c.mark := by
   rw [HMat.onSet_add, hd.mark_sup_left h, sup_comm, hd.symm.mark_sup_left k]
 
-lemma Apart.aux_sup_left (hd : b.Apart c) (h : Q.On b.axes) :
-    Q.onSet (b⊔c).aux = Q.onSet b.aux := by
-  rw [Frame.aux_sup]
-  exact onSet_union_eq_left h _ (hd.disj.mono_right c.aux_sub)
-
 lemma OK.add (h : b.OK Q) (k : c.OK R) (hd : b.Apart c) :
     (b⊔c).OK (Q+R) := by
   refine ⟨hd.valid, (h.width.mono (axes_mono le_sup_left)).add
@@ -234,8 +229,6 @@ variable (p : Post a)
 lemma sq_eq : p.sq = HMat.diagId p.fr.mark := QMat.sq_unitRow _
 
 lemma width_sq : p.sq.Width p.fr.mark := p.sq_eq ▸ HMat.Width.diagId _
-
-lemma step_sq : p.sq.Step := p.sq_eq ▸ HMat.Step.axis _
 
 lemma pd_sq : p.sq.PosDefOn p.fr.mark := p.sq_eq ▸ HMat.posDefOn_diagId _
 

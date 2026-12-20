@@ -69,9 +69,6 @@ theorem cut_sup (u v : Cut A) : F.cut (u ⊔ v) = F.cut u ⊔ F.cut v := by
   rw [Arr.add_apply (F.arr_par ..)]
   exact Sheet.Cut.add_mem_sup hx.1.2 hx.2.2
 
-theorem im_arr (f : Hom A B) : (F.arr f).im = F.cut (s.map f ⊤) := by
-  rw [Arr.im, src_arr, cut_map, cut_top]
-
 theorem ker_arr (f : Hom A B) : (F.arr f).ker = F.cut (s.comap f ⊥) := by
   rw [Arr.ker, cut_comap, cut_bot]
 
@@ -88,10 +85,6 @@ variable {F}
 namespace Strict
 variable (h : F.Strict)
 include h
-
-theorem arr_pair (f : Hom K A) (g : Hom K B) :
-    F.arr (P.pair f g) = (F.arr f).pair (F.arr g) := by
-  simp [Preadd.pair, arr_add, arr_comp, h.arr_inl, h.arr_inr, Arr.pair]
 
 theorem arr_copair (f : Hom A K) (g : Hom B K) :
     F.arr (P.copair f g) = (F.arr f).copair (F.arr g) := by

@@ -44,9 +44,6 @@ lemma test_smul : d.test (r • X) = r • d.test X :=
 lemma add_test : (d+e).test X = d.test X + e.test X :=
   Deg.ext (by simp) (by simp [deg_test])
 
-lemma smul_test : (r • d).test X = r • d.test X :=
-  Deg.ext (by simp) (by simp [deg_test])
-
 @[simp] lemma zero_test : (0 : Deg L (Form v)).test X = 0 :=
   Deg.ext (by simp) (by simp [deg_test])
 
@@ -194,10 +191,6 @@ lemma add (he : e.EGrowth) : (d + e).EGrowth := by
   obtain ⟨_,hb⟩ := h.bound
   obtain ⟨_,hb'⟩ := he.bound
   exact (hb.add hb').eGrowth
-
-lemma smul (hc : 0 ≤ c) : (c • d).EGrowth := by
-  obtain ⟨_,hb⟩ := h.bound
-  exact (hb.smul hc).eGrowth
 
 lemma charges (f : ι → F L) (hm : ∀ i, 0 ≤ m i) : (d.charges f m).EGrowth := by
   obtain ⟨_,hb⟩ := h.bound

@@ -196,10 +196,6 @@ theorem Stable.congr (h : W.Stable D U) (d : D.Closed)
   le n a := k n a ▸ h.le n a
   map s := by rw [← k s.srcF s.srcA, ← k s.tgtF (s.tgtA d)]; exact h.map s
 
-theorem Stable.bot (W : Grid T C) (D : GridDom) : W.Stable D (fun _ _ => ⊥) where
-  le _ _ := bot_le
-  map _ := by rw [map_bot]
-
 theorem Stable.full (w : W.Typed D) : W.Stable D (fun F A => (W.X F A).full) where
   le _ _ := le_rfl
   map s := by have := w s; wt

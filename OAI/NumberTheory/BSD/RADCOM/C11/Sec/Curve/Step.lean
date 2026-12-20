@@ -86,10 +86,6 @@ lemma Boost.le (h : s.Boost s' D f) (X) (t) : s'.valAt (f.arr.map X) t ≤ s.val
 
 variable [C.Length] [C.Complete]
 
-lemma Boost.map_le_via (h : s.Boost s' D f) (X) :
-    f.arr.map X ≤ s'.via D ⊥ :=
-  (via_iff (by wt)).mpr fun _ ht ↦ (h.on X ht).le
-
 end SectCode
 
 namespace Grid

@@ -48,9 +48,6 @@ theorem inter (h : Board S D) (h' : Domain S E) (n : E.Nonempty) :
     Board S (D ∩ E) :=
   ⟨h.toWidths.of_subset Set.inter_subset_left, h.cofinal.inter_domain h' n⟩
 
-theorem mono (h : Board S D) (h' : Widths S E) (sub : D ⊆ E) : Board S E :=
-  ⟨h', h.cofinal.mono sub⟩
-
 end Board
 
 abbrev Located (F F' : Pen T C) : Prop := Board F'.supp (F.dom ∩ F'.dom)
@@ -130,13 +127,6 @@ theorem prodIso (j : H.Joint F G) (k : K.Joint F' G')
       H.jointMap K F G F' G' a b (u+v) = a u * b v :=
   (j.mulIsoBox k ha hb).extend hf.toWidths hg.toWidths k.disjoint hh hk
     (j.inter k) (k.board hf hg).cofinal
-
-theorem eq (j : H.Joint F G) (k : K.Joint F' G')
-    (hk : K.Lex) (hf : F.Located F') (hg : G.Located G')
-    (ha : H.Hom K a) (hb : H.Hom K b)
-    (he : ∀ ⦃u v⦄, u ∈ F.dom ∩ F'.dom → v ∈ G.dom ∩ G'.dom → a (u+v) = b (u+v)) :
-    Set.EqOn a b (H.dom ∩ K.dom) :=
-  ha.eq_of_box hb hk (j.inter k) (k.board hf hg).cofinal fun _ hu _ => he hu
 
 /-- Comparison iso between two joints, trivial on split widths. -/
 theorem compare (j : H.Joint F G) (k : K.Joint F G)

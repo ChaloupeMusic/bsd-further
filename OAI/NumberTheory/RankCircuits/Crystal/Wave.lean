@@ -81,10 +81,6 @@ lemma spin_add : spin a (f+g) = spin a f * spin a g := by standardize; exact Wir
 @[simp] lemma spin_zero : spin a (0 : CoupleAut E) = 1 := by
   standardize; exact Wire.spin_zero ..
 
-lemma spin_shift :
-    spin a f * cellShift ρ = cellShift (twirl a f ρ) * spin a f := by
-  standardize; exact Wire.spin_shift ..
-
 lemma spin_thread (v) :
     spin a f * cellShift (thread a v) =
       cellShift (thread a (castCord f v)) * spin a f := by

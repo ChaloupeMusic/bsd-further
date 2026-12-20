@@ -47,10 +47,6 @@ theorem dual :
     fun hx hy => h.sup (dual_mem_Icc hx) (dual_mem_Icc hy),
     fun hx hy => h.inf (dual_mem_Icc hx) (dual_mem_Icc hy)⟩
 
-theorem interval (hx : a ≤ x) (hy : y ≤ b) : LatMapOn x y (f x) (f y) f :=
-  have hs := Icc_subset_Icc hx hy
-  ⟨rfl,rfl,fun hx hy => h.inf (hs hx) (hs hy), fun hx hy => h.sup (hs hx) (hs hy)⟩
-
 theorem fmeet {s : Finset ι} {p : ι → α} (hx : x ∈ Icc a b) (hp : ∀ i ∈ s, p i ∈ Icc a b) :
     f (fmeet x s p) = fmeet (f x) s (fun i => f (p i)) :=
   map_fmeet_of_mem f (fun _ _ => h.inf) (fun _ _ => inf_mem_Icc) hx hp

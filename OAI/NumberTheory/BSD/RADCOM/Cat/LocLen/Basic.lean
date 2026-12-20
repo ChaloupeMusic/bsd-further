@@ -122,15 +122,6 @@ theorem d1_inf_le {U' V' : C.Cut} (hu : ℓ.Local U) (hv : ℓ.Local V)
     ℓ.d1 (U ⊓ V) (U' ⊓ V') ≤ ℓ.d1 U U' + ℓ.d1 V V' :=
   OAI.NumberTheory.HeckeWeil.AR.d1_inf_le (⟨_,hu⟩ : ℓ.Dom) ⟨_,hv⟩ ⟨_,hu'⟩ ⟨_,hv'⟩
 
-theorem d1_inf_right_le (hu : ℓ.Local U) (hv : ℓ.Local V) (W : C.Cut) :
-    ℓ.d1 (U ⊓ W) (V ⊓ W) ≤ ℓ.d1 U V :=
-  add_le_add (ℓ.gap_inf_right_le hu _ _) (ℓ.gap_inf_right_le hv _ _)
-
-theorem d1_sup_le {U' V' : C.Cut} (hu : ℓ.Local U) (hv : ℓ.Local V)
-    (hu' : ℓ.Local U') (hv' : ℓ.Local V') :
-    ℓ.d1 (U ⊔ V) (U' ⊔ V') ≤ ℓ.d1 U U' + ℓ.d1 V V' :=
-  OAI.NumberTheory.HeckeWeil.AR.d1_sup_le (⟨_,hu⟩ : ℓ.Dom) ⟨_,hv⟩ ⟨_,hu'⟩ ⟨_,hv'⟩
-
 section strict
 variable [ℓ.Strict]
 

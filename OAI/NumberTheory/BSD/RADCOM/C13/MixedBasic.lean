@@ -113,12 +113,6 @@ theorem onSet_markers (ha : A ∈ mixedDom m u T) (s : Finset ℕ) :
   ⟨(ha.1.allowed.onSet_width _).mono subset_union_left,
     ha.2.of_onSet_eq (by simp)⟩
 
-theorem onSet (ha : A ∈ mixedDom m u T) {n v : Finset ℕ} (hn : n ⊆ m) :
-    A.onSet (n ∪ v : Finset ℕ) ∈ mixedDom n v T := by
-  refine ⟨ha.1.allowed.onSet_width _, (ha.2.mono hn).of_onSet_eq ?_⟩
-  rw [onSet_sub, onSet_sub, onSet_onSet, Set.inter_eq_right.mpr
-    (Finset.coe_subset.mpr subset_union_left)]
-
 theorem lower_along (ha : A ∈ mixedDom m u T) (hb : B.Width (m ∪ u)) :
     ∃ q : ℚ, 0 < q ∧ A - q • B ∈ mixedDom m u T := by
   obtain ⟨q, hq, h⟩ := ha.2.exists_sub_rat_smul B

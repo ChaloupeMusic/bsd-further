@@ -218,9 +218,6 @@ lemma chord (h' : Emit x' f y') (r : I) :
     Emit (chord x x' r) f (chord y y' r) :=
   (disp_nonpos ..).mp ((disp_chord ..).trans (by simp [h.disp, h'.disp]))
 
-lemma halfChord (h' : Emit x' f y') : Emit (halfChord x x') f (halfChord y y') :=
-  h.chord h' _
-
 lemma dil [Conical G] (t : ℝ) : Emit (dil t x) f (dil t y) := by
   rw [← dil_max_zero t x, ← dil_max_zero t y,
     ← disp_eq_zero, disp_dil _ _ _ (le_max_right ..), h.disp, mul_zero]

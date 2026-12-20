@@ -52,7 +52,4 @@ lemma nsmul_mem_algebraic (n : ℕ) [NeZero n] :
   exact fun g hg => ⟨⟨E.auto g P - P,
     mem_grid.mpr (by rw [smul_sub, ← map_nsmul, h g hg, sub_self])⟩, sub_add_cancel ..⟩
 
-lemma grid_algebraic (E : Geo) (n : ℕ) [NeZero n] : grid n ≤ Algebraic E :=
-  fun _ h => (nsmul_mem_algebraic n).mp (by rw [mem_grid.mp h]; exact (Algebraic E).zero_mem)
-
 end OAI.NumberTheory.ShaFiniteness

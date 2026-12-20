@@ -61,8 +61,6 @@ lemma centered_R : Center (shift (S.R v x) (-len x)) := by
 
 lemma mono : Monotone (S.R (A := A) v) := S.beam.mono v
 
-lemma ordered : OrderedSolar (S.R (A := A) v) := ⟨S.solar v, S.mono v⟩
-
 lemma R_powPt (n : ℕ) : S.R v (powPt x n) = powPt (S.R v x) n := by
   induction n with
   | zero => exact R_zero ..

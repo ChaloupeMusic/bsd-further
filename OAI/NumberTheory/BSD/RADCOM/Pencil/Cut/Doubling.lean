@@ -202,14 +202,6 @@ variable [Steps] [T.Laws]
 variable (hr : F.ZeroRay ℓ u d)
 include hr
 
-lemma map_ker (hf : F.Lex) (hl : F.IsLocal ℓ) (hp : T.Pencil d s t)
-    {q : ℚ} (hq : 0 < q) :
-    ℓ (F.map (u+q • d) (u+q • d+d) s).ker = 0 := by
-  apply hf.map_ker_zero hl (hr.on hf.toWidths) hr.step hp (hr.mem hq)
-  intro ε hε
-  obtain ⟨q',hq',h⟩ := hr.exists_small hε
-  exact ⟨_, hr.mem hq', h, q-q', by rw [add_assoc, ← add_smul, add_sub_cancel]⟩
-
 end ZeroRay
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

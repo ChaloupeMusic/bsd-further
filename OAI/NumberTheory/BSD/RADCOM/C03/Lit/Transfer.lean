@@ -14,9 +14,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.Mold.Mat
 variable {X Y Z : Mold}
 
-lemma smul_apply (x : ℕ → KB) (A : X.Mat Y) (D : ℕ) :
-    (x • A) D = x D • A D := rfl
-
 lemma range_copair (A : X.Mat Z) (B : Y.Mat Z) (D : ℕ) :
     LinearMap.range ((A.copair B) D).mulVecLin =
       LinearMap.range (A D).mulVecLin ⊔ LinearMap.range (B D).mulVecLin := by
@@ -96,15 +93,6 @@ lemma epi_map {A : X.Mat Y} (a : adm A)
   have k := R.im_le (Domains.id y) a h
   rw [R.map_id y, im_id] at k
   exact (im_le_full _).antisymm (by rwa [map_tgt])
-
-lemma iso_map_num {x : ℕ → KB} (h : adm (num x))
-    (hx : ∀ᶠ D in divFilter, x D ≠ 0) : (R.map (num x)).Iso := by
-  have m : (R.map (num x)).Mono := by
-    apply R.mono_map h
-    filter_upwards [hx] with D hd v hv
-    rw [Mold.num_smul, Mat.smul_apply, Matrix.smul_mulVec] at hv
-    exact (smul_eq_zero.mp hv).resolve_left hd
-  exact ⟨m, epi_iff_len.mpr (by rw [m.len_eq, map_src, map_tgt])⟩
 
 /-! ## Finite families -/
 

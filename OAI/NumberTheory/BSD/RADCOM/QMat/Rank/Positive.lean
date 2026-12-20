@@ -115,11 +115,6 @@ theorem posDef_pull_iff (ha : 0 ≤ A) :
   rw [posDef_iff_nonneg_and_isFullCol, and_iff_right (pull_nonneg ha X),
     ← rowSpace_eq_top, rowSpace_pull ha, rowSpace_eq_top]
 
-theorem PosDef.rowSpace_pull (ha : A.PosDef) (X : QMat ι κ) :
-    (A.pull X).mat.rowSpace = X.rowSpace := by
-  rw [HMat.rowSpace_pull ha.nonneg, rowSpace_mul_of_isFullCol
-    (posDef_iff_nonneg_and_isFullCol.mp ha).2]
-
 theorem posDef_select_iff (ha : 0 ≤ A) [Finite κ] (f : κ → ι) :
     (A.select f).PosDef ↔ (QMat.select f * A.mat).IsFullRow := by
   rw [← isFullCol_adj, adj_mul, adj_mat, ← posDef_pull_iff ha, pull_adj]

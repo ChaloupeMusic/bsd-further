@@ -72,9 +72,6 @@ theorem sum_step (h : V.Sub → G.R) (l : Legal h := by legal) :
 @[trop_trigger mass] theorem mass_nonneg (i) : 0 ≤ F.mass i :=
   sub_nonneg.mpr (Sub.dim_mono (F.pre_le_post i))
 
-theorem post_eq_pre {i} (z : F.mass i = 0) : F.post i = F.pre i := by
-  exact (Sub.eq_of_le_of_dim_ge (F.pre_le_post i) (sub_eq_zero.mp z).le).symm
-
 theorem cross_zero {i} (h : F.low i ≤ F.high i) : F.mass i = 0 := by
   have k : F.post i ≤ F.high i := by rw [← F.join]; exact sup_le (F.pre_le_high i) h
   rw [mass,step,← F.meet,inf_of_le_left k,sub_self]

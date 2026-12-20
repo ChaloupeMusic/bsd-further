@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Place
 public import OAI.NumberTheory.RankCircuits.WAction
@@ -71,10 +72,6 @@ lemma reads_zero : s.Reads q 0 0 :=
 
 lemma reads_one : s.Reads q 1 1 :=
   ⟨s.eval_one r, by rw [den_one,map_one]⟩
-
-lemma reads_scalar (c : Cp p) :
-    s.Reads q (algebraMap (Cp p) _ c) (algebraMap (Cp p) _ c) :=
-  ⟨s.eval_scalar r c, by rw [den_scalar,AlgHom.commutes]⟩
 
 namespace Reads
 variable {s q} {x y : s.R} {a b : (s.model q).A}

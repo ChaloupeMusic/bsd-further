@@ -41,22 +41,10 @@ namespace IsMixed
 variable (hf : F.IsMixed m u t) (hl : F.IsLocal ℓ)
 include hf hl
 
-theorem sqConcave : SqConcave (m ∪ u) (mixedDom m u t) (fun A => ℓ.obj (F.obj A)) := by
-  simpa only [hf.supp, hf.dom] using hf.ex.sqConcave hl
-
 variable [C.Reg] (hx : F.LexCut X)
 include hx
 
-theorem sqConcave_corank :
-    SqConcave (m ∪ u) (mixedDom m u t) (fun A => ℓ.obj (F.obj A) - ℓ (X A)) := by
-  simpa only [hf.supp, hf.dom] using hx.sqConcave_corank hf.ex hl
-
 variable [Steps]
-
-theorem cut_eq (ha : A ∈ mixedDom m u t) (hb : B ∈ mixedDom m u t)
-    (hab : A.onSet m = B.onSet m) : ℓ (X A) = ℓ (X B) := by
-  have h := (hf.sqConcave_corank hl hx).eq ha hb hab
-  rwa [(hf.sqConcave hl).eq ha hb hab, sub_right_inj] at h
 
 end IsMixed
 end OAI.NumberTheory.BSD.RADCOM.Pen

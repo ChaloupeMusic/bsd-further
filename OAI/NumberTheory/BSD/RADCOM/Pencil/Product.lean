@@ -60,10 +60,6 @@ theorem map_right (h : H.Joint F G) (hf : F.Act)
     H.map (u+v) (u+v') t = (F.obj u).id * G.map v v' t := by
   simpa [hf.map_one hu] using h.map hu hu hv hv' (T.one_at u) ht
 
-theorem slices (h : H.Joint F G) (hf : F.Act) (hg : G.Act) :
-    H.Slices F.dom G.dom (fun v => F.tensR (G.obj v)) (fun u => G.tensL (F.obj u)) :=
-  ⟨h.mem, h.obj, h.obj, h.map_left hg, h.map_right hf⟩
-
 theorem eqOn (h : H.Joint F G) (k : K.Joint F G)
     (hh : H.Act) (hk : K.Act) (hf : Widths F.supp F.dom) (hg : Widths G.supp G.dom) :
     H.EqOn K (boxDom F.dom G.dom) :=
@@ -339,15 +335,6 @@ end RightExact
 
 section
 variable [T.Laws] [Steps] [C.Linear KB] [C.Compatible KB]
-
-theorem Joint.linear (h : H.Joint F G) (hh : H.Lex)
-    (hf : Cofinal F.supp F.dom) (hg : Cofinal G.supp G.dom)
-    (lf : F.Linear) (ag : G.Act) : H.Linear := by
-  apply hh.linear_of_cofinal (h.cofinal hf hg)
-  constructor
-  rintro _ ⟨u,hu,v,hv,rfl⟩ a
-  rw [over_map, over_obj, h.obj hu hv, h.map_left ag hu hu hv (T.scalar_at u a)]
-  exact (lf.tensR (G.obj v)).map_sca hu a
 
 end
 

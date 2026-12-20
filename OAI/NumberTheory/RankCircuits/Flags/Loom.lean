@@ -96,28 +96,10 @@ theorem total (p) : ∃ q, D.Relation p q := by
 
 def map (p) := (D.total p).choose
 
-theorem spec (p) : D.Relation p (D.map p) := (D.total p).choose_spec
-
 variable {D} {p p' : (V.batch I).Pt} {q q' : W.Pt}
 
 namespace Relation
 
-theorem mono (h : D.Relation p q) (k : D.Relation p' q') (e : p ≤ p') : q ≤ q' := by
-  obtain ⟨x,_,hx,h⟩ := h
-  obtain ⟨y,_,hy,k⟩ := k
-  rw [h.le_iff k,← W.reads_zero_iff,raw,raw,Iso.over_move,Flag.over_pi,
-    ← ravg_const (I:=I) 0]
-  exact D.reads_sum _ _ (fun i => V.reads_zero_iff.mpr (((hx i).le_iff (hy i)).mp (e i)))
-
-theorem pair (h : D.Relation p q) (k : D.Relation p' q') :
-    q.pair q' = p.pair p' := by
-  obtain ⟨x,_,hx,h⟩ := h
-  obtain ⟨y,_,hy,k⟩ := k
-  rw [← (h.pair k).2,raw,raw,Iso.pair_move,Flag.pair_pi]
-  exact (D.reads_sum _ _ (fun i => (hx i).pair (hy i))).2
-
-theorem eq (h : D.Relation p q) : D.map p = q :=
-  le_antisymm ((D.spec p).mono h le_rfl) (h.mono (D.spec p) le_rfl)
 end Relation
 
 variable (D)

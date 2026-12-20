@@ -151,13 +151,6 @@ namespace Op
 
 variable {A A' : Op F d K e}
 
-lemma Bound.mono (h : A.Bound a) (hab : a ≤ b) : A.Bound b := by
-  intro ε hε
-  filter_upwards [h ε hε] with i hi
-  intro x
-  refine (hi x).trans (mul_le_mul_of_nonneg_right ?_ (mag_nonneg _))
-  exact exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by gcongr) (by positivity))
-
 lemma Bound.of_growth {C : ℕ → ℝ} (h : Growth C a)
     (hA : ∀ᶠ i in limFilter, ∀ x, mag (A i x) ≤ C i * mag x) : A.Bound a := by
   intro ε hε

@@ -90,9 +90,6 @@ variable {v : Abs r}
 lemma Over.inf (hS : S.Over g) (hT : T.Over g) : (S ⊓ T).Over g :=
   fun _ _ e => and_congr (hS e) (hT e)
 
-lemma Over.compl (hS : S.Over g) : (Sᶜ).Over g :=
-  fun _ _ e => not_congr (hS e)
-
 lemma disjoint_iff : Disjoint S T ↔ ∀ ⦃v : Abs r⦄, v ∈ S → v ∉ T := by
   rw [disjoint_iff_inf_le]
   exact ⟨fun h _ a b => h ⟨a,b⟩, fun h _ p => h p.1 p.2⟩

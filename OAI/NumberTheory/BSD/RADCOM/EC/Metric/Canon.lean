@@ -32,9 +32,6 @@ private theorem rigidOrigin (h : L.Rigid 0 s) :
 
 variable [X.ProperConnected] [Y.ProperConnected] [X.ValProper] [Y.ValProper]
 
-theorem Rigid.size (h : L.Rigid 0 s) (v : Abs r) (x : X (LR.self KB)) :
-    L.size v s x = 1 := size_rigid h.mem h.isUnit (rigidOrigin h) v x
-
 theorem Rigid.gauge (h : (M-L).Rigid 0 s) (v : Abs r) (x : X (LR.self KB)) :
     v.abs (s x) * M.gauge v x = L.gauge v x :=
   gauge_rigid h.mem h.isUnit (rigidOrigin h) v x

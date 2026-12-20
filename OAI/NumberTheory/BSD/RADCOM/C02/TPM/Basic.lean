@@ -123,9 +123,4 @@ def typical : Typical u (B.μ v) :=
 
 end Sample
 
-lemma Cloud.tendsto_mean (C : Cloud B u) {g : B.Packet v → ℝ} (hg : Controlled u g)
-    {h : Sample B u v → ℝ} (hs : ∀ s : Sample B u v, Tendsto g s.f (𝓝 (h s))) :
-    Tendsto (fun t => (B.μ v t).avg (fun p => g ⟨t,p⟩)) u (𝓝 ((C.mean v).avg h)) := by
-  simpa only [(hs _).limUnder_eq] using C.disintegrate v g hg
-
 end OAI.NumberTheory.BSD.RADCOM.TPM

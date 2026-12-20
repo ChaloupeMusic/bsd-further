@@ -121,10 +121,6 @@ theorem mul_shiftCut (X Y : W.C.Cut) :
     v.shiftCut t (X * Y) = X * v.shiftCut t Y := by
   rw [shiftCut_eq_right, shiftCut_eq_right, mul_assoc]
 
-theorem shift_comm (w : W.Place) (s) (X) :
-    v.shift t (w.shift s X) = w.shift s (v.shift t X) := by
-  rw [w.shift_eq_right, shift_mul, w.shift_eq_right]
-
 theorem shift_mul_shift (s) (X Y : W.C.Ob) :
     v.shift t X * v.shift s Y = v.shift (t+s) (X * Y) := by
   rw [← shift_mul, ← mul_shift, ← shift_add]

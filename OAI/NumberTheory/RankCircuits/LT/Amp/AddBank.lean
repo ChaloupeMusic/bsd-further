@@ -56,18 +56,6 @@ namespace B
 lemma ballA_some :
     ballA K (some p) = AddSubgroup.toSubgroup (int K (some p)).toAddSubgroup := by simp [ballA]
 
-lemma ballA_compact : IsCompact (ballA K r : Set (Multiplicative (B K r))) := by
-  cases r
-  · simp
-  rw [ballA_some]; exact group_compact _ int_compact
-
-lemma ballA_open : IsOpen (ballA K (some p) : Set (Multiplicative (B K (some p)))) := by
-  rw [ballA_some]; exact group_open _ int_open
-
-lemma ballA_late : ∀ᶠ r in cofinite, ballA K r =
-    AddSubgroup.toSubgroup (int K r).toAddSubgroup :=
-  cofinite_row.mpr (Eventually.of_forall fun _ => ballA_some)
-
 end B
 
 lemma Place.ballA_late : ∀ᶠ v : Place K in cofinite, v.ballA =

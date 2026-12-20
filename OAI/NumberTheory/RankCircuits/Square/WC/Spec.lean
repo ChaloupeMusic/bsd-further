@@ -119,10 +119,6 @@ theorem spec_zero (hp : p ∈ t.primes) :
     a.Spec b p 0 0 :=
   (a.arrow_zero b).spec hp
 
-theorem spec_fst (hp : p ∈ t.primes) :
-    (a ×ᵥ b).Spec a p (Hom.fst ..) (Hom.fst ..) :=
-  (a.arrow_fst b).spec hp
-
 theorem spec_snd (hp : p ∈ t.primes) :
     (a ×ᵥ b).Spec b p (Hom.snd ..) (Hom.snd ..) :=
   (a.arrow_snd b).spec hp

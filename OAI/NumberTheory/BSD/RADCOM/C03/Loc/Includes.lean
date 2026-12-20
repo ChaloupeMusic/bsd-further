@@ -49,9 +49,6 @@ theorem ker_reduce_le (p : 0 ≤ h) (A) : (v.reduce h A).ker ≤ (w.reduce h A).
 theorem killed (a : w.Killed h A) : v.Killed h A :=
   ⟨a.nonneg, bot_unique ((i.power_le a.nonneg A).trans a.power.le)⟩
 
-theorem isLocal (a : w.Local A) : v.Local A :=
-  let ⟨_, a⟩ := a; (i.killed a).isLocal
-
 variable (p : 0 ≤ h)
 include p
 
@@ -76,9 +73,6 @@ theorem pos : W.Below (w.line h) (v.line h) := by
   rwa [← v.add, add_neg_cancel, v.zero, one_mul, mul_assoc, ← w.add, neg_add_cancel, w.zero, mul_one] at e
 
 omit p
-
-theorem weight : w.weight ≤ v.weight := by
-  simpa [d_line] using (i.pos (show (0:ℝ) ≤ 1 by norm_num)).d_le
 
 end Includes
 end OAI.NumberTheory.BSD.RADCOM.Coh.Place

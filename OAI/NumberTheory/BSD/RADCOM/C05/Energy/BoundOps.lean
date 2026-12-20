@@ -61,11 +61,6 @@ lemma add [IsOrderedAddMonoid V] (he : e.EBound k) : (d + e).EBound (c+k) := by
   rw [fd_add (h.adm hd') (he.adm he'), add_mul, add_smul]
   exact add_le_add (h.bound x hd') (he.bound x he')
 
-lemma smul [PosSMulMono ℝ V] (hk : 0 ≤ k) : (k • d).EBound (k*c) := by
-  refine ⟨h.toEBase.smul hk, mul_nonneg hk h.nonneg, fun x hx => ?_⟩
-  rw [fd_smul, mul_assoc, mul_smul]
-  exact smul_le_smul_of_nonneg_left (h.bound x hx) hk
-
 omit h in
 lemma zero : (0 : Deg L V).EBound 0 := by
   exact ⟨.zero, le_rfl, by simp⟩

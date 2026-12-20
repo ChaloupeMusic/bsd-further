@@ -88,11 +88,6 @@ lemma Stable.batch (h : Stable p U x) (ne : p ≠ q) (b : Batch q) :
   rw [b.act_eq]
   exact Stable.sum fun _ _ => h.away ne _
 
-lemma Centered.batch (h : Centered x) (b : Batch q) :
-    Centered (b.act x) := by
-  rw [b.act_eq]
-  exact Centered.sum fun _ _ => h.shift _
-
 lemma New.map_local (h : New p n x) (f : F)
     (hf : ∀ (g : Gq p) (t : X), f (hereG p g • t) = hereG p g • f t) :
     New p n (f x) where
@@ -102,10 +97,6 @@ lemma New.map_local (h : New p n x) (f : F)
   right := by
     rw [Wq, ← hf, Lower, ← Batch.map_local (hf := fun _ => hf ..),
       ← Lower, ← Wq, h.right, map_zero]
-
-lemma New.batch (h : New p n x) (ne : p ≠ q) (b : Batch q) :
-    New p n (b.act x) :=
-  h.map_local (b.actL ℤ) (b.away ne.symm)
 
 end
 
@@ -144,12 +135,6 @@ variable {q} {p : Primes} {U : Subgroup (Kq p)} {L : Level} {x : X} {m : ℕ}
 
 lemma Stable.Hec_away (h : Stable p U x) (ne : p ≠ q) :
     Stable p U (Hec q x) := h.batch ne (Hecke.batch q)
-
-lemma New.Hec_away (h : New p m x) (ne : p ≠ q) :
-    New p m (Hec q x) := h.batch ne (Hecke.batch q)
-
-lemma Centered.Hec (h : Centered x) :
-    Centered (Hec q x) := h.batch (Hecke.batch q)
 
 end
 
@@ -240,11 +225,6 @@ def newGroup (X : Type*) [AddCommGroup X] [DistribMulAction GA X]
   zero_mem' := New.zero
   add_mem' := New.add
   neg_mem' := New.neg
-
-lemma New.sum {ι : Type*} {s : Finset ι} {f : ι → X}
-    (h : ∀ i ∈ s, New q n (f i)) :
-    New q n (∑ i ∈ s, f i) :=
-  (newGroup X q n).sum_mem h
 
 lemma New.smul {R : Type*} [DistribSMul R X] [SMulCommClass GA R X]
     (h : New q n x) (r : R) : New q n (r • x) :=

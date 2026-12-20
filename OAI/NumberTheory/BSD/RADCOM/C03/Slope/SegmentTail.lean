@@ -84,10 +84,4 @@ lemma Segment.split_hi (h : D.Segment a b) (t) :
   · rw [← l.add r o, ← compl_Ici, SLaw.restrict_add_compl _ measurableSet_Ici]
   · rw [l.mass, SLaw.mass_restrict, h.Ici]
 
-lemma FullOn.split_hi (h : D.FullOn u) (t) :
-    D.seg ⊥ (D.hi t) = D.slope.restrict (Set.Ici t) ∧
-    D.seg (D.hi t) u = D.slope.restrict (Iio t) := by
-  rw [← h.seg, ← h.onSeg.hi]
-  exact h.whole.split_hi t
-
 end OAI.NumberTheory.BSD.RADCOM.Deg

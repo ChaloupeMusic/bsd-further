@@ -198,13 +198,4 @@ theorem IsoBox.extend (ha : F.IsoBox G a D E)
 
 end
 
-theorem Hom.eq_of_box [T.Laws] [Laws] {b b' : HMat ℕ → C.Arr}
-    (hb : F.Hom G b) (hb' : F.Hom G b') (hg : G.Lex)
-    (hD : boxDom D E ⊆ F.dom ∩ G.dom) (hc : Cofinal G.supp (boxDom D E))
-    (eq : ∀ u ∈ D, ∀ v ∈ E, b (u+v) = b' (u+v)) :
-    Set.EqOn b b' (F.dom ∩ G.dom) := by
-  apply hb.eq_of_cofinal hb' hg Set.inter_subset_right hD hc
-  rintro _ ⟨u,hu,v,hv,rfl⟩
-  exact eq u hu v hv
-
 end OAI.NumberTheory.BSD.RADCOM.Pen

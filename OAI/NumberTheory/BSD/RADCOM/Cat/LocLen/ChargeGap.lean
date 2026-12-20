@@ -97,11 +97,6 @@ theorem d1_inf_le {U' V' : C.Cut} (hu : U ≤ X) (hv : V ≤ X)
     q.d1 (U ⊓ V) (U' ⊓ V') ≤ q.d1 U U' + q.d1 V V' :=
   q.loc.d1_inf_le (h.of_le hu) (h.of_le hv) (h.of_le hu') (h.of_le hv')
 
-theorem d1_sup_le {U' V' : C.Cut} (hu : U ≤ X) (hv : V ≤ X)
-    (hu' : U' ≤ X) (hv' : V' ≤ X) :
-    q.d1 (U ⊔ V) (U' ⊔ V') ≤ q.d1 U U' + q.d1 V V' :=
-  q.loc.d1_sup_le (h.of_le hu) (h.of_le hv) (h.of_le hu') (h.of_le hv')
-
 theorem gap_eq_zero (hu : U ≤ X) : q.gap U V = 0 ↔ U ≤ V :=
   q.loc.gap_eq_zero (h.of_le hu)
 

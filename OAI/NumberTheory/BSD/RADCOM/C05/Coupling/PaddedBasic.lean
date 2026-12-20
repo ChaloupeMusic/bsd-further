@@ -21,18 +21,6 @@ theorem Triangle.mono (h : Y.Triangle pool) (hsub : pool' ⊆ pool) :
     Y.Triangle pool' :=
   fun _ _ hi hj => h (hsub hi) (hsub hj)
 
-theorem Triangle.triangle (h : Y.Triangle pool) {s : Finset ℕ}
-    (hs : ↑s ⊆ pool) (hcard : s.card ≤ 2) : (Y.wall s).Triangle s := by
-  intro i j hi hj hij
-  have e : ({i,j} : Finset ℕ) = s := by
-    apply Finset.eq_of_subset_of_card_le
-    · intro x hx
-      simp at hx
-      rcases hx with rfl | rfl <;> assumption
-    · simpa [hij]
-  rw [← e]
-  exact h (hs hi) (hs hj) hij
-
 variable [C.Tensor] {D D' E E' : Finset ℕ → WallDom}
 
 private theorem step_mono {d e : WallDom} (h : d ≤ e) {p : Wall ℤ}

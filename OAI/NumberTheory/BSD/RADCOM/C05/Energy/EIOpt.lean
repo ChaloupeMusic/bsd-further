@@ -112,14 +112,6 @@ omit hf
 
 include hf
 
-lemma direction (ha : 0 ≤ a) (hb : 0 ≤ b) {t : ℝ} (ht : 0 ≤ t) :
-    (d.side f a).s + t * (d.side f b).fd (d.side f a).opt ≤
-      (d.side f (a+t•b)).s := by
-  have hx := h.adm_opt hf ha
-  have hle := (h.side f (add_nonneg ha (smul_nonneg ht hb))).obj_le (hx.side ..)
-  rw [obj, hx.fd_side_add, fd_side_smul, h.fd_opt hf ha, (h.side f ha).size_sq_opt] at hle
-  linarith
-
 lemma fd_lower (ha : 0 ≤ a) (hY : 0 ≤ Y) :
     e a.1 Y + ∑ i, a.2 i * Y.dot (d.fd (f i)) ≤ Y.dot (d.fd (d.side f a).opt) := by
   have hr := h.cross_le hf ha (show 0 ≤ ((Y, 0) : Side v ι) from ⟨hY, le_rfl⟩)

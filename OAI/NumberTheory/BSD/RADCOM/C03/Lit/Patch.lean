@@ -31,9 +31,6 @@ lemma Local.masked (ha : A.Local S c) (p : 0 ≤ h) :
   refine ⟨_, (m.shrink le_top).congr s.low, fun v hv => ?_⟩
   simpa using ent_sub (t.low v hv) (m.err v (by simp))
 
-lemma Masked.down (m : Masked S h c A B) (le : k ≤ h) : Masked S k c A B :=
-  ⟨m.toModels.down le, fun v hv => (m.away v hv).mono (by gcongr)⟩
-
 lemma Masked.mono (m : Masked S h c A B) (le : c ≤ d) : Masked S h d A B :=
   ⟨m.toModels.mono le, fun v hv => (m.away v hv).mono (by gcongr)⟩
 

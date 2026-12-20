@@ -134,18 +134,6 @@ lemma Product.red_left (hj : H.Product F G) :
     (H.red v t).Product (F.red v t) G :=
   ⟨hj.toJoint.red_left v t, hj.dom⟩
 
-lemma Joint.red_right (hj : H.Joint F G) :
-    (H.red v t).Joint F (G.red v t) where
-  supp := hj.supp
-  disjoint := hj.disjoint
-  mem hu hw := hj.mem hu hw
-  obj hu hw := by
-    rw [red_obj, hj.obj hu hw]
-    exact v.mul_red ..
-  map hu hu' hw hw' hs ht := by
-    rw [red_map, hj.map hu hu' hw hw' hs ht]
-    exact v.mul_redArr ..
-
 lemma Joint.red (hj : H.Joint F G) :
     (H.red v t).Joint (F.red v t) (G.red v t) where
   supp := hj.supp

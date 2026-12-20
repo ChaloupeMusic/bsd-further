@@ -93,9 +93,6 @@ lemma smul (hp : p.Shell s) (r : ℝ) : (r • p).Shell s :=
 lemma mono (hp : p.Shell s) (h : s ⊆ t) : p.Shell t :=
   ⟨hp.pins.mono h, hp.along⟩
 
-lemma shift (hp : p.Shell s) (W : HMat ℕ) : (shift W p).Shell s :=
-  ⟨hp.pins.shift W, fun h => (hp.along h).shift W⟩
-
 lemma op (hp : p.Shell s) (A : DiffOp (HMat ℕ)) : (A • p).Shell s :=
   ⟨hp.pins.op A, fun h => (hp.along h).op A⟩
 

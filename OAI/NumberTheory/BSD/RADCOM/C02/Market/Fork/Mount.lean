@@ -82,9 +82,6 @@ variable {h : ℝ} {x y : XCfg S K α} {w u : Tape P α}
 lemma add_cfg (a : XLegit h x w) (hy : y.Good) : XLegit h (x+y) w :=
   ⟨a.valid.add hy, fun q hq => (a.held q hq).add⟩
 
-lemma left (a : XLegit h x (w+u)) : XLegit h x w :=
-  ⟨a.valid, fun q hq => a.held q (Multiset.mem_add.mpr (.inl hq))⟩
-
 end XLegit
 
 namespace XLab

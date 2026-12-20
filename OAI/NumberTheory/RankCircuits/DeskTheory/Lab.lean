@@ -127,9 +127,6 @@ variable {h : ℝ} {x y : Config S K α} {w u : Tape P α}
 lemma add_cfg (a : Legit h x w) (hy : y.Good) : Legit h (x+y) w :=
   ⟨a.valid.add hy, fun q hq => (a.held q hq).add⟩
 
-lemma left (a : Legit h x (w+u)) : Legit h x w :=
-  ⟨a.valid, fun q hq => a.held q (Multiset.mem_add.mpr (.inl hq))⟩
-
 end Legit
 
 namespace Lab

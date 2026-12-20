@@ -47,9 +47,6 @@ theorem arrow_on (he : W.TestEdge s t e) :
   rw [arrow_eq, X_eq, X_eq]
   exact Arr.On.mul (by wt) (by simpa using W.arrow_on (he.plug hl.point))
 
-theorem typed (h : W.Above s t) : (l.grid W t).Typed (W.fresh s t) :=
-  fun _ he => hl.arrow_on ⟨h,he⟩
-
 theorem comm_left (hf : W.Test s t F A) (he : W.Edge u e) (hd : Disjoint t u) :
     l.mul W t u F e.tgtF A e.tgtA ⊚ (l.X W t F A).id * (W.grid u).arrow e =
     (l.grid W (t ∪ u)).arrow (e.freeze F A) ⊚ l.mul W t u F e.srcF A e.srcA := by

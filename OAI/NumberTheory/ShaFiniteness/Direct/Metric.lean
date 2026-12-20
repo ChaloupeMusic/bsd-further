@@ -107,30 +107,6 @@ lemma Fits.size_sq (hx : b.Fits x) :
   refine ((b.embed_assembleCut.toGrade.size_push_sq x).trans (one_mul _)).trans ?_
   simpa using WProd.size_sq_get x
 
-lemma Fits.gap_eq (hx : b.Fits x) (hy : b.Fits y) :
-    gap x y = ∑ i, gap (restr (b.block i) x) (restr (b.block i) y) := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  obtain ⟨y, rfl⟩ := hy.exists_incl
-  simp_rw [restr_incl]
-  refine ((b.embed_assembleCut.gap_push x y).trans (one_mul _)).trans ?_
-  simpa using WProd.gap_get x y
-
-lemma Fits.pair_eq (hx : b.Fits x) (hy : b.Fits y) :
-    pair x y = ∑ i, pair (restr (b.block i) x) (restr (b.block i) y) := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  obtain ⟨y, rfl⟩ := hy.exists_incl
-  simp_rw [restr_incl]
-  refine ((b.embed_assembleCut.pair_push x y).trans (one_mul _)).trans ?_
-  simpa using WProd.pair_get x y
-
-lemma Fits.dist_sq (hx : b.Fits x) (hy : b.Fits y) :
-    dist x y ^ 2 = ∑ i, dist (restr (b.block i) x) (restr (b.block i) y) ^ 2 := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  obtain ⟨y, rfl⟩ := hy.exists_incl
-  simp_rw [restr_incl]
-  refine ((b.embed_assembleCut.dist_push_sq x y).trans (one_mul _)).trans ?_
-  simpa using WProd.dist_sq_get x y
-
 lemma Fits.cadd (hx : b.Fits x) (hy : b.Fits y) : b.Fits (cadd x y) := by
   obtain ⟨x, rfl⟩ := hx.exists_incl
   obtain ⟨y, rfl⟩ := hy.exists_incl

@@ -287,15 +287,6 @@ theorem spec_comap_of_epi (s : v.Specializes h A B f f') (e : v.Extended)
   rwₒ [Charge.gap, Charge.gap, inf_of_le_right, inf_of_le_right, sub_le_sub_iff_left] at gaple
   exact v.eq_of_charge_red (A := A) s.nonneg (by wt) (s.spec_comap_le e hy) gaple
 
-theorem mono (s : v.Specializes h A B f f') (e : v.Extended) (hp : 0 < h)
-    (m : f'.Mono) : f.Mono := by
-  have le := s.spec_ker_le e
-  rw [m.ker, le_bot_iff] at le
-  have x : v.Dom A f.ker := by wt
-  have d := x.charge_spec s.nonneg
-  rw [le, W.charge.zero] at d
-  exact Cut.len_eq_zero.mp ((mul_eq_zero.mp d.symm).resolve_left (mul_pos v.pos hp).ne')
-
 theorem epi (s : v.Specializes h A B f f') (e : v.Extended) (hp : 0 < h)
     (i : f'.Epi) : f.Epi := by
   have y : v.Dom B f.im := by wt

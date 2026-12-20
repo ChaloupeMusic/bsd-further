@@ -169,9 +169,6 @@ variable (v : QRow ℕ) (j : ℤ) (p : Nat.Primes)
 lemma wall_nonneg {t} (ht : 0 ≤ t) : 0 ≤ wall v j t :=
   ⟨Finsupp.single_nonneg.mpr ht, le_rfl⟩
 
-lemma digit_nonneg {t} (ht : 0 ≤ t) : 0 ≤ digit p t :=
-  ⟨le_rfl, Finsupp.single_nonneg.mpr ht⟩
-
 lemma wall_mono : Monotone (wall v j) := fun _ _ h => by
   rw [← sub_nonneg, ← map_sub]
   exact wall_nonneg _ _ (sub_nonneg.mpr h)

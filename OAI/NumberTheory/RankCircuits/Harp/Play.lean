@@ -50,9 +50,6 @@ theorem ringing_one : Ringing (1 : Line E) := by
 @[internal] def pluck (rod : Rod E) (f : GridM E ⟶ᵢ (field E).K) : Line E :=
   ★(Rack.pluck rod f)
 
-theorem shade_apply (c : Tile ⟶ᵢ (field E).K) (p : ToneSpace E) :
-    shade c p = c (ifst p) := by standardize; rfl
-
 theorem pluck_apply (rod : Rod E) (f : GridM E ⟶ᵢ (field E).K) (p) :
     pluck rod f p = f (rod p) := by standardize; rfl
 

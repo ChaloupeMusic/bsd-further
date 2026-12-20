@@ -47,10 +47,6 @@ variable (F B : X.Flag)
 lemma over : (f.map F).over (f.map B) ≤ k * F.over B := by
   layer x; exact h.leak _ _
 
-lemma d₁ : (f.map F).d₁ (f.map B) ≤ k * F.d₁ B := by
-  rw [Flag.d₁,Flag.d₁,mul_add]
-  exact add_le_add (h.over ..) (h.over ..)
-
 lemma tr : (f.map F).tr = k * F.tr := by
   layer x
   rw [cut_map,←map_zero f,cut_map,h,h,mul_sub]

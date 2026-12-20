@@ -139,9 +139,6 @@ theorem d_stack (r : W.C.Stack ι) :
 namespace Stable
 variable {W} {s : W.G.Stack ι} {a : ι → W.C.Ob}
 
-theorem r_eq (h : W.Stable s a A) : W.r A = ∑ i, W.r (a i) :=
-  W.r_stack h.stack
-
 theorem d_eq (h : W.Stable s a A) : W.d A = ∑ i, W.d (a i) :=
   W.d_stack h.stack
 

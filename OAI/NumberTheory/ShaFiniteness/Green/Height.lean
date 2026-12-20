@@ -68,27 +68,10 @@ lemma height_nonneg (hp : P ∈ Algebraic E) : 0 ≤ height E P := by
 @[simp] lemma height_neg (E : Geo) (P) : height E (-P) = height E P := by
   simp [height]
 
-lemma height_nsmul (n : ℕ) (hp : P ∈ Algebraic E) :
-    height E (n • P) = n ^ 2 * height E P :=
-  (quadratic_height E).nsmul n ⟨P,hp⟩
-
 lemma height_auto (g : AutC) (hp : P ∈ Algebraic E) :
     height E (E.auto g P) = height E P := by
   unfold height
   simp_rw [← green_wact]
   rw [asum_wact (.log_green hp) g]
-
-lemma height_add_grid {n} [NeZero n] (hp : P ∈ Algebraic E) (hq : Q ∈ grid n) :
-    height E (P+Q) = height E P := by
-  have := Nat.pos_of_neZero n
-  apply mul_left_cancel₀ (show (n:ℝ)^2 ≠ 0 by positivity)
-  rw [← height_nsmul n ((Algebraic E).add_mem hp (grid_algebraic E n hq)),
-    ← height_nsmul n hp, smul_add, mem_grid.mp hq, add_zero]
-
-lemma height_add_tors (hp : P ∈ Algebraic E) (hq : IsOfFinAddOrder Q) :
-    height E (P+Q) = height E P := by
-  obtain ⟨n,hn,h⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp hq
-  have : NeZero n := ⟨hn.ne'⟩
-  exact height_add_grid hp (mem_grid.mpr h)
 
 end OAI.NumberTheory.ShaFiniteness

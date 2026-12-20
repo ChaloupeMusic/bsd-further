@@ -45,9 +45,4 @@ lemma Sph.hecN (h : Sph q x) (n : ℕ) : Sph q (HecN n x) := by
   · exact Sph.hec hy
   exact Stable.Hec_away hy ne
 
-lemma Stable.HecN_away {U : Subgroup (Kq q)} (h : Stable q U x) (d : ¬ q.val ∣ n) :
-    Stable q U (HecN n x) :=
-  HecN_mem (stableGroup X q U) h (fun p e _ hy =>
-    Stable.Hec_away hy (by rintro rfl; exact d e))
-
 end OAI.NumberTheory.RankCircuits.XL.Auto

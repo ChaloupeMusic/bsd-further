@@ -68,14 +68,6 @@ theorem prod {ι : Type*} {s : Finset ι} {f : ι → Poly X}
   rw [prod_apply, prod_apply]
   exact Finset.prod_congr rfl fun i hi => h i hi e
 
-theorem op (h : p.Depends L) (A : DiffOp X) : (A • p).Depends L := by
-  intro x y e
-  have hs : shift x p = shift y p := by
-    ext
-    rw [shift_apply, shift_apply]
-    exact h (by rw [map_add, map_add, e])
-  rw [← zero_add x, ← zero_add y, ← shift_apply, ← shift_apply, ← smul_shift, ← smul_shift, hs]
-
 theorem shift (h : p.Depends L) (x : X) : (shift x p).Depends L := by
   intro y z e
   rw [shift_apply, shift_apply]

@@ -119,13 +119,4 @@ theorem CompleteOn.loc (h : q.CompleteOn U) : q.loc.CompleteOn U where
     exact ⟨⟨⟨x,loc_local.mpr (h.strict.of_le hx)⟩,hx⟩,
       tendsto_iff_dist_tendsto_zero.mpr h'⟩
 
-theorem loc_completeOn : q.loc.CompleteOn U ↔ q.CompleteOn U := by
-  refine ⟨fun h => ⟨loc_local.mp h.isLocal, ?_⟩, CompleteOn.loc⟩
-  intro a ha ha'
-  let seq n : q.loc.Dom := ⟨_,h.isLocal.of_le (ha n)⟩
-  have hc : CauchySeq seq := Metric.cauchySeq_iff.mpr ha'
-  obtain ⟨x,hx,h⟩ := h.complete _ hc (le_principal_iff.mpr
-    (show ∀ᶠ n in atTop, seq n ≤ (⟨_,h.isLocal⟩ : q.loc.Dom) from .of_forall ha))
-  exact ⟨x.val, hx, tendsto_iff_dist_tendsto_zero.mp h⟩
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Charge

@@ -95,13 +95,6 @@ namespace TLink.Arr
 variable [L.FractionLaws] [L.CutLaws]
 open Sheet.Ob Sheet.Arr
 
-theorem sca_rep (x : L.TLink) (hc : R.Compatible L.g) (a : K) :
-    x.Arr x (fun i => (x.src i).sca (R.rep a i)) (x.tgt.sca a) := by
-  refine CutLaws.square (.sca_rep x.num hc a) ?_ (by wt) ?_
-  · exact x.frac.host.mono fun i hi =>
-      ⟨by wt, by rw [sca_comp _ hi.2.1.tgt, comp_sca _ hi.2.1.src]⟩
-  · rw [sca_comp _ x.frac.on.tgt, comp_sca _ x.frac.on.src]
-
 variable [V.Linear k] [L.Linear k]
 
 end TLink.Arr

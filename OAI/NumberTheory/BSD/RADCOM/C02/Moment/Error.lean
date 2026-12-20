@@ -53,10 +53,6 @@ lemma Control.err_add (hx : D.Control K x) (hy : D.rev.Control K y) (hJ : 2 ≤ 
     sub_sub, add_comm (D.err X.o y J)] at h
   exact h
 
-lemma Control.err_le (hx : D.Control K x) (hy : D.rev.Control K y) (hJ : 2 ≤ J) :
-    D.err x y J ≤ 48*K + (D.err x Y.o J + D.err X.o y J) :=
-  sub_le_iff_le_add.mp (abs_le.mp (hx.err_add hy hJ)).2
-
 lemma Align.err_le (p : D.Align x y) (hx : D.Control K x)
     (hy : D.rev.Control K y) (hJ : 2 ≤ J) : D.err x Y.o J ≤ 48*K := by
   have jp := zero_lt_two.trans_le hJ

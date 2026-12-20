@@ -145,11 +145,6 @@ lemma gram_shift [GramTheory] (hb : b.Width F.supp) (hw : W.On F.supp) :
   (h.gram_slice hf (by rfl) (hf.shift hb).nonempty hw).trans
     (F.gram_on Y ν _).onSet_eq
 
-lemma gram_over {D} (hs : D ⊆ F.dom) (hd : Pen.Domain F.supp D) (hne : D.Nonempty)
-    (W) : (F.over D).gram Y ν W = F.gram Y ν W :=
-  h.gram_iso (hf.over hs hd hne) hf rfl (show (F.over D).Iso F F.id from
-    Pen.EqOn.isoOn ⟨fun _ => rfl, fun _ _ _ => rfl⟩) _
-
 lemma gram_renAdd [GramTheory] {f : ℕ → ℕ}
     (hc : ∀ i ∈ s, color (f i) = color i) (hm : Set.MapsTo f s F.supp)
     (hne : (F.renAdd s f b).dom.Nonempty) (hw : W.On s) :

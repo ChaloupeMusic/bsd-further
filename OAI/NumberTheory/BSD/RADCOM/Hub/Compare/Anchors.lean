@@ -181,20 +181,9 @@ lemma link_iso (x) : (v.link x).iso = V.η.arr (v.iso x) := rfl
 
 open Sheet.Map
 
-lemma link_zero : v.link 0 = 0 :=
-  Link.eq_zero A.host_zero B.host_zero
-lemma link_one : v.link 1 = 1 := by
-  apply Link.ext A.host_one
-  rw [link_iso, v.one, V.η.arr_one, Link.iso_one, F.g.unit_eq_one]
-lemma link_plus (x y) : v.link (x ⊞ y) = v.link x ⊞ v.link y := by
-  apply Link.ext (A.host_plus x y)
-  rwₒ [Link.plus_iso_strict, link_iso, link_iso, link_iso, v.plus, V.η.arr_plus]
 lemma link_mul (x y) : v.link (x * y) = v.link x * v.link y := by
   apply Link.ext (A.host_mul x y)
   rwₒ [Link.mul_iso_strict, link_iso, link_iso, link_iso, v.mul, V.η.arr_mul]
-
-lemma link_eval (x) : v.link x = x.eval (v.link ∘ Expr.atom) := by
-  induction x <;> simp [*, link_zero, link_one, link_plus, link_mul]
 
 lemma link_cut {U} (h : U ≤ A.top x) : (v.link x).cut U = P.cut x U := by
   rw [(v.link x).cut_eq h]

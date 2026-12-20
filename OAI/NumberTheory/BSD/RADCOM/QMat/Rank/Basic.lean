@@ -326,9 +326,6 @@ theorem IsFullCol.mul_eq_iff (h : A.IsFullCol) {B C : QMat κ η} : A * B = A * 
 theorem IsFullRow.row_ne_zero (h : A.IsFullRow) (i : ι) : unitRow i * A ≠ 0 :=
   fun he => one_ne_zero (single_eq_zero.mp (show single () i 1 = 0 from h _ he))
 
-theorem IsFullCol.col_ne_zero (h : A.IsFullCol) (j : κ) : A * unitCol j ≠ 0 :=
-  fun he => one_ne_zero (single_eq_zero.mp (show single j () 1 = 0 from h _ he))
-
 theorem IsFullRow.finite (h : A.IsFullRow) : Finite ι := by
   obtain ⟨s, hs⟩ := A.exists_rows
   have h' (i : ι) : i ∈ s := by

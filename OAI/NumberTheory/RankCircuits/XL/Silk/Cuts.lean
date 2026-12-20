@@ -163,10 +163,6 @@ lemma local_disk : Local (disk v) (core v) where
   proper := by rw [Span.one_le, mem_core na]; mist only
   inv := by simp only [mem_disk na, mem_core na]; intro _; mist only
 
-lemma Safe.local_disk (h : Safe K) : Local (K ⊓ disk v) (K ⊓ core v) := by
-  have := Silk.local_disk na
-  exact ⟨by silk, by silk, by silk, fun _ => by silk⟩
-
 end Disk
 
 namespace Cuts

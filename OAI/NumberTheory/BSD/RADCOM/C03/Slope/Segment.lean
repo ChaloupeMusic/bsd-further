@@ -231,12 +231,6 @@ lemma lower : (D.seg a b).Lower t ↔ (D.onSeg a b).Opt t b := by
   rw [SLaw.lower_iff, h.put, sub_eq_zero, eq_comm, Opt, and_iff_right h.right']
   rfl
 
-lemma upper_iff : (D.seg a b).Upper t ↔
-    ∀ x, D.Reg x → x ∈ Icc a b → D.score t x ≤ D.score t a := by
-  rw [h.upper, h.feasible.opt_iff, and_iff_right h.left']
-  simp only [onSeg, reg_restrict, and_imp]
-  rfl
-
 lemma lower_iff : (D.seg a b).Lower t ↔
     ∀ x, D.Reg x → x ∈ Icc a b → D.score t x ≤ D.score t b := by
   rw [h.lower, h.feasible.opt_iff, and_iff_right h.right']

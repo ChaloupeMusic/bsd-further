@@ -124,10 +124,6 @@ instance : ObsOrder (C.Zone A) G where
 
 theorem leAt_iff : U ⊆[s] V ↔ ∀ ⦃x : C.Pin s A⦄, x ∈ₕ U → x ∈ₕ V := .rfl
 
-theorem eqAt_iff : U ≡[s] V ↔ ∀ x : C.Pin s A, x ∈ₕ U ↔ x ∈ₕ V :=
-  ⟨fun h _ => ⟨fun hx => h.1 hx, fun hx => h.2 hx⟩,
-    fun h => ⟨fun x => (h x).mp, fun x => (h x).mpr⟩⟩
-
 def dim (U : C.Zone A) : G.R := C.length U
 @[legal] theorem legal_dim : Legal (@dim G kx C) := C.legal_length
 

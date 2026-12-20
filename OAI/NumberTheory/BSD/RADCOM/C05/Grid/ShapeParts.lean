@@ -173,9 +173,6 @@ namespace Mono
 theorem onSet_I (h : s.Mono c) : s.I.onSet (k ⁻¹' {c}) = s.I :=
   congrArg I h
 
-theorem of_fits (h : s.Mono c) (g : t.Fits s) : t.Mono c :=
-  I_injective (HMat.onSet_eq_of_rowLE h.onSet_I g)
-
 theorem apart (h : s.Mono c) (g : t.Mono d) (hne : c ≠ d) : s.Apart t := by
   rw [← h.part_eq, ← g.part_eq]
   exact HMat.disjoint_rowSpace_onSet _ _ (.preimage k (Set.disjoint_singleton.mpr hne))
@@ -222,10 +219,6 @@ theorem part_coord (k : Kinds) (p) (c) :
   obtain rfl|hne := eq_or_ne i j
   · by_cases h : k i = c <;> simp [mem_part,h]
   · simp [hne]
-
-theorem Mark.onSet (h : k.Mark A) : A.onSet (k ⁻¹' {true}) = A :=
-  (HMat.onSet_eq_self_iff_colsOn ..).mpr
-    ((QMat.colsOn_eq_self ..).mpr (fun _ _ nz => h.kind nz))
 
 end Kinds
 

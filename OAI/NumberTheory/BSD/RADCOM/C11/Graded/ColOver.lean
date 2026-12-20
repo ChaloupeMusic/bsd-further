@@ -157,15 +157,6 @@ theorem col_cols (h : l.Endpoints x X) (I : Type) [Finite I] :
 
 end Endpoints
 
-theorem ColOver.same (h : l.ColOver m a A e) (hl : l.Same k) (hm : m.Same n) :
-    k.ColOver n a A e where
-  baseSrc := (hl.src.and h.base.src).mono fun _ hi => hi.1.symm.trans hi.2
-  baseTgt := hl.tgt.symm.trans h.base.tgt
-  src := (hm.src.and h.src).mono fun _ hi => hi.1.symm.trans hi.2
-  tgt := hm.tgt.symm.trans h.tgt
-  inc j := (h.inc j).same hl hm
-  pr j := (h.pr j).same hm hl
-
 section Plus
 
 variable {b : ∀ i, (x i).Col} {B : X.Col} {d : ∀ i, B.I ≃ (b i).I}

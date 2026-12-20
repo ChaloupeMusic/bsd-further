@@ -66,9 +66,6 @@ theorem chip_zero : chip (0 : Sensor E) = 1 := by standardize; exact Keys.chip_z
 theorem tilt_zero (c : ℕˢ) (y : Strings E) (σ) : tilt c y σ 0 = 1 := by
   standardize; exact Keys.tilt_zero ..
 
-theorem chip_add (q s : Sensor E) : chip (q+s) = chip q * chip s := by
-  standardize; exact Keys.chip_add ..
-
 namespace Console
 
 variable {L : Obj} {C : Obj} (A : Console E L)

@@ -38,10 +38,6 @@ theorem On.wall (h : W.On r t F A) {p : Wall ℤ} (hp : W.Step t p) :
     W.Active r t (.wall F p A) :=
   ⟨h.axes, .wall h.face h.valid hp⟩
 
-theorem On.mark (h : W.On r t F A) (hB : W.k.Allows t B) {z} (hz : z ∈ T.H B) :
-    W.Active r t (.mark F B A z) :=
-  ⟨h.axes, .mark h.face h.valid hB hz⟩
-
 theorem On.res (h : W.On r t F A) (hG : W.IsFace (r.tail t) G)
     (hr : G.Refines F) :
     W.Active r t (.res F G A) :=

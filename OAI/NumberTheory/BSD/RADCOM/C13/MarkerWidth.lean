@@ -25,10 +25,6 @@ variable {ι : Type*} [Fintype ι] (y r : ι → ℕ) (a b t : ι → ℚ)
 theorem centerWidth_zero_left :
     centerWidth y r 0 t = 0 := by simp [centerWidth]
 
-theorem centerWidth_sub :
-    centerWidth y r (a-b) t = centerWidth y r a t - centerWidth y r b t := by
-  simp [centerWidth, sub_smul, sum_sub_distrib]
-
 @[simp] theorem diagWidth_zero :
     diagWidth y 0 = 0 := by simp [diagWidth]
 

@@ -123,14 +123,6 @@ def ChartAffine (f : Y' ⟶ X.base φ) : Prop :=
 def ChartAffine' (f : Y ⟶ X) : Prop :=
   ChartAffine (φ := RingHom.id A) f
 
-lemma Sub.IsChart.pre {U : X.Sub} (h : U.IsChart) {f : Y' ⟶ X.base φ}
-    (hf : ChartAffine f) : ((U.base φ).pull f).IsChart :=
-  ⟨(h.basic.base φ).pull f,hf h⟩
-
-lemma Sub.IsChart.pull {U : X.Sub} (h : U.IsChart) {f : Y ⟶ X}
-    (hf : ChartAffine' f) : (U.pull f).IsChart :=
-  ⟨h.basic.pull f,hf h⟩
-
 lemma Atlas.pre (h : Atlas T) {f : Y' ⟶ X.base φ}
     (hf : ChartAffine f) : Atlas (fun i => ((T i).base φ).pull f) :=
   ⟨(h.toBasicCover.base φ).pull f, fun i => hf (h.chart i)⟩
@@ -190,10 +182,6 @@ lemma Opens.base (h : L.Opens U) (φ : A →+* B) : (L.base φ).Opens (U.base φ
 lemma Opens.nsmul (h : L.Opens U) {m : ℕ} (hm : 0 < m) : (m • L).Opens U := by
   obtain ⟨n,hn,s,hs,rfl⟩ := h
   exact ⟨n,hn,s ^ m,by rw [smul_comm]; exact pow_mem hs m, (D_pow hs hm.ne').symm⟩
-
-lemma Opens.of_nsmul {m : ℕ} (h : (m • L).Opens U) (hm : 0 < m) : L.Opens U := by
-  obtain ⟨n,hn,s,hs,rfl⟩ := h
-  exact ⟨n*m,Nat.mul_pos hn hm,s,by rwa [mul_smul],rfl⟩
 
 lemma Opens.add (h : L.Opens U) {M : Line X} {V : X.Sub} (k : M.Opens V) :
     (L+M).Opens (U ⊓ V) := by

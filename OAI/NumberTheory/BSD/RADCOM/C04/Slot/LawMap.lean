@@ -113,8 +113,6 @@ end
 section
 variable [C.Tensor] (Z : C.Ob) (X : C.Radial) (F : C.RF)
 
-theorem rad_left (p u v) : (X.left Z).rad p u v = Z.id * X.rad p u v := rfl
-
 end
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Table

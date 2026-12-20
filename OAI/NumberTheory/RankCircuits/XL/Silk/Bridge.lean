@@ -39,10 +39,6 @@ def Pocket.ideal (p : Pocket R I) (r : Box R) : Ideal r.ring where
 lemma Pocket.mem_ideal (p : Pocket R I) (r : Box R) {x : r.ring} :
     x ∈ p.ideal r ↔ (x : F) ∈ I := Iff.rfl
 
-lemma UnitAt.isUnit (u : UnitAt R x) (r : Box R) :
-    IsUnit (⟨x,u.mem⟩ : r.ring) := by
-  exact isUnit_iff_exists_inv.mpr ⟨⟨_,u.inv_mem⟩, Subtype.ext (mul_inv_cancel₀ u.ne)⟩
-
 namespace Box
 variable (r : Box R)
 

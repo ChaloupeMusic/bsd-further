@@ -215,12 +215,6 @@ theorem red_red_of_le {h k} (p : 0 ≤ k) (le : k ≤ h) (A) :
     v.red k (v.red h A) = v.red k A := by
   rw [red_comm, v.red_red_of_ge p le]
 
-theorem red_red {h k} (p : 0 ≤ h) (q : 0 ≤ k) (A) :
-    v.red h (v.red k A) = v.red (min h k) A := by
-  rcases le_total h k with r|r
-  · rw [min_eq_left r, v.red_red_of_le p r]
-  · rw [min_eq_right r, v.red_red_of_ge q r]
-
 theorem redArr_redArr_of_ge {h k} (p : 0 ≤ h) (le : h ≤ k) (f : W.C.Arr) :
     v.redArr k (v.redArr h f) = v.redArr h f :=
   ((v.killed_red p f.src).of_le le).redArr_eq
@@ -241,12 +235,6 @@ theorem reduce_reduce_of_ge {h k} (p : 0 ≤ h) (le : h ≤ k) (A) :
 theorem reduce_reduce_of_le {h k} (p : 0 ≤ k) (le : k ≤ h) (A) :
     v.reduce k (v.red h A) ⊚ v.reduce h A = v.reduce k A := by
   rw [reduce_comm, v.reduce_reduce_of_ge p le]
-
-theorem reduce_reduce {h k} (p : 0 ≤ h) (q : 0 ≤ k) (A) :
-    v.reduce h (v.red k A) ⊚ v.reduce k A = v.reduce (min h k) A := by
-  rcases le_total h k with r|r
-  · rw [min_eq_left r, v.reduce_reduce_of_le p r]
-  · rw [min_eq_right r, v.reduce_reduce_of_ge q r]
 
 @[simp, wt] theorem red_red_self (A) : v.red h (v.red h A) = v.red h A := by
   rcases lt_or_ge h 0 with n|p

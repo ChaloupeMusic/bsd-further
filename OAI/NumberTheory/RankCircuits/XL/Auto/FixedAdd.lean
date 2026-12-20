@@ -90,11 +90,6 @@ def centeredGroup (X : Type*) [AddCommGroup X] [DistribMulAction GA X] :
   add_mem' := Centered.add
   neg_mem' := Centered.neg
 
-lemma Centered.sum {ι : Type*} {s : Finset ι} {f : ι → X}
-    (h : ∀ i ∈ s, Centered (f i)) :
-    Centered (∑ i ∈ s, f i) :=
-  (centeredGroup X).sum_mem h
-
 lemma Centered.smul {R : Type*} [SMul R X] [SMulCommClass GA R X]
     (h : Centered x) (r : R) : Centered (r • x) :=
   fun _ hg => by rw [smul_comm _ r, h _ hg]

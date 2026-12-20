@@ -77,11 +77,6 @@ theorem Below.reg_iff (h : W.Below A B) : W.Reg A X ↔ W.Reg B X := by
     have := h.reg_comap hx
     rwa [h.eta, Ob.comap_id, inf_of_le_left hx.le] at this
 
-theorem Below.visible_iff (h : W.Below A B) : W.Visible A X ↔ W.Visible B X := by
-  have e : {Y | W.Reg A Y} = {Y | W.Reg B Y} := Set.ext fun _ => h.reg_iff
-  exact ⟨fun hx => ⟨h.host_iff.mp hx.toHost, e ▸ hx.mem_closure⟩,
-    fun hx => ⟨h.host_iff.mpr hx.toHost, e.symm ▸ hx.mem_closure⟩⟩
-
 theorem Below.deg_le (h : W.Below A B) (hx : W.Reg A X) :
     W.deg A X ≤ W.deg B X := by
   have := h.le_deg_map (by wt) hx
@@ -125,18 +120,10 @@ variable (h : W.Integral A B f) (hx : W.Reg A X) (hy : W.Reg B Y)
 
 include h hx hy le
 
-theorem eta_preMap_lift :
-    W.η.arr (W.preMap (W.lift A B f) X Y) = f.subMap X Y := by
-  rw [W.eta_preMap (W.lift_on ..) hx hy, h.eta_lift]
-  rwa [h.eta_lift]
-
 theorem eta_postMap_lift :
     W.η.arr (W.postMap (W.lift A B f) X Y) = f.quotMap X Y := by
   rw [W.eta_postMap (W.lift_on ..) hx hy, h.eta_lift]
   rwa [h.eta_lift]
-
-theorem subMap : W.Integral (W.pre A X) (W.pre B Y) (f.subMap X Y) :=
-  W.integral hx.bundle_pre hy.bundle_pre (by wt) (h.eta_preMap_lift hx hy le)
 
 theorem quotMap : W.Integral (W.post A X) (W.post B Y) (f.quotMap X Y) :=
   W.integral hx.bundle_post hy.bundle_post (by wt) (h.eta_postMap_lift hx hy le)
@@ -173,13 +160,6 @@ theorem eta_postMap_incl :
 theorem post : W.Below (W.post A X) (W.post B X) :=
   W.below hx.bundle_post (h.reg_iff.mp hx).bundle_post
     (by wt) (h.eta_postMap_incl hx)
-
-theorem deg_diff_le :
-    W.deg B X - W.deg A X ≤ W.d B - W.d A := by
-  have := (h.post hx).d_le
-  rw [hx.d_post, (h.reg_iff.mp hx).d_post] at this
-  rw [sub_le_sub_iff, add_comm]
-  exact sub_le_sub_iff.mp this
 
 end Below
 end OAI.NumberTheory.BSD.RADCOM.Coh

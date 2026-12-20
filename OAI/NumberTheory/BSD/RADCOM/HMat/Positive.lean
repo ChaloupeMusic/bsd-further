@@ -65,18 +65,6 @@ theorem posDef_iff_nonneg_and_isFullCol :
     exact (quad_nonneg ha x).lt_of_ne fun e =>
       hx (hc x ((quad_eq_zero ha).mp e.symm))
 
-theorem PosDef.convex_combo (ha : A.PosDef) (hb : B.PosDef)
-    {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : 0 < s+t) :
-    (s • A + t • B).PosDef := by
-  rcases hs.eq_or_lt with h | h
-  · subst s
-    rw [zero_smul, zero_add]
-    exact hb.smul (by simpa using hst)
-  exact (ha.smul h).of_le (le_add_of_nonneg_right (smul_nonneg ht hb.nonneg))
-
-theorem convex_posDef : Convex ℝ {A : HMat ι | A.PosDef} :=
-  fun _ ha _ hb _ _ hs ht h => PosDef.convex_combo ha hb hs ht (h.symm ▸ zero_lt_one)
-
 section Finite
 
 variable [Finite ι]

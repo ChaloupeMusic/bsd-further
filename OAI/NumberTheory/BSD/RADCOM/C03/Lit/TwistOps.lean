@@ -17,21 +17,11 @@ lemma line_nonpos (hd : d.Over g) (h : d ≤ 0) :
     W.Below (T.line d) 1 := by
   simpa using T.monotone hd Bill.over_zero h
 
-lemma neg_mul_line (hd : d.Over g) : T.line (-d) * T.line d = 1 := by
-  rw [← T.line_add hd.neg hd, neg_add_cancel, T.line_zero]
-
 variable [W.Strict]
 
 lemma comm (hd : d.Over g) (he : e.Over g) : W.Comm (T.line d) (T.line e) :=
   (T.monotone hd (hd.sup he) le_sup_left).comm_left
     (T.monotone he (hd.sup he) le_sup_right)
-
-lemma comm_one (hd : d.Over g) : W.Comm (T.line d) 1 := by
-  simpa using T.comm hd Bill.over_zero
-
-lemma comm_mul (hd : d.Over g) (a : W.Bundle A) :
-    W.Comm (T.line d * A) A := by
-  simpa using (T.comm_one hd).mul a.comm
 
 lemma join_one (hd : d.Over g) (he : e.Over g) (h : d ⊔ e = 0) :
     W.join (T.line d) (T.line e) = 1 := by
@@ -47,18 +37,6 @@ lemma line_sup (hd : d.Over g) (he : e.Over g) :
   rw [← T.line_add (hd.sub hm) hm, ← T.line_add (he.sub hm) hm,
     T.join_one (hd.sub hm) (he.sub hm) h0] at k
   simpa using k.symm
-
-lemma integral_move (hd : d.Over g) (he : e.Over g) (f : W.G.Arr) :
-    W.Integral (T.line d * A) (T.line e * B) f ↔
-      W.Integral A (T.line (e-d) * B) f := by
-  constructor
-  · intro h
-    have k := (T.isLine hd.neg).integral h
-    rwa [← mul_assoc, T.neg_mul_line hd, one_mul, ← mul_assoc,
-      ← T.line_add hd.neg he, neg_add_eq_sub] at k
-  · intro h
-    have k := (T.isLine hd).integral h
-    rwa [← mul_assoc, ← T.line_add hd (he.sub hd), add_sub_cancel] at k
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Twist
 

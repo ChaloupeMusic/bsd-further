@@ -243,10 +243,6 @@ theorem piece_comap {a} (ha : a :ₒ r.obj A ⟶ r.obj B) (T) :
   obtain ⟨f,hf,rfl⟩ := r.exists_arrow ha
   rw [comap_arrow, piece_cut, hom_arrow]
 
-theorem im_arrow :
-    (r.arrow f hf).im = r.cut _ (hf.map (r.good_top A)) :=
-  (r.cut_map f hf _ (r.good_top A)).symm
-
 theorem Admits.both {r : Raw O E} {f : E A →+ E B} (hf : r.Admits f) {g : E A →+ E C} (hg : r.Admits g) :
     r.Admits (r.both f g) := by
   have e : r.both f g = (r.inl B C).comp f + (r.inr B C).comp g := by
@@ -254,17 +250,6 @@ theorem Admits.both {r : Raw O E} {f : E A →+ E B} (hf : r.Admits f) {g : E A 
     simp [both_apply, inl_add_inr]
   rw [e]
   exact ((r.admits_wire (r.inl_wire ..)).comp hf).add ((r.admits_wire (r.inr_wire ..)).comp hg)
-
-theorem arrow_both (g : E A →+ E C) (hg : r.Admits g) :
-    r.arrow _ (hf.both hg) = (r.arrow f hf).pair (r.arrow g hg) := by
-  refine Arr.ext rfl rfl fun x => ?_
-  rw [(r.arrow_on f hf).pair_apply (r.arrow_on g hg)]
-  simp [arrow_apply, both_apply, obj_zip]
-
-theorem cut_graph :
-    r.cut (r.graph f) hf = (r.arrow f hf).graph := by
-  rw [Arr.graph, src_arrow, ← arrow_id, ← arrow_both, im_arrow]
-  exact r.cut_congr (r.graph_eq_map f)
 
 end Arrows
 end Raw

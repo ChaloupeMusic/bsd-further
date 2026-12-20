@@ -63,10 +63,6 @@ end HMat
 
 namespace QMat
 
-lemma TintRay.tint_colsScale {x : QRow ℕ} {c} (h : x.TintRay c) (u : Set ℕ) (r : ℚ) :
-    (x.colsScale u r).TintRay c :=
-  (h.colsOn _).add ((h.colsOn _).rat_smul _)
-
 variable {ι κ : Type} {x : QMat ι κ} {s t : Finset κ}
 
 lemma Cols.colsScale_self (h : x.Cols t) (r : ℚ) : x.colsScale t r = r • x := by

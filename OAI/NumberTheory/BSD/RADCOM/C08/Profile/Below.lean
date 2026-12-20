@@ -49,9 +49,6 @@ namespace CompactlyBelow
 
 lemma le (h : P ≪ₚ Q) : P ≤ Q := hypo_subset_iff.mp (subset_closure.trans h)
 
-lemma of_le_left (h : P ≪ₚ Q) (hle : R ≤ P) : R ≪ₚ Q :=
-  (closure_mono (hypo_mono hle)).trans h
-
 lemma trans_le (h : P ≪ₚ Q) (hle : Q ≤ R) : P ≪ₚ R :=
   Set.Subset.trans h (hypo_mono hle)
 

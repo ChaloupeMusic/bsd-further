@@ -103,12 +103,6 @@ theorem continuous_map : Continuous F := by
   rw [h.function_eq]
   apply h.push.continuous_pushF
 
-theorem map_cadd {x y : U.Flag}
-    (e : dist (F x) (F y) ^ 2 = c * dist x y ^ 2) :
-    F (cadd x y) = cadd (F x) (F y) := by
-  rw [h.function_eq] at e ⊢
-  apply h.push.pushF_cadd e
-
 theorem simple {x : U.Flag} (hx : Simple x) : Simple (F x) := by
   rw [h.function_eq]; exact hx.pushF h.push
 

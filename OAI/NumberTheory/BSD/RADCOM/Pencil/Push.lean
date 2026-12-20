@@ -145,10 +145,6 @@ theorem ExAt.push [L.ExactOn] (h : F.ExAt u d s t) : (F.push L).ExAt u d s t := 
 
 variable [L.PP] [L.Reflects]
 
-theorem push_lexAt :
-    (F.push L).LexAt u d s t ↔ F.LexAt u d s t := by
-  rwₒ [push_lexAt_iff L hu hv hw, L.mono_arr_iff, L.exact_arr_iff, lexAt_iff_and]
-
 theorem push_exAt : (F.push L).ExAt u d s t ↔ F.ExAt u d s t := by
   rwₒ [push_exAt_iff L hu hv hw, L.shortExact_arr_iff]
 
@@ -251,14 +247,6 @@ theorem push_linear [C.Linear KB] [D.Linear KB] [L.Linear KB] [L.Faithful]
 
 variable [L.PP] [L.Reflects]
 
-theorem push_lex (hf : F.All L.Dom) : (F.push L).Lex ↔ F.Lex := by
-  refine ⟨fun h => ?_, fun h => h.push L hf⟩
-  exact { h.toDomain, (push_act L hf).mp h.toAct with
-    lexAt hu hon hs hp := by
-      have hv := h.add_step hu hon hs
-      rw [← push_lexAt L (hf hu) (hf hv) (hf (h.add_step hv hon hs))]
-      exact h.lexAt hu hon hs hp }
-
 theorem push_ex (hf : F.All L.Dom) : (F.push L).Ex ↔ F.Ex := by
   refine ⟨fun h => ?_, fun h => h.push L hf⟩
   refine ex_iff.mpr ⟨h.toDomain, (push_act L hf).mp h.toAct, ?_⟩
@@ -266,16 +254,6 @@ theorem push_ex (hf : F.All L.Dom) : (F.push L).Ex ↔ F.Ex := by
   have hv := h.add_step hu hon hs
   rw [← push_exAt L (hf hu) (hf hv) (hf (h.add_step hv hon hs))]
   exact h.exAt hu hon hs hp
-
-theorem push_rawLex (hf : F.All L.Dom) : (F.push L).RawLex ↔ F.RawLex := by
-  refine ⟨fun h => ?_, fun h => h.push L hf⟩
-  exact { h.toGrid, (push_act L hf).mp h.toAct with
-    exists_lex hi := by
-      obtain ⟨q,s,t,hq,hp,hj⟩ := h.exists_lex hi
-      refine ⟨q,s,t,hq,hp,fun u hu => ?_⟩
-      have hv := h.step hu hi hq.le
-      rw [← push_lexAt L (hf hu) (hf hv) (hf (h.step hv hi hq.le))]
-      exact hj u hu }
 
 theorem push_rawEx (hf : F.All L.Dom) : (F.push L).RawEx ↔ F.RawEx := by
   refine ⟨fun h => ?_, fun h => h.push L hf⟩

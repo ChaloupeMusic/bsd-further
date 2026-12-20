@@ -64,29 +64,11 @@ theorem reg_im : W.Reg B f.im := by
 theorem reg_ker : W.Reg A f.ker :=
   h.reg_comap h.right.reg_bot
 
-theorem map_supermod (x : W.Reg A X) (y : W.Reg B Y) :
-    W.deg A X + W.deg B Y ≤
-      W.deg A (X ⊓ f.comap Y) + W.deg B (Y ⊔ f.map X) + W.pole A B f := by
-  have x' := h.below.reg_iff.mpr x
-  rw [h.pole_eq]
-  linarith [h.integral.map_supermod x' y, h.below.deg_diff_le x',
-    h.below.deg_le (x'.inf (h.integral.reg_comap y))]
-
-theorem deg_ker_im :
-    W.d A ≤ W.deg A f.ker + W.deg B f.im + W.pole A B f := by
-  have := h.map_supermod h.left.reg_full h.right.reg_bot
-  rwa [W.deg_full, h.right.deg_bot, add_zero, bot_sup_eq, Arr.map_full h.on.src,
-    ← Arr.ker, inf_eq_right.mpr h.reg_ker.le] at this
-
 /-! ## Subquotients -/
 
 section
 variable (x : W.Reg A X) (y : W.Reg B Y) (le : f.map X ≤ Y)
 include x y le
-
-theorem subMap : W.Rational (W.pre A X) (W.pre B Y) (f.subMap X Y) :=
-  (h.below.pre (h.below.reg_iff.mpr x)).rational
-    (h.integral.subMap (h.below.reg_iff.mpr x) y le)
 
 end
 

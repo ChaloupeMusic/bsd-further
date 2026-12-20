@@ -236,7 +236,4 @@ theorem cat_mem {D : Set L} (bot : ⊥ ∈ D) {U} (h : U ∈ c.grOn D) : c.cat U
   · rwa [cat_bot]
   · rw [e]; exact h i
 
-theorem Aligned.of_refine {d : FChain L} {U} (h : d.Aligned U) (r : c.Refine d) :
-    c.Aligned U := fun _ e => h (r.edge e)
-
 end OAI.NumberTheory.BSD.RADCOM.FChain

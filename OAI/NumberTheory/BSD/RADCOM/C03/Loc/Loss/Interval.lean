@@ -26,10 +26,6 @@ theorem map_comap (hy : W.Host B Y) :
     (W.η.arr f).map ((W.η.arr f).comap Y) = Y :=
   hf.generic.epi.map_comap (by rw [(W.η.arr_on hf.on).tgt]; exact hy.le)
 
-theorem comap_map (hx : W.Host A X) :
-    (W.η.arr f).comap ((W.η.arr f).map X) = X :=
-  hf.generic.mono.comap_map (by rw [(W.η.arr_on hf.on).src]; exact hx.le)
-
 theorem reg_map (hx : W.Reg A X) :
     W.Reg B ((W.η.arr f).map X) :=
   hx.map hf.target hf.on
@@ -79,10 +75,5 @@ theorem postMap [W.Strict] (hx : W.Reg A X) (e : (W.η.arr f).map X = Y) :
   exact hf.generic.quotMap (by rw [(W.η.arr_on hf.on).src]; exact hx.le) rfl
 
 end Isogeny
-
-theorem Integral.isogeny {u : W.G.Arr} (h : W.Integral A B u) (hi : u.Iso) :
-    W.Isogeny A B (W.lift A B u) := by
-  refine ⟨h.left, h.right, W.lift_on .., ?_⟩
-  rwa [h.eta_lift]
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

@@ -160,10 +160,6 @@ theorem row_epi (h : F.IsoOn G a D) (hv : u+d ∈ D) (hw : u+d+d ∈ D)
     (hp : T.Pencil d s t) : (F.row u d s t).Epi ↔ (G.row u d s t).Epi :=
   ⟨h.to_row_epi hv hw hp, h.symm.to_row_epi hv hw hp⟩
 
-theorem exAt (h : F.IsoOn G a D) (hu : u ∈ D) (hv : u+d ∈ D) (hw : u+d+d ∈ D)
-    (hp : T.Pencil d s t) : F.ExAt u d s t ↔ G.ExAt u d s t := by
-  rw [exAt_iff, exAt_iff, h.lexAt hu hv hw hp, h.row_epi hv hw hp]
-
 variable [T.BasicLaws]
 
 theorem act (h : F.IsoOn G a F.dom) (hg : G.Act) (hd : F.dom ⊆ G.dom)
@@ -189,28 +185,6 @@ theorem ex (h : F.IsoOn G a F.dom) (hg : G.Ex) (hs : F.supp ⊆ G.supp)
       have hv := hw.add_step hu hon hd'
       rw [h.row_epi hv (hw.add_step hv hon hd') hp]
       exact hg.epi (hd hu) (hon.mono hs) hd' hp }
-
-theorem rawLex (h : F.IsoOn G a F.dom) (hg : G.RawLex) (hs : F.supp ⊆ G.supp)
-    (hd : F.dom ⊆ G.dom) (hw : Grid F.supp F.dom) : F.RawLex :=
-  { hw, h.act hg.toAct hd hw.toWidths with
-    exists_lex hi := by
-      obtain ⟨q, s, t, hq, hp, hj⟩ := hg.exists_lex (hs hi)
-      refine ⟨q, s, t, hq, hp, fun u hu => ?_⟩
-      have hv := hw.step hu hi hq.le
-      exact (h.lexAt hu hv (hw.step hv hi hq.le) hp).mpr (hj u (hd hu)) }
-
-theorem rawEx (h : F.IsoOn G a F.dom) (hg : G.RawEx) (hs : F.supp ⊆ G.supp)
-    (hd : F.dom ⊆ G.dom) (hw : Grid F.supp F.dom) : F.RawEx :=
-  { hw, h.act hg.toAct hd hw.toWidths with
-    exists_ex hi := by
-      obtain ⟨q, s, t, hq, hp, hj⟩ := hg.exists_ex (hs hi)
-      refine ⟨q, s, t, hq, hp, fun u hu => ?_⟩
-      have hv := hw.step hu hi hq.le
-      exact (h.exAt hu hv (hw.step hv hi hq.le) hp).mpr (hj u (hd hu)) }
-
-theorem act_congr (h : F.IsoOn G a F.dom) (hg : G.Act) (hs : F.supp = G.supp)
-    (hd : F.dom = G.dom) : F.Act :=
-  h.act hg (le_of_eq hd) (by rw [hs, hd]; exact hg.toWidths)
 
 theorem lex_congr (h : F.IsoOn G a F.dom) (hg : G.Lex) (hs : F.supp = G.supp)
     (hd : F.dom = G.dom) : F.Lex :=

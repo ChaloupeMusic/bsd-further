@@ -59,8 +59,6 @@ theorem abs_nd_sub_pair : |X.nd Z - Y.nd W| ≤ X.nd Y + Z.nd W :=
   Pt.abs_d_sub_pair X.unitPt Y.unitPt Z.unitPt W.unitPt
 theorem abs_ntr_sub_le_nd₁ : |X.ntr - Y.ntr| ≤ X.nd₁ Y :=
   Pt.abs_tr_sub_le_d₁ X.unitPt Y.unitPt
-theorem abs_npair : |X.npair Y| ≤ X.nnorm * Y.nnorm :=
-  Pt.abs_pair X.unitPt Y.unitPt
 theorem abs_npair_sub : |X.npair Z - Y.npair Z| ≤ X.nd Y * Z.nnorm :=
   Pt.abs_pair_sub X.unitPt Y.unitPt Z.unitPt
 theorem abs_npair_diff : |X.npair Z + Y.npair W - X.npair W - Y.npair Z| ≤ X.nd Y * Z.nd W :=
@@ -178,15 +176,6 @@ theorem unsquare_ale {x y s : G.R} (h : x^2 ≤ₐ[s] y^2) (hy : 0 ≤ y) : x �
   · trop only [e]
   have f : (x-y)^2 ≤ x^2-y^2 := by cash only [hy, e]
   trop only [f, h]
-
-theorem ntail_le_approx (hg : g ≤ G) (hx : X.Fits g) (hy : Y.Fits g) (ma : g.Mod a.val)
-    (h : ∀ t : G.R, g.Mod t.val → t ≤ a →
-      X.nowe Y t ≤ₐ[G.res g.v] X'.nowe Y' t) :
-    X.ntail Y a ≤ₐ[G.res g.v] X'.ntail Y' a := by
-  have k := ntail_sq_le_approx (X' := X') (Y' := Y') hg hx hy ma zero_le_one zero_le_one
-    (by simpa only [one_mul])
-  simp only [one_mul] at k
-  exact unsquare_ale k (X'.ntail_nonneg Y' a)
 
 theorem nd_sq_le_approx (hg : g ≤ G) (hx : X.Fits g) (hy : Y.Fits g)
     (hc : 0 ≤ c) (hd : 0 ≤ d)

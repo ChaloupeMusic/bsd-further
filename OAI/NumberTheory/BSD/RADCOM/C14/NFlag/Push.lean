@@ -107,22 +107,13 @@ theorem inCap {a b : ℝ} (hx : x.host = X) (hs : x.InCap a b) :
 theorem mean_mul (hx : x.host = X) :
     (φ x).mean = c * x.mean := by to_push; exact p.embed.len_pushF ..
 
-theorem law_mul (hx : x.host = X) :
-    (φ x).law = ENNReal.ofReal c • x.law := by to_push; exact p.embed.marginal_pushF ..
-
 theorem displ_mul (hx : x.host = X) (hy : y.host = X) :
     (φ x).displ (φ y) = ENNReal.ofReal c • x.displ y := by
   to_push
   exact p.embed.displ_pushF ..
 
-theorem pair_mul (hx : x.host = X) (hy : y.host = X) :
-    (φ x).pair (φ y) = c * x.pair y := by to_push; exact p.embed.pair_pushF ..
-
 theorem gap_mul (hx : x.host = X) (hy : y.host = X) :
     (φ x).gap (φ y) = c * x.gap y := by to_push; exact p.embed.gap_pushF ..
-
-theorem call_mul (hx : x.host = X) (hy : y.host = X) (t : ℝ) :
-    (φ x).call (φ y) t = c * x.call y t := by to_push; exact p.embed.call_pushF ..
 
 theorem d₁_mul (hx : x.host = X) (hy : y.host = X) :
     (φ x).d₁ (φ y) = c * x.d₁ y := by

@@ -84,10 +84,6 @@ theorem inf (h : P.Stable U) (k : P.Stable V) : P.Stable (U ⊓ V) where
     (((P s).arr.map_mono inf_le_left).trans (h.map_le s))
     (((P s).arr.map_mono inf_le_right).trans (k.map_le s))
 
-theorem sup (h : P.Stable U) (k : P.Stable V) : P.Stable (U ⊔ V) where
-  le_full := sup_le h.le_full k.le_full
-  map_le s := by rw [Arr.map_sup]; exact sup_le_sup (h.map_le _) (k.map_le _)
-
 theorem split (h : P.Stable U) (s) :
     U ⊓ P.cut s ⊔ U ⊓ P.cut sᶜ = U := by
   rw [← P.ker_event]

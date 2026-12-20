@@ -139,27 +139,6 @@ theorem LexAt.lift (h : F.LexAt u d s t) {x y : C.El}
   rw [col_apply, Ob.zip_eq_iff (map_mem ..) (map_mem ..) hx hy] at eq
   exact ⟨z, hz, eq⟩
 
-theorem lexAt_iff :
-    F.LexAt u d s t ↔
-    (∀ x ∈ (F.obj u).full, F.map u (u+d) s x = 0 → F.map u (u+d) t x = 0 → x = 0) ∧
-    (∀ x ∈ (F.obj u).full, F.map (u+d) (u+d+d) t (F.map u (u+d) s x) =
-      F.map (u+d) (u+d+d) s (F.map u (u+d) t x)) ∧
-    (∀ x ∈ (F.obj (u+d)).full, ∀ y ∈ (F.obj (u+d)).full,
-      F.map (u+d) (u+d+d) t x = F.map (u+d) (u+d+d) s y →
-      ∃ z ∈ (F.obj u).full, F.map u (u+d) s z = x ∧ F.map u (u+d) t z = y) := by
-  refine ⟨fun h => ⟨fun _ => h.eq_zero, fun x _ => h.comm x,
-    fun _ hx _ hy => h.lift hx hy⟩, ?_⟩
-  rintro ⟨hi, hc, hl⟩
-  refine ⟨col_mono_iff.mpr hi, Exact.of_el (by wt) ?_ ?_⟩
-  · rw [src_col]
-    exact fun x hx => by rw [col_apply, row_zip_eq_zero]; exact hc x hx
-  · rw [src_row, src_col]
-    intro v hv e
-    obtain ⟨x, hx, y, hy, rfl⟩ := Ob.exists_zip hv
-    rw [row_zip_eq_zero] at e
-    obtain ⟨z, hz, rfl, rfl⟩ := hl x hx y hy e
-    exact ⟨z, hz, col_apply ..⟩
-
 theorem Act.map_comp_apply (h : F.Act) {u v w s t}
     (hu : u ∈ F.dom) (hv : v ∈ F.dom) (hw : w ∈ F.dom)
     (hs : s ∈ T.H (v-u)) (ht : t ∈ T.H (w-v)) (x : C.El) :

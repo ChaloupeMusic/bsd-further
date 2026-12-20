@@ -46,10 +46,6 @@ theorem Sq.map_ker (h : Sq a b f g) (i : f.Iso) (m : g.Mono) :
 
 variable [C.Length]
 
-theorem Sq.len_le (h : Sq a b f g) (m : f.Mono) : len a.ker ≤ len b.ker := by
-  rw [← m.len_map (by rw [h.top.1]; wt : a.ker ≤ _)]
-  exact len_mono h.map_ker_le
-
 theorem Sq.len_eq (h : Sq a b f g) (i : f.Iso) (m : g.Mono) :
     len a.ker = len b.ker := by
   rw [← h.map_ker i m, i.mono.len_map (by rw [h.top.1]; wt)]

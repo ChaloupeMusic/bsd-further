@@ -122,10 +122,6 @@ open Matrix
 
 variable {n k : ℕ} {J K M : Matrix (Fin n) (Fin n) KB} {z : KB}
 
-theorem left_sub (h : PrefixSplit J k z M) (x) :
-    cutRows k J *ᵥ (M *ᵥ x - z • x) = 0 := by
-  rw [mulVec_sub, mulVec_mulVec, h.left, smul_mulVec, mulVec_smul, sub_self]
-
 /-- In J-coordinates, columns with indices ≥ k vanish. -/
 theorem right (h : PrefixSplit J k z M) (hJ : IsUnit J)
     {j : Fin n} (hj : k ≤ j.val) (i) : (M * J⁻¹) i j = 0 := by

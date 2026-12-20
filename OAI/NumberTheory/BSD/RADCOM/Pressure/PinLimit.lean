@@ -52,11 +52,6 @@ lemma RelativeLaw.tendsto_pinCost_diag (h : D.RelativeLaw) (hx : D.Reg x) :
     Tendsto (fun t => D.pinCost x t t) atTop (𝓝 (-D.deg x)) :=
   h.tendsto_pinCost hx tendsto_id tendsto_id
 
-lemma Weak.tendsto_pinCost (h : D.Weak) (hx : D.Reg x)
-    (ht : Tendsto t l atTop) (hs : Tendsto s l atTop) :
-    Tendsto (fun i => D.pinCost x (t i) (s i)) l (𝓝 (-D.deg x)) :=
-  h.feasible.tendsto_pinCost_of_usc hx (h.usc x hx) ht hs
-
 lemma ClosedLaw.tendsto_pinCost (h : D.ClosedLaw) (hx : D.Reg x)
     (ht : Tendsto t l atTop) (hs : Tendsto s l atTop) :
     Tendsto (fun i => D.pinCost x (t i) (s i)) l (𝓝 (-D.deg x)) :=

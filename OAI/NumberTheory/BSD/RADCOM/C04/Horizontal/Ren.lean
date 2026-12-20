@@ -30,14 +30,8 @@ structure CanRen (s : Finset ℕ) (f : ℕ → ℕ) : Prop where
 
 namespace CanRen
 
-lemma pd (hf : CanRen s f) (ha : A.PD s) : (A.ren f).PD (s.image f) :=
-  ha.ren hf.color hf.inj
-
 lemma card (hf : CanRen s f) : (s.image f).card = s.card :=
   Finset.card_image_iff.mpr hf.inj
-
-lemma mono (hf : CanRen s f) (h : t ⊆ s) : CanRen t f :=
-  ⟨fun i hi => hf.color i (h hi), hf.inj.mono h⟩
 
 lemma comp (hg : CanRen (s.image f) g) (hf : CanRen s f) :
     CanRen s (g ∘ f) where
@@ -62,16 +56,6 @@ lemma inv (hf : CanRen s f) (h : Set.LeftInvOn g f s) :
 lemma integral (hf : CanRen s f) :
     (QMat.selectOn s f).Integral True OAI.NumberTheory.BSD.RADCOM.color OAI.NumberTheory.BSD.RADCOM.color :=
   QMat.Graded.selectOn hf.color
-
-lemma pull_of_subset (hf : CanRen t f) (ha : A.PD s) (h : s ⊆ t) :
-    CanPull A (.selectOn t f) where
-  integral := hf.integral
-  pd := ⟨_, s.image f, ha,
-    (ha.on.mono h).ren_eq f ▸ (hf.mono h).pd ha, (hf.mono h).card.symm⟩
-
-lemma pull (hf : CanRen s f) (ha : A.PD s) :
-    CanPull A (.selectOn s f) :=
-  hf.pull_of_subset ha (Finset.Subset.refl s)
 
 end CanRen
 

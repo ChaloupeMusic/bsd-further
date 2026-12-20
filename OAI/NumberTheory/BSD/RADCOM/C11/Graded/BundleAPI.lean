@@ -142,17 +142,6 @@ theorem over_compare {a' b' : C.Stack ι} (hb' : Bundle f h a' b') :
   rw [Stack.compare_eq_lift, Stack.compare_eq_lift, hb.base, hb.gr]
   exact hb'.over_lift hb.total hb.pr
 
-theorem reindex {κ : Type*} [Finite κ] (e : κ ≃ ι) :
-    Bundle (fun i => f (e i)) g (a.reindex e) (b.reindex e) where
-  valid i := hb.valid (e i)
-  total := hb.total
-  base := hb.base
-  gr := hb.gr
-  base_part i := hb.base_part (e i)
-  gr_part i := hb.gr_part (e i)
-  inc i := hb.inc (e i)
-  pr i := hb.pr (e i)
-
 end Bundle
 
 namespace Amp

@@ -35,10 +35,6 @@ lemma continuous (h : Φ.Orbit A x) : Continuous x := Basic.continuous h
 lemma cheap (h : Φ.Orbit A x) : W.Cheap A Z.early x := Basic.cheap h
 lemma len_eq (h : Φ.Orbit A x) (z) : len (x z) = len (x 1) := Basic.length h z
 
-lemma early (h : Φ.Orbit A x) (h' : W.Visible A Y) :
-    Tendsto (fun z => len (x z ⊓ Y)) Z.early (𝓝 (⨅ z, len (x z ⊓ Y))) :=
-  Basic.early h h'
-
 lemma shift (h : Φ.Orbit A x) (z) : Φ.Orbit A (fun y => x (z * y)) :=
   Basic.shift h z
 
@@ -92,17 +88,6 @@ lemma uniformContinuous (h : Φ.Orbit A x) : UniformContinuous x := by
   simp only [mul_one, mul_inv_cancel] at e
   rw [← e]
   exact he _ b
-
-lemma len_inf_inv (h : Φ.Orbit A x) (h' : Φ.Orbit A y) (z) :
-    len (x z ⊓ y 1) = len (y z⁻¹ ⊓ x 1) := by
-  rw [inf_comm _ (x 1)]
-  simpa using ((h.shift z).inf h').len_eq z⁻¹ |>.symm
-
-lemma late (h : Φ.Orbit A x) (h' : Φ.Orbit A y) :
-    Tendsto (fun z => len (x z ⊓ y 1)) Z.late (𝓝 (⨅ z, len (x z ⊓ y 1))) := by
-  simp only [h.len_inf_inv h']
-  rw [Function.Surjective.iInf_comp inv_surjective (fun z => len (y z ⊓ x 1))]
-  exact (h'.early (h.visible 1)).comp Z.tendsto_inv_late
 
 end Orbit
 

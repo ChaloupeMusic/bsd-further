@@ -47,11 +47,6 @@ lemma units_tendsto {M : Type*} [Monoid M] [TopologicalSpace M] {f : ι → Mˣ}
 
 namespace B
 
-lemma tendstoU {f : ι → (B K r)ˣ} {x : (B K r)ˣ} :
-    Tendsto f l (𝓝 x) ↔ ∀ v : Spot K r, Tendsto (fun i => v.readU (f i)) l (𝓝 (v.readU x)) := by
-  simp only [units_tendsto, tendsto_spot, forall_and]
-  rfl
-
 lemma mkU (x : ∀ v : Spot K r, v.Fˣ) : ∃ y : (B K r)ˣ, ∀ v, v.readU y = x v := by
   obtain ⟨y,hy⟩ := spot_surjective (fun v => (x v).val)
   obtain ⟨z,hz⟩ := spot_surjective (fun v => (x v)⁻¹.val)

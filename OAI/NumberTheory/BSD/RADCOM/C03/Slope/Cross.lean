@@ -45,13 +45,6 @@ lemma lo_cross :
     W.lo (A*B) (s+t) ≤ (W.η.ob A).cross (W.η.ob B) (W.lo A s) (W.lo B t) :=
   (a.reg_lo s).lo_le_cross (b.reg_lo t) (a.upper_lo s) (b.upper_lo t)
 
-lemma hi_cross_hi_lo :
-    W.hi (A*B) (s+t) ≤ (W.η.ob A).cross (W.η.ob B) (W.hi A s) (W.lo B t) := by
-  unfold Ob.cross
-  apply ge_of_tendsto (((a.good.lo_left s).mul tendsto_const_nhds).sup_nhds tendsto_const_nhds)
-  filter_upwards [self_mem_nhdsWithin] with u (hu : u < s)
-  exact ((a.mul b).good.lo_hi (show u+t < s+t by gcongr)).trans (lo_cross a b u t)
-
 lemma hi_cross_lo_hi :
     W.hi (A*B) (s+t) ≤ (W.η.ob A).cross (W.η.ob B) (W.lo A s) (W.hi B t) := by
   unfold Ob.cross
@@ -62,11 +55,6 @@ lemma hi_cross_lo_hi :
 lemma hi_cross :
     W.hi (A*B) (s+t) ≤ (W.η.ob A).cross (W.η.ob B) (W.hi A s) (W.hi B t) :=
   (hi_cross_lo_hi a b s t).trans (Ob.cross_mono _ _ (a.good.lo_le_hi s) le_rfl)
-
-lemma hi_mul_lo : W.hi A s * W.lo B t ≤ W.lo (A*B) (s+t) := by
-  apply le_of_tendsto (tendsto_const_nhds.mul (b.good.hi_right t))
-  filter_upwards [self_mem_nhdsWithin] with u (hu : t < u)
-  exact (hi_mul a b s u).trans ((a.mul b).good.lo_hi (show s+t < s+u by gcongr))
 
 end TensorCompat
 

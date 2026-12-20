@@ -87,22 +87,6 @@ lemma label_eq_of_inc {M : Label s.total.End α}
     s.inc_ext ((s.label L).on_proj E) (M.on_proj E) fun i => ?_
   rw [← (s.label_inc L i).comm, (h i).comm]
 
-lemma label_diag {t : C.Stack ι} {M : ∀ i, Label (t.part i).End α}
-    {f} (h : ∀ i, (L i).Intertwines (M i) (f i)) :
-    (s.label L).Intertwines (t.label M) (s.diag t f) := by
-  refine ⟨s.diag_on .., fun E => ?_⟩
-  rw [proj_label, proj_label, s.diag_comp_diag s t (fun i => (L i).on_proj E),
-    s.diag_comp_diag t t (fun i => (h i).on)]
-  exact congrArg _ (funext fun i => (h i).comm E)
-
-lemma label_commutes {M : ∀ i, Label (s.part i).End β}
-    (h : ∀ i, (L i).Commutes (M i)) :
-    (s.label L).Commutes (s.label M) := by
-  apply (Label.commutes_iff _ _).mpr
-  intro E F
-  rw [s.proj_label M]
-  exact ((s.label_diag L fun i => (h i).intertwines_proj F).comm E).symm
-
 end
 
 lemma law_label [Fintype ι] (s : C.Stack ι) (L : ∀ i, Label (s.part i).End α) :

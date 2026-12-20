@@ -85,11 +85,6 @@ theorem sum_add (X Y : C.Ob) (hp : ∀ i ∈ s, (f i).Par (g i)) :
     rw [Arr.add_apply (by simp), sum_apply', sum_apply', sum_apply', ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i hi => by rw [Arr.add_apply (hp i hi), map_add]
 
-theorem sum_sub (X Y : C.Ob) (hp : ∀ i ∈ s, (f i).Par (g i)) :
-    X.sum Y s (fun i => f i - g i) = X.sum Y s f - X.sum Y s g := by
-  change X.sum Y s (fun i => f i + -g i) = _
-  rw [sum_add (g := fun i => -g i) X Y hp, sum_neg]; rfl
-
 theorem comp_sum (X : C.Ob) {a : C.Arr} (ha : a :ₒ Y ⟶ Z)
     (s : Finset ι) (f : ι → C.Arr) :
     a ⊚ X.sum Y s f = X.sum Z s fun i => a ⊚ f i :=

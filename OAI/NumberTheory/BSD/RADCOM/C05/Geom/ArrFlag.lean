@@ -25,14 +25,6 @@ theorem Epi.via (e : f.Epi) (h : f :ₒ X ⟶ Y) :
   gap_f _ _ := by rw [one_mul]; exact gap_map_le ..
   eq _ := rfl
 
-theorem Mono.via (m : f.Mono) (h : f :ₒ X ⟶ Y) :
-    Via 1 f.comap (f.pullFlag X : Y.Flag → X.Flag) where
-  nonneg := zero_le_one
-  bot := m
-  top := (comap_full h.tgt).trans (congrArg Ob.full h.src)
-  gap_f _ _ := by rw [one_mul]; exact gap_comap_le ..
-  eq _ := rfl
-
 theorem Iso.via (i : f.Iso) (h : f :ₒ X ⟶ Y) :
     ViaEmbed 1 f.map (f.pushFlag Y : X.Flag → Y.Flag) where
   toVia := i.epi.via h

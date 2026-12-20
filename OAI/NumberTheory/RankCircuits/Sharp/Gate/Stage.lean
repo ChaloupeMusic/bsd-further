@@ -85,9 +85,6 @@ lemma add (h : R.Tot f x) (h' : R.Tot g y) : R.Tot (fun i => f i + g i) (x+y) :=
 
 lemma right (h : R.Tot f x) (y) : R.Tot (fun i => f i*y) (x*y) := R.right h y
 
-lemma left (h : R.Tot f x) (y) : R.Tot (fun i => y*f i) (y*x) := by
-  simpa only [mul_comm _ y] using R.right h y
-
 lemma neg (h : R.Tot f x) : R.Tot (fun i => -f i) (-x) := by
   simpa only [mul_neg_one] using R.right h (-1)
 

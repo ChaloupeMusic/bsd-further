@@ -25,11 +25,6 @@ variable {E : EC.Env}
 
 theorem tileColor_apply (p : ToneSpace E) : tileColor E p = ifst p := by standardize; rfl
 
-theorem dyed_shade (v) : Dyed (tileColor E) (shade v) := by
-  intro p q h
-  rw [tileColor_apply,tileColor_apply] at h
-  rw [shade_apply,shade_apply,h]
-
 theorem Dyed.reprise {u} (a : Dyed (tileColor E) u) (s : Move) :
     Dyed (tileColor E) (reprise s u) := by
   intro p q h

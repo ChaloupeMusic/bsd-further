@@ -64,12 +64,6 @@ lemma Hmap_sum [Fintype ι] {f : ι → Matrix p m X.Fn}
   have : ∑ i, g i = ⟨a,ha⟩ := Subtype.ext ((map_sum (V.hom W).subtype g _).trans e)
   exact (map_sum ((Hhom V W n).flip x) g _).symm.trans (congrArg _ this)
 
-lemma Hmap_leftInverse (ha : a ∈ V.hom W) {c : Matrix m p X.Fn}
-    (hc : c ∈ W.hom V) (e : c * a = 1) (n : ℕ) :
-    LeftInverse (Hmap hc n) (Hmap ha n) := by
-  intro x
-  rw [←Hmap_mul, Hmap_congr _ V.one_mem e, Hmap_one]
-
 /-- Congruence of cohomology under literal equality of bundles. -/
 def Hcongr {V' : Bundle X m} (e : V = V') (n : ℕ) : V.H n ≃ₗ[A] V'.H n :=
   e ▸ LinearEquiv.refl _ _

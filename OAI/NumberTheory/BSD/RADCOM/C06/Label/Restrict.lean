@@ -160,9 +160,6 @@ end Sub
 section Quot
 variable [C.Coker]
 
-lemma Stable.proj (h : L.Stable U) : L.Intertwines (L.quot U) (X.proj U) :=
-  Stable.push (by rwa [Ob.ker_proj h.le_full]) (by wt) (by wt)
-
 end Quot
 
 section Commutes

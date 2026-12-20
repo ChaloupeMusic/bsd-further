@@ -164,16 +164,6 @@ theorem homOn (hf : ULFits U F R) (hg : ULFits U G R)
   filter_upwards [ha, hr u hu, hr v hv] with i ha hu hv
   exact ha.natural hu hv hs
 
-theorem isoOn (hf : ULFits U F R) (hg : ULFits U G R)
-    (hr : ∀ u ∈ R, ∀ᶠ i in (U : Filter ι), u ∈ R' i)
-    (ha : ∀ᶠ i in (U : Filter ι), (F i).IsoOn (G i) (a i) (R' i)) :
-    (ul U F S D).IsoOn (ul U G S' E) (fun u => UP.arr U (fun i => a i u)) R :=
-  { hf.homOn hg hr (ha.mono fun _ => IsoOn.toHomOn) with
-    isIso {u} hu := by
-      have h := ha.and (hr u hu)
-      exact UP.arr_iso (.of_on (hf.obj hu) (hg.obj hu) (h.mono fun _ ⟨ha, hu⟩ => ha.on hu))
-        (h.mono fun _ ⟨ha, hu⟩ => ha.isIso hu) }
-
 theorem hom (hf : ULFits U F D) (hg : ULFits U G E)
     (ha : ∀ᶠ i in (U : Filter ι), (F i).Hom (G i) (a i)) :
     (ul U F S D).Hom (ul U G S' E) (fun u => UP.arr U (fun i => a i u)) :=

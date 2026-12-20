@@ -74,29 +74,13 @@ def redundancy (s : Finset α) (x : α → L) :=
 lemma redundancy_nonneg (s : Finset α) (x : α → L) : 0 ≤ redundancy s x :=
   sub_nonneg.mpr (len_sum ..)
 
-lemma len_sum_eq (s : Finset α) (x : α → L) :
-    len (s.sup x) = (∑ i ∈ s, len (x i)) - redundancy s x :=
-  (sub_sub_cancel _ _).symm
-
 variable {s t : Finset α} {x y : α → L}
-
-lemma redundancy_union [DecidableEq α] (h : Disjoint s t) (x : α → L) :
-    redundancy (s ∪ t) x = redundancy s x + redundancy t x + len (s.sup x ⊓ t.sup x) := by
-  unfold redundancy
-  rw [Finset.sum_union h, Finset.sup_union]
-  linarith [len_val (s.sup x) (t.sup x)]
 
 lemma redundancy_insert [DecidableEq α] {i} (h : i ∉ s) (x : α → L) :
     redundancy (insert i s) x = redundancy s x + len (x i ⊓ s.sup x) := by
   unfold redundancy
   rw [Finset.sum_insert h, Finset.sup_insert]
   linarith [len_val (x i) (s.sup x)]
-
-lemma redundancy_subset (h : s ⊆ t) (x : α → L) :
-    redundancy s x ≤ redundancy t x := by
-  classical
-  rw [← Finset.union_sdiff_of_subset h, redundancy_union Finset.disjoint_sdiff]
-  exact le_add_of_le_of_nonneg (le_add_of_nonneg_right (redundancy_nonneg ..)) (len_nonneg _)
 
 lemma redundancy_mono (h : ∀ i ∈ s, x i ≤ y i) : redundancy s x ≤ redundancy s y := by
   classical
@@ -116,9 +100,6 @@ namespace Nominal
 
 variable {w : α → ℝ} {e : ℝ} (h : Nominal s x w e)
 include h
-
-lemma error : (∑ i ∈ s, |len (x i) - w i|) ≤ e :=
-  le_trans (le_add_of_nonneg_right (redundancy_nonneg ..)) h
 
 end Nominal
 

@@ -48,21 +48,6 @@ lemma graph (f : S.Hom A B) : e.cut (P.graph f) = Q.graph f := by
   rw [Carpet.graph, map, top]
   rfl
 
-lemma block (i : S.Hom A C) (j : S.Hom B C) (x y) :
-    e.cut (P.block i j x y) = Q.block i j (e.cut x) (e.cut y) := by
-  rw [Carpet.block, sup, map, map]
-  rfl
-
-lemma left (A) (y : P.Cut B) :
-    e.cut (P.left A y) = Q.left A (e.cut y) := by
-  rw [Carpet.left, map, right]
-  rfl
-
-lemma box (x : P.Cut A) (y : P.Cut B) :
-    e.cut (P.box x y) = Q.box (e.cut x) (e.cut y) := by
-  rw [Carpet.box, inf, right, left]
-  rfl
-
 def refl (P : Carpet S) : P.Emb P where
   cut x := x
   top _ := rfl

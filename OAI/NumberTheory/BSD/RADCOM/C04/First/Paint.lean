@@ -161,12 +161,6 @@ lemma drop_paint (hu : B.mass ≤ u) (hw : u ≤ w) (g)
   rw [drop, T.map_paint (IMat.small_one.mono (sub_nonneg.mpr hw)) hu hw g hP]
   simp_rw [Row.image_one]
 
-lemma map_slot_full {A : IMat d e} (hA : A.Small T.K (w-u)) (hfull : A.Full)
-    (hu : B.mass ≤ u) (hw : u ≤ w) (g) :
-    (T.mat A w u).map (T.slot d w B g) = T.slot e u B g := by
-  rw [T.map_slot hA hu hw g, ← T.cyl_top e hu g]
-  exact T.cyl_congr u B g hfull
-
 end Drawing
 
 lemma _root_.iSupIndep.complemented_iSup {L : Type*} [RankLat L]

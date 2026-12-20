@@ -109,11 +109,6 @@ theorem charges_safe (h : d.EI e) {m : ι → Form v}
     (d.charges f m).EI (d.chargesEuler e f m) :=
   SafeCharge.extend_list e (fun d' e' => d'.EI e') (fun _ _ h' _ _ hx hm => h'.charge hx hm) h _ _ hf
 
-theorem charges (h : d.EI e) {m : ι → Form v}
-    (hf : ∀ i, d.Adm (f i)) (hm : ∀ i, 0 ≤ m i) :
-    (d.charges f m).EI (d.chargesEuler e f m) :=
-  h.charges_safe (fun i => .nonneg (hf i) (hm i))
-
 end EI
 
 theorem EIGood.charge (h : d.EIGood e) {x : F L} (hx : d.Adm x)

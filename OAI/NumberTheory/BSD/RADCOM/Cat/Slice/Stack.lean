@@ -19,11 +19,6 @@ variable {C : Sheet} {ι : Type*} [Finite ι]
   {f : ι → C.Slice} {g h : C.Slice} {a b : C.Stack ι}
   {x y : C.Arr}
 
-theorem Over.map_push_le (ho : g.Over h x y) {U V : C.Cut}
-    (hu : x.map U ≤ V) : y.map (g.push U) ≤ h.push V := by
-  rw [← ho.src.push_inf_hi U, ho.map_push inf_le_right]
-  exact h.push_mono ((x.map_mono inf_le_left).trans hu)
-
 namespace Bundle
 variable (hb : Bundle f g a b)
 include hb
@@ -37,20 +32,6 @@ theorem hi : g.hi = a.box (fun i => (f i).hi) := by
   apply le_antisymm
   · exact (a.le_box_iff (hb.host ▸ hb.total.hi_le)).mpr fun i => (hb.pr i).span.hi
   · exact a.box_le_iff.mpr fun i => (hb.inc i).span.hi
-
-theorem over_of_inc (hh : h.Valid)
-    (hx : x :ₒ a.total ⟶ h.host) (hy : y :ₒ b.total ⟶ h.obj)
-    (he : ∀ i, (f i).Over h (x ⊚ a.inc i) (y ⊚ b.inc i)) :
-    g.Over h x y := by
-  have hs : g.Span h x := by
-    refine ⟨hb.total, hh, hb.host ▸ hx, ?_, ?_⟩
-    · rw [hb.lo, Stack.map_box_le_iff]
-      exact fun i => (he i).span.lo
-    · rw [hb.hi, Stack.map_box_le_iff]
-      exact fun i => (he i).span.hi
-  rw [← b.inc_ext (hb.obj ▸ hs.over.obj) hy (fun i =>
-    (hs.over.comp (hb.inc i)).unique (he i))]
-  exact hs.over
 
 theorem over_of_pr (hh : h.Valid)
     (hx : x :ₒ h.host ⟶ a.total) (hy : y :ₒ h.obj ⟶ b.total)
@@ -77,16 +58,6 @@ theorem over_lift (hh : h.Valid) {x y : ι → C.Arr}
   apply hb.over_of_pr hh (a.lift_on ..) (b.lift_on ..)
   intro i
   rw [Stack.pr_lift, Stack.pr_lift]
-  · exact he i
-  · exact fun j => hb.obj_part j ▸ (he j).obj
-  · exact fun j => hb.host_part j ▸ (he j).arr
-
-theorem over_desc (hh : h.Valid) {x y : ι → C.Arr}
-    (he : ∀ i, (f i).Over h (x i) (y i)) :
-    g.Over h (a.desc h.host x) (b.desc h.obj y) := by
-  apply hb.over_of_inc hh (a.desc_on ..) (b.desc_on ..)
-  intro i
-  rw [Stack.desc_inc, Stack.desc_inc]
   · exact he i
   · exact fun j => hb.obj_part j ▸ (he j).obj
   · exact fun j => hb.host_part j ▸ (he j).arr

@@ -72,13 +72,6 @@ theorem Bounded.smul (hf : Bounded f) (x : ℝˢ) : Bounded (x • f) :=
     rw [Arr.smul_apply,abs_mul]
     exact mul_le_mul_of_nonneg_left (ha w) (abs_nonneg _)⟩
 
-theorem Observer.eval_nonneg (hf : Bounded f) (h : ∀ w, 0 ≤ f w) : 0 ≤ ω.eval f := by
-  obtain ⟨σ,n,e⟩ := (ω.normal.and (ω.see f)).exists
-  rw [e]
-  standardize with n hf h
-  obtain ⟨b,hb⟩ := hf
-  exact n.positive _ b hb (fun w _ => h w)
-
 /-- A world including the given tickets, within the size budget. -/
 @[internal] def Good (t w : Worlds) := rcard w ≤ width ∧ ★(t ⊆ w)
 

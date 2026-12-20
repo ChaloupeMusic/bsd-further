@@ -127,9 +127,6 @@ theorem map_push (hu : U ≤ s.hi) : g.map (s.push U) = t.push (f.map U) := by
 theorem map_eq_push (U : C.Cut) : g.map U = t.push (f.map (s.pull U)) := by
   rw [← h.map_push (s.pull_le_hi _), h.src.push_pull', ← h.obj.src, Arr.map_inf_src]
 
-theorem map_le_iff : g.map U ≤ V ↔ f.map (s.pull U) ≤ t.pull V := by
-  rw [h.map_eq_push, h.tgt.push_le_iff ((f.map_mono (s.pull_le_hi U)).trans h.span.hi)]
-
 theorem im : g.im = t.push (f.map s.hi) := by
   rw [Arr.im, h.map_eq_push, h.obj.src, h.src.pull_full]
 

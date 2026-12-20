@@ -63,11 +63,6 @@ lemma earns (P : Piece G) (k : ∀ x, P x ≤ w * F.bulge d (p.snap x)) :
   unfold bulge at *
   linarith
 
-lemma lift :
-    F.lift f - (F.round p).lift f ≤ w * (G.res d * V.dim) := by
-  have := h.earns 0 fun _ => mul_nonneg h.w_nonneg (F.bulge_nonneg h.nonneg _)
-  rwa [Piece.integral_zero,add_zero] at this
-
 lemma sample (i : s.cell) :
     s.mass i * (w * F.bulge d (p.sample i)) ≤
       (F.round p).lift f - F.lift f + w * (G.res d * V.dim) := by

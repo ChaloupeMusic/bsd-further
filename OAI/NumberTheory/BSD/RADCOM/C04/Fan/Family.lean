@@ -101,11 +101,6 @@ theorem comp (h : FamStable lo hi C w F u) (p : ι → Λ' → Λ)
     FamStable lo hi C w (fun i => F i ∘ p i) u :=
   ⟨h.mem, fun hi => (h.stable hi).comp _ (hp _ hi)⟩
 
-theorem sup (h : FamStable lo hi C w F u) (k : FamStable lo hi C w F v) :
-    FamStable lo hi C w F (u ⊔ v) :=
-  ⟨⟨h.mem.1.trans le_sup_left, sup_le h.mem.2 k.mem.2⟩,
-    fun hi => (h.stable hi).sup (k.stable hi)⟩
-
 variable [IsModularLattice L]
 
 theorem inf (h : FamStable lo hi C w F u) (k : FamStable lo hi C w F v) :

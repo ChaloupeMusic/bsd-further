@@ -48,20 +48,5 @@ variable [ValLat M] [OrderBot M] [LenZero M] [MetricSpace M] [DistRank M] [IicCo
 variable (h : D.HMap E f) (hd : D.ClosedLaw) (he : E.ClosedLaw)
 include h hd he
 
-theorem hi (t : ℝ) : E.hi t = f (D.hi t) := by
-  symm
-  refine eq_of_len_eq (he.le_hi (h.opt (hd.hi_opt t))) ?_
-  rw [h.length (hd.hi_reg t)]
-  have lim := he.H_secant_left t
-  rw [h.H] at lim
-  exact tendsto_nhds_unique (hd.H_secant_left t) lim
-
-theorem lo (t : ℝ) : E.lo t = f (D.lo t) := by
-  refine eq_of_len_eq (he.lo_le (h.opt (hd.lo_opt t))) ?_
-  rw [h.length (hd.lo_reg t)]
-  have lim := he.H_secant_right t
-  rw [h.H] at lim
-  exact tendsto_nhds_unique lim (hd.H_secant_right t)
-
 end HMap
 end OAI.NumberTheory.BSD.RADCOM.Deg

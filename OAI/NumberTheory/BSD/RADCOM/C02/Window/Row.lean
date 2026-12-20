@@ -89,10 +89,6 @@ def deco (e : I ≃ J) (g : I → (A ⟶ᵍ B)) :
 lemma deco_id (e : I ≃ J) :
     deco e (fun _ => F.id A) = F.rowsPerm A I J e := by rw [deco, ctrl_id, F.id_seq]
 
-lemma deco_seq (e : I ≃ J) (g : I → (A ⟶ᵍ B)) (f : J ≃ K) (h : J → (B ⟶ᵍ C)) :
-    deco e g ≫ᵍ deco f h = deco (e.trans f) (fun i => g i ≫ᵍ h (e i)) :=
-  F.faithful (by simp [Frame.forall_pack, forall_write])
-
 lemma deco_refl (I : Slots) (A : F) :
     deco (I := I) (J := I) (.refl _) (fun _ => F.id A) = F.id _ :=
   F.faithful (by simp [Frame.forall_pack, forall_write])

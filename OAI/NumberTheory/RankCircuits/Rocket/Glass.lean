@@ -63,10 +63,6 @@ lemma pair : Tracks (x.pair y) ((z.onto l x).pair (z.onto l y)) := by
   rw [← p.link.pair q.link]
   exact z.forward.pair p.fits q.fits
 
-lemma owe (t : Tracks a b) : Tracks (x.owe y a) ((z.onto l x).owe (z.onto l y) b) := by
-  rw [← p.link.owe q.link]
-  exact z.forward.owe p.fits q.fits t
-
 lemma tail (t : Tracks a b) : Tracks (x.tail y a) ((z.onto l x).tail (z.onto l y) b) := by
   rw [← p.link.tail q.link]
   exact z.forward.tail p.fits q.fits t

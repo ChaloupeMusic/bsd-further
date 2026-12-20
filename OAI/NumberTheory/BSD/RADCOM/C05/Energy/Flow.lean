@@ -155,17 +155,6 @@ theorem escape_mono {d' : ∀ i, Deg (L i) ℝ} {D' : Deg M ℝ}
 
 end Flow
 
-theorem ETight.of_tail {d' : ∀ i, Deg (L i) ℝ}
-    (h : ETight l d)
-    (hd : ∀ᶠ i in l, (d i).EFin) (hd' : ∀ᶠ i in l, (d' i).EFin)
-    (b : ℝ) (he : ∀ᶠ i in l, ∀ r, (d' i).slope.tailReal (r+b) ≤ (d i).slope.tailReal r) :
-    ETight l d' := by
-  obtain ⟨c,hc⟩ := h.total hd
-  refine SLaw.UI2.mk ⟨c,(hd'.and hc).mono fun _ hi => (hi.1.slope_mass).trans_le hi.2⟩
-    (hd'.mono fun _ hi => hi.slope_square) fun _ hε => ?_
-  obtain ⟨r,hr,ht⟩ := ((eventually_ge_atTop (-b)).and (h.ui2.tails_eventually hε)).exists
-  exact ⟨r+b, by linarith, (he.and ht).mono fun _ hi => (hi.1 r).trans hi.2⟩
-
 section add
 
 lemma EFin.H_add {D' : Deg M ℝ} (h : D.EFin) (h' : D'.EFin) (s t : ℝ) :
@@ -288,26 +277,6 @@ theorem tailReal_charges
   refine hd.tailReal_charges h ha (Finset.sum_le_sum fun j _ => ?_)
   rw [abs_of_nonneg (ha j)]
   exact mul_le_mul_of_nonneg_right (hA j) (hB j)
-
-theorem tight_charges_iff
-    (hd : ∀ᶠ i in l, (d i).EFin)
-    (hf : ∀ j, RankCone.Uniform l (fun i => f i j))
-    (ha : ∀ᶠ i in l, 0 ≤ a i)
-    (hb : l.IsBoundedUnder (· ≤ ·) a) :
-    ETight l (fun i => (d i).charges (f i) (a i)) ↔ ETight l d := by
-  obtain ⟨b,hb⟩ := tailReal_charges hd hf ha hb
-  have hd' : ∀ᶠ i in l, ((d i).charges (f i) (a i)).EFin :=
-    (hd.and ha).mono fun _ hi => (hi.1.bound.charges_real _ hi.2).eFin
-  exact ⟨fun h => h.of_tail hd' hd b (hb.mono fun _ => And.right),
-    fun h => h.of_tail hd hd' b (hb.mono fun _ => And.left)⟩
-
-theorem ETight.charges (h : ETight l d)
-    (hd : ∀ᶠ i in l, (d i).EFin)
-    (hf : ∀ j, RankCone.Uniform l (fun i => f i j))
-    (ha : ∀ᶠ i in l, 0 ≤ a i)
-    (hb : l.IsBoundedUnder (· ≤ ·) a) :
-    ETight l (fun i => (d i).charges (f i) (a i)) :=
-  (tight_charges_iff hd hf ha hb).mpr h
 
 theorem Flow.escape_charges {D' : Deg M ℝ} (h : Flow u d D)
     (h' : Flow u (fun i => (d i).charges (f i) (a i)) D')

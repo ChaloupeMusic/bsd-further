@@ -67,12 +67,6 @@ lemma call_subadd (t) :
   rw [hx.slope_pre, hx.slope_post, slope, ← hx.bundle.fullOn.seg]
   exact hx.leftSeg.call_subadd hx.rightSeg t
 
-lemma put_subadd (t) :
-    (W.slope A).put t ≤
-      (W.slope (W.pre A X)).put t + (W.slope (W.post A X)).put t := by
-  rw [hx.slope_pre, hx.slope_post, slope, ← hx.bundle.fullOn.seg]
-  exact hx.leftSeg.put_subadd hx.rightSeg t
-
 lemma call_post_le_iff {b} :
     (W.slope (W.post A X)).call t ≤ b ↔
       ∀ Y, W.Reg A Y → X ≤ Y → (W.D A).score t Y - (W.D A).score t X ≤ b := by

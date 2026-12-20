@@ -135,10 +135,6 @@ theorem smul (hf : Mer A f) (c : ℂ) : Mer A (c • f) :=
 theorem neg (hf : Mer A f) : Mer A (-f) := by simpa using hf.smul (-1)
 theorem mul (hf : Mer A f) (hg : Mer B g) : Mer (A+B) (f*g) :=
   let ⟨_,hf⟩ := hf; let ⟨_,hg⟩ := hg; ⟨_,hf.mul hg⟩
-theorem pow (hf : Mer A f) (n : ℕ) : Mer (n • A) (f^n) := by
-  induction n with
-  | zero => rw [pow_zero]; exact mer_one
-  | succ n ih => rw [pow_succ,succ_nsmul]; exact ih.mul hf
 theorem single (hf : Mer {a} f) : Mer 0 f := let ⟨_,hf⟩ := hf; hf.at_single
 theorem const (hf : Mer 0 f) (x y) : f x = f y := by
   obtain ⟨F,hf⟩ := hf

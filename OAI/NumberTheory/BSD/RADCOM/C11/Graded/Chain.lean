@@ -38,12 +38,6 @@ include hf
 
 theorem disjoint {i j : γ} (h : i < j) : f.hi i ≤ f.lo j := hf.fchain.disjoint h
 
-theorem mono_lo : Monotone f.lo := by
-  intro i j h
-  rcases h.eq_or_lt with rfl|h'
-  · exact le_rfl
-  · exact (f.lo_le_hi i).trans (hf.disjoint h')
-
 theorem mono_hi : Monotone f.hi := by
   intro i j h
   rcases h.eq_or_lt with rfl|h'

@@ -42,12 +42,6 @@ theorem Fresh.nonzero (h : Fresh J a) (x : Grid J.d) :
   rw [eq_neg_of_add_eq_zero_right ((E.T.psi_eq_zero _ _).mp hz)]
   exact J.main.neg_mem (grid_le_main J x.up_mem)
 
-theorem Fresh.add_right (h : Fresh J a) {z : Z} (hz : pr z ∈ J.main) :
-    Fresh J (a+z) := by
-  rw [Fresh, map_add]
-  exact ⟨J.full.add_mem h.1 (J.main_full hz),
-    mt (J.main.add_mem_cancel_right hz).mp h.2⟩
-
 theorem fresh_multiple (J : Job E) (n : ℤ) (hn : n ≠ 0) (hn' : n.natAbs ≤ 100) :
     Fresh J (n • J.b.up) := by
   rw [Fresh, map_zsmul, pr_up]

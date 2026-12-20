@@ -147,10 +147,6 @@ lemma IsAffine.of_basic (h : X.IsAffine) {U : X.Sub} (hu : U.Basic) : U.space.Is
   obtain ⟨_,_,_,rfl⟩ := hu
   exact h.D _
 
-lemma ChartAffine.of_affine {φ : A →+* B} {Y' : Space B} (h : Y'.IsAffine)
-    (f : Y' ⟶ X.base φ) : ChartAffine f :=
-  fun _ hu => h.of_basic ((hu.basic.base φ).pull f)
-
 lemma ChartAffine'.V (hs : s ∈ L.sects) : ChartAffine' (L.V hs).ι :=
   fun U hu => (hu.affine.V (L.comap_mem U.ι hs)).of_iso (U.swapIso (L.V hs))
 

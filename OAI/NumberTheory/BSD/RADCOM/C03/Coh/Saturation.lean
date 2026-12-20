@@ -178,9 +178,6 @@ theorem le_sat_iff (h : W.Reg A X) (u : U ≤ A.full) :
     U ≤ W.sat A X ↔ W.η.cut U ≤ X := by
   rw [h.saturated.le_iff u, h.eta_sat]
 
-theorem le_sat (h : W.Reg A X) (u : U ≤ A.full) (l : W.η.cut U ≤ X) :
-    U ≤ W.sat A X := (h.le_sat_iff u).mpr l
-
 theorem sat_le_sat (h : W.Reg A X) (k : W.Reg A Y) :
     W.sat A X ≤ W.sat A Y ↔ X ≤ Y := by
   rw [k.le_sat_iff h.sat_le, h.eta_sat]

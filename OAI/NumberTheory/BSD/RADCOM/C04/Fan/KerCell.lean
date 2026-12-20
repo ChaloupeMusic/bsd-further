@@ -76,11 +76,6 @@ end Cell
 
 namespace FamKerStable
 
-theorem reindex (hu : FamKerStable lo hi s x u) {t : Set κ} (f : κ → ι)
-    (hf : MapsTo f t s) :
-    FamKerStable lo hi t (x ∘ f) u :=
-  ⟨hu.mem, fun hi => hu.stable (hf hi)⟩
-
 theorem sup (hu : FamKerStable lo hi s x u) (hv : FamKerStable lo hi s x v) :
     FamKerStable lo hi s x (u ⊔ v) :=
   ⟨⟨hu.mem.1.trans le_sup_left, sup_le hu.mem.2 hv.mem.2⟩,
@@ -146,16 +141,6 @@ theorem lower (hu : FamKerStable lo hi s x u) :
     KernelPartFam lo u s (fun i g => u ⊓ x i g) :=
   ⟨hu.mem.1, fun hi => (h.part hi).lower (hu.stable hi),
     fun hi hj _ g => (hu.lower_iff.mpr ⟨hu.inf (h.famStable hj g), inf_le_left⟩).stable hi⟩
-
-theorem stable_upper_iff (hu : FamKerStable lo hi s x u) :
-    FamKerStable u hi s (fun i g => u ⊔ x i g) v ↔ FamKerStable lo hi s x v ∧ u ≤ v := by
-  constructor
-  · intro hv
-    exact ⟨⟨⟨hu.mem.1.trans hv.mem.1, hv.mem.2⟩, fun hi =>
-      (((h.part hi).stable_upper_iff (hu.stable hi)).mp (hv.stable hi)).1⟩, hv.mem.1⟩
-  · rintro ⟨hv,hle⟩
-    exact ⟨⟨hle, hv.mem.2⟩, fun hi =>
-      ((h.part hi).stable_upper_iff (hu.stable hi)).mpr ⟨hv.stable hi, hle⟩⟩
 
 theorem stable_kerSet (hi' : i ∈ s) (t) : FamKerStable lo hi s x (kerSet hi (x i) t) :=
   h.stable_hi.kerSet fun g _ => h.famStable hi' g

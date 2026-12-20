@@ -137,12 +137,6 @@ lemma d_le (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) :
   rw [← coeff_one_line]
   exact h.coeff_le hp hx _
 
-lemma shift_sub (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) :
-    (Poly.shift X p - p).Sunny W := by
-  intro V hv
-  rw [sub_apply, shift_apply]
-  exact sub_nonneg.mpr ((h.mono hv).le hp (le_add_of_nonneg_right hx))
-
 end Sunny
 
 lemma Pins.nonneg (hp : p.Pins s) (h : ∀ W : HMat ℕ, W.Width s → 0 ≤ p W) (W : HMat ℕ) :

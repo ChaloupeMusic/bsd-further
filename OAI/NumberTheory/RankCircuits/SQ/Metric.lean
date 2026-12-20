@@ -83,11 +83,6 @@ theorem nowe_back (h : k.Portrait s X U) (g : k.Portrait s Y V) (m : k.f.Mod a.v
   rwa [k.height_shift, Station.weave_shift, Flag.nowe_shift, Flag.nowe_shift,
     zero_add, Scale.res_val] at t
 
-theorem nd₁ (h : k.Portrait s X U) (g : k.Portrait s Y V) :
-    (z.weave s U).nd₁ (z.weave s V) ≤ₐ[z.G.res k.f.v] X.nd₁ Y := by
-  rw [Flag.nd₁_eq_nowe, Flag.nd₁_eq_nowe]
-  trop only [h.nowe_zero hs g, g.nowe_zero hs h]
-
 theorem nd (h : k.Portrait s X U) (g : k.Portrait s Y V) :
     (z.weave s U).nd (z.weave s V) ≤ₐ[z.G.res k.f.v] X.nd Y :=
   Flag.nd_le_approx (by trop only) (h.weave_dist hs).left (g.weave_dist hs).left

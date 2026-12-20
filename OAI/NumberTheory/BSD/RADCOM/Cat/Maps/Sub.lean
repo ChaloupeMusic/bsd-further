@@ -183,22 +183,6 @@ theorem eq_quot {l m : F.Link} (h : m.src = l.src.quot U)
 
 end
 
-theorem arr_subMap [C.Reg] [D.Reg] (l m : F.Link)
-    (t : f :ₒ l.src ⟶ m.src) (h : f.map U ≤ V)
-    (d : F.Dom (l.src.sub U)) (e : F.Dom (m.src.sub V)) :
-    (l.sub U).arr (m.sub V) (f.subMap U V) = (l.arr m f).subMap (l.cut U) (m.cut V) := by
-  symm
-  apply subMap_eq (by wt)
-  rwₒ [tgt_arr, src_arr, ← arr_incl, ← arr_incl, ← arr_comp, ← arr_comp, t.incl_subMap]
-
-theorem arr_quotMap [C.Coker] [D.Coker] (l m : F.Link)
-    (t : f :ₒ l.src ⟶ m.src) (h : f.map U ≤ V)
-    (d : F.Dom (l.src.quot U)) (e : F.Dom (m.src.quot V)) :
-    (l.quot U).arr (m.quot V) (f.quotMap U V) = (l.arr m f).quotMap (l.cut U) (m.cut V) := by
-  symm
-  apply quotMap_eq (by wt)
-  rwₒ [src_arr, tgt_arr, ← arr_proj, ← arr_proj, ← arr_comp, ← arr_comp, t.quotMap_proj]
-
 section
 variable [C.Ab] [D.Ab] {L H : C.Cut}
 

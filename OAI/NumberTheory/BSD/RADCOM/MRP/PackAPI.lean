@@ -211,23 +211,10 @@ theorem Simple.left (hx : ∀ i, X i ≤ (P.l i).full) :
   unfold Pack.cross Ob.cross at h
   simpa using h
 
-theorem Simple.right (hy : ∀ j, Y j ≤ (P.r j).full) :
-    P.Simple 1 (fun i j => (P.l i).full * Y j) := by
-  have h : P.Simple 1 (P.cross (fun _ => ⊥) Y) := .cross (fun _ => bot_le) hy
-  unfold Pack.cross Ob.cross at h
-  simpa using h
-
 theorem Simple.bot : P.Simple 1 ⊥ := by
   have h := Simple.left (P := P) (X := fun _ => ⊥) (fun _ => bot_le)
   simp only [bot_mul_cut] at h
   exact h
-
-theorem Simple.reindex (h : P.Simple m U) (s : K → I) (t : L → J) :
-    (P.reindex s t).Simple m (fun k l => U (s k) (t l)) := by
-  induction h with
-  | full m => exact .full m
-  | @step _ _ _ X Y hx hy ih =>
-    exact Simple.step (X := X ∘ s) (Y := Y ∘ t) ih (fun _ => hx _) (fun _ => hy _)
 
 theorem Simple.amp [C.FlatRects] (h : P.Simple m U) (Q : Pack C I J) :
     (P*Q).Simple m (P.amp Q U) := by

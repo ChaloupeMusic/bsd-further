@@ -63,11 +63,6 @@ theorem typed : W.Typed D := by
   rw [← h.total, ← h.total]
   exact (h.block he).on
 
-theorem part_typed (i) : (Z i).Typed D := by
-  intro e he
-  rw [← h.part, ← h.part]
-  exact (h.block he).part i
-
 theorem d (n : D.Node F) (a : D.Valid A) (s : D.Step p) :
     (S F A).BlockDiag (S F (A + p.wt)) (fun i => (Z i).d F p A) (W.d F p A) :=
   h.block (.wall n a s)
@@ -115,16 +110,6 @@ theorem diag (h' : V.Stacked D Z' S') (k : ∀ i, (Z i).Hom D (Z' i) (u i)) :
     · intro i
       rw [h.part, h'.part]
       exact (k i).src he
-
-theorem diag_iso (h' : V.Stacked D Z' S') (k : ∀ i, (Z i).Iso D (Z' i) (u i)) :
-    W.Iso D V (fun F A => (S F A).diag (S' F A) (fun i => u i F A)) where
-  toHom := h.diag h' (fun i => (k i).toHom)
-  iso n a := by
-    rw [Stack.iso_diag_iff]
-    · exact fun i => (k i).iso n a
-    · intro i
-      rw [h.part, h'.part]
-      exact (k i).on n a
 
 theorem cuts (d : D.Closed) (hz : ∀ i, (Z i).Cuts D) : W.Cuts D := by
   intro F A p n m a hp hi

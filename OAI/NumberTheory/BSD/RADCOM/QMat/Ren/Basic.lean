@@ -148,13 +148,6 @@ theorem Cols.renR_eq_zero (h : A.Cols t) (hg : Set.InjOn g t) :
     rw [← h.renR_mul_adj_selectOn hg, h0, zero_mul]
   · rintro rfl; simp
 
-theorem Rows.renL_eq_zero (h : A.Rows s) (hf : Set.InjOn f s) :
-    A.renL f = 0 ↔ A = 0 := by
-  constructor
-  · intro h0
-    rw [← h.selectOn_mul_renL hf, h0, mul_zero]
-  · rintro rfl; simp
-
 theorem renR_injective (hg : Function.Injective g) :
     Function.Injective (fun A : QMat ι κ => A.renR g) := by
   intro A B h

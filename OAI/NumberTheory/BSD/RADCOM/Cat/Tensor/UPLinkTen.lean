@@ -35,24 +35,8 @@ variable {ι κ ν : Type*}
 variable {l k : List ι} {s : Finset ι} {x y : ι → F.UPLink}
 variable {f : ∀ i, ι → (C i).Arr} {a : ι → D.Arr}
 
-theorem Arr.list_ten (h : ∀ j ∈ l, (x j).Arr (y j) (fun i => f i j) (a j)) :
-    (l.ten x).Arr (l.ten y) (fun i => l.ten (f i)) (l.ten a) := by
-  induction l with
-  | nil => exact Arr.one
-  | cons j l ih =>
-    rw [List.forall_mem_cons] at h
-    exact h.1.mul (ih h.2)
-
 section
 variable [D.Rectangle] [F.PP] [F.Rect] {A : ∀ i, ι → (C i).Cut} {B : ι → D.Cut}
-
-theorem Cut.list_ten (h : ∀ j ∈ l, (x j).Cut (fun i => A i j) (B j)) :
-    (l.ten x).Cut (fun i => l.ten (A i)) (l.ten B) := by
-  induction l with
-  | nil => exact Cut.one
-  | cons j l ih =>
-    rw [List.forall_mem_cons] at h
-    exact h.1.mul (ih h.2)
 
 end
 

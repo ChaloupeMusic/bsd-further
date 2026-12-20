@@ -46,12 +46,6 @@ lemma w_congr (h : x.2 = y.2) : p.w x = p.w y := by rw [w, h]; rfl
 
 lemma ρ_congr (h : x.1 = y.1) : p.ρ x = p.ρ y := by rw [ρ, p.A_congr h]; rfl
 
-lemma A_anti : Antitone p.A :=
-  fun _ _ h => sub_le_sub_left (WI.wt_mono h.1) _
-
-lemma w_anti : Antitone p.w :=
-  fun _ _ h => sub_le_sub_left (DI.wt_strictMono.monotone h.2) _
-
 lemma ρ_nonneg (x) : 0 ≤ p.ρ x :=
   mul_nonneg p.scale_pos.le (HMat.detP_nonneg _)
 

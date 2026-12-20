@@ -146,10 +146,6 @@ theorem desc_of (src : ∀ᶠ i in (U : Filter _), n.src i = X i) (tgt : n.tgt =
     m.Arr n (fun i => (s i).desc (X i) (r i)) (t.desc x d) :=
   Arr.sumAll_of hs.src hs.tgt src tgt fun j => (h j).comp (hs.pr j)
 
-theorem desc (h : ∀ j, (l j).Arr n (fun i => r i j) (d j)) :
-    m.Arr n (fun i => (s i).desc (n.src i) (r i)) (t.desc n.tgt d) :=
-  hs.desc_of (.of_forall fun _ => rfl) rfl h
-
 theorem diag {l' : J → F.UPLink} {s' : ∀ i, (C i).Stack J} {t' : D.Stack J}
     (hs' : Stacked l' s' t' n)
     (h : ∀ j, (l j).Arr (l' j) (fun i => r i j) (d j)) :

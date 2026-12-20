@@ -40,15 +40,6 @@ namespace Strong
 
 variable (F : W.Strong V)
 
-theorem hmap (ha : W.Bundle A) : (W.D A).HMap (V.D (F.c.ob A)) F.g.cut where
-  reg := F.reg
-  deg := F.deg
-  length hx := F.len_cut (show W.Reg A _ from hx).le
-  H := F.H ha
-
-theorem opt (hx : (W.D A).Opt t X) : (V.D (F.c.ob A)).Opt t (F.g.cut X) :=
-  (F.hmap (show W.Reg A X from hx.1).bundle).opt hx
-
 theorem hmap_penalize (ha : W.Bundle A) (hp : p.Nonneg)
     (hle : ∀ i, p.tgt i ≤ (W.η.ob A).full) :
     ((W.D A).penalize p).HMap ((V.D (F.c.ob A)).penalize (p.map F.g.cut)) F.g.cut where

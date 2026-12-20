@@ -133,20 +133,6 @@ theorem app : η.app l.src = m.iso.inv ⊚ l.iso := by
   have := p.src
   rwₒ [p.iso, ← comp_assoc, Iso.inv_comp, id_comp]
 
-theorem iso_app : (η.app l.src).Iso := by
-  have := p.tgt
-  rw [p.app]
-  wt
-
-theorem left (p' : η.Rel l' m) : l = l' :=
-  Link.ext (p.src.trans p'.src.symm) (by rw [p.iso, p'.iso, p.src, p'.src])
-
-theorem right (p' : η.Rel l m') : m = m' := by
-  apply Link.ext (p.src.symm.trans p'.src)
-  exact p.iso_app.epi.cancel (by rw [tgt_app, Link.src_iso, p.src])
-    (by rw [tgt_app, Link.src_iso, p'.src])
-    (p.iso.symm.trans p'.iso)
-
 theorem arr (p' : η.Rel l' m') (t : f :ₒ l.src ⟶ l'.src) :
     l.arr l' f = m.arr m' f := by
   have := p.tgt

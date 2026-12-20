@@ -86,15 +86,6 @@ variable {h}
 theorem killed_iff (p : 0 ≤ h) : v.Killed h A ↔ v.power h A = ⊥ :=
   ⟨fun e => e.power, fun e => ⟨p,e⟩⟩
 
-theorem killed_iff_incoming (p : 0 ≤ h) :
-    v.Killed h A ↔ v.incoming h A = (v.shift (-h) A).zero A := by
-  rw [v.killed_iff p, power, eq_zero_iff_im (v.incoming_on ..)]
-
-theorem killed_iff_outgoing (p : 0 ≤ h) :
-    v.Killed h A ↔ v.outgoing h A = A.zero (v.shift h A) := by
-  rw [v.killed_iff_incoming p, ← v.shiftArr_inj h,
-    ← outgoing_eq_shiftArr, shiftArr_zero_arr, shift_shift_neg]
-
 @[wt] theorem killed_zero (p : 0 ≤ h) : v.Killed h 0 :=
   ⟨p, le_bot_iff.mp ((v.power_le ..).trans_eq full_zero)⟩
 

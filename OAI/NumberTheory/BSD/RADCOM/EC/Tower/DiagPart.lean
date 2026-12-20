@@ -110,13 +110,6 @@ lemma Diagonal.sum {α : Type*} {s : Finset α} {f : α → HMat ι}
   rw [mat_sum, QMat.sum_apply]
   exact Finset.sum_eq_zero fun k hk => h k hk hij
 
-lemma diagPart_nz {i j} (h : A.diagPart i j ≠ 0) : i = j ∧ A i j ≠ 0 := by
-  classical
-  rw [diagPart_apply] at h
-  split at h
-  · exact ⟨‹_›,h⟩
-  · exact (h rfl).elim
-
 lemma Diagonal.graded {C S : Type} [SetLike S ℍ] [SubringClass S ℍ]
     (h : A.Diagonal) {K : C → S} {c : ι → C}
     (hmem : ∀ i, (A.diagonal i : ℍ) ∈ K (c i)) :

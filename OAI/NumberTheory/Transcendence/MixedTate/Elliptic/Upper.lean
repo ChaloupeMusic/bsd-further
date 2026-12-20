@@ -282,14 +282,6 @@ lemma surj_j : Function.Surjective j := by
   exact div_ne_zero one_ne_zero (sub_ne_zero.mpr (h UpperHalfPlane.I))
     ((congrFun ha _).trans this)
 
-lemma exists_scale_of_j {L : PeriodPair} (h : j τ = pairJ L) :
-    ∃ a, LatticeScale (stdPair τ) L a :=
-  pairJ_eq.mp ((j_pairJ _).symm.trans h)
-
-lemma exists_scale_std (L : PeriodPair) : ∃ τ a, LatticeScale (stdPair τ) L a := by
-  obtain ⟨τ,h⟩ := surj_j (pairJ L)
-  exact ⟨τ,exists_scale_of_j h⟩
-
 /-! ### Exponential notation -/
 
 def ex (z : ℂ) : ℂ := Complex.exp (ω*z)

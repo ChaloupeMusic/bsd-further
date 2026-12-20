@@ -58,10 +58,6 @@ theorem mul (h : x.Arr y f f') (k : z.Arr w g g') :
     (x * z).Arr (y * w) (fun i => f i * g i) (f' * g') :=
   ArrowLaws.mul h k
 
-theorem mulLeft (h : x.Arr y f f') (k : a.Arr b g g') :
-    (x.mulLeft a).Arr (y.mulLeft b) (fun i => g i * f i) (g' * f') :=
-  ArrowLaws.mul_left k h
-
 theorem mulRight (h : x.Arr y f f') (k : a.Arr b g g') :
     (x.mulRight a).Arr (y.mulRight b) (fun i => f i * g i) (f' * g') :=
   ArrowLaws.mul_right h k

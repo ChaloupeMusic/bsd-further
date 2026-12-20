@@ -19,22 +19,6 @@ set_option synthInstance.maxSize 4096
 
 namespace Ceiling
 
-lemma pass_leak {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj}
-    {F : V.Flag} {f : V.Sub → G.R} (h : Ceiling g f)
-    (hf : F.Fits g) (cost : g.Mod (F.lift f)) (md : g.Mod V.dim)
-    (u : V ⟶ₕ V)
-    (ok : ∀ x, g.Mod (f (F.cut x)) →
-      g.Tiny ((u.image (F.cut x)).leak (F.cut x))) :
-    g.Tiny (F.leak u F) := by
-  have e := h.le
-  have k := h.pass hf cost le_rfl e (fun U => (u.image U).leak U)
-    (by simp; rtrop) (by simp; rtrop)
-    (by intro U; rtrop [(u.image U).leak_le_dim U,(u.image U).dim_le])
-    (fun x hx => by rtrop [ok x hx])
-  have d : F.leak u F = F.lift (fun U => (u.image U).leak U) := by
-    layer x; simp; split <;> simp
-  rtrop only [d,k,e,F.leak_nonneg u F]
-
 end Ceiling
 
 namespace SQ.Setup

@@ -58,28 +58,16 @@ theorem gap_nonneg : 0 ≤ W.formGap A B := h.pole_nonneg
 theorem gap_le_iff : W.formGap A B ≤ 0 ↔ W.Below A B :=
   h.pole_le_iff.trans ⟨Below.mk,Below.toIntegral⟩
 
-theorem gap_zero_iff : W.formGap A B = 0 ↔ W.Below A B :=
-  h.pole_zero_iff.trans ⟨Below.mk,Below.toIntegral⟩
-
 theorem gap_triangle (k : W.Comm B C) :
     W.formGap A C ≤ W.formGap A B + W.formGap B C := by
   have le := k.pole_comp h.toRational
   rw [Arr.id_comp h.on.tgt, add_comm] at le
   exact le
 
-theorem gap_symm :
-    W.formGap B A = W.formGap A B + (W.d B - W.d A) := by
-  rw [formGap, formGap, ← h.pole_inv (by wt), inv_id, h.eta]
-
 theorem dist_nonneg : 0 ≤ W.formDist A B :=
   add_nonneg h.gap_nonneg h.symm.gap_nonneg
 
 end Comm
-
-theorem Below.formGap (h : W.Below A B) : W.formGap A B = 0 := h.comm.gap_zero_iff.mpr h
-
-theorem Below.formGap_symm (h : W.Below A B) : W.formGap B A = W.d B - W.d A := by
-  rw [h.comm.gap_symm,h.formGap,zero_add]
 
 theorem Below.comm_left (h : W.Below A C) (k : W.Below B C) : W.Comm A B :=
   h.comm.trans k.comm.symm
@@ -146,12 +134,6 @@ include h
 theorem below_meet : W.Below C (W.meet A B) ↔ W.Below C A ∧ W.Below C B :=
   ⟨fun x => ⟨x.trans h.meet_left, x.trans h.meet_right⟩, fun x => x.1.meet x.2⟩
 
-theorem meet_comm : W.meet A B = W.meet B A :=
-  (h.meet_right.meet h.meet_left).antisymm (h.symm.meet_right.meet h.symm.meet_left)
-
-theorem join_comm : W.join A B = W.join B A :=
-  (h.symm.join_right.join h.symm.join_left).antisymm (h.join_right.join h.join_left)
-
 theorem domain_eq : W.domain A B (W.η.ob A).id = W.meet A B :=
   (h.glb.1.meet h.glb.2.1).antisymm (h.glb.2.2 _ h.meet_left h.meet_right)
 
@@ -172,9 +154,6 @@ theorem d_join : W.d (W.join A B) = W.d B + W.formGap A B := by
 
 theorem valuation : W.d (W.join A B) + W.d (W.meet A B) = W.d A + W.d B := by
   rw [h.d_join, h.d_meet]; ring
-
-theorem dist_eq : W.formDist A B = W.d (W.join A B) - W.d (W.meet A B) := by
-  rw [formDist,h.gap_join,h.symm.gap_meet,← h.meet_comm]; ring
 
 theorem integral_meet :
     W.Integral C (W.meet A B) f ↔ W.Integral C A f ∧ W.Integral C B f := by
@@ -226,10 +205,6 @@ theorem gap_im :
   rw [Charge.gap, ← h.im_meet k, h.charge_im, (h.meet_below k).charge_im,
     (h.comm_left k).gap_meet]
 
-theorem d1_im :
-    W.charge.d1 (W.incl A C).im (W.incl B C).im = W.formDist A B := by
-  rw [Charge.d1, h.gap_im k, k.gap_im h, Coh.formDist]
-
 end Below
 
 namespace FullCut
@@ -245,12 +220,6 @@ namespace Below
 
 variable (h : W.Below A B)
 include h
-
-theorem meet_left : W.meet A B = A :=
-  h.comm.meet_left.antisymm (h.left.below.meet h)
-
-theorem join_right : W.join A B = B :=
-  (h.join h.right.below).antisymm h.comm.join_right
 
 end Below
 

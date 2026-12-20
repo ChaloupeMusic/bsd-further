@@ -33,11 +33,6 @@ theorem arcFlags_arcFlags (hs : z.Live s) (ht : t ≤ s) (hu : u ≤ t) (X) :
 variable (hs : z.Live s) (ht : t ≤ s)
 include hs ht
 
-theorem over_arcFlags_eq (X Y) :
-    (z.arcFlags s t X).over Y = X.leak (z.res s t) Y := by
-  layer i
-  rw [z.cut_arcFlags hs ht]
-
 theorem leak_arcFlags_eq {V : z.C.Obj} (f : z.X t ⟶ₕ V) (X Y) :
     (z.arcFlags s t X).leak f Y = X.leak (f.comp (z.res s t)) Y := by
   layer i

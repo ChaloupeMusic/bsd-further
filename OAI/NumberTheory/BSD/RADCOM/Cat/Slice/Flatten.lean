@@ -44,11 +44,6 @@ theorem lo_le : s.lo ≤ u.lo := h.lo.symm ▸ s.lo_le_pull _
 
 theorem hi_le : u.hi ≤ s.hi := h.hi.symm ▸ s.pull_le_hi _
 
-theorem same (h' : Flatten s t u') : Same u u' := by
-  refine ⟨h.tot,h'.tot,h.host.trans h'.host.symm,h.obj.trans h'.obj.symm,?_⟩
-  funext x z
-  exact propext ((h.rel _ _).trans (h'.rel _ _).symm)
-
 theorem over (h' : Flatten s' t' u') (l : Over s s' f g) (r : Over t t' g k) :
     Over u u' f k := by
   refine h.tot.over h'.tot (by rw [h.host,h'.host]; exact l.arr)

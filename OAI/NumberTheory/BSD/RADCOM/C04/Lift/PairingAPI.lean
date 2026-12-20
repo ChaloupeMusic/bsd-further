@@ -22,10 +22,6 @@ variable {x y : F L} {x' y' : F M} {a b : L} {a' b' : M}
 theorem Rel.len_eq (hx : p.Rel x x') : len x = len x' :=
   len_eq_of_strictCut (x := x) (y := x') (p.law hx)
 
-theorem Rel.gap_eq (hx : p.Rel x x') (hy : p.Rel y y') :
-    gap x y = gap x' y' := by
-  rw [gap_eq_sup, gap_eq_sup, (p.rel_sup hx hy).len_eq, hy.len_eq]
-
 theorem Rel.cuts (hx : p.Rel x x') (t : ℝ) :
     p.Cuts (strictCut x t) (strictCut x' t) := by
   refine ⟨_, _, p.rel_shift hx (-t), ?_, ?_⟩ <;> rw [strictCut_shift, sub_neg_eq_add, zero_add]
@@ -56,9 +52,6 @@ theorem Rel.le_iff (hx : p.Rel x x') (hy : p.Rel y y') : x ≤ y ↔ x' ≤ y' :
   rw [le_iff_strictCut, le_iff_strictCut]
   exact forall_congr' fun t => (hx.cuts t).le_iff (hy.cuts t)
 
-theorem Rel.eq_iff (hx : p.Rel x x') (hy : p.Rel y y') : x = y ↔ x' = y' := by
-  rw [le_antisymm_iff, hx.le_iff hy, hy.le_iff hx, ← le_antisymm_iff]
-
 theorem zero_rel (p : Pairing L M) : p.Rel 0 0 := by
   simpa only [anchor_zero] using p.const 0
 
@@ -82,9 +75,5 @@ theorem Cuts.exists_nonneg (ha : p.Cuts a a') :
   obtain ⟨x, x', hx, rfl, rfl⟩ := ha
   exact ⟨_, _, p.rel_sup hx p.zero_rel, le_sup_right, le_sup_right,
     by simp [strictCut_sup, strictCut_zero], by simp [strictCut_sup, strictCut_zero]⟩
-
-theorem Rel.call_eq (hx : p.Rel x x') (hy : p.Rel y y') (t : ℝ) :
-    call x y t = call x' y' t :=
-  hy.gap_eq (p.rel_shift hx t)
 
 end OAI.NumberTheory.BSD.RADCOM.C04.Lift.Pairing

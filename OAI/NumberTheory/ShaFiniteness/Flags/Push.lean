@@ -126,10 +126,6 @@ lemma push_dil (s : ℝ) (x : X) : push f (dil s x) = dil s (push f x : Y) := by
   · refine cut_ext fun t => ?_
     rw [cut_dil h, p.cut_push, p.cut_push, cut_dil h]
 
-lemma push_clip (x : X) (a b : ℝ) : push f (clip x a b) = clip (push f x : Y) a b := by
-  refine cut_ext fun t => ?_
-  rw [cut_clip, p.cut_push, p.cut_push, cut_clip, apply_ite f, apply_ite f, p.top, p.bot]
-
 lemma gap_push_le (x y : X) : gap (push f x : Y) (push f y) ≤ c * gap x y := by
   rw [← integral_gap_cut, ← integral_gap_cut x, ← integral_const_mul]
   refine integral_mono (integrable_gap_cut ..) ((integrable_gap_cut ..).const_mul _) fun t => ?_

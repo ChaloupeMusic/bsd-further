@@ -88,17 +88,6 @@ theorem integral (ha : R A A') (hb : R B B') :
     fun hf => let r := (h.rational ha hb).mpr hf.toRational
       ⟨r,(h.pole he ha hb r).trans hf.pole_eq⟩⟩
 
-theorem of_match (ha : R A A') (hb : R B B') (hf : e.Match A' B' f) :
-    c.Match A B f where
-  ok_src := h.src ha
-  ok_tgt := h.src hb
-  on := by rw [h.eta ha,h.eta hb]; exact hf.on
-  iso := hf.iso
-  iff hx := by rw [h.reg ha,h.reg hb]; exact hf.iff (h.eta ha ▸ hx)
-  eq hx := by
-    have hx' := (h.reg ha).mp hx
-    rw [h.deg' hb (hf.map he hx'),hf.eq hx',h.deg ha hx]
-
 theorem tight (ha : R A A') (hb : R B B') :
     c.Tight A B f ↔ e.Tight A' B' f := by
   constructor

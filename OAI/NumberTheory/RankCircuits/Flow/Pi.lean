@@ -179,25 +179,6 @@ theorem pi_mono {x y : ∀ i, Deck F (A i)} (h : ∀ i, x i ≤ y i) :
   classical
   simp [pi_eq]
 
-theorem budget_pi {x : ∀ i, Deck F (A i)} {h : I → ℝ}
-    (b : ∀ i, (x i).Budget (h i)) :
-    (pi x).Budget (∑ i, h i) := by
-  classical
-  rw [pi_eq]
-  exact budget_sum (fun i _ ↦ (b i).map _)
-
-theorem fullAt_pi {x : ∀ i, Deck F (A i)} {d}
-    (h : ∀ i, (x i).FullAt d) :
-    (pi x).FullAt d := by
-  choose c f inj eq using h
-  rw [funext eq, pi_mk]
-  refine ⟨_, _, ?_, rfl⟩
-  exact fun _ _ e ↦ funext fun i ↦ inj i (congrFun e i)
-
-theorem full_pi {x : ∀ i, Deck F (A i)} (h : ∀ i, (x i).Full) : (pi x).Full := by
-  rw [Full, retime_pi]
-  exact fullAt_pi h
-
 variable [Laws F]
 
 theorem rank_pi (v) (t : ∀ i, Test (F.ports v) (A i)) :

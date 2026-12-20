@@ -23,9 +23,6 @@ variable {g : Scale} {X Y : V.Flag}
 
 theorem soft (x : P.Pieced g X) (t) : X.SoftVia g (P t) X := x t
 
-theorem slice (x : P.Pieced g X) (a b) : X.SoftVia g (P.slice a b) X :=
-  (x.soft b).sub (x.soft a)
-
 theorem of_cut (x : X.Fits g) (e : ∀ t, P.Split g (X.cut t)) :
     P.Pieced g X :=
   fun i => SoftVia.of_cut x x fun t => e t i
@@ -70,10 +67,6 @@ namespace ScalarSettledFor
 theorem soft (x : ScalarSettledFor z v g X) (i : z.k.K)
     (m : g.Mod (z.price (z.scalar i))) : X.SoftVia g (v (z.scalar i)) X := x i m
 
-theorem of_cut (x : X.Fits g) (e : ∀ t, ScalarStableFor z v g (X.cut t)) :
-    ScalarSettledFor z v g X :=
-  fun i m => SoftVia.of_cut x x fun t => e t i m
-
 theorem const (a ma) :
     ScalarSettledFor z v g (V.const a ma) :=
   fun _ _ => SoftVia.const a ma
@@ -86,17 +79,9 @@ theorem congr (x : ScalarSettledFor z v g X) (d : g.Tiny (X.d₁ Y).val) :
     ScalarSettledFor z v g Y :=
   fun i h => (x.soft i h).congr d d
 
-theorem sup (x : ScalarSettledFor z v g X) (y : ScalarSettledFor z v g Y) :
-    ScalarSettledFor z v g (X ⊔ Y) :=
-  fun i h => (x.soft i h).sup (y.soft i h)
-
 theorem add (x : ScalarSettledFor z v g X) (y : ScalarSettledFor z v g Y) :
     ScalarSettledFor z v g (X + Y) :=
   fun i h => (x.soft i h).plus (y.soft i h)
-
-theorem shift (x : ScalarSettledFor z v g X) (a ma) :
-    ScalarSettledFor z v g (X.shift a ma) :=
-  fun i h => (x.soft i h).shift a ma
 
 theorem scale (x : ScalarSettledFor z v g X) {a ma} (m : g.Mod a) :
     ScalarSettledFor z v g (X.scale a ma) :=

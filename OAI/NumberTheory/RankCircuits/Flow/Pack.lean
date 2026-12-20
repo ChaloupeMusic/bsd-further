@@ -35,10 +35,6 @@ theorem budget_mk (c : F.Ctx) (s) (f : c.Ω → A) :
 theorem exists_budget (x : Deck F A) : ∃ h, x.Budget h := by
   induction x using induction; exact ⟨_, budget_mk ..⟩
 
-theorem budget_point (a : A) : (point a : Deck F A).Budget 0 := by
-  rw [point, ← Ctx.height_nil (F := F)]
-  exact budget_mk ..
-
 section
 variable {x : Deck F A} {y : Deck F B} {h k : ℝ}
 
@@ -62,22 +58,9 @@ variable [AddCommGroup A] [AddCommGroup B]
 theorem Budget.map (p : x.Budget h) (f : A →+ B) : (x.map f).Budget h :=
   p.push f
 
-theorem budget_zero : (0 : Deck F A).Budget 0 := budget_point 0
-
 theorem Budget.add {z : Deck F A} (p : x.Budget h) (q : z.Budget k) :
     (x + z).Budget (h + k) :=
   (p.prod q).push (fun a ↦ a.1 + a.2)
-
-theorem budget_sum {ι : Type*} {s : Finset ι} {x : ι → Deck F A} {h : ι → ℝ}
-    (p : ∀ i ∈ s, (x i).Budget (h i)) :
-    (∑ i ∈ s, x i).Budget (∑ i ∈ s, h i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (budget_zero (F := F) (A := A))
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
-    exact (p i (Finset.mem_insert_self ..)).add
-      (ih fun j hj ↦ p j (Finset.mem_insert_of_mem hj))
 
 end
 

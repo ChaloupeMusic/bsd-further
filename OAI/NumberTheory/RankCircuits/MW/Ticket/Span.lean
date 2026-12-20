@@ -20,16 +20,6 @@ variable {κC : HX.Sig G} {C : HX G κC} {B : Book C} {X Y Z : C.Obj} {T : C.Obj
 namespace Label
 open Ticket
 
-theorem sectionLE {a : B.Label X} {b : B.Label Y}
-    {f : X ⟶ₕ Y} {g} (h : b.Arrow a g) (e : f.comp g = Hom.id _) :
-    b.cut ⊤ ≤ a.send ⊤ f := by
-  refine Factor.le ⟨_,h,?_⟩
-  simp only [cut,send]
-  intro o x _
-  constructor
-  · simp
-  · rw [←e]; simp
-
 theorem max_prod : (⊤ : X.Sub).prod (⊤ : Y.Sub) = ⊤ := by ext; simp
 
 theorem send_sup {a : B.Label X} {b : B.Label Y} {f : X ⟶ₕ T} {g : Y ⟶ₕ T} :

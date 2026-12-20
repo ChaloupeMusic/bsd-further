@@ -191,19 +191,6 @@ theorem compare (h : W.Stable s a A) (hp : s.part = t.part)
     rwₒ [Arr.comp_assoc, k.iso.comp_inv, Arr.comp_id] at v
     exact v
 
-theorem below_iff (h : W.Stable s a A) (k : W.Stable s b B) :
-    W.Below A B ↔ ∀ i, W.Below (a i) (b i) := by
-  rw [h.toForm.below_iff]
-  constructor
-  · intro h1 i
-    rw [(h.part i).below_iff]
-    have v := (k.pr i).comp (h1.comp (h.inc i))
-    rwₒ [Arr.id_comp, s.pr_inc] at v
-    exact v
-  · intro e
-    rw [← s.diag_id]
-    exact h.integral_diag k fun i => (h.part i).below_iff.mp (e i)
-
 theorem unique [W.Strict] (h : W.Stable s a A) (k : W.Stable s a B) :
     A = B :=
   (h.isom_compare h).tgt_unique (h.isom_compare k)

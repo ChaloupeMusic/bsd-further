@@ -108,11 +108,6 @@ theorem IsHom.inv (hf : X.IsHom Y f) (hx : X.Valid) (hy : Y.Valid) (m : ∀ i, (
   simp only [fun i => (m i).comp_inv, fun i => (t i).tgt]
   exact hy.isHom_id
 
-theorem valid_conj (X : C.Table N) (f) : (X.conj f).Valid := by
-  intro e
-  rw [arr_conj, obj_conj, obj_conj]
-  wt
-
 theorem IsHom.ext_mono (hf : X.IsHom Z f) (hf' : Y.IsHom Z f)
     (hx : X.Valid) (hy : Y.Valid) (m : ∀ i, (f i).Mono) : X = Y := by
   apply ext_obj (fun i => (hf.on i).src.symm.trans (hf'.on i).src)
@@ -128,11 +123,6 @@ theorem IsHom.ext_epi (hf : Z.IsHom X f) (hf' : Z.IsHom Y f)
   exact (m _).cancel ((hf.on _).tgt.trans (hx.src e).symm)
     ((hf'.on _).tgt.trans (hy.src e).symm)
     ((hf.comm e).symm.trans (hf'.comm e))
-
-theorem Valid.isHom_conj (hx : X.Valid)
-    (t : ∀ i, (f i).src = X.obj i) (m : ∀ i, (f i).Iso) : X.IsHom (X.conj f) f where
-  on i := ⟨t i, rfl⟩
-  comm e := by rwₒ [arr_conj, comp_assoc, comp_assoc, (m _).inv_comp, comp_id]
 
 /-! ## Diagram cuts -/
 

@@ -52,13 +52,6 @@ namespace Law
 variable (g : R.Law host)
 include g
 
-theorem q_supermod (ha : R.OK a) (hb : R.OK b) :
-    R.q a + R.q b ≤ R.q (a ⊓ b) + R.q (a ⊔ b) := by
-  intro x
-  rw [HMat.add_quad, HMat.add_quad, g.quadratic ha, g.quadratic hb,
-    g.quadratic (g.ok_inf ha hb), g.quadratic (g.ok_sup ha hb)]
-  exact (g.full x).supermod (ha.reg _) (hb.reg _)
-
 theorem vdeg_cov (ha : R.OK a) (x : QCol D) :
     (R.v x.cov).deg a = (R.h x).deg a :=
   (HMat.inner_cov _ x).trans (g.quadratic ha x)

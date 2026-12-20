@@ -166,10 +166,6 @@ theorem mul (h : x.Cut A B) (k : y.Cut A' B') :
     (x * y).Cut (fun i => A i * A' i) (B * B') :=
   CutLaws.mul h k
 
-theorem mulLeft (h : x.Cut A B) (a : L.BLink) :
-    (x.mulLeft a).Cut (fun i => (a.src i).full * A i) (a.tgt.full * B) :=
-  CutLaws.mul_left a h
-
 theorem mulRight (h : x.Cut A B) (a : L.BLink) :
     (x.mulRight a).Cut (fun i => A i * (a.src i).full) (B * a.tgt.full) :=
   CutLaws.mul_right a h

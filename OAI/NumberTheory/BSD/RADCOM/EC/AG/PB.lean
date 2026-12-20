@@ -108,11 +108,6 @@ lemma Split.conj {f : Matrix n m R} {g : Matrix p n R}
   rw [← Matrix.mul_assoc b, mul_inv ub, Matrix.one_mul, ← Matrix.mul_assoc g, h.zero,
     Matrix.zero_mul, Matrix.mul_zero]
 
-lemma block_inv {a : Matrix m m R} {b : Matrix n n R} (ua : IsUnit a) (ub : IsUnit b) :
-    (block a b)⁻¹ = block a⁻¹ b⁻¹ := by
-  apply Matrix.inv_eq_left_inv
-  rw [block_mul, inv_mul ua, inv_mul ub, block_one]
-
 end Mat
 
 namespace Bundle

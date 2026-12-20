@@ -54,17 +54,6 @@ theorem integral : c'.Integral (u A) (u B) f ↔ c.Integral A B f :=
   ⟨fun g => ⟨h.rational.mp g.toRational, (h.pole ..).symm.trans g.pole_eq⟩,
    fun g => ⟨h.rational.mpr g.toRational, (h.pole ..).trans g.pole_eq⟩⟩
 
-theorem tight : c'.Tight (u A) (u B) f ↔ c.Tight A B f := by
-  constructor
-  · intro g
-    refine ⟨h.integral.mp g.toIntegral, ?_⟩
-    rw [← h.deg, ← h.deg, ← h.d]
-    exact g.deg_ker_im
-  · intro g
-    refine ⟨h.integral.mpr g.toIntegral, ?_⟩
-    rw [h.deg, h.deg, h.d]
-    exact g.deg_ker_im
-
 theorem matches_iff : c'.Match (u A) (u B) f ↔ c.Match A B f := by
   constructor
   · intro g

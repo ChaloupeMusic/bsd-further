@@ -126,11 +126,6 @@ lemma charges_reindex (e : κ ≃ ι) :
 
 variable {d}
 
-lemma Same.charges {e : Deg L V} (h : d.Same e) :
-    (d.charges f a).Same (e.charges f a) where
-  iff := h.iff
-  eq hU := by rw [deg_charges, deg_charges, h.eq hU]
-
 variable [PartialOrder V] [IsOrderedAddMonoid V] [SMulPosMono ℝ V]
 variable {a}
 

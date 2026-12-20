@@ -163,18 +163,6 @@ theorem slice_quotSlice [F.StrictQuot] (hu : U ≤ X.full) :
   rw [tgt_arr,Ob.tgt_proj,Ob.tgt_proj] at et
   exact Slice.ext rfl rfl et (F.arr_id (by wt)) e
 
-theorem slice_slice [F.StrictSub] [F.StrictQuot] (hu : U ≤ X.full) (hv : V ≤ X.full) :
-    F.slice (X.slice U V) = (F.ob X).slice (F.cut U) (F.cut V) := by
-  have e := StrictSub.incl (F := F) X V (by wt) (by wt) hv
-  have es := congrArg Arr.src e
-  rw [src_arr,Ob.src_incl,Ob.src_incl] at es
-  have e' : F.arr (X.cls U V) = (F.ob X).cls (F.cut U) (F.cut V) := by
-    rwₒ [Ob.cls, StrictQuot.proj, es, cut_comap, e]
-    rfl
-  have et := congrArg Arr.tgt e'
-  rw [tgt_arr,Ob.tgt_cls,Ob.tgt_cls] at et
-  exact Slice.ext rfl es et e e'
-
 end
 end Map
 end OAI.NumberTheory.BSD.RADCOM.Sheet

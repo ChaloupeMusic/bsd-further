@@ -26,11 +26,6 @@ namespace Eul.Blocks
 variable {s t : Finset ℕ} {P L R J : PSys} (b : Blocks s t P L R)
 include b
 
-lemma symm : Blocks t s P R L := by
-  intro S T hs ht hd W U hw hu
-  rw [Finset.union_comm t] at hs ht
-  rw [Finset.union_comm S, add_comm, b ht hs hd.symm hu hw, mul_comm]
-
 lemma split_left {S} (hs : Fresh (s ∪ t) S) {W U : HMat ℕ}
     (hw : W.On (s ∪ footprint S)) (hu : U.On t) :
     P S (W+U) = L S W * R ∅ U := by

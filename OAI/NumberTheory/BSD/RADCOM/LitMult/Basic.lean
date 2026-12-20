@@ -267,21 +267,6 @@ lemma sub (hs : Good A s a) (ht : Good A t a) : Good A (s-t) a := by
   rw [sub_eq_add_neg]
   exact hs.add ht.neg
 
-lemma smul (hs : Good A s a) (c : KB) : Good A (c • s) a where
-  allowed := hs.allowed
-  mem := hs.mem.mono fun _ h => Submodule.smul_of_tower_mem _ c h
-  over := by
-    obtain ⟨F,hF⟩ := hs.over
-    obtain ⟨G,hG⟩ := NF.exists_mem c
-    exact ⟨F⊔G, hF.mono fun _ h => (h.mono le_sup_left).smul
-      ((le_sup_right (a := F) (b := G)) hG)⟩
-  bound := by
-    obtain ⟨n,hn,h⟩ := hs.bound
-    obtain ⟨m,hm,j⟩ := Abs.exists_le_kCost c
-    refine ⟨m*n, mul_pos hm hn, h.mono fun _ h r v => ?_⟩
-    rw [kCost_mul, mul_assoc]
-    exact (h v).smul (j _ v)
-
 lemma pow (hs : Good A s a) (n : ℕ) : Good (n • A) (s^n) (n*a) := by
   induction n with
   | zero => simpa using (Good.one (E := E))

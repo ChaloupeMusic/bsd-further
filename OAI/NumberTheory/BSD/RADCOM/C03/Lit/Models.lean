@@ -92,10 +92,6 @@ lemma shrink (hm : Models S h c A B) {R : Zone r} (le : R ≤ S) :
     Models R h c A B :=
   ⟨hm.gl,hm.loc,fun v hv => hm.err v (le hv)⟩
 
-lemma down (hm : Models S h c A B) {t : ℝ} (le : t ≤ h) :
-    Models S t c A B :=
-  ⟨hm.gl,hm.loc,fun v hv => (hm.err v hv).mono (by gcongr)⟩
-
 lemma mono (hm : Models S h c A B) (le : c ≤ d) :
     Models S h d A B :=
   ⟨hm.gl,hm.loc.mono le,fun v hv => (hm.err v hv).mono (by gcongr)⟩

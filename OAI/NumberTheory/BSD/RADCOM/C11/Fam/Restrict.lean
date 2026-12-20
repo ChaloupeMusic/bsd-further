@@ -97,8 +97,6 @@ theorem exists_right (b : A →ₐ[k] W.End) (o : f :ₒ W ⟶ V) (m : f.Epi)
 
 variable {a a' : A →ₐ[k] W.End} {b b' : A →ₐ[k] V.End}
 
-theorem rel (h : Intertwines a b f) (x) : Rel f (a x) (b x) := h.comm x
-
 theorem stable_map {U : C.Cut} (h : Intertwines a b f)
     (s : ∀ x, (a x).arr.map U ≤ U) (x) :
     (b x).arr.map (f.map U) ≤ f.map U := by

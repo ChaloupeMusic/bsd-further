@@ -82,8 +82,6 @@ theorem isFullRow_split :
 
 theorem IsFullRow.top (h : M.IsFullRow) : M.top.IsFullRow := (isFullRow_split.mp h).1
 
-theorem IsFullRow.bot (h : M.IsFullRow) : M.bot.IsFullRow := (isFullRow_split.mp h).2.1
-
 variable {N : QMat (ι ⊕ η) δ}
 
 theorem ColLE.top (h : M.ColLE N) : M.top.ColLE N.top := by
@@ -159,10 +157,6 @@ variable {M : QMat κ (ι ⊕ η)}
 
 @[simp] theorem right_colLE (M : QMat κ (ι ⊕ η)) : M.right.ColLE M := by
   simpa using colLE_hcat_right M.left M.right
-
-theorem isFullCol_split :
-    M.IsFullCol ↔ M.left.IsFullCol ∧ M.right.IsFullCol ∧ Disjoint M.left.colSpace M.right.colSpace := by
-  rw [← isFullCol_hcat, hcat_left_right]
 
 variable {N : QMat δ (ι ⊕ η)}
 

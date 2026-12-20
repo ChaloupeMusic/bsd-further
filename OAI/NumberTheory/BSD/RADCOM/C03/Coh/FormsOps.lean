@@ -133,10 +133,6 @@ theorem pre : W.Comm (W.pre A X) (W.pre B X) :=
   have m := h.meet_left.reg_iff.mpr x
   (h.meet_left.pre m).comm_right (h.meet_right.pre m)
 
-theorem post : W.Comm (W.post A X) (W.post B X) :=
-  have m := h.meet_left.reg_iff.mpr x
-  (h.meet_left.post m).comm_right (h.meet_right.post m)
-
 end Comm
 
 theorem Reg.below_pre (x : W.Reg A X) :

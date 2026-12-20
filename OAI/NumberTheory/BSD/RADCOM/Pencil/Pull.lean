@@ -307,9 +307,4 @@ theorem Lex.shift (h : F.Lex) (b) : (F.shift b).Lex :=
 theorem Ex.shift (h : F.Ex) (b) : (F.shift b).Ex :=
   h.slice (Finset.Subset.refl _) _
 
-theorem Hom.shift {a} (h : F.Hom G a) (b) :
-    (F.shift b).Hom (G.shift b) (fun u => a (u+b)) where
-  on hu := h.on ⟨hu.1.2, hu.2.2⟩
-  natural hu hv hs := h.natural ⟨hu.1.2, hu.2.2⟩ ⟨hv.1.2, hv.2.2⟩ (T.mem_shift hs b)
-
 end OAI.NumberTheory.BSD.RADCOM.Pen
