@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Basic
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Submodule
@@ -126,9 +127,6 @@ theorem symm (h : F.IsoOn G a D) : G.IsoOn F (fun u => (a u).inv) D where
     rwₒ [comp_assoc, (h.isIso hu).inv_comp, comp_id,
       comp_assoc, h.natural hu hv hs, ← comp_assoc, (h.isIso hv).inv_comp, id_comp]
   isIso hu := (h.isIso hu).inv
-
-theorem inv (h : F.IsoOn G a D) : G.IsoOn F (fun u => (a u).inv) D :=
-  h.symm
 
 theorem map_eq (h : F.IsoOn G a D) (hu : u ∈ D) (hv : v ∈ D) (hs : s ∈ T.H (v-u)) :
     G.map u v s = a v ⊚ F.map u v s ⊚ (a u).inv := by
@@ -284,9 +282,6 @@ theorem Iso.trans (ha : F.Iso G a) (hb : G.Iso H b) (hd : F.dom ∩ H.dom ⊆ G.
 
 theorem Iso.symm (h : F.Iso G a) : G.Iso F (fun u => (a u).inv) :=
   (IsoOn.symm h).mono (Set.inter_comm ..).subset
-
-theorem Iso.inv (h : F.Iso G a) : G.Iso F (fun u => (a u).inv) :=
-  h.symm
 
 /-! ## Relabeling -/
 

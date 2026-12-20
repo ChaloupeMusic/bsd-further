@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.HMat
@@ -75,16 +76,12 @@ theorem measurable (hf : C.Good f) : Measurable (C.lim f) := C.measurable hf
 
 theorem integrable (hf : C.Good f) : Integrable (C.lim f) C.μ := C.integrable hf
 
-theorem tends_avg (hf : C.Good f) :
-    Tendsto (fun i ↦ (D i).avg (f i)) l (𝓝 (avg C.μ (C.lim f))) :=
-  C.tends_avg hf
-
 theorem transfer (hf : C.Good f) {F : C.Ω → ℝ}
     (h : ∀ x, Tendsto (fun k ↦ f (C.index k) (C.draw k)) (C.u x) (𝓝 (F x))) :
     Measurable F ∧ Integrable F C.μ ∧
       Tendsto (fun i ↦ (D i).avg (f i)) l (𝓝 (avg C.μ F)) := by
   have : C.lim f = F := funext fun x ↦ hf.eq x (h x)
-  exact this ▸ And.intro hf.measurable ⟨hf.integrable, hf.tends_avg⟩
+  exact this ▸ And.intro hf.measurable ⟨hf.integrable, C.tends_avg hf⟩
 
 end Cloud.Good
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Packet.Ops
 
@@ -112,10 +113,7 @@ alias MarkedOn.plus := Transport.mark_plus
 alias Basic.right := Transport.basic_right
 alias Basic.price_right := Transport.price_right
 alias MarkedOn.right := Transport.mark_right
-alias Iso.right := Transport.iso_right
-alias Basic.preRen := Transport.basic_preRen
 alias Full.preRen := Transport.full_preRen
-alias Basic.pad := Transport.basic_pad
 alias Full.pad := Transport.full_pad
 alias Marked.pad := Transport.marked_pad
 alias Basic.price_map := Transport.price_map

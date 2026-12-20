@@ -64,11 +64,6 @@ theorem arr_iff (h' : ν.Glue l' m' n')
     n.Arr n' d f ↔ m.Arr m' e f :=
   ν.glue_arr h h' hde
 
-theorem pass_iff {A : ∀ ω, (W ω).C.Ob} {B : ∀ i, (X i).C.Ob} {C}
-    (hab : ∀ᶠ i in U, (K i).Pass (fun j => A (z i j)) (l i) (B i)) :
-    M.Pass A n C ↔ L.Pass B m C :=
-  ν.glue_pass h hab
-
 theorem cut (d : ∀ ω, (W ω).G.Cut) :
     n.cut d = m.cut (fun i => (l i).cut (fun j => d (z i j))) := by
   let e i := (l i).cut (fun j => d (z i j))
@@ -122,18 +117,10 @@ theorem plus (h' : ν.BMGlue l' b' c') :
 
 variable {d : ∀ ω, (W ω).G.Cut} {e : ∀ i, (X i).G.Cut} {f : Y.G.Cut} {t : ℝ}
 
-theorem price
-    (hde : ∀ᶠ i in U, (l i).Cut (fun j => d (z i j)) (e i))
-    (ev : ∀ᶠ ω in fubiniOn U V z, (W ω).Reg (c.src ω) (d ω))
-    (lim : Tendsto (fun ω => (W ω).deg (c.src ω) (d ω)) (fubiniOn U V z) (𝓝 t)) :
-    (∀ᶠ i in U, (X i).Reg (b.src i) (e i)) ∧
-      ∃ r, Tendsto (fun i => (X i).deg (b.src i) (e i)) U (𝓝 r) ∧ t ≤ r :=
-  ν.bm_price h hde ev lim
-
 theorem recover_outer
     (hde : ∀ᶠ i in U, (l i).Cut (fun j => d (z i j)) (e i))
     (hdf : c.Recover d f) : b.Recover e f := by
-  obtain ⟨ev,r,lim,le⟩ := h.price hde hdf.ev hdf.lim
+  obtain ⟨ev,r,lim,le⟩ := ν.bm_price h hde hdf.ev hdf.lim
   have cut := (h.glue.cut_iff (d := d) hde).mp hdf.cut
   obtain ⟨reg,ge⟩ := b.relax.lower cut ev lim
   rw [h.tgt] at le
@@ -259,7 +246,7 @@ theorem exists_bflat_given_of
     (hs : ∀ᶠ i in U, ∀ᶠ j in V i, A (z i j) = (a i).src j) :
     ∃ c, ν.BGlue a b c ∧ c.g = n ∧ c.src = A := by
   have hp : M.Pass A n b.tgt := by
-    refine (h.pass_iff ?_).mpr b.pass
+    refine (ν.glue_pass h ?_).mpr b.pass
     filter_upwards [hs,hm] with i hi him
     rw [← him]
     exact (a i).pass.congr (hi.mono fun _ e => e.symm)
@@ -302,7 +289,7 @@ theorem exists_bouter_given_of
     (hm : ∀ᶠ i in U, (a i).tgt = B i) :
     ∃ b, ν.BGlue a b c ∧ b.g = m ∧ b.src = B := by
   have hp : L.Pass B m c.tgt := by
-    refine (h.pass_iff ?_).mp c.pass
+    refine (ν.glue_pass h ?_).mp c.pass
     filter_upwards [hs,hm] with i hi him
     rw [← him]
     exact (a i).pass.congr (hi.mono fun _ e => e.symm)
@@ -353,7 +340,7 @@ theorem lines_iff_ae
       obtain ⟨j,hq,hr⟩ := (hi.weight.and hi').exists
       exact hq.symm.trans hr
     · intro t
-      refine (ν.glue_one.pass_iff ?_).mp (hp.pass t)
+      refine (ν.glue_pass ν.glue_one ?_).mp (hp.pass t)
       exact h.mono fun _ hi => hi.pass t
   · intro hq
     constructor
@@ -361,7 +348,7 @@ theorem lines_iff_ae
       filter_upwards [h,hq.weight] with i hi hi'
       exact hi.weight.mono fun _ hj => hj.trans hi'
     · intro t
-      refine (ν.glue_one.pass_iff ?_).mpr (hq.pass t)
+      refine (ν.glue_pass ν.glue_one ?_).mpr (hq.pass t)
       exact h.mono fun _ hi => hi.pass t
 
 include ν in

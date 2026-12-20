@@ -36,11 +36,6 @@ lemma obj_marker {b} (hb : Frame.Valid b) (he : b.slots = ∅) (Q) :
     M.obj b Q = W.horiz T.E Q := by
   rw [obj, Core.pen_marker (M := M) hb he]; rfl
 
-lemma mult_marker {b Q d m} :
-    Frame.Fits b Q d → b.slots = ∅ → Adm d m →
-    M.mult b Q d m = W.act T.E (Q-d) Q m :=
-  Core.mult_marker (M := M)
-
 
 /-- Construction service: extend a seed to a core mixed system,
 unchanged on auxiliary singletons. -/

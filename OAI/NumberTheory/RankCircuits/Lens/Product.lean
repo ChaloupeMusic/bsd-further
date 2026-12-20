@@ -44,9 +44,5 @@ theorem comp_prod {A B : C.Obj}
     (f.prod g).comp (f'.prod g') = (f.comp f').prod (g.comp g') := by
   ext <;> simp
 
-theorem slice_prod (P : RadialView X) (Q : RadialView Y) (x y : ℝˢ) :
-    (P.prod Q).slice x y = (P.slice x y).prod (Q.slice x y) := by
-  ext <;> simp [RadialView.slice,RadialView.prod]
-
 end Product
 end OAI.NumberTheory.RankCircuits.Square

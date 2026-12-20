@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Slice
@@ -37,13 +38,6 @@ theorem width : z.Width x := by trop
 theorem headPass : z.Pass w x 1 := r.head.pass r.width (by trop)
 theorem tailPass : z.Pass y x (z.shiftCode p w) :=
   ⟨r.tail,r.width,z.ok_powMat _ _,by unfold shiftCode; trop⟩
-
-
-omit r in
-theorem fullPow (z : Station) (p : HPrime) (e : ℤˢ) : z.Full (z.powMat p e) := by
-  apply z.full_scalar
-  standardize
-  exact zpow_ne_zero _ (Nat.cast_ne_zero.mpr p.prop.ne_zero)
 
 
 theorem copair : ((z.vx w x 1).copair (z.vx y x (z.shiftCode p w))).Bijective := by

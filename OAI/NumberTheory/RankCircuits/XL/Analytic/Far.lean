@@ -175,7 +175,7 @@ lemma order_D : (expansion 1 discriminant).orderTop = ((1 : ℤ) : WithTop ℤ) 
     rw [he, show (1 : ℤ) = ↑(1 : ℕ) by rfl, LaurentSeries.coeff_coe_powerSeries,
       discriminant_qExpansion_coeff_one]
     exact one_ne_zero
-  · have h := weakD.has.zero_iff.mp zeroD
+  · have h := weakD.has.zero_iff.mp discriminant_isZeroAtImInfty
     cases e : (expansion 1 discriminant).orderTop with
     | top => exact le_top
     | coe i =>

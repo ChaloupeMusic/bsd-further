@@ -89,11 +89,4 @@ class Transfer : Prop where
     Frame.Row b v → 0 ≤ r → b.Fits Q ((r : ℚ) • v.sq) →
     (M.redMult (W.place (some p)) h b Q (r • v.sq) (wall T.E .E v P.val r)).Mono
 
-variable [M.Transfer]
-lemma wall_red_mono {p h} {b Q v r} (P : T.E.dyadic) :
-    T.E.Good p → 0 ≤ h →
-    Frame.Row b v → 0 ≤ r → b.Fits Q ((r : ℚ) • v.sq) →
-    (M.redMult (W.place (some p)) h b Q (r • v.sq) (wall T.E .E v P.val r)).Mono :=
-  Transfer.wall_red_mono (M := M) P
-
 end OAI.NumberTheory.BSD.RADCOM.Mix

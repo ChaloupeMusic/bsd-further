@@ -132,7 +132,8 @@ lemma Bond.step (bond : b.Bond P U) (hz : k.OK P w) (he : 0 ≤ e)
     b.Bond (P - e • k.sq) ((M.short k.fr P (e • k.sq) m).map U) := by
   intro N h
   have t := b.twentyF h
-  exact (bond h).short hz (b.okF h) (by norm_num) he (by linarith) (by linarith) hm
+  exact Alignment.align_short (bond h) hz (b.okF h) (by norm_num) he (by linarith)
+    (by linarith) hm
 
 lemma Clear.step (cl : b.Clear N z P w U) (hz : z.OK P w) (he : 0 ≤ e)
     (hm : Adm (e • z.sq) m) :
@@ -140,8 +141,10 @@ lemma Clear.step (cl : b.Clear N z P w U) (hz : z.OK P w) (he : 0 ≤ e)
   intro n h g hw
   have np : 0 < (n:ℚ) := by exact_mod_cast b.n_pos.trans_le h
   obtain ⟨a,a'⟩ := cl h g (by linarith)
-  exact ⟨a.short hz (x.ok_ray c np) (by positivity) he (by linarith) (by linarith) hm,
-    a'.short hz (y.ok_ray c np) (by positivity) he (by linarith) (by linarith) hm⟩
+  exact ⟨Alignment.align_short a hz (x.ok_ray c np) (by positivity) he (by linarith)
+      (by linarith) hm,
+    Alignment.align_short a' hz (y.ok_ray c np) (by positivity) he (by linarith)
+      (by linarith) hm⟩
 
 /-- Without a candidate, tests preserve rank on bonded cuts. -/
 lemma Bond.disjoint [BackAPI] (bond : b.Bond P U) (hz : k.OK P w)

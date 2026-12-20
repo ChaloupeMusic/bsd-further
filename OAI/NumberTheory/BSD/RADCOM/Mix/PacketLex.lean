@@ -29,7 +29,7 @@ lemma mult_homOn (hm : Adm e m) :
   natural {u w t} h k hs := by
     change _ = _ ⊚ (M.pen b).gen.map (u + -e) (w + -e) _
     rw [← sub_eq_add_neg, ← sub_eq_add_neg]
-    exact M.mult_natural h k hm hs
+    exact Action.mult_natural (M := M) h k hm hs
 
 lemma mult_map_im (hm : Adm e m) (h : b.Fits Q e) (k : b.Fits R e) (hs : s ∈ T.H (R-Q)) :
     ((M.pen b).gen.map Q R s).map (M.mult b Q e m).im ≤ (M.mult b R e m).im := by

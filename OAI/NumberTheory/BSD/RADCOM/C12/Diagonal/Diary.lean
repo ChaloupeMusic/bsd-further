@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diagonal.QSpace
@@ -130,13 +131,6 @@ lemma neutral (h : D.Diagonal F) : W.Neutral (F.obj 0) := h.based.neutral
 end Diagonal
 
 variable [D.Laws]
-
-lemma unary {F : Pen T W.C} {i j} :
-    F.Based → F.supp = {i} → i ≠ j → color i = color j →
-    W.d ((F.prod (F.ren {j} (Equiv.swap i j))).obj (QMat.unitRow i + QMat.unitRow j).sq)
-      = 4 * W.d (F.obj (.diagId {i})) →
-    D.Diagonal F :=
-  Laws.unary
 
 lemma of_one {F : Pen T W.C} (h : F.IsOne) : D.Diagonal F :=
   Laws.of_one h

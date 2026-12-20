@@ -62,22 +62,4 @@ class AlignAPI : Prop where
 
 attribute [instance] AlignAPI.alignment
 
-variable [W.Zonal] [M.Alignment]
-
-variable {M}
-
-lemma Align.short {p q A B U V e} {r : ℚ} {m w w'} :
-    M.Align p q A B U V e →
-    p.OK A w → q.OK B w' → 0 ≤ e → 0 ≤ r → 2*e+r < w → 2*e < w' →
-    Adm (r • p.sq) m →
-    M.Align p q (A - r • p.sq) B ((M.short p.fr A (r • p.sq) m).map U) V e :=
-  Alignment.align_short (M := M)
-
-lemma Align.bracket {p q A B U V e} {d : Coord} {w w'} :
-    M.Align p q A B U V e →
-    p.OK A w → q.OK B w' → 0 ≤ e → d.deg*e < w → d.deg*e < w' →
-    U * V ≤ (M.short (p.fr ⊔ q.fr) (A+B) (d.brWidth p.z q.z 1 e)
-      (d.bracket T.E p.z q.z 1 e)).ker :=
-  Alignment.align_bracket (M := M)
-
 end OAI.NumberTheory.BSD.RADCOM.Mix

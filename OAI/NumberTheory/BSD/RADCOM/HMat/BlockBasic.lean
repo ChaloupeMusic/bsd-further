@@ -291,8 +291,6 @@ def blockL : (HMat ι × QMat ι κ × HMat κ) ≃L[ℝ] HMat (ι ⊕ κ) where
 @[simp] theorem tr_aug (A : HMat ι) (b : QCol ι) (t : ℝ) :
     (aug A b t).tr = A.tr + t := by simp [aug]
 
-theorem block_zero : block 0 0 0 = (0 : HMat (ι ⊕ κ)) := by hblock
-
 theorem block_one [Finite ι] [Finite κ] :
     block 1 0 1 = (1 : HMat (ι ⊕ κ)) := by hblock
 

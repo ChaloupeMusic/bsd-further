@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkCut
@@ -218,35 +219,5 @@ theorem cut_sup (A A' : ∀ i, (W i).C.Cut) :
     (.of_forall fun _ => Sheet.Cut.sup_inf_full_distrib ..)
 
 end TLink
-
-namespace Lines
-variable [L.FractionLaws] [L.PlaceLaws]
-variable {v v' : ∀ i, (W i).Place} {w w' : V.Place} (p : L.Lines v w)
-include p
-
-theorem coprime (p' : L.Lines v' w') (h : ∀ᶠ i in U, (v i).Coprime (v' i)) :
-    w.Coprime w' :=
-  PlaceLaws.coprime p p' h
-
-theorem red_surj {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {B}
-    (le : B ≤ (w.red h a.tgt).full) : ∃ A, (p.red hh a).Cut A B :=
-  PlaceLaws.red_surj p hh a le
-
-theorem spec_reg {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {X Y} (hX : a.g.Cut X Y)
-    (dom : ∀ᶠ i in U, (v i).Dom (a.src i) (X i)) (reg : V.Reg a.tgt Y) :
-    (p.red hh a).Cut (fun i => (v i).spec h (a.src i) (X i)) (w.spec h a.tgt Y) :=
-  PlaceLaws.spec_reg p hh a hX dom reg
-
-end Lines
-
-variable (L) [L.FractionLaws] [L.PlaceLaws]
-
-theorem exists_lines (v : ∀ i, (W i).Place) (r : ℝ) (h : ∀ᶠ i in U, (v i).weight = r) :
-    ∃ w, L.Lines v w :=
-  PlaceLaws.exists_lines v r h
-
-theorem exists_specializes (v : ∀ i, (W i).Place) (r : ℝ) (h : ∀ᶠ i in U, (v i).weight = r)
-    (ext : ∀ᶠ i in U, (v i).Extended) : ∃ w, L.Specializes v w :=
-  PlaceLaws.exists_specializes v r h ext
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

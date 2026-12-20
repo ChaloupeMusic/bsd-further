@@ -36,6 +36,4 @@ theorem slice_slice (x : W.Reg A X) (y : W.Reg A Y) :
 
 end Map
 
-theorem Sat.map (h : W.Sat s) : V.Sat (F.c.slice s) := F.sat h
-
 end OAI.NumberTheory.BSD.RADCOM.Coh

@@ -61,18 +61,18 @@ variable [W.Here] [M.Action] (P : T.E.dyadic)
 lemma wallMult_zero (hv : b.Row v) (hq : b.OK Q) :
     M.wallMult b Q v P 0 = (W.η.ob (M.obj b Q)).id := by
   have hz : b.Fits Q ((0 : ℚ) • v.sq) := by simpa using hq.fits_zero
-  rw [wallMult, M.mult_congr hz (hv.adm P le_rfl) (wall_zero _ hv.integral
-    (T.E.dyadic_le_tors P.property)), zero_smul, M.mult_one hq]
+  rw [wallMult, Action.mult_congr (M := M) hz (hv.adm P le_rfl) (wall_zero _ hv.integral
+    (T.E.dyadic_le_tors P.property)), zero_smul, Action.mult_one (M := M) hq]
 
 lemma wallMult_add (hv : b.Row v) (hr : 0 ≤ r) (hs : 0 ≤ s)
     (hf : b.Fits Q ((r+s) • v.sq)) :
     M.wallMult b Q v P (r+s) =
       M.wallMult b Q v P r ⊚ M.wallMult b (Q - r • v.sq) v P s := by
   have h := hf.wall_mono hv (le_add_of_nonneg_right hs)
-  rw [wallMult, M.mult_congr hf (hv.adm P (add_nonneg hr hs)) (wall_add _ hv.integral
+  rw [wallMult, Action.mult_congr (M := M) hf (hv.adm P (add_nonneg hr hs)) (wall_add _ hv.integral
     (T.E.dyadic_le_tors P.property) hr hs)]
   rw [add_smul] at hf ⊢
-  exact M.mult_mul h (hf.rest h) (hv.adm P hr) (hv.adm P hs)
+  exact Action.mult_mul (M := M) h (hf.rest h) (hv.adm P hr) (hv.adm P hs)
 
 lemma wallMult_im_le (hv : b.Row v) (hr : 0 ≤ r) (hle : r ≤ s)
     (hf : b.Fits Q (s • v.sq)) :
@@ -134,7 +134,8 @@ lemma spec_packet_rat (hp : T.E.Good p) (hh : 0 ≤ h)
     (W.place p).spec h (M.obj b Q) (M.packet b Q v P r) =
       (M.redMult (W.place p) h b Q (r • v.sq) (wall T.E .E v P.val r)).im := by
   have t := M.spec_mult p hh hf (hv.adm P hr)
-  have j := t.spec_map_of_mono (W.extended p) (M.wall_red_mono P hp hh hv hr hf) le_rfl
+  have j := t.spec_map_of_mono (W.extended p)
+    (Transfer.wall_red_mono (M := M) P hp hh hv hr hf) le_rfl
   rwₒ [Arr.map_full, (W.place p).spec_full hh t.left, Arr.map_full] at j
   rw [M.packet_rat P hv hr hf]
   exact j
