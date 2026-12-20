@@ -58,6 +58,7 @@ structure St where
   nextEnv : Nat := 1
   steps : Nat := 0
   isMeta : Bool := false
+  inValue : Bool := false
   lits : Std.HashSet Name := {}
 
 /-- What each de Bruijn index stands for.  `id` identifies the binder stack (0 is never a real stack). -/
@@ -75,6 +76,18 @@ def isMetaName (n : Name) : Bool :=
       || c == `reduceBool || c == `trustCompiler || c == `Internal || c == `Sym)
   | `Qq :: _ | `Aesop :: _ => true
   | `Mathlib :: `Meta :: _ | `Mathlib :: `Tactic :: _ => true
+  | _ => false
+
+/-- Constants only metaprogram code mentions in a *value* (tactic proofs leave `Mathlib.Tactic.*` lemmas in
+ordinary definitions, so those do not count there). -/
+def isMetaStrict (n : Name) : Bool :=
+  match n.components with
+  | `Lean :: c :: _ => c == `Elab || c == `Meta || c == `Parser || c == `PrettyPrinter || c == `Macro
+      || c == `Syntax || c == `ParserDescr || c == `TrailingParserDescr || c == `Expr || c == `Core
+      || c == `MacroM || c == `TSyntax || c == `SourceInfo || c == `MVarId || c == `Environment
+      || c == `registerBuiltinAttribute || c == `registerTagAttribute || c == `registerSimpAttr
+      || c == `registerLabelAttr || c == `LabelExtension || c == `SimpExtension
+  | `Qq :: _ | `Aesop :: _ => true
   | _ => false
 
 def isNameCtor (n : Name) : Bool :=
@@ -104,6 +117,12 @@ partial def nameLit? (e : Expr) : Option Name :=
         | _, _ => none
     else none
   | _ => none
+
+/-- A constant from outside the project: remember whether it marks metaprogram code. -/
+@[inline] def noteExt (n : Name) : M Unit := do
+  let s ← get
+  if !s.isMeta then
+    if (if s.inValue then isMetaStrict n else isMetaName n) then set { s with isMeta := true }
 
 @[inline] def addRef (cur i : Nat) : M Unit :=
   modify fun s => { s with nodes := s.nodes.modify cur fun n => { n with refs := n.refs.insert i } }
@@ -144,7 +163,7 @@ unsafe def go (c : Ctx) (env : Env) (cur : Nat) (e : Expr) : M Unit := do
   | .const n _ =>
     match c.ids[n]? with
     | some i => addRef cur i; escape c cur i 0
-    | none => if isMetaName n then modify fun s => { s with isMeta := true }
+    | none => noteExt n
   | _ =>
     if (← get).steps > stepLimit then return
     if (← visited cur (ptrAddrUnsafe e, if e.looseBVarRange == 0 then 0 else env.id)) then return
@@ -154,8 +173,8 @@ unsafe def go (c : Ctx) (env : Env) (cur : Nat) (e : Expr) : M Unit := do
       go c env cur t
       go c (← push env none) cur b
     | .letE _ t v b _ =>
-      go c env cur t
       let k ← freshLoc
+      boundary c env cur k t
       boundary c env cur k v
       go c (← push env (some k)) cur b
     | .mdata _ x => go c env cur x
@@ -191,7 +210,7 @@ unsafe def goApp (c : Ctx) (env : Env) (cur : Nat) (e : Expr) : M Unit := do
     else
     match c.ids[n]? with
     | none =>
-      if isMetaName n then modify fun s => { s with isMeta := true }
+      noteExt n
       for a in args do go c env cur a
     | some i =>
       addRef cur i
@@ -244,8 +263,8 @@ unsafe def goApp (c : Ctx) (env : Env) (cur : Nat) (e : Expr) : M Unit := do
     for a in args do
       match body with
       | .lam _ t b _ =>
-        go c env' cur t
         let k ← freshLoc
+        boundary c env' cur k t
         boundary c env cur k a
         env' ← push env' (some k)
         body := b
@@ -289,7 +308,7 @@ def coarse (c : Ctx) (e : Expr) : M Unit := do
         for j in [0:s.nfields] do addUse 0 (fieldKey s j)
       if let some (s, _) := c.elims[n]? then
         for j in [0:s.nfields] do addUse 0 (fieldKey s j)
-    | none => if isMetaName n then modify fun s => { s with isMeta := true }
+    | none => noteExt n
 
 unsafe def analyse (c : Ctx) (id : Nat) (n : Name) (ci : ConstantInfo) : M Unit := do
   let np := c.nparams[id]!
@@ -328,6 +347,7 @@ unsafe def analyse (c : Ctx) (id : Nat) (n : Name) (ci : ConstantInfo) : M Unit 
   let val? : Option Expr := match ci with
     | .thmInfo v => some v.value | .defnInfo v => some v.value | .opaqueInfo v => some v.value | _ => none
   if let some v := val? then
+    modify fun s => { s with inValue := true }
     let mut venv : Env := {}
     let mut b := v
     for j in [0:np] do
@@ -339,7 +359,9 @@ unsafe def analyse (c : Ctx) (id : Nat) (n : Name) (ci : ConstantInfo) : M Unit 
     go c venv 0 b
   if (← get).steps > stepLimit then
     -- too large to follow piece by piece
+    modify fun s => { s with inValue := false }
     coarse c ci.type
+    modify fun s => { s with inValue := true }
     if let some v := val? then coarse c v
 
 unsafe def run (root : Name) (out : System.FilePath) : IO Unit := do
@@ -444,7 +466,7 @@ unsafe def run (root : Name) (out : System.FilePath) : IO Unit := do
             h.putStrLn s!"r{fmtRefs nd.refs} |{fmtKeys nd.uses}"
           for (key, ch) in nd.edges do
             if keep[ch]! then h.putStrLn s!"E {keyStr key} {ch}"
-      if st.isMeta then h.putStrLn "x"
+      if st.isMeta && !(match ci with | .thmInfo _ => true | _ => false) then h.putStrLn "x"
       for nm in st.lits do
         if !nm.isAnonymous then h.putStrLn s!"n {nm}"
     count := count + 1

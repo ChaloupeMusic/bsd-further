@@ -215,7 +215,7 @@ def drop_empty_blocks(lines, stats):
                 i += 1; continue
             if s.startswith('/-') and '-/' not in s[2:]:
                 incomment = True; i += 1; continue
-            m = re.match(r'^(?:noncomputable\s+|public\s+|private\s+|@\[expose\]\s+public\s+)*(section|namespace)\b\s*(\S*)', s)
+            m = re.match(r'^(?:noncomputable\s+|public\s+|private\s+|@\[expose\]\s+public\s+)*(section|namespace|mutual)\b\s*(\S*)', s)
             if m and not lines[i].startswith((' ', '\t')):
                 stack.append([i, m.group(2), True]); i += 1; continue
             m = re.match(r'^end\b\s*(\S*)\s*$', s)

@@ -100,7 +100,7 @@ out.append(f'''
     needs: [{allneeds}]
     if: ${{{{ !cancelled() }}}}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 200
     steps:
 ''' + PLAN_STEPS % dict(checkout=CHECKOUT, down=DOWN, extra='''
           full=false
@@ -117,22 +117,6 @@ out.append(f'''
           export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
           lean -DautoImplicit=false checks/Proof.lean | tee "$RUNNER_TEMP/proof.txt"
           {{ echo '### checks/Proof.lean'; echo '```'; cat "$RUNNER_TEMP/proof.txt"; echo '```'; }} >> "$GITHUB_STEP_SUMMARY"
-      - name: Dump the reference graph of the compiled proof
-        if: ${{{{ steps.plan.outputs.full == 'true' }}}}
-        run: |
-          (cd scripts/claude/liveness && lake build)
-          export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
-          ulimit -s unlimited || ulimit -s 1000000 || true
-          scripts/claude/liveness/.lake/build/bin/dump OAI.NumberTheory.BSD.WeakBSD "$RUNNER_TEMP/dump.txt"
-          ls -la "$RUNNER_TEMP/dump.txt"
-          zstd -T0 -9 --rm "$RUNNER_TEMP/dump.txt"
-      - if: ${{{{ steps.plan.outputs.full == 'true' }}}}
-        uses: {UP}
-        with:
-          name: dump
-          path: ${{{{ runner.temp }}}}/dump.txt.zst
-          compression-level: 0
-          retention-days: 30
       - name: All objects in one file
         if: ${{{{ steps.plan.outputs.full == 'true' }}}}
         run: tar -I 'zstd -T0 -6' -cf "$RUNNER_TEMP/out.tar.zst" out && ls -la "$RUNNER_TEMP/out.tar.zst"
@@ -142,6 +126,44 @@ out.append(f'''
           name: out
           path: ${{{{ runner.temp }}}}/out.tar.zst
           compression-level: 0
+          retention-days: 30
+      - name: Dump the reference graph of the compiled proof
+        if: ${{{{ steps.plan.outputs.full == 'true' }}}}
+        continue-on-error: true
+        timeout-minutes: 75
+        run: |
+          rm -f "$RUNNER_TEMP/out.tar.zst"
+          (cd scripts/claude/liveness && lake build)
+          export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
+          ulimit -s unlimited || ulimit -s 1000000 || true
+          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
+          $T scripts/claude/liveness/.lake/build/bin/dump OAI.NumberTheory.BSD.WeakBSD "$RUNNER_TEMP/dump.txt" 2> "$RUNNER_TEMP/dump.err" || true
+          tail -25 "$RUNNER_TEMP/dump.err"
+          ls -la "$RUNNER_TEMP/dump.txt"
+          zstd -T0 -9 --rm "$RUNNER_TEMP/dump.txt"
+      - if: ${{{{ steps.plan.outputs.full == 'true' }}}}
+        continue-on-error: true
+        uses: {UP}
+        with:
+          name: dump
+          path: ${{{{ runner.temp }}}}/dump.txt.zst
+          compression-level: 0
+          retention-days: 30
+      - name: Theorems whose statement exists elsewhere
+        if: ${{{{ steps.plan.outputs.full == 'true' }}}}
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
+          ulimit -s unlimited || ulimit -s 1000000 || true
+          scripts/claude/liveness/.lake/build/bin/twins OAI.NumberTheory.BSD.WeakBSD "$RUNNER_TEMP/twins.txt"
+          wc -l "$RUNNER_TEMP/twins.txt"
+      - if: ${{{{ steps.plan.outputs.full == 'true' }}}}
+        continue-on-error: true
+        uses: {UP}
+        with:
+          name: twins
+          path: ${{{{ runner.temp }}}}/twins.txt
           retention-days: 30
       - name: Fail unless every module has a valid object
         run: test "${{{{ steps.plan.outputs.complete }}}}" = true
