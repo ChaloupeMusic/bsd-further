@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public meta import OAI.NumberTheory.BSD.RADCOM.QMat.Tactic.Norm
@@ -15,9 +16,6 @@ open Lean Meta
 structure Config where
   /-- Search steps (0 means only greedy reduction). -/
   steps : Nat := 400
-  /-- Use simple pairwise defeq checks with default transparency,
-  even between atoms with different head symbols. -/
-  slow : Bool := false
 
 structure Context extends Vars where
   cache : Std.HashMap (Shape × Bool × Expr) Result := {}
@@ -31,12 +29,9 @@ abbrev M := ReaderT Config (StateRefT Context MetaM)
 
 def vars : M Vars := return (← get).toVars
 
-private def mode : M TransparencyMode := do
-  return if (← read).slow then .default else .instances
-
 private def defEq (e e' : Expr) : M Bool := do
   if e == e' then return true
-  withTransparency (← mode) <| isDefEq e e'
+  withTransparency .instances <| isDefEq e e'
 
 private def axis (e : Expr) : M Axis := do
   if let some i := (← get).axisCache[e]? then return i
@@ -63,7 +58,7 @@ private def ensureFinite (i : Axis) : M Unit := do
 
 private def atomId (s : Shape) (e : Expr) : M Nat := do
   let v ← vars
-  let e' := if (← read).slow then mkConst ``True else e.getAppFn.consumeMData
+  let e' := e.getAppFn.consumeMData
   let key := (s, e')
   let l := (← get).index.getD key []
   for i in l do
@@ -114,7 +109,7 @@ private def literal (s : Shape) (n : Nat) : M Result := do
     if n == 1 then return ⟨v.singleton s (mon []) 1, mkConst ``Prf.ofOne⟩
     return useNat v n
   | .mat i j =>
-    unless i == j do throwError "qmat: couldn't identify literal axes; try +slow"
+    unless i == j do throwError "qmat: couldn't identify literal axes"
     ensureFinite i
     let v ← vars
     let h := if n == 1 then ap ``Prf.matrixAtom #[v.t i, v.t i, v.idM i]
@@ -160,7 +155,7 @@ private def viaInv (x : Expr) (a : Result) : M Result := do
 
 private partial def viaPow (s : Shape) (x : Expr) (n : Nat) (a : Result) : M Result := do
   if let .mat i j := s then
-    unless i == j do throwError "qmat: couldn't identify power axes; try +slow"
+    unless i == j do throwError "qmat: couldn't identify power axes"
     ensureFinite i
   let v ← vars
   let (args,pow,Z,O,step,dbl,b) := match s with

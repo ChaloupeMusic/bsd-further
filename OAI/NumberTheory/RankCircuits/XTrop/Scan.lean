@@ -27,7 +27,6 @@ structure Config extends parsing : Parse.Config where
   tier : Option Nat := none
   effort : Nat := 300000
   pairs : Nat := 600
-  powLimit : Nat := 6
 
 structure Hook extends Parse.Hook where
   setup : FieldCtx → Label.Setup := Label.Setup.std

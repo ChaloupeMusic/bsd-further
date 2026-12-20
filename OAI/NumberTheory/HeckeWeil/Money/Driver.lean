@@ -10,19 +10,8 @@ open Lean Meta Search
 
 /-- Configuration for `money`. -/
 structure Config extends ParseConfig where
-  /-- Wrap proof as an auxiliary theorem. -/
-  aux : Bool := true
   /-- Search budget (approximate work units; 0 to disable solver). -/
   budget : Nat := 160000
-  /-- Use logarithmic rules. -/
-  logs : Bool := true
-  /-- Solver selection: 0 automatic; 1 base only; 2 with product expansion;
-  3 more polynomial; 4 field (target denominators). -/
-  mode : Nat := 0
-  /-- Max bridge search level (0–3). -/
-  strength : Nat := 3
-  /-- Expansion budget. -/
-  expansion : Nat := 80
   deriving Inhabited
 
 initialize registerTraceClass `money
@@ -79,21 +68,13 @@ def Candidate.name (c : Candidate) : String :=
     | .overlap => " overlap"
   c.scope.label ++ mode ++ boost
 
-def plan (p : Problem) (cfg : Config) : Array Candidate := Id.run do
+def plan (p : Problem) : Array Candidate := Id.run do
   let mut out := #[]
   for (scope, i) in (Scopes.portfolio p).zipIdx do
     let prof := scope.profile
-    let logs := cfg.logs && prof.nonlinear > 0
+    let logs := prof.nonlinear > 0
     let lag := if i == 0 then 0 else
       (if i == 1 then 7000 else 16000) + (prof.size - 50) * 200
-    if cfg.mode != 0 then
-      let boost := match cfg.mode with
-        | 2 => Boost.Level.expand
-        | 3 => .overlap
-        | 4 => .field
-        | _ => .off
-      out := out.push { scope, logs := cfg.logs, lag, boost }
-      continue
     out := out.push { scope, logs, lag, boost := .off }
     if prof.nonlinear > 0 then
       let large := prof.size - 40
@@ -134,11 +115,11 @@ structure Heuristic where
   more : World → Array Rule := fun _ => #[]
   pick : Oracle → Nat → Session → Option Splitter × Nat := Oracle.pick
 
-def start? (p : Problem) (cfg : Config) (h : Heuristic) (debug : Bool) (c : Candidate) :
+def start? (p : Problem) (h : Heuristic) (debug : Bool) (c : Candidate) :
     Option (Oracle × Session) := do
   let small := Closure.start { p with inputs := c.scope.facts } c.logs
-  let w := Closure.finish ((Boost.run c.boost cfg.expansion).run small).2
-  if c.boost != .off && w.extra.isEmpty && cfg.mode == 0 then none
+  let w := Closure.finish ((Boost.run c.boost 80).run small).2
+  if c.boost != .off && w.extra.isEmpty then none
   else
     let (w, db) := w.database
     let extra := h.more w
@@ -151,7 +132,7 @@ def start? (p : Problem) (cfg : Config) (h : Heuristic) (debug : Bool) (c : Cand
 Solvers ramp up theory strength if reaching putative countermodels. Budget
 approximate: we check it between slices so small increases don't perturb
 prior solving. -/
-partial def race (p : Problem) (cfg : Config) (h : Heuristic) (debug : Bool)
+partial def race (p : Problem) (h : Heuristic) (debug : Bool)
     (rs : List Runner) (budget : Nat) : MetaM Expr := do
   let some (r, rest) := pop rs
     | throwError "money failed (see trace.money; reached candidate models)"
@@ -160,9 +141,9 @@ partial def race (p : Problem) (cfg : Config) (h : Heuristic) (debug : Bool)
   Core.checkSystem "money"
   let hb ← IO.getNumHeartbeats
   let work := r.work
-  let some (o, s) := (r.state.orElse fun _ => start? p cfg h debug r.c)
-    | return ← race p cfg h debug rest budget
-  let top := if r.c.logs then min cfg.strength 3 else 0
+  let some (o, s) := (r.state.orElse fun _ => start? p h debug r.c)
+    | return ← race p h debug rest budget
+  let top := if r.c.logs then 3 else 0
   let k := min r.nextStrength top
   let (stop, s) := Search.run (h.pick o k) s (s.work + 6000)
   let used := ((← IO.getNumHeartbeats) - hb) / 1000
@@ -174,18 +155,18 @@ partial def race (p : Problem) (cfg : Config) (h : Heuristic) (debug : Bool)
   let s := if debug then { s with events := some #[] } else s
   match stop with
   | .proof t => return t.get
-  | .limit => race p cfg h debug (⟨r.c, some (o, s), k⟩ :: rest) budget
+  | .limit => race p h debug (⟨r.c, some (o, s), k⟩ :: rest) budget
   | .stuck =>
     if k < top then
-      race p cfg h debug (⟨r.c, some (o, s), k + 1⟩ :: rest) budget
+      race p h debug (⟨r.c, some (o, s), k + 1⟩ :: rest) budget
     else
       trace[money.model] "{r.c.name}\n{showModel o s}"
-      race p cfg h debug rest budget
+      race p h debug rest budget
 
 def solve (p : Problem) (cfg : Config) (h : Heuristic) : MetaM Expr := do
-  let rs : List Runner := (plan p cfg).toList.map fun c =>
+  let rs : List Runner := (plan p).toList.map fun c =>
     { c := if c.boost == .off then c else { c with lag := c.lag + h.boostDelay } }
-  race p cfg h (← isTracingEnabledFor `money.search) rs cfg.budget
+  race p h (← isTracingEnabledFor `money.search) rs cfg.budget
 
 /-- Split conjunctions. Solve each distinct leaf goal separately. -/
 partial def split (reader : Parser.Reader) (leaf : Expr → MetaM Expr)
@@ -239,7 +220,7 @@ def prove (type : Expr) (args : Array Expr := #[]) (only := false)
     let start ← IO.getNumHeartbeats
     let (p, heuristic) ← Parser.collect reader (#[{ pf := h }] ++ facts) s.hooks prepare
     let pf ← Driver.solve p cfg (heuristic p)
-    let pf ← if cfg.aux then mkAuxTheorem (mkConst ``False) pf (zetaDelta := true) else pure pf
+    let pf ← mkAuxTheorem (mkConst ``False) pf (zetaDelta := true)
     trace[money] "total {((← IO.getNumHeartbeats) - start) / 1000} k-hb"
     return mkApp2 (mkConst ``Classical.byContradiction) type (← mkLambdaFVars #[h] pf)
   (Driver.split reader leaf type).run' {}

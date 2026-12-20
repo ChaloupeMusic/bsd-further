@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Cash.Field
 public import OAI.NumberTheory.EllipticRank.Inv.Grains.Chain
@@ -10,7 +11,7 @@ open Lean Meta OAI.NumberTheory.RankCircuits Cash Elab Tactic
 declare_config_elab config Params
 
 def prove (goal chain : Expr) (cfg : Params) (extras : Array Expr)
-    (ambient : Bool) (toUnfold : NameSet) : MetaM Expr :=
+    (toUnfold : NameSet) : MetaM Expr :=
   withNewMCtxDepth do
     unless ← isProp goal do throwError "grains: expected proposition"
     let r : Parse.Reduce := { zeta := cfg.zeta, expand := 64, «unfold» := toUnfold }
@@ -20,7 +21,6 @@ def prove (goal chain : Expr) (cfg : Params) (extras : Array Expr)
     for e in extras do
       let type ← instantiateMVars (← inferType e)
       cs := (← Parse.gather r type e cs).1
-    if ambient then cs := cs ++ (← Cash.locals r)
     let b ← Cash.select r (some (mkConst ``Real)) #[]
     let collect : Parse.M Chain := do
       let c ← parseChain chain
@@ -43,8 +43,7 @@ def prove (goal chain : Expr) (cfg : Params) (extras : Array Expr)
 open Lean.Parser.Tactic
 
 /-- `grains chain [h1,h2]` tries proving an arithmetic comparison (or False)
-by contradiction, parsing indicated facts (default none). To also gather
-from locals write `grains chain * [h1,...]`. Optional trailing
+by contradiction, parsing indicated facts (default none). Optional trailing
 `unfold [names]`.
 
 `chain` should prove `Grain 100 [(x,1),(y,30)]` etc., i.e.
@@ -72,17 +71,17 @@ control product rounds, FM fuel, branch fuel respectively.
 `-zeta` to not unfold local lets (except inside defeq).
 `trace.grains` and `trace.grains.fm` available for debugging.
 -/
-syntax (name := tacticGrains) &"grains " optConfig term:max (" *")?
+syntax (name := tacticGrains) &"grains " optConfig term:max
   (" [" term,* "]")? (colGt " unfold" " [" ident,* "]")? : tactic
 
 elab_rules : tactic
- | `(tactic| grains $c:optConfig $h $[*%$a]? $[[$ts,*]]? $[unfold [$ds,*]]?) =>
+ | `(tactic| grains $c:optConfig $h $[[$ts,*]]? $[unfold [$ds,*]]?) =>
     closeMainGoalUsing ``tacticGrains fun goal _ => do
       let cfg ← config c
       let chain ← elabTerm h none
       let extras ← (ts.map (·.getElems) |>.getD #[]).mapM fun t => elabTerm t none
       let un ← resolveUnfold (ds.map (·.getElems) |>.getD #[])
       prove (← instantiateMVars goal) (← instantiateMVars chain)
-        cfg (← extras.mapM instantiateMVars) a.isSome un
+        cfg (← extras.mapM instantiateMVars) un
 
 end OAI.NumberTheory.EllipticRank.Grains

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public meta import OAI.NumberTheory.RankCircuits.Trop.Attr
@@ -25,7 +26,6 @@ structure Config where
   canonProp : Bool := false
   canonDepth : Nat := 4
   triggers : Bool := true
-  maxRounds : Nat := 4
 
 def step? (cfg : Config) (e : Expr) : MetaM (Option Expr) := do
   let f := e.getAppFn
@@ -389,7 +389,7 @@ private def process (goal goalNeg : Expr) (facts : Array (Expr × Expr))
     unless ← checkK (← inferType x) do
       throwError "trop: hint {x} should have type {(← read).f.type}"
     discard <| parseK x
-  for _ in [:(← read).config.maxRounds] do
+  for _ in [:4] do
     let todo ← modifyGet fun s => (s.pending,{s with pending := #[]})
     if todo.isEmpty then break
     for (e,f,ns) in todo do
