@@ -66,3 +66,4 @@ lemma abs_int_sub_const {a : ℝ}
   abs_int_sub_const_bound (fun _ => c) (integrable_const c) hf h (by simp)
 
 end OAI.NumberTheory.RankCircuits.Window
+-- smoke 2
