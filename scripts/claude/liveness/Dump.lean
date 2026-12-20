@@ -1,11 +1,18 @@
 import Lean
 /-!
-Dump the constant dependency graph of a compiled Lean environment, split by structure field.
+Dump what the compiled proof really uses, as a set of implications a later pass can close under.
 
-For every constant defined in a module whose name starts with `OAI`, print the project constants its type
-and value mention.  Arguments of a structure constructor are attributed to the field they fill, and each
-place where a field is read (projection, `casesOn`/`rec` with a used binder) is recorded.  A later pass can
-then compute which declarations survive when fields nobody reads are dropped.
+For every constant defined in a module whose name starts with `OAI` the dump holds a small graph of *nodes*.
+Node 0 stands for the constant itself.  Every other node stands for a piece of its type or value that is only
+needed under a condition:
+
+* an argument passed to a project definition or theorem is needed only if that *parameter* is used;
+* an argument of a structure constructor is needed only if that *field* is read somewhere;
+* the value of a `let`/`have` is needed only if the bound variable is used.
+
+A node lists the project constants it mentions (`r`), the parameters, fields and local variables it uses, and
+its conditional children (`E`).  A reader starts from the root theorem and closes under: a live node makes its
+constants and uses live; a live node with a live condition makes the child live.
 
 usage: dump ROOT_MODULE OUT_FILE     (LEAN_PATH must contain every .olean)
 -/
@@ -24,25 +31,48 @@ structure Ctx where
   ctors : Std.HashMap Name SInfo
   elims : Std.HashMap Name (SInfo × Nat)   -- eliminator ↦ (structure, index of the minor premise)
   inds : Std.HashMap Name SInfo
+  nparams : Array Nat                       -- tracked leading parameters of each constant
 
-structure BState where
-  seen : Std.HashSet USize := {}
+abbrev Key := Nat
+@[inline] def fieldKey (s : SInfo) (i : Nat) : Key := 3 * (s.sid * 4096 + i)
+@[inline] def paramKey (cid j : Nat) : Key := 3 * (cid * 256 + j) + 1
+@[inline] def locKey (k : Nat) : Key := 3 * k + 2
+
+def keyStr (k : Key) : String :=
+  match k % 3 with
+  | 0 => s!"f{k / 3}"
+  | 1 => s!"p{k / 3 / 256}.{k / 3 % 256}"
+  | _ => s!"l{k / 3}"
+
+structure Node where
   refs : Std.HashSet Nat := {}
-  uses : Std.HashSet Nat := {}
-  /-- the expression mentions a metaprogramming constant (syntax, macros, elaborators, attributes) -/
-  isMeta : Bool := false
-  /-- `Name` literals in the expression: metaprograms refer to declarations this way -/
-  lits : Std.HashSet Name := {}
+  uses : Std.HashSet Key := {}
+  edges : Array (Key × Nat) := #[]          -- (condition, child)
+  seen : Std.HashSet (USize × Nat) := {}
   deriving Inhabited
 
-abbrev FB := Std.HashMap Nat BState
+structure St where
+  nodes : Array Node := #[{}]
+  memo : Std.HashMap (USize × Nat) Nat := {}
+  nextLoc : Nat := 0
+  nextEnv : Nat := 1
+  steps : Nat := 0
+  isMeta : Bool := false
+  lits : Std.HashSet Name := {}
 
-@[inline] def fkey (s : SInfo) (i : Nat) : Nat := s.sid * 4096 + i
+/-- What each de Bruijn index stands for.  `id` identifies the binder stack (0 is never a real stack). -/
+structure Env where
+  id : Nat := 1
+  stack : List (Option Key) := []
+
+abbrev M := StateRefT St IO
+
+def stepLimit : Nat := 6000000
 
 def isMetaName (n : Name) : Bool :=
   match n.components with
   | `Lean :: c :: _ => !(c == `Grind || c == `Omega || c == `Order || c == `RArray || c == `ofReduceBool
-      || c == `reduceBool || c == `trustCompiler)
+      || c == `reduceBool || c == `trustCompiler || c == `Internal || c == `Sym)
   | `Qq :: _ | `Aesop :: _ => true
   | `Mathlib :: `Meta :: _ | `Mathlib :: `Tactic :: _ => true
   | _ => false
@@ -75,126 +105,248 @@ partial def nameLit? (e : Expr) : Option Name :=
     else none
   | _ => none
 
-def peelLam : Nat → Expr → Array Expr → Array Expr × Expr
-  | n+1, .lam _ t b _, acc => peelLam n b (acc.push t)
-  | _, e, acc => (acc, e)
+@[inline] def addRef (cur i : Nat) : M Unit :=
+  modify fun s => { s with nodes := s.nodes.modify cur fun n => { n with refs := n.refs.insert i } }
+
+@[inline] def addUse (cur : Nat) (k : Key) : M Unit :=
+  modify fun s => { s with nodes := s.nodes.modify cur fun n => { n with uses := n.uses.insert k } }
+
+@[inline] def addEdge (cur : Nat) (k : Key) (child : Nat) : M Unit :=
+  modify fun s => { s with nodes := s.nodes.modify cur fun n => { n with edges := n.edges.push (k, child) } }
+
+def newNode : M Nat := modifyGet fun s => (s.nodes.size, { s with nodes := s.nodes.push {} })
+
+def freshLoc : M Key := modifyGet fun s => (locKey s.nextLoc, { s with nextLoc := s.nextLoc + 1 })
+
+def push (env : Env) (k : Option Key) : M Env :=
+  modifyGet fun s => ({ id := s.nextEnv + 1, stack := k :: env.stack }, { s with nextEnv := s.nextEnv + 1 })
+
+/-- Marks a subterm as visited from this node; true when it already was. -/
+def visited (cur : Nat) (key : USize × Nat) : M Bool := do
+  if (← get).nodes[cur]!.seen.contains key then return true
+  modify fun s => { s with steps := s.steps + 1,
+                           nodes := s.nodes.modify cur fun n => { n with seen := n.seen.insert key } }
+  return false
+
+/-- A reference that does not supply parameters `start..`: assume they are all used. -/
+def escape (c : Ctx) (cur i start : Nat) : M Unit := do
+  let np := c.nparams[i]!
+  for j in [start:np] do addUse cur (paramKey i j)
 
 mutual
-unsafe def go (c : Ctx) (inField : Bool) (e : Expr) (b : BState) (fb : FB) : BState × FB :=
+unsafe def go (c : Ctx) (env : Env) (cur : Nat) (e : Expr) : M Unit := do
   match e with
-  | .bvar _ | .sort _ | .lit _ | .fvar _ | .mvar _ => (b, fb)
+  | .bvar i =>
+    match env.stack[i]? with
+    | some (some k) => addUse cur k
+    | _ => pure ()
+  | .sort _ | .lit _ | .fvar _ | .mvar _ => pure ()
   | .const n _ =>
     match c.ids[n]? with
-    | some i => ({ b with refs := b.refs.insert i }, fb)
-    | none => if !b.isMeta && isMetaName n then ({ b with isMeta := true }, fb) else (b, fb)
+    | some i => addRef cur i; escape c cur i 0
+    | none => if isMetaName n then modify fun s => { s with isMeta := true }
   | _ =>
-    let p := ptrAddrUnsafe e
-    if b.seen.contains p then (b, fb) else
-    let b := { b with seen := b.seen.insert p }
+    if (← get).steps > stepLimit then return
+    if (← visited cur (ptrAddrUnsafe e, if e.looseBVarRange == 0 then 0 else env.id)) then return
     match e with
-    | .app .. => goApp c inField e b fb
-    | .lam _ t body _ | .forallE _ t body _ =>
-      let (b, fb) := go c inField t b fb
-      go c inField body b fb
-    | .letE _ t v body _ =>
-      let (b, fb) := go c inField t b fb
-      let (b, fb) := go c inField v b fb
-      go c inField body b fb
-    | .mdata _ x => go c inField x b fb
+    | .app .. => goApp c env cur e
+    | .lam _ t b _ | .forallE _ t b _ =>
+      go c env cur t
+      go c (← push env none) cur b
+    | .letE _ t v b _ =>
+      go c env cur t
+      let k ← freshLoc
+      boundary c env cur k v
+      go c (← push env (some k)) cur b
+    | .mdata _ x => go c env cur x
     | .proj tn i x =>
-      let b := match c.inds[tn]? with
-        | some s => { b with uses := b.uses.insert (fkey s i) }
-        | none => b
-      go c inField x b fb
-    | _ => (b, fb)
+      if let some s := c.inds[tn]? then addUse cur (fieldKey s i)
+      go c env cur x
+    | _ => pure ()
 
-unsafe def goArgs (c : Ctx) (inField : Bool) (args : Array Expr) (b : BState) (fb : FB) : BState × FB :=
-  args.foldl (init := (b, fb)) fun (b, fb) a => go c inField a b fb
+/-- `a` is needed from node `cur` only when `k` is used: give it a node of its own. -/
+unsafe def boundary (c : Ctx) (env : Env) (cur : Nat) (k : Key) (a : Expr) : M Unit := do
+  match a with
+  | .sort _ | .lit _ | .fvar _ | .mvar _ => return
+  | _ => pure ()
+  let key : USize × Nat := (ptrAddrUnsafe a, if a.looseBVarRange == 0 then 0 else env.id)
+  let child ← match (← get).memo[key]? with
+    | some ch => pure ch
+    | none => do
+      let ch ← newNode
+      modify fun s => { s with memo := s.memo.insert key ch }
+      go c env ch a
+      pure ch
+  addEdge cur k child
 
-unsafe def goApp (c : Ctx) (inField : Bool) (e : Expr) (b : BState) (fb : FB) : BState × FB :=
+unsafe def goApp (c : Ctx) (env : Env) (cur : Nat) (e : Expr) : M Unit := do
   let fn := e.getAppFn
   let args := e.getAppArgs
-  let (b, fb) := go c inField fn b fb
   match fn with
   | .const n _ =>
     if isNameCtor n then
       match nameLit? e with
-      | some nm => ({ b with lits := b.lits.insert nm }, fb)
-      | none => goArgs c inField args b fb
+      | some nm => modify fun s => { s with lits := s.lits.insert nm }
+      | none => for a in args do go c env cur a
     else
-    match c.ctors[n]? with
-    | some s =>
-      if !inField && args.size ≥ s.nparams + s.nfields then Id.run do
-        let mut b := b
-        let mut fb := fb
-        for i in [0:args.size] do
-          let a := args[i]!
-          if i < s.nparams || i ≥ s.nparams + s.nfields then
-            let r := go c false a b fb
-            b := r.1; fb := r.2
-          else
-            let k := fkey s (i - s.nparams)
-            let st := fb.getD k {}
-            let r := go c true a st (fb.erase k)
-            fb := r.2.insert k r.1
-        return (b, fb)
-      else goArgs c inField args b fb
+    match c.ids[n]? with
     | none =>
-      match c.elims[n]? with
-      | some (s, mi) =>
-        if h : mi < args.size then
-          let (tys, body) := peelLam s.nfields args[mi] #[]
-          if tys.size == s.nfields then Id.run do
-            let mut b := b
-            let mut fb := fb
-            -- which fields does the body read?
-            for i in [0:s.nfields] do
-              if body.hasLooseBVar (s.nfields - 1 - i) then
-                b := { b with uses := b.uses.insert (fkey s i) }
-            -- binder types belong to the field they describe
+      if isMetaName n then modify fun s => { s with isMeta := true }
+      for a in args do go c env cur a
+    | some i =>
+      addRef cur i
+      match c.ctors[n]? with
+      | some s =>
+        for idx in [0:args.size] do
+          let a := args[idx]!
+          if idx ≥ s.nparams && idx < s.nparams + s.nfields then
+            boundary c env cur (fieldKey s (idx - s.nparams)) a
+          else go c env cur a
+      | none =>
+        match c.elims[n]? with
+        | some (s, mi) =>
+          if mi < args.size then
+            for idx in [0:args.size] do
+              if idx != mi then go c env cur args[idx]!
+            let mut env' := env
+            let mut body := args[mi]!
+            let mut ok := true
             for j in [0:s.nfields] do
-              let t := tys[j]!
-              if inField then
-                let r := go c true t b fb
-                b := r.1; fb := r.2
-              else
-                let k := fkey s j
-                let mut st := fb.getD k {}
-                for i in [0:j] do
-                  if t.hasLooseBVar (j - 1 - i) then st := { st with uses := st.uses.insert (fkey s i) }
-                let r := go c true t st (fb.erase k)
-                fb := r.2.insert k r.1
-            let r := go c inField body b fb
-            b := r.1; fb := r.2
-            for i in [0:args.size] do
-              if i != mi then
-                let r := go c inField args[i]! b fb
-                b := r.1; fb := r.2
-            return (b, fb)
+              if ok then
+                match body with
+                | .lam _ t b _ =>
+                  let k ← freshLoc
+                  -- using the binder means reading the field
+                  let x ← newNode
+                  addUse x (fieldKey s j)
+                  addEdge cur k x
+                  boundary c env' cur k t
+                  env' ← push env' (some k)
+                  body := b
+                | _ => ok := false
+            if !ok then
+              for j in [0:s.nfields] do addUse cur (fieldKey s j)
+            go c env' cur body
           else
-            -- not a literal lambda: assume every field is read
-            let b := (List.range s.nfields).foldl (init := b) fun b i => { b with uses := b.uses.insert (fkey s i) }
-            goArgs c inField args b fb
-        else
-          let b := (List.range s.nfields).foldl (init := b) fun b i => { b with uses := b.uses.insert (fkey s i) }
-          goArgs c inField args b fb
-      | none => goArgs c inField args b fb
-  | _ => goArgs c inField args b fb
+            for j in [0:s.nfields] do addUse cur (fieldKey s j)
+            for a in args do go c env cur a
+        | none =>
+          let np := c.nparams[i]!
+          for idx in [0:args.size] do
+            let a := args[idx]!
+            if idx < np then boundary c env cur (paramKey i idx) a else go c env cur a
+          escape c cur i args.size
+  | .lam .. =>
+    -- a beta redex binds its arguments like `let`
+    let mut env' := env
+    let mut body := fn
+    let mut used := 0
+    for a in args do
+      match body with
+      | .lam _ t b _ =>
+        go c env' cur t
+        let k ← freshLoc
+        boundary c env cur k a
+        env' ← push env' (some k)
+        body := b
+        used := used + 1
+      | _ => pure ()
+    go c env' cur body
+    for idx in [used:args.size] do go c env cur args[idx]!
+  | _ =>
+    go c env cur fn
+    for a in args do go c env cur a
 end
 
-def fmt (xs : Std.HashSet Nat) : String :=
+def fmtRefs (xs : Std.HashSet Nat) : String :=
   xs.fold (init := "") fun acc x => acc ++ " " ++ toString x
+
+def fmtKeys (xs : Std.HashSet Key) : String :=
+  xs.fold (init := "") fun acc x => acc ++ " " ++ keyStr x
 
 def kindOf : ConstantInfo → String
   | .thmInfo _ => "thm" | .defnInfo _ => "def" | .opaqueInfo _ => "opq" | .axiomInfo _ => "ax"
   | .quotInfo _ => "quot" | .inductInfo _ => "ind" | .ctorInfo _ => "ctor" | .recInfo _ => "rec"
+
+def countLam : Expr → Nat → Nat
+  | .lam _ _ b _, n => countLam b (n + 1)
+  | _, n => n
+
+def countPi : Expr → Nat → Nat
+  | .forallE _ _ b _, n => countPi b (n + 1)
+  | _, n => n
+
+/-- Every project constant, field and parameter the expression can touch, without conditions. -/
+def coarse (c : Ctx) (e : Expr) : M Unit := do
+  for n in e.getUsedConstants do
+    match c.ids[n]? with
+    | some i =>
+      addRef 0 i
+      escape c 0 i 0
+      if let some s := c.ctors[n]? then
+        for j in [0:s.nfields] do addUse 0 (fieldKey s j)
+      if let some s := c.inds[n]? then
+        for j in [0:s.nfields] do addUse 0 (fieldKey s j)
+      if let some (s, _) := c.elims[n]? then
+        for j in [0:s.nfields] do addUse 0 (fieldKey s j)
+    | none => if isMetaName n then modify fun s => { s with isMeta := true }
+
+unsafe def analyse (c : Ctx) (id : Nat) (n : Name) (ci : ConstantInfo) : M Unit := do
+  let np := c.nparams[id]!
+  -- type: each parameter's type is needed only with the parameter
+  let mut env : Env := {}
+  let mut t := ci.type
+  match ci, c.ctors[n]? with
+  | .ctorInfo _, some s =>
+    for idx in [0:s.nparams + s.nfields] do
+      match t with
+      | .forallE _ d b _ =>
+        if idx < s.nparams then
+          go c env 0 d
+          env ← push env none
+        else
+          let k := fieldKey s (idx - s.nparams)
+          boundary c env 0 k d
+          env ← push env (some k)
+        t := b
+      | _ => pure ()
+  | _, _ =>
+    for j in [0:np] do
+      match t with
+      | .forallE _ d b _ =>
+        boundary c env 0 (paramKey id j) d
+        env ← push env (some (paramKey id j))
+        t := b
+      | _ => pure ()
+  go c env 0 t
+  if let .inductInfo iv := ci then
+    for ct in iv.ctors do
+      if let some j := c.ids[ct]? then addRef 0 j
+  if let .ctorInfo cv := ci then
+    if let some j := c.ids[cv.induct]? then addRef 0 j
+  -- value: the same parameters, bound by the leading lambdas
+  let val? : Option Expr := match ci with
+    | .thmInfo v => some v.value | .defnInfo v => some v.value | .opaqueInfo v => some v.value | _ => none
+  if let some v := val? then
+    let mut venv : Env := {}
+    let mut b := v
+    for j in [0:np] do
+      match b with
+      | .lam _ _ body _ =>
+        venv ← push venv (some (paramKey id j))
+        b := body
+      | _ => pure ()
+    go c venv 0 b
+  if (← get).steps > stepLimit then
+    -- too large to follow piece by piece
+    coarse c ci.type
+    if let some v := val? then coarse c v
 
 unsafe def run (root : Name) (out : System.FilePath) : IO Unit := do
   initSearchPath (← findSysroot)
   let env ← importModules #[{ module := root }] {} (trustLevel := 1024) (loadExts := false)
   let mods := env.allImportedModuleNames
   let isOAI := mods.map fun m => m.getRoot == `OAI
-  -- project constants
   let names : Array (Name × ConstantInfo × Nat) := env.constants.fold (init := #[]) fun acc n ci =>
     match env.getModuleIdxFor? n with
     | some idx => if isOAI[idx.toNat]! then acc.push (n, ci, idx.toNat) else acc
@@ -203,7 +355,6 @@ unsafe def run (root : Name) (out : System.FilePath) : IO Unit := do
     let mut m : Std.HashMap Name Nat := Std.HashMap.emptyWithCapacity names.size
     for h : i in [0:names.size] do m := m.insert names[i].1 i
     return m
-  -- structure-like inductives of the project
   let mut ctors : Std.HashMap Name SInfo := {}
   let mut elims : Std.HashMap Name (SInfo × Nat) := {}
   let mut inds : Std.HashMap Name SInfo := {}
@@ -221,8 +372,16 @@ unsafe def run (root : Name) (out : System.FilePath) : IO Unit := do
               elims := elims.insert (n ++ `rec) (s, iv.numParams + 1)
               elims := elims.insert (n ++ `casesOn) (s, iv.numParams + 2)
               elims := elims.insert (n ++ `recOn) (s, iv.numParams + 2)
-  let c : Ctx := { ids, ctors, elims, inds }
+  let nparams : Array Nat := names.map fun (n, ci, _) =>
+    if isAuxRecursor env n then 0 else
+    match ci with
+    | .thmInfo v => min 255 (min (countLam v.value 0) (countPi v.type 0))
+    | .defnInfo v => min 255 (min (countLam v.value 0) (countPi v.type 0))
+    | .opaqueInfo v => min 255 (min (countLam v.value 0) (countPi v.type 0))
+    | _ => 0
+  let c : Ctx := { ids, ctors, elims, inds, nparams }
   let h ← IO.FS.Handle.mk out .write
+  h.putStrLn "V 2"
   for i in [0:mods.size] do
     if isOAI[i]! then h.putStrLn s!"M {i} {mods[i]!}"
   for s in sinfos do
@@ -240,6 +399,7 @@ unsafe def run (root : Name) (out : System.FilePath) : IO Unit := do
       | none => #[]
     h.putStrLn s!"S {s.sid} {ids[s.ind]!} {ids.getD s.ctor 0} {s.nparams} {s.nfields} {" ".intercalate (fields.toList.map toString)}"
   let mut count := 0
+  let mut big := 0
   for (n, ci, midx) in names do
     let id := ids[n]!
     let (l0, l1) := match declRangeExt.find? (level := .server) env n <|> declRangeExt.find? (level := .exported) env n with
@@ -249,60 +409,48 @@ unsafe def run (root : Name) (out : System.FilePath) : IO Unit := do
     let aux := isAuxRecursor env n || (match ci with | .recInfo _ => true | _ => false)
     if aux then
       match ids[n.getPrefix]? with
-      | some p => h.putStrLn s!"t {p} |"
+      | some p => h.putStrLn s!"N 0\nr {p} |"
       | none => pure ()
     else
-      -- type
-      let mut tb : BState := {}
-      let mut fb : FB := {}
-      match ci, ctors[n]? with
-      | .ctorInfo _, some s =>
-        let mut t := ci.type
-        for i in [0:s.nparams + s.nfields] do
-          match t with
-          | .forallE _ d b _ =>
-            if i < s.nparams then
-              tb := (go c true d tb {}).1
-            else
-              let j := i - s.nparams
-              let k := fkey s j
-              let mut st := fb.getD k {}
-              for i' in [0:j] do
-                if d.hasLooseBVar (j - 1 - i') then st := { st with uses := st.uses.insert (fkey s i') }
-              fb := fb.insert k (go c true d st {}).1
-            t := b
-          | _ => pure ()
-        tb := (go c true t tb {}).1
-      | _, _ => tb := (go c true ci.type tb {}).1
-      if let .inductInfo iv := ci then
-        for ct in iv.ctors do
-          if let some j := ids[ct]? then tb := { tb with refs := tb.refs.insert j }
-      if let .ctorInfo cv := ci then
-        if let some j := ids[cv.induct]? then tb := { tb with refs := tb.refs.insert j }
-      h.putStrLn s!"t{fmt tb.refs} |{fmt tb.uses}"
-      let mut isMeta := tb.isMeta
-      let mut lits := tb.lits
-      -- value
-      let val? : Option Expr := match ci with
-        | .thmInfo v => some v.value | .defnInfo v => some v.value | .opaqueInfo v => some v.value | _ => none
-      if let some v := val? then
-        let (vb, fb') := go c false v {} fb
-        fb := fb'
-        h.putStrLn s!"v{fmt vb.refs} |{fmt vb.uses}"
-        isMeta := isMeta || vb.isMeta
-        lits := vb.lits.fold (init := lits) fun acc x => acc.insert x
-      for (k, st) in fb.toList do
-        h.putStrLn s!"f {k}{fmt st.refs} |{fmt st.uses}"
-        isMeta := isMeta || st.isMeta
-        lits := st.lits.fold (init := lits) fun acc x => acc.insert x
-      -- metaprogramming code is kept as a root; the names it quotes are printed for the reader to resolve
-      if isMeta then h.putStrLn "x"
-      for nm in lits do
+      let np := nparams[id]!
+      if np > 0 then
+        let pnames : Array Name := Id.run do
+          let mut t := ci.type
+          let mut acc := #[]
+          for _ in [0:np] do
+            match t with
+            | .forallE nm _ b _ => acc := acc.push nm; t := b
+            | _ => pure ()
+          return acc
+        h.putStrLn s!"P {np} {" ".intercalate (pnames.toList.map fun x => (toString x).replace " " "_")}"
+      let ((), st) ← (analyse c id n ci).run {}
+      if st.steps > stepLimit then big := big + 1
+      -- keep nodes that say something, or lead to one that does
+      let nodes := st.nodes
+      let mut keep : Array Bool := nodes.map fun nd => !nd.refs.isEmpty || !nd.uses.isEmpty
+      let mut changed := true
+      while changed do
+        changed := false
+        for k in [0:nodes.size] do
+          if !keep[k]! then
+            if nodes[k]!.edges.any fun (_, ch) => keep[ch]! then
+              keep := keep.set! k true
+              changed := true
+      for k in [0:nodes.size] do
+        if keep[k]! || k == 0 then
+          let nd := nodes[k]!
+          h.putStrLn s!"N {k}"
+          if !nd.refs.isEmpty || !nd.uses.isEmpty then
+            h.putStrLn s!"r{fmtRefs nd.refs} |{fmtKeys nd.uses}"
+          for (key, ch) in nd.edges do
+            if keep[ch]! then h.putStrLn s!"E {keyStr key} {ch}"
+      if st.isMeta then h.putStrLn "x"
+      for nm in st.lits do
         if !nm.isAnonymous then h.putStrLn s!"n {nm}"
     count := count + 1
-    if count % 100000 == 0 then IO.eprintln s!"{count} / {names.size}"
+    if count % 20000 == 0 then IO.eprintln s!"{count} / {names.size}"
   h.flush
-  IO.eprintln s!"done: {names.size} constants, {sinfos.size} structures, {mods.size} modules"
+  IO.eprintln s!"done: {names.size} constants, {sinfos.size} structures, {mods.size} modules, {big} followed coarsely"
 
 unsafe def main (args : List String) : IO UInt32 := do
   match args with

@@ -41,7 +41,7 @@ def main():
         only = set(l.strip() for l in open(a.only_modules) if l.strip())
     items = collections.defaultdict(list)       # module -> (first, last, live, kind, name)
     for l in open(a.prefix + '.ranges.tsv'):
-        m, l0, l1, live, kind, name = l.rstrip('\n').split('\t')
+        m, l0, l1, live, kind, name = l.rstrip('\n').split('\t')[:6]
         items[m].append((int(l0), int(l1), live == '1', kind, name))
     unranged_live = collections.Counter()
     for l in open(a.prefix + '.unranged-live.tsv'):
