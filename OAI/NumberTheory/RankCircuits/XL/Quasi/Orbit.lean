@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Quasi.WrOrbit
@@ -46,7 +47,7 @@ lemma Poly.mul (hp : Poly w p) (hq : Poly w' q) : Poly (w+w') (p*q) := by
 
 lemma Poly.log (hp : Poly w p) (γ : G) : LogQ 0 (p γ) := by
   induction hp with
-  | term _ _ _ _ h => exact Vanish.smul (v := none) _ h
+  | term _ _ _ _ h => exact h.smul _
   | add _ _ a b => exact a.add b
 
 lemma Poly.const (g : F) (hg : LogQ 0 g) : Poly 0 (fun _ => g) := by
@@ -171,7 +172,7 @@ lemma space_orbitSpan (hf : Poly w (orbit f)) : Space (orbitSpan f) := by
   induction hg using Submodule.span_induction with
   | zero => exact LogQ.zero
   | add _ _ _ _ a b => exact a.add b
-  | smul _ _ _ a => exact Vanish.smul (v := none) _ a
+  | smul _ _ _ a => exact a.smul _
   | mem _ h => obtain ⟨γ,rfl⟩ := h; exact hf.log γ
 
 lemma poly_order (hf : Poly w (orbit f)) (hne : f ≠ 0) {n : ℕ} (hn : LogQ n f) :

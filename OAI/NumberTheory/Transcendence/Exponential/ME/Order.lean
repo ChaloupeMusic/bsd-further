@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Exponential.ME.Ramanujan
@@ -10,9 +11,6 @@ import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 * `LogQ n f`: polynomial in z with analytic coefficients in q vanishing to
   order ≥ n. In particular `LogQ 0` allows log growth. A periodic function
   of this sort descends holomorphically at q = 0 (with the same order bound).
-* `Vanish v n f`: a unified notion at places v of ℍ ∪ {∞}. We work with
-  scalar-valued functions. Pieces of an automorphic Wronskian can have log
-  growth and need not be periodic.
 -/
 
 @[expose] public section
@@ -217,6 +215,37 @@ lemma serre (k : ℂ) (h : LogQ n f) : LogQ n (serreDerivative k f) := by
   rw [serre_as_add]
   exact h.diff.add (((const _).mul (of_inQ inQ_E2)).mul' h)
 
+lemma smul (c : ℂ) (h : LogQ n f) : LogQ n (c • f) := by
+  simpa only [zero_add] using! (const c).mul h
+
+lemma pow (h : LogQ n f) (k : ℕ) : LogQ (n * k) (f ^ k) := by
+  induction k with
+  | zero => rw [mul_zero, pow_zero]; exact const 1
+  | succ k ih => rw [Nat.mul_succ, pow_succ]; exact ih.mul h
+
+variable {α : Type*}
+
+lemma prod (s : Finset α) (F : α → ℍ → ℂ) (N : α → ℕ)
+    (h : ∀ i, LogQ (N i) (F i)) :
+    LogQ (∑ i ∈ s, N i) (∏ i ∈ s, F i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.prod_empty, Finset.sum_empty]; exact const 1
+  | insert i s hi ih =>
+    rw [Finset.prod_insert hi, Finset.sum_insert hi]
+    exact (h i).mul ih
+
+lemma det [DecidableEq α] [Fintype α] (M : Matrix α α (ℍ → ℂ)) (N : α → ℕ)
+    (h : ∀ i j, LogQ (N j) (M i j)) :
+    LogQ (∑ j, N j) M.det := by
+  rw [Matrix.det_apply']
+  refine Finset.sum_induction _ (LogQ _) (fun _ _ => add) zero fun σ _ => ?_
+  have hp := prod Finset.univ (fun j => M (σ j) j) N (fun j => h _ j)
+  let a : ℤ := (Equiv.Perm.sign σ : ℤ)
+  have ha : LogQ 0 (a : ℍ → ℂ) := by
+    simpa only [Pi.intCast_def] using (const (a : ℂ))
+  simpa only [zero_add] using ha.mul hp
+
 open Polynomial
 
 /-- On each fibre we can interpolate a polynomial; its value at 0 remains analytic in q. -/
@@ -269,123 +298,7 @@ lemma descend (h : LogQ n f) (hp : Function.Periodic (f ∘ ofComplex) 1) :
 
 end LogQ
 
-/-- Vanishing of holomorphic functions. `none` stands for the cusp. -/
-def Vanish (v : Option ℍ) (n : ℕ) (f : ℍ → ℂ) : Prop :=
-  match v with
-  | none => LogQ n f
-  | some z => MDiff f ∧ n ≤ ord z f
-
-namespace Vanish
-
-variable {v : Option ℍ} {m n : ℕ} {f g : ℍ → ℂ}
-
-lemma of_le (hmn : m ≤ n) (h : Vanish v n f) : Vanish v m f := by
-  cases v with
-  | none => exact LogQ.of_le hmn h
-  | some _ => exact ⟨h.1, le_trans (by exact_mod_cast hmn) h.2⟩
-
-lemma of_log (v : Option ℍ) (h : LogQ 0 f) : Vanish v 0 f := by
-  cases v
-  · exact h
-  · exact ⟨h.holo, by simp⟩
-
-lemma const (c : ℂ) : Vanish v 0 (fun _ => c) := of_log _ (.const _)
-
-lemma zero : Vanish v n 0 := by
-  cases v
-  · exact LogQ.zero
-  · exact ⟨mdifferentiable_const, by rw [ord_zero]; exact le_top⟩
-
-lemma add (h : Vanish v n f) (h' : Vanish v n g) : Vanish v n (f + g) := by
-  cases v
-  · exact LogQ.add h h'
-  · exact ⟨h.1.add h'.1, (le_min h.2 h'.2).trans le_ord_add⟩
-
-lemma mul (h : Vanish v m f) (h' : Vanish v n g) : Vanish v (m + n) (f * g) := by
-  cases v
-  · exact LogQ.mul h h'
-  · refine ⟨h.1.mul h'.1, ?_⟩
-    rw [ord_mul h.1 h'.1, Nat.cast_add]
-    exact add_le_add h.2 h'.2
-
-lemma smul (c : ℂ) (h : Vanish v n f) : Vanish v n (c • f) := by
-  simpa only [zero_add] using! (const c).mul h
-
-lemma pow (h : Vanish v n f) (k : ℕ) : Vanish v (n * k) (f ^ k) := by
-  induction k with
-  | zero => rw [mul_zero, pow_zero]; exact const 1
-  | succ k ih => rw [Nat.mul_succ, pow_succ]; exact ih.mul h
-
-lemma serre (k : ℂ) (h : Vanish v n f) : Vanish v (n - 1) (serreDerivative k f) := by
-  cases v with
-  | none => exact LogQ.of_le (Nat.sub_le ..) (LogQ.serre k h)
-  | some z =>
-    refine ⟨serreDerivative_mdifferentiable _ h.1, ?_⟩
-    cases n with
-    | zero => simp
-    | succ n =>
-      have hpos : 0 < ord z f := lt_of_lt_of_le (by simp) h.2
-      have h0 : f z = 0 := by
-        by_contra he
-        exact hpos.ne' ((ord_eq_zero h.1).mpr he)
-      have hh := h.2
-      rw [← ord_serre k h.1 h0, Nat.cast_add, Nat.cast_one] at hh
-      exact (WithTop.add_le_add_iff_right (by simp : (1 : ℕ∞) ≠ ⊤)).mp hh
-
-variable {α : Type*}
-
-lemma sum (s : Finset α) (F : α → ℍ → ℂ) (h : ∀ i, Vanish v n (F i)) :
-    Vanish v n (∑ i ∈ s, F i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (zero (v := v) (n := n))
-  | insert i s hi ih => rw [Finset.sum_insert hi]; exact (h i).add ih
-
-lemma prod (s : Finset α) (F : α → ℍ → ℂ) (N : α → ℕ)
-    (h : ∀ i, Vanish v (N i) (F i)) :
-    Vanish v (∑ i ∈ s, N i) (∏ i ∈ s, F i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.prod_empty, Finset.sum_empty]; exact const 1
-  | insert i s hi ih =>
-    rw [Finset.prod_insert hi, Finset.sum_insert hi]
-    exact (h i).mul ih
-
-lemma det [DecidableEq α] [Fintype α] (M : Matrix α α (ℍ → ℂ)) (N : α → ℕ)
-    (h : ∀ i j, Vanish v (N j) (M i j)) :
-    Vanish v (∑ j, N j) M.det := by
-  rw [Matrix.det_apply']
-  refine sum _ _ fun σ => ?_
-  have hp := prod Finset.univ (fun j => M (σ j) j) N (fun j => h _ j)
-  let a : ℤ := (Equiv.Perm.sign σ : ℤ)
-  have ha : Vanish v 0 (a : ℍ → ℂ) := by
-    simpa only [Pi.intCast_def] using (const (v := v) (a : ℂ))
-  simpa only [zero_add] using ha.mul hp
-
-end Vanish
-
 section LevelOne
-
-lemma periodic_one {f : ℍ → ℂ} {k : ℤ} (hs : ∀ γ : SL(2, ℤ), f ∣[k] γ = f) :
-    Function.Periodic (f ∘ ofComplex) 1 := by
-  let F : SlashInvariantForm 𝒮ℒ k := ⟨f, fun _ ⟨γ, hγ⟩ => hγ ▸ hs γ⟩
-  simpa only [ofReal_one] using!
-    SlashInvariantFormClass.periodic_comp_ofComplex F one_mem_strictPeriods_SL
-
-def ofBounded (f : ℍ → ℂ) {k : ℤ} (hf : MDiff f) (hb : IsBoundedAtImInfty f)
-    (hs : ∀ γ : SL(2, ℤ), f ∣[k] γ = f) : ModularForm 𝒮ℒ k where
-  toFun := f
-  slash_action_eq' := fun _ ⟨γ, hγ⟩ => hγ ▸ hs γ
-  holo' := hf
-  bdd_at_cusps' hc := (OnePoint.isBoundedAt_iff_forall_SL2Z hc).mpr fun γ _ => by rwa [hs]
-
-def ofLogQ (f : ℍ → ℂ) {k : ℤ} (h : LogQ 0 f)
-    (hs : ∀ γ : SL(2, ℤ), f ∣[k] γ = f) : ModularForm 𝒮ℒ k :=
-  ofBounded f h.holo
-    (by
-      obtain ⟨_, ha, _⟩ := h.descend (periodic_one hs)
-      exact ha.tendsto.isBigO_one ℝ)
-    hs
 
 lemma InQ.an_zero {f : ℍ → ℂ} {g : ℂ → ℂ} (h : InQ f g) :
     AnalyticAt ℂ g 0 := h.an (by simp)
@@ -409,9 +322,18 @@ lemma inQ_cuspFunction {k : ℤ} (F : ModularForm 𝒮ℒ k) :
           Metric.isOpen_ball _ (mem_ball_zero_iff.mpr hq)
       eq := fun z => (eq_cuspFunction z one_ne_zero hp).symm }
 
-lemma order_le {k : ℤ} (F : ModularForm 𝒮ℒ k) (hne : F ≠ 0)
-    {n : ℕ} (h : LogQ n F) : n ≤ k.toNat / 12 := by
-  obtain ⟨a, ha, hao⟩ := h.descend (periodic_one (modular_slash F))
+lemma order_le {f : ℍ → ℂ} {k : ℤ} (hs : ∀ γ : SL(2, ℤ), f ∣[k] γ = f) (hne : f ≠ 0)
+    {n : ℕ} (h : LogQ n f) : n ≤ k.toNat / 12 := by
+  let F₀ : SlashInvariantForm 𝒮ℒ k := ⟨f, fun _ ⟨γ, hγ⟩ => hγ ▸ hs γ⟩
+  obtain ⟨a, ha, hao⟩ := h.descend (by simpa only [ofReal_one] using!
+    SlashInvariantFormClass.periodic_comp_ofComplex F₀ one_mem_strictPeriods_SL)
+  let F : ModularForm 𝒮ℒ k :=
+    { toFun := f
+      slash_action_eq' := fun _ ⟨γ, hγ⟩ => hγ ▸ hs γ
+      holo' := h.holo
+      bdd_at_cusps' hc := (OnePoint.isBoundedAt_iff_forall_SL2Z hc).mpr fun γ _ => by
+        rw [hs]
+        exact ha.tendsto.isBigO_one ℝ }
   have hc := inQ_cuspFunction F
   rw [analyticOrderAt_congr (ha.unique hc),
     natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hc.an_zero] at hao
@@ -419,7 +341,8 @@ lemma order_le {k : ℤ} (F : ModularForm 𝒮ℒ k) (hne : F ≠ 0)
     refine PowerSeries.le_order _ _ fun i hi => ?_
     rw [qExpansion_coeff, hao i (by exact_mod_cast hi), mul_zero]
   by_contra! hn
-  exact hne (sturm_bound_levelOne (lt_of_lt_of_le (by exact_mod_cast hn) ho))
+  have h0 := sturm_bound_levelOne (lt_of_lt_of_le (by exact_mod_cast hn) ho)
+  exact hne (funext fun z => DFunLike.congr_fun h0 z)
 
 end LevelOne
 

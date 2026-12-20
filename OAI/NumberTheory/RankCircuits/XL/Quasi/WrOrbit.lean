@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Quasi.Wronskian
@@ -130,18 +131,15 @@ lemma orbit_order (hV : Space V) (hs : Stable V) [FiniteDimensional ℂ V]
       split
       · subst j; rw [hi]; exact hl
       · exact hV (f j)
-    have h := Vanish.det (v := none) (rows f) van (fun i j => jet_log (hlog j) i)
+    have h := LogQ.det (rows f) van (fun i j => jet_log (hlog j) i)
     rw [show ∑ j, van j = N by simp [van]] at h
     exact h
-  have lw12 : LogQ (N*12) (W^12) := Vanish.pow (v := none) lw _
+  have lw12 : LogQ (N*12) (W^12) := lw.pow _
   have : Nonempty (Fin n) := ⟨i⟩
   have span := (hV.independent f nw).span_eq_top_of_card_eq_finrank (Fintype.card_fin n)
-  let F := ofLogQ (W^12) (lw12.of_le (Nat.zero_le _))
-    (twelfth (total n) W nw (slash_scalar hV hs f span))
-  have hF : F ≠ 0 := by
-    obtain ⟨z,hz⟩ := Function.ne_iff.mp nw
-    exact fun e => (pow_ne_zero 12 hz) (DFunLike.congr_fun e z)
-  have := order_le F hF lw12
+  obtain ⟨z,hz⟩ := Function.ne_iff.mp nw
+  have := order_le (twelfth (total n) W nw (slash_scalar hV hs f span))
+    (fun e => pow_ne_zero 12 hz (congrFun e z)) lw12
   have h : total n ≤ (↑(2*n^2 : ℕ) : ℤ) := by push_cast; exact total_bound n
   change 12*N ≤ 2*n^2
   omega

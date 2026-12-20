@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Exponential.ME.Order
@@ -107,12 +108,6 @@ def rows (f : Fin n → V) : Matrix (Fin n) (Fin n) (ℍ → ℂ) :=
 
 lemma rows_apply (f : Fin n → V) (i j) : rows f i j = jet i (f j) := rfl
 
-lemma log_det (M : Matrix (Fin n) (Fin n) (ℍ → ℂ))
-    (h : ∀ i j, LogQ 0 (M i j)) : LogQ 0 M.det := by
-  have h' := Vanish.det (v := none) M (fun _ => 0) h
-  rw [Finset.sum_const_zero] at h'
-  exact h'
-
 lemma Space.extend (hV : Space V) (f : Fin n → V) (z : ℍ)
     (hz : (rows f).det z ≠ 0) (g : V) (hg : g ≠ 0)
     (he : hV.evalJets z n g = 0) :
@@ -125,7 +120,7 @@ lemma Space.extend (hV : Space V) (f : Fin n → V) (z : ℍ)
   have hcof (i) : MDiff (cof i) := by
     have hin : MDiff ((-1 : ℍ → ℂ)^(i.val+n)) :=
       mdifferentiable_const (c := ((-1 : ℂ)^(i.val+n)))
-    exact hin.mul (log_det _ (fun _ _ => jet_log (hV _) _)).holo
+    exact hin.mul (LogQ.det _ (fun _ => 0) (fun _ _ => jet_log (hV _) _)).holo
   have ecof : cof (Fin.last n) = (rows f).det := by
     have mat : M.submatrix Fin.castSucc Fin.castSucc = rows f := by
       ext i j z
