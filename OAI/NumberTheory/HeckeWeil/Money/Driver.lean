@@ -3,6 +3,10 @@ public import OAI.NumberTheory.HeckeWeil.Money.Oracle
 public import OAI.NumberTheory.HeckeWeil.Money.Boost
 public import OAI.NumberTheory.HeckeWeil.Money.Scope
 
+public section
+theorem OAI.NumberTheory.HeckeWeil.Money.mark (info : String) (p : Prop) (h : p) : p := h
+end
+
 public meta section
 namespace OAI.NumberTheory.HeckeWeil.Money
 open Lean Meta Search
@@ -153,7 +157,7 @@ Solvers ramp up theory strength if reaching putative countermodels. Budget
 approximate: we check it between slices so small increases don't perturb
 prior solving. -/
 partial def race (p : Problem) (cfg : Config) (h : Heuristic) (debug : Bool)
-    (rs : List Runner) (budget : Nat) : MetaM Expr := do
+    (rs : List Runner) (budget : Nat) : MetaM (Expr × String) := do
   let some (r, rest) := pop rs
     | throwError "money failed (see trace.money; reached candidate models)"
   if budget == 0 then
@@ -174,7 +178,7 @@ partial def race (p : Problem) (cfg : Config) (h : Heuristic) (debug : Bool)
   let budget := budget - (s.work - work)
   let s := if debug then { s with events := some #[] } else s
   match stop with
-  | .proof t => return t.get
+  | .proof t => return (t.get, s!"{r.c.name}/{k}")
   | .limit => race p cfg h debug (⟨r.c, some (o, s), k⟩ :: rest) budget
   | .stuck =>
     if k < top then
@@ -183,10 +187,13 @@ partial def race (p : Problem) (cfg : Config) (h : Heuristic) (debug : Bool)
       trace[money.model] "{r.c.name}\n{showModel o s}"
       race p cfg h debug rest budget
 
-def solve (p : Problem) (cfg : Config) (h : Heuristic) : MetaM Expr := do
-  let rs : List Runner := (plan p cfg).toList.map fun c =>
+def solve (p : Problem) (cfg : Config) (h : Heuristic) : MetaM (Expr × String) := do
+  let cs := plan p cfg
+  let rs : List Runner := cs.toList.map fun c =>
     { c := if c.boost == .off then c else { c with lag := c.lag + h.boostDelay } }
-  race p cfg h (← isTracingEnabledFor `money.search) rs cfg.budget
+  let (pf, w) ← race p cfg h (← isTracingEnabledFor `money.search) rs cfg.budget
+  let labels := (cs.toList.map (·.scope.label)).eraseDups
+  return (pf, s!"{w}|{",".intercalate labels}")
 
 /-- Split conjunctions. Solve each distinct leaf goal separately. -/
 partial def split (reader : Parser.Reader) (leaf : Expr → MetaM Expr)
@@ -239,10 +246,25 @@ def prove (type : Expr) (args : Array Expr := #[]) (only := false)
   let leaf := fun type => withLocalDeclD `against (mkNot type) fun h => do
     let start ← IO.getNumHeartbeats
     let (p, heuristic) ← Parser.collect reader (#[{ pf := h }] ++ facts) s.hooks prepare
-    let pf ← Driver.solve p cfg (heuristic p)
+    let (pf, info) ← Driver.solve p cfg (heuristic p)
+    let pre := `OAI.NumberTheory.HeckeWeil.Money
+    let ext := [`Real.log_exp, `Real.exp_pos, `Real.sqrt_nonneg, `Real.log_neg_eq_log,
+      `Real.log_abs, `Real.log_inv, `Real.log_zero, `Real.log_one, `Real.rpow_zero,
+      `Real.one_rpow, `norm_nonneg, `dist_nonneg, `Real.two_le_pi, `Real.pi_le_four,
+      `ENNReal.toReal_nonneg, `NNReal.coe_nonneg]
+    let tags := pf.getUsedConstants.filterMap fun n =>
+      if pre.isPrefixOf n then some (n.replacePrefix pre .anonymous).toString
+      else if ext.contains n then some n.toString else none
+    let fm ← getFileMap
+    let ref ← getRef
+    let line := match ref.getPos? with
+      | some pos => toString (fm.toPosition pos).line
+      | none => "?"
+    let info := s!"{line}|{info}|{",".intercalate tags.toList}"
     let pf ← if cfg.aux then mkAuxTheorem (mkConst ``False) pf (zetaDelta := true) else pure pf
     trace[money] "total {((← IO.getNumHeartbeats) - start) / 1000} k-hb"
-    return mkApp2 (mkConst ``Classical.byContradiction) type (← mkLambdaFVars #[h] pf)
+    return mkApp3 (mkConst ``mark) (mkStrLit info) type
+      (mkApp2 (mkConst ``Classical.byContradiction) type (← mkLambdaFVars #[h] pf))
   (Driver.split reader leaf type).run' {}
 
 open Elab Tactic
