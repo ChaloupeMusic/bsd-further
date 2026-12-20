@@ -15,22 +15,6 @@ open Filter AR
 variable {s : Scale} {G : Geo s} {A B C D : Reg s}
 variable {t : ℝ}
 
-lemma heat_act_prod (x : G (A ×ₑ B)) (g : Gate A C) (h : Gate B D) (t : ℝ) :
-    heat ((g.prod h).act x) t = (g.prod h).act (heat x t) :=
-  (drift_heat ..).unique <| ((drift_heat x t).act _).congr (by simp [reading])
-
-lemma heat_assoc (x : G (A ×ₑ B)) (z : G C) (t : ℝ) :
-    heat ((Gate.assoc _ _ _).act (x ⊗ₑ z)) t =
-      (Gate.assoc _ _ _).act (heat x t ⊗ₑ z) :=
-  (drift_heat ..).unique <|
-    (((drift_heat x t).tensor (drift_zero z t)).act _).congr (by simp [reading])
-
-lemma heat_inter (x : G (A ×ₑ B)) (y : G (C ×ₑ D)) (t : ℝ) :
-    heat ((Gate.inter _ _ _ _).act (x ⊗ₑ y)) t =
-      (Gate.inter _ _ _ _).act (heat x t ⊗ₑ heat y t) :=
-  (drift_heat ..).unique <|
-    (((drift_heat x t).tensor (drift_heat y t)).act _).congr (by simp [reading])
-
 lemma emit_reading_cold (f : Value (A ×ₑ B) C) (ht : 0 ≤ t) :
     Emit (reading G A B t) f 0 := by
   let p (i : s.idx) (a : A i) :=

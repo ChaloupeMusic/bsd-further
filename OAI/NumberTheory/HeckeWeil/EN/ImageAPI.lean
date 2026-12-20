@@ -1,5 +1,6 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
-public import OAI.NumberTheory.HeckeWeil.EN.PromotionAPI
+public import OAI.NumberTheory.HeckeWeil.EN.GradeAPI
 public import OAI.NumberTheory.HeckeWeil.EN.Tiny
 public import OAI.NumberTheory.HeckeWeil.EN.Image
 
@@ -96,15 +97,9 @@ class ImageResults (G : Geo s) {A B : Reg s} (f : Value A B) : Prop where
   pull_pair [EmAPI] [ProjLaw G] (hf : Quasi f) {C} {g : Value A C} (hg : Quasi g)
       (a) (y : Em G B) (z : Em G C) :
     pull a (f.pair g) (y ⊞ₑ z) = pull a f y ⊔ pull a g z
-  pull_prod [EmAPI] [ProjLaw G] (hf : Quasi f) {C D} {g : Value C D} (hg : Quasi g)
-      (a) (y : Em G B) (z : Em G D) :
-    pull a (f.prod g) (y ⊞ₑ z) = pull a f y ⊞ₑ pull a g z
   push_row [EmAPI] [ProjLaw G] (hf : Quasi f) {C} {g : Value C B} (hg : Quasi g)
       (b) (x : Em G A) (z : Em G C) :
     push b (f.row g) (x ⊞ₑ z) = push b f x ⊓ push b g z
-  push_prod [EmAPI] [ProjLaw G] (hf : Quasi f) {C D} {g : Value C D} (hg : Quasi g)
-      (b) (x : Em G A) (z : Em G C) :
-    push b (f.prod g) (x ⊞ₑ z) = push b f x ⊞ₑ push b g z
 
   -- Fusion/projection formulas and interval-surjectivity
   pull_inf_push [EmAPI] [ProjLaw G] (hf : Quasi f) {a b} {x : Em G A} {y : Em G B}
@@ -203,7 +198,7 @@ export ImageResults (
   emit_comp emit_pull pull_le pull_le_iff le_push le_push_iff pull_emit emit_push pull_lower
   push_upper pull_upper push_lower pull_cap push_cap pull_anchor push_anchor pull_raise
   push_lowering pull_shift push_shift shift_pull shift_push pull_clip pull_mono push_mono
-  pull_sup push_inf pull_comp push_comp pull_pull pull_pair pull_prod push_row push_prod
+  pull_sup push_inf pull_comp push_comp pull_pull pull_pair push_row
   pull_inf_push push_sup_pull pull_push push_pull pull_interval push_interval pull_neg pull_add
   pull_sub pull_eq pull_tiny push_tiny len_pull gap_pull_push gap_pull gap_push len_pull_le
   len_pull_zero dist_pull dist_push continuous_pull continuous_push val_twist twist_cap
@@ -235,16 +230,6 @@ class ImageMiscResults (G : Geo s) : Prop where
   pull_snd [EmAPI] [ProjLaw G] {A B} (a) (x : Em G B) :
     pull a (Value.snd A B) x = anchor a ⊞ₑ (x ⊔ anchor a)
 
-  fresh_balanced [EmAPI] [ProjLaw G] {A B} {x : G A} (hx : Lower x 0)
-      {f : Value A B} (hf : Balanced f) {y : Em G B} (hy : 0 ≤ y) (h : Emit x f y.val) :
-    len y ≤ len x ∧ size y ≤ size x
-  fresh_chord [EmAPI] [ProjLaw G] {A B C} {x : G A} (hx : Lower x 0)
-      {f : Value A B} {g : Value B C} (hg : Quasi g) (hf : Balanced (g ∘ₑ f))
-      {y : G B} (h : Emit x f y)
-      {r : unitInterval} (hr : 0 < r) {z : Em G C} (hz : 0 ≤ z)
-      (hc : chord 0 y r = (pull 0 g z).val) :
-    len y ≤ len x ∧ size y ≤ size x
-
 namespace Tiny
 export ImageMiscResults (
   emit_tiny pull_eq_anchor)
@@ -258,32 +243,16 @@ export ImageMiscResults (
   pull_act push_apply)
 end RIso
 
-namespace Lower
-export ImageMiscResults (
-  fresh_balanced fresh_chord)
-end Lower
-
 attribute [simp]
   ImageMiscResults.pull_id ImageMiscResults.push_id ImageMiscResults.pull_zero
   ImageMiscResults.push_zero
 
-/-- Upper bound for defect in terms of entropy and displacement. -/
-class DefectResults (G : Geo s) : Prop where
-  defect_le_entropy {A D B K} (x : G A) (g : Value A D) (t : G D) (y : G B)
-      (e : Gate B (D ×ₑ K)) (f : Value (A ×ₑ D) B)
-      (h : ∀ i a d b, (e i (b + f i (a, d))).1 = (e i b).1 + (g i a - d)) :
-    defect x g t ≤ len t + entropy (e.act y) + Real.sqrt D.rate * disp (x ⊗ₑ t) f y
-
-export DefectResults (
-  defect_le_entropy)
-
 /-- Pull, push, probe API. Extends the grading, promotion etc. API. -/
-class ImageAPI : Prop extends PromotionAPI where
+class ImageAPI : Prop extends GradeAPI where
   image : ∀ {s : Scale} (G : Geo s) {A B : Reg s} (f : Value A B) [ProjLaw G] [EA G],
       ImageResults G f
   imageMisc : ∀ {s : Scale} (G : Geo s) [ProjLaw G] [EA G], ImageMiscResults G
-  defect : ∀ {s : Scale} (G : Geo s) [ProjLaw G] [EA G], DefectResults G
 
-attribute [instance] ImageAPI.image ImageAPI.imageMisc ImageAPI.defect
+attribute [instance] ImageAPI.image ImageAPI.imageMisc
 
 end OAI.NumberTheory.HeckeWeil.Ent

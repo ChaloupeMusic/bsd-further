@@ -1,8 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
-public import OAI.NumberTheory.HeckeWeil.EN.ProbeBounds
+public import OAI.NumberTheory.HeckeWeil.EN.RankFusion
 public import OAI.NumberTheory.HeckeWeil.EN.FunctorOps
 public import OAI.NumberTheory.HeckeWeil.EN.ImageAPI
-public import OAI.NumberTheory.HeckeWeil.EN.ProvePromotion
+public import OAI.NumberTheory.HeckeWeil.EN.ProveGrade
 
 /-!
 # Assembly of ImageAPI
@@ -49,9 +50,7 @@ lemma images (G : Geo s) (f : Value A B) [EA G] : ImageResults G f where
   push_comp hf := ENProof.push_comp hf
   pull_pull hf := ENProof.pull_pull hf
   pull_pair hf := ENProof.pull_pair hf
-  pull_prod hf := ENProof.pull_prod hf
   push_row hf := ENProof.push_row hf
-  push_prod hf := ENProof.push_prod hf
   pull_inf_push hf := ENProof.pull_inf_push hf
   push_sup_pull hf := ENProof.push_sup_pull hf
   pull_push hf := ENProof.pull_push hf
@@ -97,17 +96,11 @@ lemma miscImages (G : Geo s) [EA G] : ImageMiscResults G where
   push_apply := ENProof.push_apply
   pull_fst := ENProof.pull_fst
   pull_snd := ENProof.pull_snd
-  fresh_balanced := ENProof.fresh_balanced
-  fresh_chord := ENProof.fresh_chord
 
-lemma defectResults (G : Geo s) : DefectResults G :=
-  ⟨ENProof.defect_le_entropy⟩
-
-/-- ImageAPI, including PromotionAPI. -/
+/-- ImageAPI, including GradeAPI. -/
 theorem imageAPI : ImageAPI where
-  toPromotionAPI := promotionAPI
+  toGradeAPI := gradeAPI
   image G _ _ f _ _ := images G f
   imageMisc G _ _ := miscImages G
-  defect G _ _ := defectResults G
 
 end OAI.NumberTheory.HeckeWeil.Ent.ENProof

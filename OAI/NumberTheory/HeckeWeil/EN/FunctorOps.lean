@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Adjunction
 public import OAI.NumberTheory.HeckeWeil.EN.LargeHeat
@@ -5,10 +6,7 @@ public import OAI.NumberTheory.HeckeWeil.EN.LargeHeat
 /-!
 # Functoriality and additive operations on images
 
-Again by arrow test. For product of label maps applied to product
-of emitters, the most transparent way to see compatibility is directly
-by grading of products, here using the version (`grade_inter_em`)
-with only ProjLaw needed instead of GroupLaw.
+Again by arrow test.
 -/
 
 @[expose] public section
@@ -62,30 +60,6 @@ lemma push_row (hf : Quasi f) {C : Reg s} {g : Value C B} (hg : Quasi g)
   refine eq_of_forall_le_iff (fun y => ?_)
   rw [le_push (hf.row hg), le_inf_iff, le_push hf, le_push hg, qrow hf hg]
   tauto
-
-lemma twist_prod (hf : Quasi f) {g : Value C D} (hg : Quasi g)
-    (x : Em G A) (u : Em G C) (y : Em G B) (v : Em G D) :
-    (twist (f.prod g) (x ⊞ₑ u) (y ⊞ₑ v)).val =
-      (Gate.inter _ _ _ _).act ((twist f x y).val ⊗ₑ (twist g u v).val) := by
-  have e : Gate.difference (f.prod g) =
-      ((Gate.inter A C B D).trans ((Gate.difference f).prod (Gate.difference g))).trans
-        (Gate.inter _ _ _ _) := Gate.ext fun _ _ => rfl
-  rw [val_twist (hf.prod hg), val_twist hf, val_twist hg, val_box, val_box, e]
-  simp
-
-lemma pull_prod (hf : Quasi f) {C D : Reg s} {g : Value C D} (hg : Quasi g)
-    (a) (y : Em G B) (z : Em G D) :
-    pull a (f.prod g) (y ⊞ₑ z) = pull a f y ⊞ₑ pull a g z := by
-  apply Em.ext
-  rw [pull, pull, pull, val_box, val_ker, val_ker, val_ker, ← box_anchor,
-    twist_prod hf hg, grade_inter_em]
-
-lemma push_prod (hf : Quasi f) {C D : Reg s} {g : Value C D} (hg : Quasi g)
-    (b) (x : Em G A) (z : Em G C) :
-    push b (f.prod g) (x ⊞ₑ z) = push b f x ⊞ₑ push b g z := by
-  apply Em.ext
-  rw [push, push, push, val_box, val_port, val_port, val_port, ← box_anchor,
-    twist_prod hf hg, grade_inter_em]
 
 lemma emit_inf_inf (hf : Quasi f) {x x' : Em G A} {y y' : Em G B}
     (h : Emit x.val f y.val) (h' : Emit x'.val f y'.val) :
