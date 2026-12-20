@@ -169,25 +169,13 @@ structure Config where
   ae : Bool := false
   /-- Focus: use the second variant of `Ascend.Along`. -/
   full : Bool := false
-  /-- Focus: when pulling a sum at a product, try right operand before left. -/
-  right : Bool := false
   /-- Focus: pull through other registered sums via `Exchange`. -/
   swap : Bool := false
-  /-- Focus: if a constant can't otherwise be pulled, divide by mass
-  (requires nonzero mass). -/
-  normalize : Bool := false
   /-- Assume probability (mass one) for all pulled/pushed sums. If relying
   on this, and mass isn't recognized as one, generates side goal. -/
   prob : Bool := false
-  /-- Atomize: distribute products of nonconstants inside sums.
-  Also turns division by nonconstants into multiplication by inverse. -/
-  expand : Bool := true
-  /-- Atomize (requires `expand`): sort factors of monomials. -/
-  sort : Bool := true
-  /-- Atomize (requires `expand`): expand nonconstant square as product. -/
+  /-- Atomize: expand nonconstant square as product. -/
   square : Bool := false
-  /-- Atomize: also process sums inside other sums. -/
-  nested : Bool := true
   /-- Return nontrivial side goals instead of attempting to solve them. -/
   side : Bool := false
   deriving Inhabited
@@ -365,10 +353,6 @@ def prob (t : Op) (x : Expr) : M Cert := do
     else need (mkApp2 t.s.eq t.mass t.s.one)
   return ⟨x, x, t.form ``Display.probability #[t.mass,t.display,x,h]⟩
 
-def normalized (t : Op) (x : Expr) : M Cert := do
-  let h ← need (mkApp3 (mkConst ``Ne [t.s.u.succ]) t.s.K t.mass t.s.zero)
-  return ⟨mkApp2 t.s.div x t.mass, x, t.form ``Display.normalized #[t.mass,t.display,x,h]⟩
-
 def neg (t : Op) (a : Cert) : Cert :=
   ⟨mkApp t.s.neg a.body, mkApp t.s.neg a.val,
     t.form ``Sums.neg #[a.family t,a.val,a.pf]⟩
@@ -389,6 +373,9 @@ def mulRight (t : Op) (c : Expr) (a : Cert) : Cert :=
 def div (t : Op) (c : Expr) (a : Cert) : Cert :=
   ⟨mkApp2 t.s.div a.body c, mkApp2 t.s.div a.val c,
     t.form ``Sums.div #[c,a.family t,a.val,a.pf]⟩
+
+def eq (t : Op) (a : Cert) : Rewrite :=
+  ⟨t.apply a.body, a.val, some (t.form ``Sums.eq #[a.family t,a.val,a.pf])⟩
 
 end Op
 

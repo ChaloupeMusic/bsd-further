@@ -15,13 +15,12 @@ open Parser.Tactic (optConfig location)
 /-- Pull occurrences of a linear sum (optionally specify `[op]`)
 out of a goal `R lhs rhs`. Leaves a goal `∀ i, R ...` (`+ae`: along,
 `+full`: along second variant).
-Options `+right` for products, `+swap` for Fubini,
-`+prob` to assume probability, `+normalize` divide constants by mass,
+Options `+swap` for Fubini, `+prob` to assume probability,
 `+side` to return side conditions. -/
 scoped syntax (name := focusTac) &"focus_sum" optConfig (ppSpace "[" term "]")? : tactic
 
 /-- In goal or hypotheses `R lhs rhs` over a field, push linear sums inward.
-Options `+square`, `-sort`, `-expand`, `-nested`, `+prob` to assume probability,
+Options `+square`, `+prob` to assume probability,
 `+side` to return side conditions. -/
 scoped syntax (name := atomTac) &"atom_sum" optConfig (location)? : tactic
 

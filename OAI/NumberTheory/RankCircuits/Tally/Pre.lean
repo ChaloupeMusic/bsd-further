@@ -206,8 +206,4 @@ def finish (g : MVarId) (solver : Solver) (r : Reveal)
   g.assign pf
   replaceMainGoal []
 
-def elabField (k : Term) : TacticM Expr :=
-  Term.withoutErrToSorry do
-    settled (← Term.withSynthesize (Term.elabType k))
-
 end OAI.NumberTheory.RankCircuits.Tally.Engine.Pre

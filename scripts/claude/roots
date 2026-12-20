@@ -1,4 +1,5 @@
 OAI.NumberTheory.BSD.RADCOM.C05.Frames.Tactic
+OAI.NumberTheory.BSD.RADCOM.C10.Actual.Apart
 OAI.NumberTheory.BSD.RADCOM.Chase.Parse
 OAI.NumberTheory.EllipticRank.Housing.MCash
 OAI.NumberTheory.HeckeWeil.Money.Driver
@@ -11,12 +12,20 @@ OAI.NumberTheory.RankCircuits.Cash.Search
 OAI.NumberTheory.RankCircuits.Mist.Tactic
 OAI.NumberTheory.RankCircuits.NSA.Named
 OAI.NumberTheory.RankCircuits.NSA.Transfer
+OAI.NumberTheory.RankCircuits.SQ.Deck
+OAI.NumberTheory.RankCircuits.SQ.Meter.Lattice
+OAI.NumberTheory.RankCircuits.SQ.Portal
+OAI.NumberTheory.RankCircuits.SQ.Rate
+OAI.NumberTheory.RankCircuits.SQ.Route.Carriage
 OAI.NumberTheory.RankCircuits.Tally.Arithmetic
+OAI.NumberTheory.RankCircuits.Tally.Atom
+OAI.NumberTheory.RankCircuits.Tally.Basic
 OAI.NumberTheory.RankCircuits.Tally.Core
 OAI.NumberTheory.RankCircuits.Tally.Foam
+OAI.NumberTheory.RankCircuits.Tally.Focus
+OAI.NumberTheory.RankCircuits.Tally.Normal
 OAI.NumberTheory.RankCircuits.Tally.Pre
 OAI.NumberTheory.RankCircuits.Tally.Tactic
-OAI.NumberTheory.RankCircuits.Tally.X
 OAI.NumberTheory.RankCircuits.Trop.Tactic
 OAI.NumberTheory.RankCircuits.XTrop.Label
 OAI.NumberTheory.RankCircuits.XTrop.Props
