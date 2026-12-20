@@ -1,6 +1,7 @@
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Length
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -39,9 +40,9 @@ variable [z.Good]
 
 theorem chi_size : z.chi ≺ₐ[z.b] z.p := by
   have b : avg (fun i => avg (fun k => z.pair i k * B.kol (z.refCut i) (z.refCut k))) ≼ₐ[z.b] 1 :=
-    avg_grow (fun i => avg_grow (fun k => by trop [z.kol_bounds (z.refCut i) (z.refCut k)]))
+    avg_grow (fun i => avg_grow (fun k => by xtrop (tier := 0) [z.kol_bounds (z.refCut i) (z.refCut k)]))
   unfold chi
-  trop only [avg_much (fun i : z.I => Good.A_cost i), b]
+  xtrop (tier := 0) only [avg_much (fun i : z.I => Good.A_cost i), b]
 
 theorem parts (i k) :
     z.pairPart i k + z.pairPart k i = z.pair i k * B.kol (z.refCut i) (z.refCut k) := by
@@ -72,7 +73,7 @@ theorem chi_past :
   rw [← h]; tally_cash only
 
 theorem past_size (i k) : z.pastCharge i k ≼ₐ[z.b] 1 := by
-  unfold pastCharge; split <;> trop
+  unfold pastCharge; split <;> xtrop (tier := 0)
 
 theorem cheap_pass {D} (d : z.s.Cheap D) (i α) : (z.label i).Cheap (z.pass D i α) :=
   (z.source.cut (Good.expand i).solid (Good.record i _) (z.cheap_run d (past i) α) (z.label_A i)).2
@@ -93,17 +94,17 @@ theorem record_fee (i k : z.I) (e) (V Y)
   rw [leak_sup, sup_comm] at pen_start
   have a : (z.pastCharge i k * B.kol V (z.A i) - z.pastCharge i k * (1 - B.len Y)) / z.T ≤ₐ[B.r]
       (z.label i).pen e V Y - (z.label i).pen e V (z.A i) := by
-    unfold kol; trop +ring only [pen_top, pen_pass, pen_start]
+    unfold kol; xtrop (tier := 0) only [pen_top, pen_pass, pen_start]
   have b : z.pairPart i k =ₐ[z.b] z.pastCharge i k * B.kol V (z.A i) := by
     unfold pairPart
     by_cases h : k ∈ past i
-    · trop +ring only [ko h,z.past_size i k,
+    · xtrop (tier := 0) only [ko h,z.past_size i k,
         z.pastCharge i k * (B.kol V (z.A i) - B.kol (z.refCut k) (z.refCut i))]
-    · simp [pastCharge,h]; trop only
+    · simp [pastCharge,h]; xtrop (tier := 0) only
 
-  have c := a.mul_left_nonneg z.T_pos.le (by trop)
+  have c := a.mul_left_nonneg z.T_pos.le (by xtrop (tier := 0))
   rw [mul_div_cancel₀ _ z.T_pos.ne'] at c
-  trop only [b,c]
+  xtrop (tier := 0) only [b,c]
 
 
 theorem mass_T (f : z.I → G.R) (hf : Legal f := by legal) :
@@ -116,7 +117,7 @@ theorem record_cost (i : z.I) (Y : X.Sub) :
       z.p * (z.r i * (1 - B.len (z.A i))) - z.a.d (z.A i) := by
   have h := (Good.expand i).bounds Y
   rw [Good.len z] at h
-  trop +ring only [h,Good.d_upper (z:=z) Y,(Good.expand i).twist (z.label_A i)]
+  xtrop (tier := 0) only [h,Good.d_upper (z:=z) Y,(Good.expand i).twist (z.label_A i)]
 
 theorem record_step (i : z.I) (α : z.Ω) :
     z.s.d (z.run ⊤ (past i) α) - z.s.d (z.run ⊤ (plus i (past i)) α)
@@ -144,7 +145,7 @@ theorem record_step (i : z.I) (α : z.Ω) :
     intro k
     exact z.record_fee i k _ _ Y (h k).1 (h k).2.1 y (h k).2.2.1
   change _ ≤ₐ[z.b] _ - z.M * (_ - _ * (1 - B.len Y))
-  trop only [step,z.record_cost i Y,fees]
+  xtrop (tier := 0) only [step,z.record_cost i Y,fees]
 
 
 theorem record_delta (i : z.I) :
@@ -158,7 +159,7 @@ theorem record_delta (i : z.I) :
     unfold delta
     focus_sum
     exact z.record_step i
-  trop +ring only [h,z.pass_full i,avg_grow (z.past_size i),
+  xtrop (tier := 0) only [h,z.pass_full i,avg_grow (z.past_size i),
     z.M * (avg (z.pastCharge i) * avg (fun α => 1 - B.len (z.pass ⊤ i α)))]
 
 
@@ -171,9 +172,9 @@ theorem F_top : z.chi ≤ₐ[z.b] z.F ⊤ := by
     exact z.record_delta
   rw [← z.record_sum z.s.d, sub_div] at grade
   have e : z.corr ⊤ / z.T ≤ₐ[z.b] 0 := by
-    trop only [div_le_div_of_nonneg_right (z.corr_le ⊤) z.T_pos.le]
+    xtrop (tier := 0) only [div_le_div_of_nonneg_right (z.corr_le ⊤) z.T_pos.le]
   rw [F, focus_top, R, sub_div]
-  trop +ring only [grade, e, Good.s_top (z:=z),
+  xtrop (tier := 0) only [grade, e, Good.s_top (z:=z),
     z.bid_top.mul_left (Good.p_mod (z:=z)), z.chi_past]
 
 end Mill

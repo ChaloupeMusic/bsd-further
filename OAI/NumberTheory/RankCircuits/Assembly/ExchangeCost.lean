@@ -5,6 +5,7 @@ public import OAI.NumberTheory.RankCircuits.Assembly.Exchange
 public import OAI.NumberTheory.RankCircuits.Assembly.DuoGrade
 public import OAI.NumberTheory.RankCircuits.Assembly.Indicator
 public import OAI.NumberTheory.RankCircuits.Square.WC.Pole
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 noncomputable section
 
@@ -39,21 +40,21 @@ theorem dg_exchange (x : X.Fits t.h) (y : Y.Fits t.h) (z : Z.Fits t.h)
     a.dg X s + b.dg Y s ≤ₐ[G.res t.h.v]
       a.dg (fst X Y Z k) s + b.dg (snd X Y Z k) s +
         G.res k * (a.vol s + b.vol s - 2*(a ×ᵥ b).dg Z s) := by
-  have x1 : (X.shift (-(2*k))).Fits t.h := x.shift (by trop)
+  have x1 : (X.shift (-(2*k))).Fits t.h := x.shift (by xtrop (tier := 0))
   have y1 : (Y.shift (-k)).Fits t.h := y.shift m.neg
-  have z1 : (Z.scale (2*k)).Fits t.h := z.scale (by trop)
+  have z1 : (Z.scale (2*k)).Fits t.h := z.scale (by xtrop (tier := 0))
 
 
   have h := a.dg_prod b x1 y1 s
   have i := (a ×ᵥ b).dg_add (x1.prod y1) z1 s
   have e := a.dg_left_right b ((x1.prod y1).add z1) s
-  have kp : max (G.res (2*k)) 0 = 2*G.res k := by rtrop
+  have kp : max (G.res (2*k)) 0 = 2*G.res k := by xrtrop (tier := 0)
   rw [dg_scale _ _ _ _ s,kp] at i
   rw [dg_shift _ _ _ _ s,dg_shift _ _ _ _ s,
-    show G.res (-(2*k)) = -(2*G.res k) from by rtrop,Scale.res_neg] at h
+    show G.res (-(2*k)) = -(2*G.res k) from by xrtrop (tier := 0),Scale.res_neg] at h
   unfold fst snd Assembly.Exchange.pair Assembly.Exchange.base
   rw [dg_shift _ _ _ _ s]
-  trop +ring only [h,i,e]
+  xtrop (tier := 0) only [h,i,e]
 
 
 theorem dg_exchange_iso (x : X.Fits t.h) (y : Y.Fits t.h) (u : V ≃ₕ W)
@@ -69,9 +70,9 @@ theorem dg_exchange_iso (x : X.Fits t.h) (y : Y.Fits t.h) (u : V ≃ₕ W)
       a.pole b u.hom s + b.pole a u.symm.hom s := by
     have i := a.pole_inverse b u.hom u.symm.hom (by ext; simp) (by ext; simp) s
     unfold pole at *
-    rtrop only [t.gaps,i]
+    xrtrop (tier := 0) only [t.gaps,i]
 
-  exact e.trans (.add (.refl _) (l.mul_left (by rtrop)).le)
+  exact e.trans (.add (.refl _) (l.mul_left (by xrtrop (tier := 0))).le)
 
 theorem dg_relative {X' : V.Flag} (x : X.Fits t.h) (h : X'.Nudged X k) (u : V ≃ₕ W)
     (p : 0 < k) (m : t.h.Mod k) (s : t.Speed := t.fast) :
@@ -87,4 +88,4 @@ theorem dg_relative {X' : V.Flag} (x : X.Fits t.h) (h : X'.Nudged X k) (u : V �
     have e := a.dg_exchange_iso b q rr u p m s
     rwa [u.symm_move_move,inf_of_le_left n.le_shift,sup_of_le_right n.symm.shift_le,
       inf_of_le_left n'.symm.le_shift,sup_of_le_right n'.shift_le] at e
-  trop only [step x x' h,step x' x h.symm]
+  xtrop (tier := 0) only [step x x' h,step x' x h.symm]

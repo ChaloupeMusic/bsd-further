@@ -4,6 +4,7 @@ module
 public import OAI.NumberTheory.RankCircuits.Assembly.Shelter
 public import OAI.NumberTheory.RankCircuits.Assembly.BarRefund
 public import OAI.NumberTheory.RankCircuits.Assembly.VolMap
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 noncomputable section
 
@@ -27,7 +28,7 @@ variable [w.Graded]
 lemma Guard.mod (g : Guard a P c F) (n : Normal w V) {X : V.Flag}
     (h : (radiusBench a c F).cost X ≼ 1) : t.r.Mod (a.dg X) := by
   simp only [radiusBench,Bundle.height] at h
-  rtrop [g.cost,n.floor,n.unit,a.mod_dim,t.gaps]
+  xrtrop (tier := 0) [g.cost,n.floor,n.unit,a.mod_dim,t.gaps]
 
 variable [H.Rolls] [w.IsFree] {p : HPrime} {h : G.R}
 variable (hp : p ∈ t.pays) (hl : 0 < h) (hu : h ≤ G.res t.bar)
@@ -40,7 +41,7 @@ lemma Normal.bar_volume (n : Normal w V) (a : w.Bundle V V') :
   rw [n.unit, ← e]
   apply volumeUnit_eq
   rw [e, ← n.unit]
-  rtrop [V.volumeUnit_pos,n.floor,t.gaps]
+  xrtrop (tier := 0) [V.volumeUnit_pos,n.floor,t.gaps]
 
 
 variable [C.Compact]
@@ -54,11 +55,11 @@ lemma Guard.bar (g : Guard a P c F) (n : Normal w V) :
   intro X Y x y mx my k mk
   have m := a.dg_mid_bar hp hl.le hu
     (Flag.Close.fits x g.fits) (Flag.Close.fits y g.fits)
-    (g.mod n mx) (g.mod n my) k (by rtrop [t.gaps])
+    (g.mod n mx) (g.mod n my) k (by xrtrop (tier := 0) [t.gaps])
   rw [a.barDy_eq _ _ (t.only hp), a.barDy_eq _ _ (t.only hp)] at m
   simp only [radiusBench] at x y ⊢
   refine ⟨_,x.seg y (r:=1/2) (by norm_num) (by norm_num),?_,?_⟩
-  · rw [X.unitPt_seg Y (by trop),show G.res (1/2) = 1/2 by rtrop]
+  · rw [X.unitPt_seg Y (by xtrop (tier := 0)),show G.res (1/2) = 1/2 by xrtrop (tier := 0)]
   rw [f.map_unitPt,f.map_unitPt]
   rw [← Flag.nowe, ← Flag.nowe]
   rw [Flag.nowe_eq,Flag.nowe_eq,v]
@@ -66,9 +67,9 @@ lemma Guard.bar (g : Guard a P c F) (n : Normal w V) :
   have e (x : G.R) : h * (x/(h * V.volumeUnit)) = x / V.volumeUnit := by
     rw [← div_div, ← mul_div_assoc, mul_div_cancel₀ _ hl.ne']
   rw [e]
-  have j := m.mul_right_nonneg (inv_pos.mpr V.volumeUnit_pos).le (by rtrop [n.floor,t.gaps])
+  have j := m.mul_right_nonneg (inv_pos.mpr V.volumeUnit_pos).le (by xrtrop (tier := 0) [n.floor,t.gaps])
   simp only [Bundle.height,div_eq_mul_inv] at j ⊢
-  rtrop +ring only [j,t.gaps]
+  xrtrop (tier := 0) only [j,t.gaps]
 
 
 /-- Hot rigidity (bar depth bounded below), from low shelter.

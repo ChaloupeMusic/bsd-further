@@ -1,5 +1,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Iso
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -72,7 +73,7 @@ theorem dsq_disp_half :
 theorem dsq_close {a : ℝˢ} {X Y Z U : V.Pt}
     (h : len X Y ≺ₐ[a] 1) (k : len Z U ≺ₐ[a] 1) (m : len X Z ≼ₐ[a] 1) :
     dsq X Z =ₐ[a] dsq Y U := by
-  trop +ring [len_gap X Y Z U,(len X Z - len Y U)*(len X Z + len Y U)]
+  xtrop (tier := 0) [len_gap X Y Z U,(len X Z - len Y U)*(len X Z + len Y U)]
 
 private theorem tails (a : g.R) :
     X.tail (r X) a ^ 2 + (r X).tail X (-a) ^ 2 = X.d (r X)^2 + a^2 * V.mass := by

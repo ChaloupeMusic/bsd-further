@@ -2,6 +2,7 @@
 module
 public import OAI.NumberTheory.RankCircuits.MW.Desk.Balance
 public import OAI.NumberTheory.RankCircuits.MW.Kite.Basic
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -128,7 +129,7 @@ end
 /-- Lift a WC inequality through its full precision. -/
 theorem scale_strong (D : Desk W) {x y : G.R} (h : x ≤ₐ[t.h.v] y) :
     D.mult * x ≤ₐ[G.res t.h.v] D.mult * y :=
-  AlmostLE.mul_left_nonneg (by rtrop only [h]) D.mult_pos.le (by rtrop only)
+  AlmostLE.mul_left_nonneg (by xrtrop (tier := 0) only [h]) D.mult_pos.le (by xrtrop (tier := 0) only)
 
 theorem raw_super (U V : X.Sub) :
     A.raw U + A.raw V ≤ₐ[G.res t.h.v] A.raw (U ⊓ V) + A.raw (U ⊔ V) := by
@@ -152,7 +153,7 @@ theorem rate_submod (U V : X.Sub) :
     D.book.len_inf_sup U V
   have tent := A.tent_quad len (D.book.len_mono inf_le_left) (D.book.len_mono inf_le_right)
   unfold rate excess
-  trop +ring -triggers only [tent,A.deg_super U V, congrArg (A.deg ⊤ * ·) len]
+  xtrop (tier := 0) -triggers only [tent,A.deg_super U V, congrArg (A.deg ⊤ * ·) len]
 
 theorem rate_move (i : X.Aut) (U) :
     A.rate (i.image U) ≤ₐ[G.res t.h.v]
@@ -166,7 +167,7 @@ theorem rate_move (i : X.Aut) (U) :
     (x := A.a.d _ D.k)
     (y := A.a.d _ D.k + A.a.pole A.a _) h
   simp only [rate,excess,D.len_iso,deg]
-  trop +ring -triggers only [k]
+  xtrop (tier := 0) -triggers only [k]
 
 namespace Home
 variable {A} (h : A.Home)
@@ -174,18 +175,18 @@ include h
 
 theorem excess_eq (U) : A.excess U =ₐ[D.r] A.deg U := by
   unfold excess
-  trop only [h.balanced.vol,h.balanced.len_mod U]
+  xtrop (tier := 0) only [h.balanced.vol,h.balanced.len_mod U]
 
 theorem slack_tiny : A.slack =ₐ[D.r] 0 := by
   obtain ⟨V,s,_⟩ := A.high
-  trop only [s,h.excess_eq V,h.balanced.bound V,A.slack_nn]
+  xtrop (tier := 0) only [s,h.excess_eq V,h.balanced.bound V,A.slack_nn]
 
 theorem tent_tiny (U : X.Sub) : A.tent (D.len U) =ₐ[D.r] 0 := by
   unfold tent
-  trop only [h.slack_tiny,h.size,D.len_nn U,D.len_top U]
+  xtrop (tier := 0) only [h.slack_tiny,h.size,D.len_nn U,D.len_top U]
 
 theorem rate_eq (U) : A.deg U =ₐ[D.r] -A.rate U := by
-  unfold rate; trop only [h.excess_eq U,h.tent_tiny U]
+  unfold rate; xtrop (tier := 0) only [h.excess_eq U,h.tent_tiny U]
 
 theorem raw_le (U) : A.raw U ≤ₐ[D.r] -A.rate U :=
   (h.balanced.raw_le U).trans (h.rate_eq U).le

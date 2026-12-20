@@ -35,7 +35,7 @@ lemma dues (i k : I × Bool) :
   have he := R.tangent
   rw [Scale.res_mul,Scale.res_div,Scale.res_div,Scale.res_mul,Scale.res_mul]
   · simp only [Scale.res_std]; ring
-  all_goals trop
+  all_goals xtrop (tier := 0)
 
 variable [z.main.G.Small R.dial.Arc]
 
@@ -60,7 +60,7 @@ lemma take_eq :
   let t := z.main.G.res ε ^ 2
   let n := (T.node x).dim
   change s * a * b / t * (n * v) = s * (w * (a * b * n / w * (v/t)))
-  have h : w ≠ 0 := by unfold w; rtrop [R.arc,R.arc_width C]
+  have h : w ≠ 0 := by unfold w; xrtrop (tier := 0) [R.arc,R.arc_width C]
   linear_combination -(s*a*b*n*(v/t)) * mul_inv_cancel₀ h
 
 
@@ -68,9 +68,9 @@ omit [PlaceAPI] in
 private lemma tag_sq_transfer {G : Scale} {x : ℝ} {y : G.R} (h : G.ofReal x ≤ₐ[2] y) (s : ℝ) :
     G.ofReal (s^2*x) ≤ₐ[2] (G.ofReal s)^2 * y := by
   rw [St.cast_mul,St.cast_pow]
-  have c : 0 ≤ G.ofReal s^2 ∧ G.ofReal s^2 ≼ 1 := by rtrop
+  have c : 0 ≤ G.ofReal s^2 ∧ G.ofReal s^2 ≼ 1 := by xrtrop (tier := 0)
   generalize (G.ofReal s)^2 = a at *
-  trop +ring only [h,c,a*(G.ofReal x-y)]
+  xtrop (tier := 0) only [h,c,a*(G.ofReal x-y)]
 
 lemma take_bound (tk : R.Ticketed (L.chart R.dial e) L.d j χ (leg.edges e).1) :
     z.main.G.ofReal (L.d.load j ^ 2 *
@@ -88,7 +88,7 @@ private lemma cast_sum_transfer {G : Scale} {f : E → ℝ} {g : E → G.R}
   classical
   induction s using Finset.induction_on with
   | empty =>
-    rw [Finset.sum_empty, Finset.sum_empty, St.cast_zero]; trop
+    rw [Finset.sum_empty, Finset.sum_empty, St.cast_zero]; xtrop (tier := 0)
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha, St.cast_add]
     exact (h a).add ih
@@ -104,9 +104,9 @@ lemma takes [Fintype E]
     have h := R.tangent
     rw [← Scale.res_val ((R.trips L leg j).reward _ _),
         ← Scale.res_pow, ← Scale.res_div] at this
-    · rtrop
-    all_goals trop
-  have : z.main.G.Small R.dial.Arc := R.dial_small (by trop)
+    · xrtrop (tier := 0)
+    all_goals xtrop (tier := 0)
+  have : z.main.G.Small R.dial.Arc := R.dial_small (by xtrop (tier := 0))
   rw [Layout.reward, Finset.mul_sum, Board.Routes.reward, Finset.sum_div]
   exact cast_sum_transfer (fun e => R.take_bound L leg j χ e (tk e)) _
 

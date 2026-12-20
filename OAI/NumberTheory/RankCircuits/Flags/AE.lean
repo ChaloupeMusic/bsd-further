@@ -1,5 +1,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.Tally.NSA
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -41,13 +42,13 @@ theorem ae_interval {p : I → Prop} (hp : ∀ᶠ i in G.ae μ, p i)
   have fg : reval μ f ≤ reval μ g := by
     unfold g
     atom_sum
-    unfold n; trop +ring only [e,b c]
+    unfold n; xtrop (tier := 0) only [e,b c]
   rcases Tally.interval μ (f := g) (by unfold g; legal) with k|⟨_,i,_,k⟩
   · exact (pos.ne' k.1).elim
   have lo : G.res (mass μ) * f c ≤ reval μ f := by focus_sum; simpa using d
   have qi : q i := by
     by_contra z
-    have : g i < f c := by unfold g; rw [ite_eq_right z]; unfold n; trop only [b i]
+    have : g i < f c := by unfold g; rw [ite_eq_right z]; unfold n; xtrop (tier := 0) only [b i]
     exact (mul_lt_mul_of_pos_left this pos).not_ge (lo.trans (fg.trans k))
   exact .inr ⟨pos,i,h i qi, fg.trans (by simpa [g,qi] using k)⟩
 
@@ -83,22 +84,22 @@ theorem ae_tiny_of_nonneg {f : I → ℝˢ} (lf : Legal f) (p : ∀ i, 0 ≤ f i
   obtain ⟨ε,e,t⟩ := G.exists_tiny
   let b := hsqrt (heval μ f + ε)
   have n : 0 ≤ heval μ f := by focus_sum; exact p
-  have B : 0 < b ∧ b*b = heval μ f + ε ∧ G.Tiny b := by unfold b; trop +ring
+  have B : 0 < b ∧ b*b = heval μ f + ε ∧ G.Tiny b := by unfold b; xtrop (tier := 0)
   let g (i) : ℝˢ := if f i ≤ b then 0 else 1
   have k : b * heval μ g ≤ heval μ f := by
     unfold g
     focus_sum; intro i
-    split <;> trop [p i]
+    split <;> xtrop (tier := 0) [p i]
   have u : heval μ g < b :=
-    lt_of_mul_lt_mul_left ((k.trans_lt (by trop)) : _ < b*b) B.1.le
+    lt_of_mul_lt_mul_left ((k.trans_lt (by xtrop (tier := 0))) : _ < b*b) B.1.le
   have nn : 0 ≤ heval μ g := by unfold g; focus_sum; intro; split <;> norm_num
   refine ⟨fun i => f i ≤ b,by legal,?_,fun i h => ?_⟩
   · have := reval_approx μ (g := g) (by unfold g; legal)
       (f := fun i => if f i ≤ b then 0 else (1 : G.R))
-      (by intro i; unfold g; split <;> rtrop only)
-    rtrop only [this,u,B,nn]
+      (by intro i; unfold g; split <;> xrtrop (tier := 0) only)
+    xrtrop (tier := 0) only [this,u,B,nn]
   · change G.Tiny (f i)
-    trop only [B,p i,h]
+    xtrop (tier := 0) only [B,p i,h]
 
 theorem reval_eq_zero_iff {f : I → G.R} (lf : Legal f)
     (p : ∀ᶠ i in G.ae μ, 0 ≤ f i) :
@@ -110,10 +111,10 @@ theorem reval_eq_zero_iff {f : I → G.R} (lf : Legal f)
     exact p.mono fun _ hi => abs_of_nonneg hi
   have m : G.Tiny (heval μ (fun i => |g i|)) := by
     have k := reval_approx μ (g := fun i => |g i|) (f := fun i => |f i|) (by legal)
-      (fun i => by rtrop only [u i])
-    rw [a,e] at k; rtrop only [k]
+      (fun i => by xrtrop (tier := 0) only [u i])
+    rw [a,e] at k; xrtrop (tier := 0) only [k]
   exact (ae_tiny_of_nonneg (by legal) (fun _ => abs_nonneg _) m).mono
-    fun i h => by rtrop only [h,u i]
+    fun i h => by xrtrop (tier := 0) only [h,u i]
 
 theorem ae_eq_of_reval_ge {f g : I → G.R} (lf : Legal f) (lg : Legal g)
     (h : ∀ᶠ i in G.ae μ, f i ≤ g i) (e : reval μ g ≤ reval μ f) :
@@ -129,13 +130,13 @@ theorem ae_iff_tiny {p : I → Prop} (lp : Legal p) :
   have n : 0 ≤ reval μ (fun i => if p i then 0 else (1 : G.R)) := by
     focus_sum; intro; split <;> norm_num
   have k := reval_approx μ (f := fun i => if p i then 0 else (1 : G.R))
-    (g := fun i => if p i then 0 else 1) (by legal) (by intro; split <;> rtrop only)
-  constructor <;> intro h <;> rtrop only [n,k,h]
+    (g := fun i => if p i then 0 else 1) (by legal) (by intro; split <;> xrtrop (tier := 0) only)
+  constructor <;> intro h <;> xrtrop (tier := 0) only [n,k,h]
 
 theorem ae_mono {g : Scale} [g.ModMass μ] (h : g ≤ G) :
     g.ae μ ≤ G.ae μ := by
   rintro s ⟨q,l,e,r⟩
   have m := (ae_iff_tiny l).mp ((ae_iff_legal l).mpr e)
-  exact ((ae_iff_tiny (G := g) (μ := μ) l).mpr (by trop only [m,h])).mono r
+  exact ((ae_iff_tiny (G := g) (μ := μ) l).mpr (by xtrop (tier := 0) only [m,h])).mono r
 
 end OAI.NumberTheory.RankCircuits.NSA

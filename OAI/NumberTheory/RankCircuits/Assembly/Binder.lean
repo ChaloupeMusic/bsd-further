@@ -52,24 +52,24 @@ variable (h : Postmarked k ε w)
 include h
 
 lemma Postmarked.pe : 0 < e ∧ e ≺ 1 ∧ 1 ≼ₐ[z.main.G.res gS.v] e := by
-  rtrop only [h.eps]
+  xrtrop (tier := 0) only [h.eps]
 
 lemma Postmarked.small (i) : |phase 1 (k i)| ≤ 1 := by
-  trop only [h.eps,h.phases i]
+  xtrop (tier := 0) only [h.eps,h.phases i]
 
 lemma Postmarked.toll_le (i) : toll z k i ≤ pnt * e^2 := by
   unfold toll
-  rw [←Scale.res_std, ←Scale.res_pow (by trop only [h.small i]),
-      ←Scale.res_pow (by trop only [h.eps]),
-      ←Scale.res_mul (by trop only) (by trop only [h.eps])]
-  rtrop only [h.eps,h.phases i]
+  rw [←Scale.res_std, ←Scale.res_pow (by xtrop (tier := 0) only [h.small i]),
+      ←Scale.res_pow (by xtrop (tier := 0) only [h.eps]),
+      ←Scale.res_mul (by xtrop (tier := 0) only) (by xtrop (tier := 0) only [h.eps])]
+  xrtrop (tier := 0) only [h.eps,h.phases i]
 
 lemma Postmarked.ave_le :
     ave (toll z k) ≤ pnt * e^2 :=
   (ave_toll_bounds h.load h.toll_le).2
 
 lemma Postmarked.bdd (p) : postage z p k ≼ 1 :=
-  postage_bdd h.load (by trop only [h.pe]) h.toll_le
+  postage_bdd h.load (by xtrop (tier := 0) only [h.pe]) h.toll_le
 
 end
 
@@ -83,14 +83,14 @@ lemma rent_eq (A : (V).Flag) :
 lemma Ladder.recover [Passage] [PassagePlus] (l : Ladder F p ε)
     (h : Postmarked k ε w) :
     AnchorRecovery z.torque m ε boot (F.spine p k) (postage z p k).val := by
-  let f := F.binderFolio h.load (lowGrid z) (by trop only) p
+  let f := F.binderFolio h.load (lowGrid z) (by xtrop (tier := 0) only) p
   have fl (A : (V).Flag) (a : A.On (lowGrid z).mesh) :
       -1 ≤ rentBoot A := by
-    have t := CalSlot.boot'.floor (z:=z) (b:=couponCap) (by trop only)
-      (by trop only) A ((lowGrid z).box a)
+    have t := CalSlot.boot'.floor (z:=z) (b:=couponCap) (by xtrop (tier := 0) only)
+      (by xtrop (tier := 0) only) A ((lowGrid z).box a)
     rw [rentBoot,← div_eq_mul_inv]
     change -1 ≤ (voucher z boot ν couponCap).cost A
-    trop only [t]
+    xtrop (tier := 0) only [t]
   have lane (i) : ∃ A : (V).Flag, A.On (lowGrid z).mesh ∧
       rentBoot A ≤ bill z p k i + e^10 ∧
       A.nd (F.binder p k (iconst _ i)) ≤ e^10 := by
@@ -101,23 +101,23 @@ lemma Ladder.recover [Passage] [PassagePlus] (l : Ladder F p ε)
   rw [bill_postage h.load, ←div_eq_mul_inv] at c
   change z.torque.hEnergy boot A ≤ _ at c
   rw [F.binder_id] at d
-  rw [←Scale.res_pow (by trop only [h.eps])] at c d
-  refine ⟨A,((lowGrid z).box a).mono (by trop only), ?_,?_⟩ <;>
-    rtrop only [h.eps,c,d]
+  rw [←Scale.res_pow (by xtrop (tier := 0) only [h.eps])] at c d
+  refine ⟨A,((lowGrid z).box a).mono (by xtrop (tier := 0) only), ?_,?_⟩ <;>
+    xrtrop (tier := 0) only [h.eps,c,d]
 
 lemma Ladder.floor (l : Ladder F p ε) (h : Postmarked k ε w) :
     ∃ C : ℝˢ, 0 ≤ C ∧ C ≼ 1 ∧ ∀ A : (V).Flag, A.box testCap →
       (postage z p k).val ≤ₐ[deskScale.v] (z.torque.hEnergy boot A).val +
         C * ε ^ 2 * (A.nd (F.spine p k)).val + ε ^ 3 := by
-  let f := F.binderFolio h.load (topGrid z) (by trop only) p
+  let f := F.binderFolio h.load (topGrid z) (by xtrop (tier := 0) only) p
   let C := rte * pnt * incline z
   have rp : 0 < rte := boot_floor_rate_nn _
   have ip := incline_pos (z:=z)
   have cp : 0 ≤ C ∧ C ≼ 1 := by
     constructor
     · unfold C; exact mul_nonneg (mul_nonneg rp.le ((cast_le ..).mpr h.pos)) ip.le
-    · unfold C incline; trop only
-  refine ⟨C.val, by rtrop only [cp], by rtrop only [cp], ?_⟩
+    · unfold C incline; xtrop (tier := 0) only
+  refine ⟨C.val, by xrtrop (tier := 0) only [cp], by xrtrop (tier := 0) only [cp], ?_⟩
   have lane (i) (Z : (V).Flag) (b : Z.On (topGrid z).mesh) :
       bill z p k i ≤ rentBoot Z + C * e^2 * Z.nd (F.binder p k (iconst _ i)) + e^10 := by
     rw [F.binder_const]
@@ -129,21 +129,21 @@ lemma Ladder.floor (l : Ladder F p ε) (h : Postmarked k ε w) :
     exact add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_right a (Z.nd_nonneg _))) le_rfl
   intro A b
   obtain ⟨Z,g,n,d⟩ := (topGrid z).snap (body) b
-  have t := f.lower h.pe (c:=C*e^2) (by trop only [cp,h.pe]) lane g
+  have t := f.lower h.pe (c:=C*e^2) (by xtrop (tier := 0) only [cp,h.pe]) lane g
   rw [bill_postage h.load,F.binder_id] at t
   have d' := mul_le_mul_of_nonneg_right (neg_le_neg d)
-    (show 0 ≤ (ν)⁻¹ by rtrop only [boot_good])
-  have u := nudged_nd n (by trop only) (by trop only)
+    (show 0 ≤ (ν)⁻¹ by xrtrop (tier := 0) only [boot_good])
+  have u := nudged_nd n (by xtrop (tier := 0) only) (by xtrop (tier := 0) only)
   have kcost : postage z p k ≤ₐ[z.main.G.res deskScale.v] z.torque.hEnergy boot A +
       C * e ^ 2 * A.nd (F.spine p k) + e ^ 3 := by
     rw [←rent_eq,rentBoot]
-    have xu : Z.nd A ≺ₐ[z.main.G.res deskScale.v] 1 := by rtrop only [u,Z.nd_nonneg A]
+    have xu : Z.nd A ≺ₐ[z.main.G.res deskScale.v] 1 := by xrtrop (tier := 0) only [u,Z.nd_nonneg A]
     have eq : Z.nd (F.spine p k) =ₐ[z.main.G.res deskScale.v] A.nd (F.spine p k) :=
-      by trop only [xu,Z.abs_nd_sub A (F.spine p k)]
-    trop only [eq.mul_left (by rtrop only [cp,h.pe] : C * e^2 ≼ₐ[z.main.G.res deskScale.v] 1),
+      by xtrop (tier := 0) only [xu,Z.abs_nd_sub A (F.spine p k)]
+    xtrop (tier := 0) only [eq.mul_left (by xrtrop (tier := 0) only [cp,h.pe] : C * e^2 ≼ₐ[z.main.G.res deskScale.v] 1),
       t,d',h.pe]
-  rw [←Scale.res_pow (by trop only [h.eps]),←Scale.res_pow (by trop only [h.eps])] at kcost
-  rw [←Scale.res_val C, ←Scale.res_mul C.mod (by trop only [h.eps]),
+  rw [←Scale.res_pow (by xtrop (tier := 0) only [h.eps]),←Scale.res_pow (by xtrop (tier := 0) only [h.eps])] at kcost
+  rw [←Scale.res_val C, ←Scale.res_mul C.mod (by xtrop (tier := 0) only [h.eps]),
     ←Scale.res_val (A.nd _),
-    ←Scale.res_mul (Scale.Mod.mul C.mod (by trop only [h.eps])) (A.nd _).mod] at kcost
-  rtrop only [h.eps,kcost]
+    ←Scale.res_mul (Scale.Mod.mul C.mod (by xtrop (tier := 0) only [h.eps])) (A.nd _).mod] at kcost
+  xrtrop (tier := 0) only [h.eps,kcost]

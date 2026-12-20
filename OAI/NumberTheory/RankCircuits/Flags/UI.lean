@@ -2,6 +2,7 @@
 module
 
 public import OAI.NumberTheory.RankCircuits.Flags.Hinge
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 
@@ -22,73 +23,73 @@ namespace UITail
 
 lemma of_tiny (h : X.tail Y 0 ≺ 1) : X.UITail Y := by
   intro a p _
-  trop [X.tail_mono Y X Y le_rfl le_rfl (neg_nonpos.mpr p)]
+  xtrop (tier := 0) [X.tail_mono Y X Y le_rfl le_rfl (neg_nonpos.mpr p)]
 
 
 lemma of_shift {b : g.R} (h : X.shift b ≤ Y) (m : b ≼ 1) : X.UITail Y := by
   intro a p t
-  have z := (X.tail_eq_zero Y (-a)).mpr ((shift_mono le_rfl (by trop : -a ≤ b)).trans h)
-  trop
+  have z := (X.tail_eq_zero Y (-a)).mpr ((shift_mono le_rfl (by xtrop (tier := 0) : -a ≤ b)).trans h)
+  xtrop (tier := 0)
 
-lemma of_le (h : X ≤ Y) : X.UITail Y := of_shift (b:=0) (by simpa) (by trop)
+lemma of_le (h : X ≤ Y) : X.UITail Y := of_shift (b:=0) (by simpa) (by xtrop (tier := 0))
 lemma refl (X : V.Pt) : X.UITail X := of_le le_rfl
 
 lemma trans (h : X.UITail Y) (k : Y.UITail U) : X.UITail U := by
   intro a p t
   have q := X.tail_triangle Y U (-(a/2)) (-(a/2))
   rw [show -(a/2)+-(a/2) = -a by ring] at q
-  trop [h (a:=a/2), k (a:=a/2)]
+  xtrop (tier := 0) [h (a:=a/2), k (a:=a/2)]
 
 lemma add (h : X.UITail Y) (k : U.UITail W) : (X+U).UITail (Y+W) := by
   intro a p t
   have q := X.tail_add Y U W (-(a/2)) (-(a/2))
   rw [show -(a/2)+-(a/2) = -a by ring] at q
-  trop [h (a:=a/2), k (a:=a/2)]
+  xtrop (tier := 0) [h (a:=a/2), k (a:=a/2)]
 
 lemma inf (h : X.UITail Y) (k : U.UITail W) : (X ⊓ U).UITail (Y ⊓ W) := by
   intro a p t
-  trop [h p t, k p t, X.tail_sort U Y W (-a)]
+  xtrop (tier := 0) [h p t, k p t, X.tail_sort U Y W (-a)]
 
 lemma sup (h : X.UITail Y) (k : U.UITail W) : (X ⊔ U).UITail (Y ⊔ W) := by
   intro a p t
-  trop [h p t, k p t, X.tail_sort U Y W (-a)]
+  xtrop (tier := 0) [h p t, k p t, X.tail_sort U Y W (-a)]
 
 lemma smul (h : X.UITail Y) {c : g.R} (m : c ≼ 1) : (c • X).UITail (c • Y) := by
   rcases lt_or_ge 0 c with cp | cp
   · intro a p t
     have q := X.tail_smul Y (-(a/c)) cp.le
     rw [mul_neg, mul_div_cancel₀ _ cp.ne'] at q
-    trop [h (a:=a/c)]
+    xtrop (tier := 0) [h (a:=a/c)]
   · apply of_le
     flat X Y
     rw [max_eq_right cp, zero_mul, zero_mul]
 
 lemma seg (h : X.UITail Y) (k : U.UITail W) (t : g.R) : (X.seg U t).UITail (Y.seg W t) :=
-  (h.smul (by trop)).add (k.smul (by trop))
+  (h.smul (by xtrop (tier := 0))).add (k.smul (by xtrop (tier := 0)))
 
 lemma cut (h : X.UITail Y) {r : g.R} (p : 0 < r) (m : 1 ≼ r) :
     ∃ a, 0 ≤ a ∧ a ≼ 1 ∧ X.tail Y (-a) ≤ r := by
   refine Legal.cut (f:=fun a => X.tail Y (-a)) (by legal) (fun _ p => h p) ?_ p m
   obtain ⟨b,pb,hb⟩ := X.exists_box
   obtain ⟨c,pc,hc⟩ := Y.exists_box
-  exact ⟨b+c,add_nonneg pb pc,(hb.tail_zero hc (by trop)).le⟩
+  exact ⟨b+c,add_nonneg pb pc,(hb.tail_zero hc (by xtrop (tier := 0))).le⟩
 
 lemma of_cut (cut : ∀ r : g.R, 0 < r → 1 ≼ r →
     ∃ a, a ≼ 1 ∧ X.tail Y (-a) ≤ r) : X.UITail Y := by
   intro a p t
   by_contra! k
-  obtain ⟨b,bm,bt⟩ := cut (X.tail Y (-a)/2) (by trop) (by trop)
-  trop [X.tail_mono Y X Y le_rfl le_rfl (by trop : -a ≤ -b)]
+  obtain ⟨b,bm,bt⟩ := cut (X.tail Y (-a)/2) (by xtrop (tier := 0)) (by xtrop (tier := 0))
+  xtrop (tier := 0) [X.tail_mono Y X Y le_rfl le_rfl (by xtrop (tier := 0) : -a ≤ -b)]
 
 
 lemma bdd (h : X.UITail Y) (m : V.mass ≼ 1) : X.tail Y 0 ≼ 1 := by
-  obtain ⟨a,ap,am,at'⟩ := h.cut (r:=1) zero_lt_one (by trop)
+  obtain ⟨a,ap,am,at'⟩ := h.cut (r:=1) zero_lt_one (by xtrop (tier := 0))
   have q := X.tail_triangle Y Y (-a) a
   rw [neg_add_cancel] at q
   have s : Y.tail Y a ^ 2 = a^2 * V.mass := by
     flat Y
     rw [sub_self,zero_add,max_eq_left ap,mul_one]
-  trop
+  xtrop (tier := 0)
 
 lemma sq_bound {a : g.R} (p : 0 ≤ a) :
     X.tail Y 0 ^ 2 ≤ X.tail Y (-a) ^ 2 + 2*a * X.owe Y 0 := by
@@ -97,12 +98,12 @@ lemma sq_bound {a : g.R} (p : 0 ≤ a) :
 
 lemma tiny (h : X.UITail Y) (w : X.owe Y 0 ≺ 1) : X.tail Y 0 ≺ 1 := by
   by_contra! k
-  obtain ⟨a,p,m,t⟩ := h.cut (r:=X.tail Y 0 / 2) (by trop) (by trop)
+  obtain ⟨a,p,m,t⟩ := h.cut (r:=X.tail Y 0 / 2) (by xtrop (tier := 0)) (by xtrop (tier := 0))
   have s := sq_bound (X:=X) (Y:=Y) p
   have u := pow_le_pow_left₀ (X.tail_nonneg Y _) t 2
   rw [div_pow] at u
   norm_num at u
-  trop
+  xtrop (tier := 0)
 
 end UITail
 
@@ -114,7 +115,7 @@ lemma symm (h : X.UI Y) : Y.UI X := ⟨h.neg, h.pos⟩
 lemma trans (h : X.UI Y) (k : Y.UI U) : X.UI U := ⟨h.pos.trans k.pos, k.neg.trans h.neg⟩
 
 lemma of_tiny (h : X.d Y ≺ 1) : X.UI Y :=
-  ⟨.of_tiny (by trop [X.tail_le_d Y]), .of_tiny (by trop [Y.tail_le_d X, X.d_comm Y])⟩
+  ⟨.of_tiny (by xtrop (tier := 0) [X.tail_le_d Y]), .of_tiny (by xtrop (tier := 0) [Y.tail_le_d X, X.d_comm Y])⟩
 
 lemma add (h : X.UI Y) (k : U.UI W) : (X + U).UI (Y + W) :=
   ⟨h.pos.add k.pos, h.neg.add k.neg⟩
@@ -132,24 +133,24 @@ lemma smul (h : X.UI Y) {c : g.R} (m : c ≼ 1) : (c • X).UI (c • Y) :=
   ⟨h.pos.smul m,h.neg.smul m⟩
 
 lemma shift (X : V.Pt) {c : g.R} (m : c ≼ 1) : (X.shift c).UI X :=
-  ⟨.of_shift (X.shift_neg_shift c).le (by trop), .of_shift le_rfl m⟩
+  ⟨.of_shift (X.shift_neg_shift c).le (by xtrop (tier := 0)), .of_shift le_rfl m⟩
 
 lemma of_box {c : g.R} (h : X.box c) (m : c ≼ 1) : X.UI 0 := by
   have p : X.shift (-c) ≤ 0 := by
     flat X using h
     cash
-  exact ⟨.of_shift p (by trop), .of_shift (by simpa using h.1) (by trop : -c ≼ 1)⟩
+  exact ⟨.of_shift p (by xtrop (tier := 0)), .of_shift (by simpa using h.1) (by xtrop (tier := 0) : -c ≼ 1)⟩
 
 lemma bdd (h : X.UI Y) (m : V.mass ≼ 1) : X.d Y ≼ 1 := by
   have q := X.tail_sum Y 0
   rw [shift_zero, neg_zero] at q
-  trop [h.pos.bdd m,h.neg.bdd m]
+  xtrop (tier := 0) [h.pos.bdd m,h.neg.bdd m]
 
 lemma tiny (h : X.UI Y) (w : X.d₁ Y ≺ 1) : X.d Y ≺ 1 := by
   have q := X.tail_sum Y 0
   rw [shift_zero, neg_zero] at q
   unfold d₁ at w
-  trop [h.pos.tiny,h.neg.tiny]
+  xtrop (tier := 0) [h.pos.tiny,h.neg.tiny]
 
 end UI
 

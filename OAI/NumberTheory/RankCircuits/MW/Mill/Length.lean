@@ -1,6 +1,7 @@
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Run
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -87,7 +88,7 @@ theorem delta_lower {U} (u : z.a.Cheap U) (i) :
   intro α
   calc
     _ ≤ₐ[z.b] B.leak U (z.refCut i) - B.len U + B.len (z.run D (past i) α) / z.w := by
-      trop only [div_le_div_of_nonneg_right (B.len_mono (z.run_full D (past i) α)) z.w_pos.le]
+      xtrop (tier := 0) only [div_le_div_of_nonneg_right (B.len_mono (z.run_full D (past i) α)) z.w_pos.le]
     _ ≤ₐ[z.b] _ := by
       simp only [run_more, run_replace _ _ _ _ _ _ (not_past i), replace_here, Hom.stop, ← leak_inf]
       exact Good.probe i U _ u (z.run_le ..)
@@ -103,8 +104,8 @@ theorem Q_top_size : z.Q ⊤ ≼ₐ[z.b] 1 := by
     refine avg_grow (fun i => ?_)
     rw [pass_avg]
     obtain ⟨α,β,h⟩ := avg_range (f := fun α => B.len (z.pass ⊤ i α)) (by legal)
-    trop only [h,z.len_bounds (z.pass ⊤ i α),z.len_bounds (z.pass ⊤ i β),z.len_bounds (z.A i)]
-  trop only [a,z.Q_top]
+    xtrop (tier := 0) only [h,z.len_bounds (z.pass ⊤ i α),z.len_bounds (z.pass ⊤ i β),z.len_bounds (z.A i)]
+  xtrop (tier := 0) only [a,z.Q_top]
 
 theorem pass_full (i) :
     avg (fun α => 1 - B.len (z.pass ⊤ i α)) =ₐ[z.b] 0 := by
@@ -125,10 +126,10 @@ theorem Q_sale {U} (u : z.a.Cheap U) :
       avg (z.delta B.len (z.focus U)) - avg (z.delta B.len ⊤) := by
     focus_sum; intro i
     rw [kol, sub_div]
-    trop only [z.delta_lower u i, z.delta_up ⊤ i, z.Q_top_size, z.len_A i,
+    xtrop (tier := 0) only [z.delta_lower u i, z.delta_up ⊤ i, z.Q_top_size, z.len_A i,
       B.leak_sup U (z.refCut i)]
   unfold sale
-  trop +ring only [k, z.Q_energy U, z.Q_top,
+  xtrop (tier := 0) only [k, z.Q_energy U, z.Q_top,
     z.M * ((z.Q U - z.Q ⊤)/z.p - avg (fun i => B.kol U (z.refCut i)) -
       (avg (z.delta B.len (z.focus U)) - avg (z.delta B.len ⊤)))]
 

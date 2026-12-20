@@ -29,7 +29,7 @@ theorem outlook_round (x : X.box amplitude) (y : Y.box amplitude)
     ((x.fits mist_cap).map (fall z s)) (mist_G z)
   simp only [outlook,CutMap.map_round]
   unfold rise fall at k
-  trop +ring -triggers only [k]
+  xtrop (tier := 0) -triggers only [k]
 
 theorem outlook_cool (x : X.box amplitude) (y : Y.box amplitude)
     (h : ((rise z s).map Y).Hazy mist ((rise z s).map Y'))
@@ -39,7 +39,7 @@ theorem outlook_cool (x : X.box amplitude) (y : Y.box amplitude)
     ((x.fits mist_cap).map (fall z s)) (mist_G z)
   unfold rise fall at k
   unfold outlook
-  trop +ring -triggers only [k,cheap]
+  xtrop (tier := 0) -triggers only [k,cheap]
 
 theorem cool_low (g : Grain z.main.G) (l : Low s) (y : Y.Within g.lo g.hi) :
     ∃ p : g.Pick, lowCost z s (Y.round p) ≤ lowCost z s Y := by
@@ -68,7 +68,7 @@ theorem cool_high (x : Ready z X) (p : (wheel z).Pick)
     spectator := fun P o w full => (wheel_hazy x.box p).leak ?_ (x.spectator P o w full)
     grid := X.round_on p }⟩
   rw [(z.poolCross low0_low).high_unit]
-  rtrop only
+  xrtrop (tier := 0) only
 
 theorem cool_produced (x : Ready z X) {p : (wheel z).Pick}
     (h : highCost z (X.round p) ≤ highCost z X)
@@ -80,7 +80,7 @@ theorem cool_produced (x : Ready z X) {p : (wheel z).Pick}
     obtain ⟨F,f⟩ := d.forecast l
     refine ⟨F, { f with optimal := ?_ }⟩
     intro T t
-    trop -triggers only [outlook_round x.box (dial_box f.onDial) p,
+    xtrop (tier := 0) -triggers only [outlook_round x.box (dial_box f.onDial) p,
       outlook_round x.box t p,f.optimal T t]
 
 theorem producer_of_sleet

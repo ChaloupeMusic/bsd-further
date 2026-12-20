@@ -4,6 +4,7 @@ public import OAI.NumberTheory.RankCircuits.Rich.Optimization
 public import OAI.NumberTheory.RankCircuits.HX.Compact
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Bid
 public import OAI.NumberTheory.RankCircuits.MW.Dial
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -40,48 +41,48 @@ variable [z.Good]
 theorem best_bot : z.Best 0 ⊥ := by
   intro W
   simp only [value, zero_mul]
-  trop only [z.bid_bot,z.bid_le_d W,Good.d_upper (z:=z) W]
+  xtrop (tier := 0) only [z.bid_bot,z.bid_le_d W,Good.d_upper (z:=z) W]
 
 private theorem low_aux {t : G.R} (tm : t ≼ₐ[z.b] 1) {U}
     (h : z.value t ⊥ ≤ₐ[z.b] z.value t U) :
     z.a.d U ≼ₐ[z.b] 1 := by
   simp only [value,len_bot] at h
-  trop only [h,z.bid_bot,z.len_bounds U,z.bid_le_d U,Good.d_upper (z:=z) U,tm]
+  xtrop (tier := 0) only [h,z.bid_bot,z.len_bounds U,z.bid_le_d U,Good.d_upper (z:=z) U,tm]
 
 
 theorem best_top {t : G.R} (tm : t ≼ₐ[z.b] 1) (hi : z.budget ≤ t) : z.Best t ⊤ := by
   have cheap (U) (h : z.a.Cheap U) : z.value t U ≤ₐ[B.r] z.value t ⊤ := by
     unfold value
     rw [Good.len z]
-    trop +ring only [z.bid_slope h, z.len_bounds U, hi, (t - z.budget) * (1 - B.len U)]
+    xtrop (tier := 0) only [z.bid_slope h, z.len_bounds U, hi, (t - z.budget) * (1 - B.len U)]
   intro U
   rcases le_total (z.value t U) (z.value t ⊥) with h|h
-  · trop only [h, cheap ⊥ z.a.cheap_bot]
-  · exact cheap U (by trop only [z.low_aux tm (U := U) (by trop only [h])])
+  · xtrop (tier := 0) only [h, cheap ⊥ z.a.cheap_bot]
+  · exact cheap U (by xtrop (tier := 0) only [z.low_aux tm (U := U) (by xtrop (tier := 0) only [h])])
 
 namespace Best
 
 variable {z} {t : G.R} {U : X.Sub}
 
 theorem low (h : z.Best t U) (tm : t ≼ₐ[z.b] 1) : z.a.d U ≼ₐ[z.b] 1 :=
-  z.low_aux tm (by trop only [h ⊥])
+  z.low_aux tm (by xtrop (tier := 0) only [h ⊥])
 
 theorem cheap (h : z.Best t U) (tm : t ≼ₐ[z.b] 1) : z.a.Cheap U := by
-  trop only [h.low tm]
+  xtrop (tier := 0) only [h.low tm]
 
 theorem det (h : z.Best t U) (tm : t ≼ₐ[z.b] 1) (W) :
     z.det W + t * B.len W ≤ₐ[z.b] z.det U + t * B.len U := by
-  have us := z.bid_det (U := U) (by trop only [h.low tm])
+  have us := z.bid_det (U := U) (by xtrop (tier := 0) only [h.low tm])
   rcases le_total (z.det W + t * B.len W) 0 with hw|hw
   · have k := h ⊥
     simp only [value,len_bot] at k
-    trop only [hw,us,k,z.bid_bot]
+    xtrop (tier := 0) only [hw,us,k,z.bid_bot]
 
   · have k := h W
     unfold value at k
     have low : z.a.d W ≺ₐ[z.b] z.p := by
-      trop only [z.det_le_d W, hw, Good.d_upper (z:=z) W, tm, z.len_bounds W]
-    trop only [us,k,z.bid_det low]
+      xtrop (tier := 0) only [z.det_le_d W, hw, Good.d_upper (z:=z) W, tm, z.len_bounds W]
+    xtrop (tier := 0) only [us,k,z.bid_det low]
 
 /-- Closing down by a higher optimizer. -/
 theorem close (h : z.Best t U) (tm : t ≼ₐ[z.b] 1)
@@ -93,7 +94,7 @@ theorem close (h : z.Best t U) (tm : t ≼ₐ[z.b] 1)
       s * B.len (W ⊓ U) + t * B.len (W ⊔ U) := by
     cash only [st,B.len_inf_sup W U,
       B.len_mono (show W ⊓ U ≤ W from inf_le_left)]
-  trop only [e,k,z.bid_super w (h.cheap tm)]
+  xtrop (tier := 0) only [e,k,z.bid_super w (h.cheap tm)]
 
 end Best
 
@@ -112,8 +113,8 @@ theorem Step.mod (step : z.Step d δ) (i : d.points) :
     δ * d.tick i ≼ₐ[z.b] 1 := by
   have t : 0 ≤ d.tick i ∧ d.tick i ≤ d.N := by
     unfold Dial.tick Dial.N
-    rtrop only [d.idx_bounds i,d.mod_n]
-  trop only [step.cap,t]
+    xrtrop (tier := 0) only [d.idx_bounds i,d.mod_n]
+  xtrop (tier := 0) only [step.cap,t]
 
 
 variable {z d δ} in
@@ -125,7 +126,7 @@ variable {z d δ} in
 theorem Step.small_points (step : z.Step d δ) : G.res (hcard d.points) ≼ₐ[B.r] 1 := by
   rw [d.card_points]; push_cast
   have h := step.small; unfold Dial.N at h
-  rtrop only [h,d.mod_n]
+  xrtrop (tier := 0) only [h,d.mod_n]
 
 /-- Bid maximizers on a grid. -/
 structure Stairs where
@@ -168,18 +169,18 @@ private theorem seed [C.FullStock] (refined : z.Refined) (step : z.Step d δ) :
     change proxy _ + t * _ ≤ proxy _ + t * _ at bot
     rw [len_bot] at bot
     have yc : z.a.Cheap (y i) := by
-      trop only [bot, upper (y i), eq ⊥ z.a.cheap_bot, z.bid_bot, tm,
+      xtrop (tier := 0) only [bot, upper (y i), eq ⊥ z.a.cheap_bot, z.bid_bot, tm,
         z.len_bounds (y i), Good.d_upper (z:=z) (y i)]
     have bound (W) (c : z.a.Cheap W) : z.value t W ≤ₐ[B.r] z.value t (y i) := by
       have better := h i W
       change proxy _ + t * _ ≤ proxy _ + t * _ at better
       unfold value
-      trop only [better, eq W c, eq _ yc]
+      xtrop (tier := 0) only [better, eq W c, eq _ yc]
     intro W
     change z.value t W ≤ₐ[B.r] z.value t (y i)
     rcases le_total (z.value t W) (z.value t ⊥) with l|l
-    · trop only [l, bound ⊥ z.a.cheap_bot]
-    · exact bound W (by trop only [z.low_aux tm (U:=W) (by trop only [l])])
+    · xtrop (tier := 0) only [l, bound ⊥ z.a.cheap_bot]
+    · exact bound W (by xtrop (tier := 0) only [z.low_aux tm (U:=W) (by xtrop (tier := 0) only [l])])
 
 theorem staircase [C.FullStock] (refined : z.Refined) (step : z.Step d δ) : Nonempty (z.Stairs d δ) := by
   classical
@@ -204,11 +205,11 @@ theorem staircase [C.FullStock] (refined : z.Refined) (step : z.Step d δ) : Non
           · exact z.base.top
       by_cases ij : d.idx i ≤ d.idx j
       · rw [show p i j = x j by simp [p,ij]]
-        trop only [(b j).close (step.mod j) w
+        xtrop (tier := 0) only [(b j).close (step.mod j) w
           (mul_le_mul_of_nonneg_left (d.tick_mono ij) step.nn)]
       · rw [show p i j = ⊤ by simp [p,ij], inf_top_eq]
-        trop only
-    trop only [b i W,k']
+        xtrop (tier := 0) only
+    xtrop (tier := 0) only [b i W,k']
   · intro i j h
     refine Sub.meet_mono ?_
     intro k

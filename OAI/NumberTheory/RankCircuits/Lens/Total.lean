@@ -4,6 +4,7 @@ public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
 public import OAI.NumberTheory.RankCircuits.NSA.MaxRange
 public import OAI.NumberTheory.RankCircuits.Lens.StencilProduct
 public import OAI.NumberTheory.RankCircuits.Lens.LensCross
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -36,7 +37,7 @@ theorem HitSide.Stencil.dim_bound {n : HitSide} {L H : Slot} {S T : HFinset hPri
     simp only [FMeasure.eval_count]
     exact ⟨Finset.sum_nonneg fun p _ => (pos p).le,
       Finset.sum_le_sum_of_subset_of_nonneg sub fun p _ _ => (pos p).le⟩
-  trop [st.dim_total,st.small]
+  xtrop (tier := 0) [st.dim_total,st.small]
 
 namespace Station.LensCross
 variable {z : Station} {n : HitSide} {L H : Slot} {S : HFinset hPrimes}
@@ -44,10 +45,10 @@ variable (lc : z.LensCross n L H S)
 include lc
 
 theorem vol_regular : z.d.Mod (hitVolume L H) ∧ z.d.Mod (hitVolume L H)⁻¹ := by
-  trop [lc.goodSlots]
+  xtrop (tier := 0) [lc.goodSlots]
 
 theorem err_regular : z.d.Mod (n.error L H) ∧ z.d.Mod (n.error L H)⁻¹ := by
-  trop [lc.small,lc.reads]
+  xtrop (tier := 0) [lc.small,lc.reads]
 
 
 /-- Sum a relative lens error against any legal hyperreal target. -/
@@ -63,8 +64,8 @@ theorem sum_error [z.G.Light S] {T : HFinset hPrimes} [z.G.Light T] (sub : T ⊆
   have b : hsumOn T g - hsumOn T t ≼₊ hsumOn T (n.dim L H) * n.error L H := by
     focus_sum +ae
     intro p hp
-    trop only [e,h p hp,hg p (by simpa),lc.dim_mod (sub hp),n.dim_pos L H p]
-  trop [lc.vol_regular,lc.toStencil.dim_bound sub]
+    xtrop (tier := 0) only [e,h p hp,hg p (by simpa),lc.dim_mod (sub hp),n.dim_pos L H p]
+  xtrop (tier := 0) [lc.vol_regular,lc.toStencil.dim_bound sub]
 
 end Station.LensCross
 
@@ -74,7 +75,7 @@ theorem monotone_lift {G : Scale} {f : ℝˢ → G.R}
     ∃ g : ℝˢ → ℝˢ, IsInternal g ∧ Monotone g ∧ ∀ x, g x =ₐ[G.v] (f x).val := by
   have bd : ∀ x y, y ≤ x → h y ≤ h x + 1 := by
     intro x y e
-    rtrop [a x,a y,mono e]
+    xrtrop (tier := 0) [a x,a y,mono e]
   obtain ⟨ε,p,t⟩ := G.exists_tiny
   obtain ⟨g,m,e⟩ : ∃ g : ℝˢ ⟶ᵢ ℝˢ,
       (∀ x y, x ≤ y → g x ≤ g y) ∧
@@ -95,14 +96,14 @@ theorem monotone_lift {G : Scale} {f : ℝˢ → G.R}
   refine ⟨g, isInternal_arr _, fun x y => m x y, ?_⟩
   intro x
   obtain ⟨u,y,b,v⟩ := e x
-  rtrop [a x,a y,mono b]
+  xrtrop (tier := 0) [a x,a y,mono b]
 
 /-- Agrees with a stencil primitive to tiny error. -/
 def Slot.AsMass (s : Slot) (G : Scale) (F : ℝˢ → ℝˢ) (V E : ℝˢ) :=
   ∃ g, s.StencilMass g V E ∧ ∀ x, g x =ₐ[G.v] F x
 
 theorem Slot.StencilMass.asMass {s : Slot} {F V E} (m : s.StencilMass F V E)
-    (G : Scale) : s.AsMass G F V E := ⟨F,m,fun _ => by trop⟩
+    (G : Scale) : s.AsMass G F V E := ⟨F,m,fun _ => by xtrop (tier := 0)⟩
 
 theorem Slot.AsMass.of_monotone {s : Slot} {G : Scale} {f : ℝˢ → G.R} {V E : ℝˢ}
     (v : 0 < V) (mv : G.Mod V⁻¹) (e : 0 < E) (me : G.Mod E⁻¹)
@@ -120,7 +121,7 @@ theorem Slot.AsMass.of_monotone {s : Slot} {G : Scale} {f : ℝˢ → G.R} {V E 
     have : y * (s.b-s.a) = s.clip x - s.a :=
       div_mul_cancel₀ _ (sub_ne_zero.mpr s.lt.ne')
     obtain ⟨i,h⟩ := approx_meshWeight (x:=y)
-      (by unfold y; trop) (by unfold y; rw [div_le_one (sub_pos.mpr s.lt)]; trop)
+      (by unfold y; xtrop (tier := 0)) (by unfold y; rw [div_le_one (sub_pos.mpr s.lt)]; xtrop (tier := 0))
     refine ⟨i,?_⟩
     rw [show s.a + meshWeight i * (s.b-s.a) - s.clip x = (meshWeight i - y) * (s.b-s.a) from by rw [sub_mul,this]; ring,
       abs_mul,abs_of_pos (sub_pos.mpr s.lt)]
@@ -137,7 +138,7 @@ theorem Slot.AsMass.of_monotone {s : Slot} {G : Scale} {f : ℝˢ → G.R} {V E 
 
   have tiny (x y) (c : s.Cell x y) (d : x =ₐ[G.v] y) :
       (f x).val =ₐ[G.v] (f y).val := by
-    trop [density x y c, c.mu_le,s.muOn_nonneg c.2.1]
+    xtrop (tier := 0) [density x y c, c.mu_le,s.muOn_nonneg c.2.1]
   have close (x) : h x =ₐ[G.v] (f x).val := by
     rw [hh, ← clip x]
     let y := s.a + meshWeight (snap x) * (s.b-s.a)
@@ -149,16 +150,16 @@ theorem Slot.AsMass.of_monotone {s : Slot} {G : Scale} {f : ℝˢ → G.R} {V E 
       · exact le_add_of_nonneg_right (mul_nonneg h.1 d.le)
       · rw [← le_sub_iff_add_le']
         exact mul_le_of_le_one_left d.le h.2
-    have d : s.clip x =ₐ[G.v] y := by unfold y; trop [hs x,G.below]
+    have d : s.clip x =ₐ[G.v] y := by unfold y; xtrop (tier := 0) [hs x,G.below]
     have e := a (snap x)
     apply e.trans
     rcases le_total (s.clip x) y with l|l
-    · exact (tiny (s.clip x) y ⟨by trop,l,b.2⟩ d).symm
-    · exact tiny y (s.clip x) ⟨b.1,l,by trop⟩ d.symm
+    · exact (tiny (s.clip x) y ⟨by xtrop (tier := 0),l,b.2⟩ d).symm
+    · exact tiny y (s.clip x) ⟨b.1,l,by xtrop (tier := 0)⟩ d.symm
   obtain ⟨g,l,m,a⟩ := monotone_lift mono h close
   refine ⟨g,⟨l,l.legal,fun x y c => m c.2.1, ?_⟩,a⟩
   intro x y c
-  trop [a x, a y, density x y c,s.muOn_nonneg c.2.1]
+  xtrop (tier := 0) [a x, a y, density x y c,s.muOn_nonneg c.2.1]
 
 namespace Station.LensCross
 variable {z : Station} {n : HitSide} {L H : Slot} {S : HFinset hPrimes}
@@ -176,15 +177,15 @@ private theorem term_near {s t : Slot} {p : HPrime} (hs : s.Good z.d) (ht : t.Go
     hitTerm s t p f g =ₐ[z.G.v] hitTerm s t p f' g' := by
   have r : (f s.b - f s.a)*(g t.b - g t.a) =ₐ[z.G.v]
       (f' s.b - f' s.a)*(g' t.b - g' t.a) :=
-    AlmostEq.mul (by trop only [a s.a,a s.b]) (by trop only [b t.a,b t.b])
-      (by trop) (by trop)
+    AlmostEq.mul (by xtrop (tier := 0) only [a s.a,a s.b]) (by xtrop (tier := 0) only [b t.a,b t.b])
+      (by xtrop (tier := 0)) (by xtrop (tier := 0))
   have id (u v : ℝˢ → ℝˢ) :
       hitTerm s t p u v =
       (hitDim s t p / s.nu / t.mu) * ((u s.b - u s.a)*(v t.b - v t.a)) := by
     rw [hitTerm]
     ring
   rw [id,id]
-  exact AlmostEq.mul (by trop) r (by trop) (by trop)
+  exact AlmostEq.mul (by xtrop (tier := 0)) r (by xtrop (tier := 0)) (by xtrop (tier := 0))
 
 
 /-- Sum residue quantities approximating the stencil terms. -/
@@ -203,9 +204,9 @@ theorem sum_inside [z.G.Light S] {F G : ℝˢ → ℝˢ}
   obtain ⟨G',k',b⟩ := k
   obtain ⟨Lgood,Hgood⟩ := lc.goodSlots
   have mF {x y} (t : L.Cell x y) : z.d.Mod (F' y - F' x) := by
-    trop only [Lgood,m'.bound lc.small t]
+    xtrop (tier := 0) only [Lgood,m'.bound lc.small t]
   have mG {x y} (t : H.Cell x y) : z.d.Mod (G' y - G' x) := by
-    trop only [Hgood,k'.bound lc.small t]
+    xtrop (tier := 0) only [Hgood,k'.bound lc.small t]
 
   have lF : Legal F' := m'.legalF
   have lG : Legal G' := k'.legalF
@@ -217,7 +218,7 @@ theorem sum_inside [z.G.Light S] {F G : ℝˢ → ℝˢ}
     have near : n.term L H F' G' p =ₐ[z.G.v] n.term L H F G p :=
       term_near hs ht (lc.dim_mod hp).1
         (mF (n.low_sub ..).cell) (mG (n.high_sub ..).cell) a b
-    trop only [near,h p hp,n.dim_pos L H p,lc.dim_mod hp,lc.err_regular])
+    xtrop (tier := 0) only [near,h p hp,n.dim_pos L H p,lc.dim_mod hp,lc.err_regular])
   have raw := lc.toStencil.product m' k' c
   rw [← hitVolume] at raw
   have close :
@@ -227,11 +228,11 @@ theorem sum_inside [z.G.Light S] {F G : ℝˢ → ℝˢ}
       (F (n.pick L.b r) - F (n.pick L.a l)) *
       (G (n.pick r H.b) - G (n.pick l H.a)) :=
     AlmostEq.mul
-      (by trop only [a (n.pick L.b r),a (n.pick L.a l)])
-      (by trop only [b (n.pick r H.b),b (n.pick l H.a)])
-      (by trop only [mF (n.low_cell _ _ c)])
-      (by trop only [mG (n.high_cell _ _ c)])
-  trop only [start,raw,close,lc.vol_regular,lc.err_regular]
+      (by xtrop (tier := 0) only [a (n.pick L.b r),a (n.pick L.a l)])
+      (by xtrop (tier := 0) only [b (n.pick r H.b),b (n.pick l H.a)])
+      (by xtrop (tier := 0) only [mF (n.low_cell _ _ c)])
+      (by xtrop (tier := 0) only [mG (n.high_cell _ _ c)])
+  xtrop (tier := 0) only [start,raw,close,lc.vol_regular,lc.err_regular]
 
 omit lc in
 private theorem sum_rewrite {G : Scale} {I : NSA.Obj} (A B : HFinset I)

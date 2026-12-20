@@ -48,13 +48,13 @@ theorem fired (b : |t| ≤ horizon) :
 
 theorem arcD_le (b : |t| ≤ horizon) (bs : |s| ≤ horizon) :
     v.arcD t s ≤ 2 * ρ (W^4) :=
-  (v.session final_good (t:=t) (by trop)).diameter
-    (v.session final_good (t:=s) (by trop)) (by simp)
+  (v.session final_good (t:=t) (by xtrop (tier := 0))).diameter
+    (v.session final_good (t:=s) (by xtrop (tier := 0))) (by simp)
     final_good.terminal_on final_good.terminal_on
 
 
 theorem a_le (b : |t| ≤ horizon) : v.a t ≤ ρ (W^60) := by
-  have m := (v.session final_good (t:=t) (by trop)).toll_le final_good.terminal_on
+  have m := (v.session final_good (t:=t) (by xtrop (tier := 0))).toll_le final_good.terminal_on
   rw [Instrument.toll, final_tag] at m
   change v.force t (v.curve t) ≤ _ at m
   rw [v.end_price] at m
@@ -72,7 +72,7 @@ theorem loss_curve (b : |t| ≤ horizon) (bs : |s| ≤ horizon) (d : |t-s| ≤ 1
   have a : v.D.Timed v.row s (v.curve s) :=
     v.physics.timed (v.fired bs) (by simp [f])
   have e := shortExp (x:=s-t) (by cash)
-  xrtrop [a.heat (by trop) e] unfold [uR]
+  xrtrop [a.heat (by xtrop (tier := 0)) e] unfold [uR]
 
 /-- Steady spacings and affine prices through accuracy better than any U-power. -/
 structure Regular : Prop where
@@ -96,29 +96,29 @@ include b
 
 private theorem rise {s : ℝˢ} (l : |s-t| ≤ tick) :
     v.a s - v.a t ≤ hR*(1 + v.a t)/uR^1000 := by
-  have u : 0 < 1/uR^30000 := by trop
+  have u : 0 < 1/uR^30000 := by xtrop (tier := 0)
   have m := Polygon.step (f:=fun i => v.a (t + i*(t-s))) (by legal)
-    (n:=powerN 0 22000) (by trop) (v.a t - v.a s + 1/uR^30000)
+    (n:=powerN 0 22000) (by xtrop (tier := 0)) (v.a t - v.a s + 1/uR^30000)
     (by
       intro i h
       have hs : i+1 ≤ powerN 0 22000 := by xrtrop +cash
-      trop only [p.price
+      xtrop (tier := 0) only [p.price
         (show |t+(i+1 : ℕˢ)*(t-s)| ≤ horizon by xrtrop +cash)
         (show |t+i*(t-s)| ≤ horizon by xrtrop +cash)
-        (show |t| ≤ horizon by trop)
-        (show |s| ≤ horizon by trop) (by xrtrop +cash)])
+        (show |t| ≤ horizon by xtrop (tier := 0))
+        (show |s| ≤ horizon by xtrop (tier := 0)) (by xrtrop +cash)])
   rw [show t + (0:ℕˢ)*(t-s) = t by xrtrop +cash] at m
   xrtrop unfold [uR,hR]
 
 
 theorem balance :
     v.a (t+tick) - v.a t =ₐ[uR] v.a t - v.a (t-tick) :=
-  p.price (by trop) (by trop) (by trop) (by trop) (by trop)
+  p.price (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0))
 
 theorem prices :
     v.a (t+tick) - v.a t ≺ hR * (1 + v.a t) ∧
     v.a (t-tick) - v.a t ≺ hR * (1 + v.a t) := by
-  trop only [p.rise b (s:=t+tick) (by trop),p.rise b (s:=t-tick) (by trop),p.balance b]
+  xtrop (tier := 0) only [p.rise b (s:=t+tick) (by xtrop (tier := 0)),p.rise b (s:=t-tick) (by xtrop (tier := 0)),p.balance b]
 
 end Regular
 
@@ -126,20 +126,20 @@ theorem pace_eq : hR^2 * v.pace = v.arcD 0 tick ^ 2 := by
   unfold pace; xtrop
 
 theorem step_mod : v.arcD 0 tick ≼ₐ[uR] 1 := by
-  xrtrop [v.arcD_le (t:=0) (s:=tick) (by trop) (by trop)] unfold [uR]
+  xrtrop [v.arcD_le (t:=0) (s:=tick) (by xtrop (tier := 0)) (by xtrop (tier := 0))] unfold [uR]
 
 theorem Regular.step_sq {v : Voice E V} (p : v.Regular)
     (b : |t| ≤ horizon) (bs : |s| ≤ horizon) (l : s-t=tick) :
     v.arcD t s ^ 2 =ₐ[uR] hR^2 * v.pace := by
-  have w := p.spacing b bs (t':=0) (s':=tick) (by trop) (by trop) (by trop)
+  have w := p.spacing b bs (t':=0) (s':=tick) (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0))
   xtrop [v.step_mod,v.pace_eq]
 
 theorem Regular.steps {v : Voice E V} (p : v.Regular) (b : Midwatch t) :
     v.arcD t (t+tick) ^ 2 =ₐ[uR] hR^2*v.pace ∧
     v.arcD t (t-tick) ^ 2 =ₐ[uR] hR^2*v.pace :=
-  ⟨p.step_sq (by trop) (by trop) (by trop), by
+  ⟨p.step_sq (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0)), by
     rw [arcD_comm]
-    exact p.step_sq (by trop) (by trop) (by trop)⟩
+    exact p.step_sq (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0))⟩
 
 end Voice
 end OAI.NumberTheory.RankCircuits.Dynamo.Zoom

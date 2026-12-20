@@ -15,15 +15,15 @@ def peel (b x : ℝˢ) := max 0 (x-|b|/2) + min 0 (x+|b|/2)
 def peeling (G : Scale) (b : ℝˢ) : Curve G where
   run := peel b
   mono := by intro x y h; unfold peel; gcongr
-  mod := by intros; unfold peel; trop +ring
+  mod := by intros; unfold peel; xtrop (tier := 0)
   legal := by unfold peel; legal
 
 omit [Deep G] in
 theorem peel_soft {p : G.R} (b) : (peeling G b).Gentle p 1 := by
   unfold peeling peel; constructor
-  · intros; dsimp; trop +ring
-  · trop
-  · dsimp; trop +ring
+  · intros; dsimp; xtrop (tier := 0)
+  · xtrop (tier := 0)
+  · dsimp; xtrop (tier := 0)
 
 theorem peel_square {b x : ℝˢ} (n : 0 ≤ b) (h : b ≤ |x|) :
     x^2 ≤ 4 * peel b x ^ 2 := by unfold peel; xtrop
@@ -43,7 +43,7 @@ theorem burn_beam {p : G.R} {F : Bay E p} {X Y} (e : F.Beam X Y) (b) :
   have : (peeling G b).flip = peeling G b := by
     unfold peeling Curve.flip
     congr 1
-    funext; dsimp [peel]; trop +ring
+    funext; dsimp [peel]; xtrop (tier := 0)
   rwa [this] at h
 
 @[scoped trop_unfold] abbrev warm := Q 501000000
@@ -86,14 +86,14 @@ theorem First.mild (h : d.First) (u s) : (d.X u s).Mild (price G) := by
   rw [rev_plus] at e
   rcases signs s with rfl|rfl
   · exact h.high u
-  · rtrop only [e,h.high u]
+  · xrtrop (tier := 0) only [e,h.high u]
 
 theorem First.burn_clip (h : d.First) (u s) : burn (d.X u s) clip ≺ₐ[dGoal G] 1 := by
   have e := burn_beam (d.X_beam u plus) clip
   rw [rev_plus] at e
   rcases signs s with rfl|rfl
   · exact h.tail u
-  · rtrop only [e,h.tail u]
+  · xrtrop (tier := 0) only [e,h.tail u]
 
 end Deck
 end OAI.NumberTheory.RankCircuits.XTR.Player

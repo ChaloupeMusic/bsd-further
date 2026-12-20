@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Convex.Cone.Extension
 public import OAI.NumberTheory.RankCircuits.NSA.Extrema
 public import OAI.NumberTheory.RankCircuits.NSA.HMeasure
 public import OAI.NumberTheory.RankCircuits.NSA.ShadowPart
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 noncomputable section
 
@@ -55,7 +56,7 @@ def cone : PointedCone ℝ (Space I × ℝ) where
     rintro ⟨a,ha⟩ p ⟨f,hf,lf,h⟩
     shadow_part ℝˢ at ha
     have lift {x y : ℝˢ} (k : x ≤ₐ[2] y) : std a * x ≤ₐ[2] std a * y := by
-      trop +ring only [k,ha,std a*(x-y)]
+      xtrop (tier := 0) only [k,ha,std a*(x-y)]
     refine ⟨fun i => std a * f i, by legal, fun i => ?_, ?_⟩
     · change std (a * p.1.val i) ≤ₐ[2] _
       rw [std_mul]
@@ -71,12 +72,12 @@ lemma cone_zero (hm : mass μ ≼ 1) (a) : (0,a) ∈ cone μ → 0 ≤ a := by
   change (∀ i, (0:ℝˢ) ≤ₐ[2] f i) at h
   change heval μ f ≤ₐ[2] std a at e
   obtain ⟨c,hc,_,b⟩ := (show Legal (fun i => max (-f i) 0) by legal).exists_tiny_bound (G:=⊥)
-    (fun i => by trop only [h i])
+    (fun i => by xtrop (tier := 0) only [h i])
   have l := heval_mono μ (show Legal (fun _ : I => -c) by legal) hf
-    (fun i => by trop only [b i])
+    (fun i => by xtrop (tier := 0) only [b i])
   rw [heval_const] at l
   rw [HasSt.zero.le (HasSt.of_std a)]
-  trop only [hm,e,hc,l]
+  xtrop (tier := 0) only [hm,e,hc,l]
 
 lemma cone_dense (hm : mass μ ≼ 1) (x : Space I) :
     ∃ t, (x,t) ∈ cone μ := by
@@ -127,7 +128,7 @@ theorem exists_extends (hm : mass μ ≼ 1) : ∃ M, Extends μ M := by
     fun hx => (sub_lt_self _ hc).not_ge (hg ⟨F,hF⟩ _ ⟨f,hf,h,.of_le hx⟩)
   rw [std_sub] at hi
   shadow_part ℝˢ at hc
-  trop only [hi,hc]
+  xtrop (tier := 0) only [hi,hc]
 
 
 variable {μ}
@@ -135,15 +136,15 @@ variable {μ}
 omit [Testable I] in
 lemma bdd_of_st (F : I → ℝ) (f : I → ℝˢ) (hf : Legal f) (h : ∀ i, HasSt (f i) (F i)) :
     Bdd F := by
-  obtain ⟨c,hc,_,b⟩ := hf.exists_mod_bound (G:=⊥) (fun i => by trop only [h i])
-  exact ⟨sts c,fun i => ((h i).abs.le (has_sts (by trop only [hc]))).mpr (.of_le (b i))⟩
+  obtain ⟨c,hc,_,b⟩ := hf.exists_mod_bound (G:=⊥) (fun i => by xtrop (tier := 0) only [h i])
+  exact ⟨sts c,fun i => ((h i).abs.le (has_sts (by xtrop (tier := 0) only [hc]))).mpr (.of_le (b i))⟩
 
 lemma Extends.eq {M : Span I} (hm : Extends μ M)
     (F : I → ℝ) (f : I → ℝˢ) (hf : Legal f) (h : ∀ i, HasSt (f i) (F i)) :
     HasSt (heval μ f) (M.eval F) := by
   have b := bdd_of_st F f hf h
-  have l := hm F b f hf (fun i => by trop only [h i])
+  have l := hm F b f hf (fun i => by xtrop (tier := 0) only [h i])
   have r := hm (-F) b.neg (fun i => 0 - f i) (by legal)
-    (fun i => by rw [Pi.neg_apply,std_neg]; trop only [h i])
+    (fun i => by rw [Pi.neg_apply,std_neg]; xtrop (tier := 0) only [h i])
   rw [map_neg,std_neg,heval_sub _ (by legal) hf, heval_zero] at r
-  trop only [l,r]
+  xtrop (tier := 0) only [l,r]

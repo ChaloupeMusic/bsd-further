@@ -4,6 +4,7 @@ module
 public import OAI.NumberTheory.RankCircuits.Assembly.BarDye
 public import OAI.NumberTheory.RankCircuits.Assembly.Height
 public import OAI.NumberTheory.RankCircuits.WFlags.Reserve
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 noncomputable section
 
@@ -43,14 +44,14 @@ private theorem cut (X Y : V.Sub) (c : G.R) (hc : 0 < c) (big : 1 ≼ₐ[G.res t
   · have i := a.arrow_id.grade_rebate X Y m.1 m.2
     simp only [Hom.stop,Hom.pass,aX,aY] at i
     have j := mul_nonneg hc.le this
-    rtrop only [j,i,fee,this,hc,t.gaps]
+    xrtrop (tier := 0) only [j,i,fee,this,hc,t.gaps]
   · have x := a.d_le_cap X
     have y := a.d_le_cap Y
     have j : 1 ≺ₐ[G.res t.r.v] (a.cap - a.d X)+(a.cap - a.d Y) := by
       push Not at m
       by_contra k
-      exact m (by rtrop [t.gaps,a.mod_cap]) (by rtrop [t.gaps,a.mod_cap])
-    rtrop only [hc,big,this,j,t.gaps,fee,a.mod_rebate a (Hom.id V) X Y,a.super X Y]
+      exact m (by xrtrop (tier := 0) [t.gaps,a.mod_cap]) (by xrtrop (tier := 0) [t.gaps,a.mod_cap])
+    xrtrop (tier := 0) only [hc,big,this,j,t.gaps,fee,a.mod_rebate a (Hom.id V) X Y,a.super X Y]
 
 
 variable {X Y : V.Flag}
@@ -61,19 +62,19 @@ theorem dg_sort_bar (x : X.Fits t.r) (y : Y.Fits t.r)
       ≤ₐ[G.res t.r.v] a.dg (X ⊓ Y) + a.dg (X ⊔ Y) := by
   obtain ⟨b,bp,bm,x',y'⟩ : ∃ b, 0 ≤ b ∧ t.r.Mod b ∧ X.box b ∧ Y.box b := by
     obtain ⟨b,_,_,i⟩ := x.bound; obtain ⟨c,_,_,j⟩ := y.bound
-    exact ⟨max b c, by trop, by trop, i.mono (le_max_left ..), j.mono (le_max_right ..)⟩
+    exact ⟨max b c, by xtrop (tier := 0), by xtrop (tier := 0), i.mono (le_max_left ..), j.mono (le_max_right ..)⟩
   have : Legal V' := a.legal_hot
-  have l : -b ≤ b := by trop
-  have g : t.r ≤ G := by trop [t.gaps]
+  have l : -b ≤ b := by xtrop (tier := 0)
+  have g : t.r ≤ G := by xtrop (tier := 0) [t.gaps]
   apply spend le_rfl g (a.reserve X (-b) b + a.reserve Y (-b) b)
-    (by rtrop [a.mod_reserve x' l mx bm.neg bm,a.mod_reserve y' l my bm.neg bm])
+    (by xrtrop (tier := 0) [a.mod_reserve x' l mx bm.neg bm,a.mod_reserve y' l my bm.neg bm])
   intro c hc big
   layer r
   rw [a.cut_barDy _ _ (t.only hp), a.cut_barDy _ _ (t.only hp),
     Flag.cut_inf,Flag.cut_sup]
   split
-  · right; refine ⟨?_,by rtrop⟩
-    trop only [a.cut hp hl hu (X.cut r) (Y.cut r) c hc big]
+  · right; refine ⟨?_,by xrtrop (tier := 0)⟩
+    xtrop (tier := 0) only [a.cut hp hl hu (X.cut r) (Y.cut r) c hc big]
   · have e : X.cut r = Y.cut r := by
       rcases le_or_gt r (-b) with k|k
       · rw [x'.low k,y'.low k]
@@ -101,20 +102,20 @@ theorem dg_mid_bar (x : X.Fits t.r) (y : Y.Fits t.r)
   have f : T.Fits t.r := x.shift mk
   have d : a.dg T = a.dg X + k*a.vol := by rw [dg_shift,Scale.res_val]
   have g := t.gaps
-  have s := a.dg_sort_bar hp hl hu f y (by rtrop [a.mod_vol]) my
+  have s := a.dg_sort_bar hp hl hu f y (by xrtrop (tier := 0) [a.mod_vol]) my
   have l := a.dg_seg ((f.inf y).up g.2.1.le) ((f.sup y).up g.2.1.le)
     (by norm_num : (0:ℝˢ) ≤ 1/2) (by norm_num)
 
-  have kk : G.Mod (k.val/2) := by rtrop
-  have half : G.res (1/2) = 1/2 := by rtrop
-  have halfk : G.res (k.val/2) = k/2 := by rtrop
+  have kk : G.Mod (k.val/2) := by xrtrop (tier := 0)
+  have half : G.res (1/2) = 1/2 := by xrtrop (tier := 0)
+  have halfk : G.res (k.val/2) = k/2 := by xrtrop (tier := 0)
   have eq : a.dg ((T ⊓ Y).seg (T ⊔ Y) (1/2)) =
       a.dg ((X.seg Y (1/2)).shift (k.val/2) kk) := by
     apply a.dg_eq_unitPt
-    simp only [T,Flag.unitPt_seg (m:=show G.Mod (1/2) by rtrop),
+    simp only [T,Flag.unitPt_seg (m:=show G.Mod (1/2) by xrtrop (tier := 0)),
       Flag.unitPt_inf,Flag.unitPt_sup,Flag.unitPt_shift,half,halfk,Scale.res_val]
     flat X.unitPt Y.unitPt; cash
   rw [eq,dg_shift,halfk,half] at l
   rw [d] at s
   rw [show k/2*a.vol=k*a.vol/2 by ring] at l
-  rtrop +ring +zetaDelta only [l,s,g]
+  xrtrop (tier := 0) +zetaDelta only [l,s,g]

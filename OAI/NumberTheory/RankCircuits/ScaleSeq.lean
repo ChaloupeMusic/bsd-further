@@ -3,6 +3,7 @@ module
 import all OAI.NumberTheory.RankCircuits.NSA.RootCount
 public import OAI.NumberTheory.RankCircuits.NSA.Analytic
 public import OAI.NumberTheory.RankCircuits.NSA.Scale
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 public section
 noncomputable section
@@ -29,16 +30,16 @@ private theorem Qbits_def (i : ℕ) : Qbits i = 2 ^ (idx ^ (i+1)) :=
 private theorem much_of_pow {x y : ℝˢ} (hx : 2 ≤ x)
     (h : ∀ n : ℕ, x ^ n < y) : 1 ≺ₐ[x] y := by
   rintro ⟨n,hn⟩
-  rw [abs_one, mul_one, abs_of_pos (show 0 < x by trop), max_eq_right hx] at hn
+  rw [abs_one, mul_one, abs_of_pos (show 0 < x by xtrop (tier := 0)), max_eq_right hx] at hn
   exact (h n).not_ge ((le_abs_self y).trans hn)
 
 private theorem nat_bdd (n : ℕ) : (n : ℝˢ) ≼ 1 := by
   induction n with
-  | zero => rw [Nat.cast_zero]; trop
-  | succ n ih => rw [Nat.cast_succ]; trop
+  | zero => rw [Nat.cast_zero]; xtrop (tier := 0)
+  | succ n ih => rw [Nat.cast_succ]; xtrop (tier := 0)
 
 theorem hexp_fast (x : ℝˢ) (hx : 0 < x) (hl : 1 ≺ x) : 1 ≺ₐ[x] hexp x := by
-  apply much_of_pow (by trop)
+  apply much_of_pow (by xtrop (tier := 0))
   intro n
   have h : x ^ n * x ≤ ((n+1).factorial : ℝˢ) * hexp x := by
     standardize with hx
@@ -46,13 +47,13 @@ theorem hexp_fast (x : ℝˢ) (hx : 0 < x) (hl : 1 ≺ x) : 1 ≺ₐ[x] hexp x :
     exact (div_le_iff₀' (by positivity)).mp (Real.pow_div_factorial_le_exp x hx.le _)
   have pos : 0 < x ^ n := pow_pos hx _
   have pp : 0 < hexp x := by standardize; exact Real.exp_pos _
-  trop [nat_bdd (n+1).factorial]
+  xtrop (tier := 0) [nat_bdd (n+1).factorial]
 
 theorem hexp_gap (x y : ℝˢ) (hx : 2 ≤ hexp x) (hy : 0 < y) (h : x ≺ y) :
     1 ≺ₐ[hexp x] hexp y := by
   apply much_of_pow hx
   intro n
-  have h : (n : ℝˢ) * x < y := by trop [nat_bdd n]
+  have h : (n : ℝˢ) * x < y := by xtrop (tier := 0) [nat_bdd n]
   standardize with h
   rwa [← Real.exp_nat_mul, Real.exp_lt_exp]
 
@@ -68,7 +69,7 @@ private theorem idx_big : 0 < (idx : ℝˢ) ∧ 1 ≺ (idx : ℝˢ) := by
     have h := std_lt_idx (2 ^ n)
     standardize with h
     exact_mod_cast h
-  exact ⟨by trop [aux 0], much_of_pow le_rfl aux⟩
+  exact ⟨by xtrop (tier := 0) [aux 0], much_of_pow le_rfl aux⟩
 
 private def X (i : ℕ) : ℝˢ := (idx : ℝˢ) ^ (i + 1)
 
@@ -77,7 +78,7 @@ private theorem X_est (i : ℕ) :
   unfold X
   have h := idx_big
   constructor
-  · exact le_self_pow₀ (by trop) (Nat.succ_ne_zero _)
+  · exact le_self_pow₀ (by xtrop (tier := 0)) (Nat.succ_ne_zero _)
   · refine ⟨i+1, ?_⟩
     rw [abs_one, mul_one, abs_pow]
     exact pow_le_pow_left₀ (abs_nonneg _) (le_max_right ..) _
@@ -86,8 +87,8 @@ private theorem X_gap {i j : ℕ} (h : i < j) : X i ≺ X j := by
   have hh : X i * (idx : ℝˢ) ≤ X j := by
     unfold X
     rw [← pow_succ]
-    exact pow_le_pow_right₀ (by trop [idx_big]) (by omega)
-  trop [idx_big, X_est i]
+    exact pow_le_pow_right₀ (by xtrop (tier := 0) [idx_big]) (by omega)
+  xtrop (tier := 0) [idx_big, X_est i]
 
 private theorem X_exp (i : ℕ) :
     hexp (X i * hlog 2) = Qbits i := by
@@ -100,21 +101,21 @@ private theorem lift_fast (x y : ℝˢ) (hx : 0 < x) (hx' : 1 ≺ x)
     (h : hexp (x * hlog 2) = y) : 0 < y ∧ 1 ≺ₐ[x] y := by
   subst y
   refine ⟨by standardize; exact Real.exp_pos _, ?_⟩
-  trop [hlog_two, hexp_fast (x * hlog 2) (by trop [hlog_two]) (by trop [hlog_two])]
+  xtrop (tier := 0) [hlog_two, hexp_fast (x * hlog 2) (by xtrop (tier := 0) [hlog_two]) (by xtrop (tier := 0) [hlog_two])]
 
 private theorem bits_est (i : ℕ) :
     0 < (Qbits i : ℝˢ) ∧ 1 ≺ₐ[(idx : ℝˢ)] (Qbits i : ℝˢ) := by
   have h := idx_big
   have g := X_est i
-  trop [lift_fast (X i) _ (by trop) (by trop) (X_exp i)]
+  xtrop (tier := 0) [lift_fast (X i) _ (by xtrop (tier := 0)) (by xtrop (tier := 0)) (X_exp i)]
 
 private theorem bits_gap {i j : ℕ} (h : i < j) :
     1 ≺ₐ[(Qbits i : ℝˢ)] (Qbits j : ℝˢ) := by
   rw [← X_exp, ← X_exp]
   apply hexp_gap
-  · rw [X_exp]; trop [bits_est i]
-  · trop [idx_big, X_est j, hlog_two]
-  · trop [X_gap h, hlog_two]
+  · rw [X_exp]; xtrop (tier := 0) [bits_est i]
+  · xtrop (tier := 0) [idx_big, X_est j, hlog_two]
+  · xtrop (tier := 0) [X_gap h, hlog_two]
 
 theorem Q_exp (i : ℕ) :
     hexp ((Qbits i : ℝˢ) * hlog 2) = Q i := by
@@ -125,24 +126,24 @@ theorem Q_exp (i : ℕ) :
 
 private theorem bits_Q (i j : ℕ) : 0 < Q j ∧ 1 ≺ₐ[(Qbits i : ℝˢ)] Q j := by
   have g := bits_est j
-  refine ⟨(lift_fast _ _ g.1 (by trop) (Q_exp j)).1, ?_⟩
+  refine ⟨(lift_fast _ _ g.1 (by xtrop (tier := 0)) (Q_exp j)).1, ?_⟩
   rw [← X_exp, ← Q_exp]
   apply hexp_gap
-  · rw [X_exp]; trop [bits_est i]
-  · trop [hlog_two]
-  · trop [hlog_two, X_est i]
+  · rw [X_exp]; xtrop (tier := 0) [bits_est i]
+  · xtrop (tier := 0) [hlog_two]
+  · xtrop (tier := 0) [hlog_two, X_est i]
 
 @[trop_trigger Q]
-theorem Q_large (i : ℕ) : 0 < Q i ∧ 1 ≺ Q i := by trop [bits_Q i i]
+theorem Q_large (i : ℕ) : 0 < Q i ∧ 1 ≺ Q i := by xtrop (tier := 0) [bits_Q i i]
 
 theorem Q_pos (i : ℕ) : 0 < Q i := (Q_large i).1
 
 theorem Q_gap {i j : ℕ} (h : i < j) : 1 ≺ₐ[Q i] Q j := by
   rw [← Q_exp, ← Q_exp]
   apply hexp_gap
-  · rw [Q_exp]; trop
-  · trop [bits_est j, hlog_two]
-  · trop [bits_gap h, hlog_two]
+  · rw [Q_exp]; xtrop (tier := 0)
+  · xtrop (tier := 0) [bits_est j, hlog_two]
+  · xtrop (tier := 0) [bits_gap h, hlog_two]
 
 theorem hlog_Q (i : ℕ) : hlog (Q i) = (Qbits i : ℝˢ) * hlog 2 := by
   rw [← Q_exp]; standardize; exact Real.log_exp _
@@ -150,11 +151,11 @@ theorem hlog_Q (i : ℕ) : hlog (Q i) = (Qbits i : ℝˢ) * hlog 2 := by
 @[trop_trigger NSA.hlog]
 theorem logQ_large (i : ℕ) :
     0 < hlog (Q i) ∧ 1 ≺ hlog (Q i) ∧ 1 ≺ₐ[hlog (Q i)] Q 0 := by
-  rw [hlog_Q]; trop [hlog_two, bits_est i, bits_Q i 0]
+  rw [hlog_Q]; xtrop (tier := 0) [hlog_two, bits_est i, bits_Q i 0]
 
 theorem logQ_gap {i j : ℕ} (h : i < j) :
     1 ≺ₐ[hlog (Q i)] hlog (Q j) := by
-  rw [hlog_Q, hlog_Q]; trop [bits_gap h, hlog_two]
+  rw [hlog_Q, hlog_Q]; xtrop (tier := 0) [bits_gap h, hlog_two]
 
 @[trop_trigger NSA.hnatCast]
 theorem QN_cast (i : ℕ) : (QN i : ℝˢ) = Q i := rfl
@@ -172,7 +173,7 @@ theorem Qbits_cmp (i : ℕ) :
 theorem QN_pos (i : ℕ) : 0 < QN i := by
   exact_mod_cast (show (0 : ℝˢ) < QN i from Q_pos i)
 
-theorem Q_strictMono : StrictMono Q := by intro _ _ h; trop [Q_gap h]
+theorem Q_strictMono : StrictMono Q := by intro _ _ h; xtrop (tier := 0) [Q_gap h]
 
 theorem QN_strictMono : StrictMono QN := by
   intro i j h
@@ -194,22 +195,22 @@ theorem toLogHorizonCore {i : ℕ} (h : i < 510000000) :
   unfold logHorizonCore
   rw [← e]
   apply hexp_gap
-  · rw [e]; trop
-  · trop
-  · trop [logQ_gap h]
+  · rw [e]; xtrop (tier := 0)
+  · xtrop (tier := 0)
+  · xtrop (tier := 0) [logQ_gap h]
 
 private theorem Q_below_real (i : ℕ) : 1 ≺ₐ[Q i] hexp logHorizonCore := by
   rw [← Q_exp]
   apply hexp_gap
-  · rw [Q_exp]; trop
+  · rw [Q_exp]; xtrop (tier := 0)
   · exact logHorizonCore_pos
   · rw [← hlog_Q]
-    trop [toLogHorizonCore (i := 0) (by decide)]
+    xtrop (tier := 0) [toLogHorizonCore (i := 0) (by decide)]
 
 theorem horizonN_formula : horizonN = hnceil (hexp logHorizonCore) := by
   have p : 0 < hexp logHorizonCore := by standardize; exact Real.exp_pos _
   have b : (idx : ℝˢ) ≤ hexp logHorizonCore := by
-    trop [Q_below_real 0,idx_big,bits_est 0,bits_Q 0 0]
+    xtrop (tier := 0) [Q_below_real 0,idx_big,bits_est 0,bits_Q 0 0]
   have m : idx ≤ hnceil (hexp logHorizonCore) := by
     standardize with b; exact Nat.cast_le.mp (b.trans (Nat.le_ceil _))
   unfold horizonN logHorizonCore at *
@@ -227,7 +228,7 @@ theorem horizonH_bounds :
 
 theorem Q_below (i : ℕ) : BelowHorizon (Q i) := by
   have p : 0 < hexp logHorizonCore := by standardize; exact Real.exp_pos _
-  trop [Q_below_real i,horizonH_bounds]
+  xtrop (tier := 0) [Q_below_real i,horizonH_bounds]
 
 @[expose] def QS (i : ℕ) : Scale := .of (Q i) (Q_below i)
 
@@ -239,11 +240,11 @@ theorem QS_cmp (i : ℕ) :
 theorem QS_strictMono : StrictMono QS := by
   intro i j h
   rw [Scale.lt_def]
-  trop [Q_gap h]
+  xtrop (tier := 0) [Q_gap h]
 
 -- examples
-example : (0 : ℝˢ) < QN 12 := by trop
-example : (0 : ℝˢ) < Qbits 12 := by trop
+example : (0 : ℝˢ) < QN 12 := by xtrop (tier := 0)
+example : (0 : ℝˢ) < Qbits 12 := by xtrop (tier := 0)
 
 theorem QN_pow_two (i : ℕ) : QN i = 2 ^ Qbits i := rfl
 theorem Q_pow_two (i : ℕ) : Q i = 2 ^ Qbits i := by
@@ -256,7 +257,7 @@ theorem Qbits_pos (i : ℕ) : 0 < Qbits i := by
 
 theorem Qbits_strictMono : StrictMono Qbits := by
   intro i j h
-  exact_mod_cast (show (Qbits i : ℝˢ) < Qbits j by trop [bits_gap h])
+  exact_mod_cast (show (Qbits i : ℝˢ) < Qbits j by xtrop (tier := 0) [bits_gap h])
 
 theorem QN_dvd {i j : ℕ} (h : i ≤ j) : QN i ∣ QN j := by
   have hh := Qbits_strictMono.monotone h
@@ -265,7 +266,7 @@ theorem QN_dvd {i j : ℕ} (h : i ≤ j) : QN i ∣ QN j := by
   exact pow_dvd_pow _ hh
 
 
--- Compare Q and log Q at closed numeric indices in trop.
+-- Compare Q and log Q at closed numeric indices in xtrop (tier := 0).
 @[expose] def chainLog (i : ℕ) := hlog (Q i)
 @[trop_trigger NSA.hlog]
 theorem chainLog_def (i : ℕ) : hlog (Q i) = chainLog i := rfl
@@ -275,7 +276,7 @@ attribute [trop_nat_chain Q] Q_gap
 theorem chainLog_gap {i j : ℕ} (h : i < j) :
     1 ≺ₐ[chainLog i] chainLog j := logQ_gap h
 
-example : (QS 1).Tiny (Q (10^8))⁻¹ ∧ 1 ≺ₐ[hlog (Q 3)] (Qbits (1+3) : ℝˢ) := by trop
-example : Q (2+2) = Q 4 := by trop
+example : (QS 1).Tiny (Q (10^8))⁻¹ ∧ 1 ≺ₐ[hlog (Q 3)] (Qbits (1+3) : ℝˢ) := by xtrop (tier := 0)
+example : Q (2+2) = Q 4 := by xtrop (tier := 0)
 
 end OAI.NumberTheory.RankCircuits.ScaleSeq

@@ -56,7 +56,7 @@ theorem slopeTame : (slope G a s m n).Tame (peak G) := by
 def lamp (p : 0 < s) : Curve G where
   run x := cdf s (x+a)
   mono := by intro x y h; standardize with h p; apply curve_mono p; linarith
-  mod := by intro x _; xtrop [cdf_unit s (x+a)]
+  mod := by intro x _; xtrop -triggers [cdf_unit s (x+a)]
   legal := by legal
 
 omit [Deep G] in

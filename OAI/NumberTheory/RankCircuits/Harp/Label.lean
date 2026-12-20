@@ -28,9 +28,9 @@ theorem Ready.label (r : P.Ready g) :
     (fun i => (r.fine i).2.1)
   let w := hsqrt (t + (master E)⁻¹)
   have r' := r.scope
-  have f : Fine E g w := by trop +zetaDelta
+  have f : Fine E g w := by xtrop (tier := 0) +zetaDelta
   have q i : 0 < P.factor w i ∧ g.Tiny (P.factor w i) := by
-    trop +zetaDelta [r.fine i,h i]
+    xtrop (tier := 0) +zetaDelta [r.fine i,h i]
   let v (x : Tile → I → ℝˢ) :=
     opack fun b => opack fun i => hfloor (x b i / P.factor w i)
   let lab x := Query.mk (v x) (basicPick E (std false)) w
@@ -42,7 +42,7 @@ theorem Ready.label (r : P.Ready g) :
     xrtrop +cash only [q i]
   exact ⟨⟨by unfold lab; rw [Query.rate_mk]; exact f,
     by unfold lab; rw [Query.test_mk]; exact priced_basic _ _,
-    fun b i => by trop only [m b i,eq b i]⟩,eq⟩
+    fun b i => by xtrop (tier := 0) only [m b i,eq b i]⟩,eq⟩
 
 end Harp.Pool
 
@@ -69,7 +69,7 @@ theorem ray_nonneg (r : z.Resonates g P X) (v : Tile → I → ℝˢ)
     ∃ x, 0 ≤ x ∧ r.Costs x (fun b i j => v b i * v b j) := by
   obtain ⟨q,_,e⟩ := r.ready.label
   obtain ⟨a,f⟩ := e v l m
-  refine ⟨(z.plunk P (q v) X).val, by rtrop only [(z.plunk P (q v)).nonneg X],
+  refine ⟨(z.plunk P (q v) X).val, by xrtrop (tier := 0) only [(z.plunk P (q v)).nonneg X],
     (r.costs_plunk a).atMatrix fun b i j => ?_⟩
   exact (f b i).mul (f b j) (m _ _) (m _ _)
 
@@ -113,9 +113,9 @@ theorem value (r : z.Resonates g P X) :
   refine ⟨fun F => 4⁻¹ * (t (l F) - t (d F)),by legal,
     fun F lf m s => ?_⟩
   have : Legal F := lf
-  have el := e (l F) (by legal) (fun k b i => by unfold l; split <;> trop only [m b k i])
-  have ed := e (d F) (by legal) (fun k b i => by unfold d; split <;> trop only [m b k i])
-  refine ((el.2.sub ed.2).scale 4⁻¹).adjust (by rtrop) ?_
+  have el := e (l F) (by legal) (fun k b i => by unfold l; split <;> xtrop (tier := 0) only [m b k i])
+  have ed := e (d F) (by legal) (fun k b i => by unfold d; split <;> xtrop (tier := 0) only [m b k i])
+  refine ((el.2.sub ed.2).scale 4⁻¹).adjust (by xrtrop (tier := 0)) ?_
   intro b i j
   have u :
       hsum (fun k => l F k b i * l F k b j) - hsum (fun k => d F k b i * d F k b j) =
@@ -125,7 +125,7 @@ theorem value (r : z.Resonates g P X) :
     intro k
     unfold l d; split_ifs <;> subst_vars <;> ring
   rw [u]
-  trop +ring only [s b i j]
+  xtrop (tier := 0) only [s b i j]
 
 end Resonates
 

@@ -2,6 +2,7 @@
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Correction.Wheel
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -50,7 +51,7 @@ theorem cost_submod (h : A ≤ B) :
 theorem obj_submod (h : A ≤ B) :
     w.obj d A (M ⊓ N) + w.obj e B (M ⊔ N) +
       M.leak N * (e-d + 2*N.leak M) ≤ w.obj d A M + w.obj e B N := by
-  have g : 0 ≤ G.res G.v := by rtrop
+  have g : 0 ≤ G.res G.v := by xrtrop (tier := 0)
   unfold obj Sub.leak
   rw [inf_comm N]
   cash only [g,w.cost_submod A B M N h,M.dim_inf_add_sup N]
@@ -61,15 +62,15 @@ variable {w d e A B M N}
 
 theorem ordered (hm : w.Pinned d A M) (hn : w.Pinned e B N)
     (h : A ≤ B) (hd : d+1 ≤ e) : t.h.Tiny (M.leak N) := by
-  rtrop only [w.obj_submod d e A B M N h, hd, hm (M ⊓ N), hn (M ⊔ N)]
+  xrtrop (tier := 0) only [w.obj_submod d e A B M N h, hd, hm (M ⊓ N), hn (M ⊔ N)]
 
 theorem still (hm : w.Pinned d A M) : w.Still t.h M := by
   refine w.transmits M ?_
   intro i hi
   change t.h.Tiny ((w.orbit M i).leak M)
   have e : w.obj d A (w.orbit M i) ≤ₐ[t.h.v] w.obj d A M := by
-    simp only [obj,dim_orbit]; rtrop only [w.cost_orbit A M i hi]
-  rtrop only [e, w.obj_submod d d A A (w.orbit M i) M le_rfl, w.turn_leak_symm M i,
+    simp only [obj,dim_orbit]; xrtrop (tier := 0) only [w.cost_orbit A M i hi]
+  xrtrop (tier := 0) only [e, w.obj_submod d d A A (w.orbit M i) M le_rfl, w.turn_leak_symm M i,
     hm (w.orbit M i ⊓ M), hm (w.orbit M i ⊔ M)]
 
 theorem best (hm : w.Pinned d A M) (hd : t.h.Mod d) : w.Best A M := by
@@ -78,7 +79,7 @@ theorem best (hm : w.Pinned d A M) (hd : t.h.Mod d) : w.Best A M := by
   change w.price A = w.cost A N at e
   have p := hm N
   unfold obj at p
-  rtrop +ring only [hd,p,e,P.mod_total,hm.still.cost_eq A,w.price_le_cost A M,
+  xrtrop (tier := 0) only [hd,p,e,P.mod_total,hm.still.cost_eq A,w.price_le_cost A M,
     M.dim_le,N.dim_le,G.res G.v * (w.cost A M - w.cost A N)]
 
 end Pinned
@@ -95,7 +96,7 @@ private theorem tangent (c : G.R) (hc : G.res G.v * (q.c-c) = d + 2*N.dim) :
 theorem pinned_of_mask (h : ∀ b, w.obj d A M ≤ w.obj d A (HP.mask (w.orbit A) b)) :
     w.Pinned d A M := by
   intro N
-  have g : 0 < G.res G.v := by rtrop
+  have g : 0 < G.res G.v := by xrtrop (tier := 0)
   let c := q.c - (d + 2*N.dim) / G.res G.v
   have hc : G.res G.v * (q.c-c) = d + 2*N.dim := by cash only [g]
   obtain ⟨b,e⟩ := (low_spec (f := fun b => expected c (w.orbit A)
@@ -107,7 +108,7 @@ theorem pinned_of_mask (h : ∀ b, w.obj d A M ≤ w.obj d A (HP.mask (w.orbit A
       g, ek, penalty_le c (w.orbit A) (by legal) N]
   have j : w.obj d A M ≤ w.obj d A K := h b
   unfold HP.error HP.size at k
-  rtrop only [j,k,P.mod_total]
+  xrtrop (tier := 0) only [j,k,P.mod_total]
 
 theorem exists_pinned : ∃ M, w.Pinned d A M := by
   have lf : Legal (fun b => w.obj d A (HP.mask (w.orbit A) b)) := by legal
@@ -116,7 +117,7 @@ theorem exists_pinned : ∃ M, w.Pinned d A M := by
 
 theorem exists_best : ∃ M, w.Best A M := by
   obtain ⟨M,h⟩ := w.exists_pinned 0 A
-  exact ⟨M,h.best (by rtrop)⟩
+  exact ⟨M,h.best (by xrtrop (tier := 0))⟩
 
 variable {I : NSA.Obj.{0}}
 
@@ -153,9 +154,9 @@ theorem close_tail {V : H.Obj} {s : Scale} {I : NSA.Obj.{0}}
       unfold K
       split
       · exact h _ _ ‹_›
-      · rw [Sub.bot_leak]; rtrop
+      · rw [Sub.bot_leak]; xrtrop (tier := 0)
     unfold Sub.delta
-    rtrop +zetaDelta only [h₀,h₁,Sub.join_leak (K i) (A i)]
+    xrtrop (tier := 0) +zetaDelta only [h₀,h₁,Sub.join_leak (K i) (A i)]
 
 /-- Legal, nested schedule of stationary minimizers. The offset d is
 a decreasing index (at least unit separation). -/
@@ -170,7 +171,7 @@ theorem Wheel.schedule {P : q.Port H} (w : Wheel P)
   have h : ∀ i j, i ≤ j → t.h.Tiny ((N j).leak (N i)) := by
     intro i j hij
     rcases hij.eq_or_lt with rfl | lt
-    · rw [Sub.leak_self]; rtrop
+    · rw [Sub.leak_self]; xrtrop (tier := 0)
     · exact (hn j).ordered (hn i) (ha hij) (hd i j lt)
   obtain ⟨M,lm,hm,e⟩ := close_tail lo N ln h
   exact ⟨M,lm,hm,fun i => ((hn i).best (md i)).congr (e i)⟩

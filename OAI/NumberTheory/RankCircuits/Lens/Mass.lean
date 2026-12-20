@@ -150,7 +150,7 @@ theorem Slot.Warm.dual (hs : s.Warm g G) : CellMass.Dual s g
       legal
     mod := fun _ => by xrtrop
     nonneg := by intro x y c; change 0 ≤ G.res (s.nuOn x y); xrtrop [s.nuOn_nonneg c.2.1]
-    add := by intro x y z c d; xrtrop [s.nuOn_add x y z]
+    add := by intro x y z c d; xrtrop (tier := 0) [s.nuOn_add x y z]
   }
   lo := by
     intro x y c

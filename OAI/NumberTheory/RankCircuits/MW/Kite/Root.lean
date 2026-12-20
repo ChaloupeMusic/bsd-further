@@ -1,6 +1,7 @@
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Kite.Charges
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -67,7 +68,7 @@ theorem interact_left {f : k.I → G.R} (lf : Legal f)
     _ = k.w i * Scale.sum (fun j => k.w j * k.t i j) * f i / 2 := by
       focus_sum; intro; cash
     _ =ₐ[b] _ := by
-      trop only [((h.center i).mul_left (h.w i).2).mul_right (m i)]
+      xtrop (tier := 0) only [((h.center i).mul_left (h.w i).2).mul_right (m i)]
 
 /-- Polarization of the bridge around a reference system of pairings. -/
 theorem polarization (lf : Legal F)
@@ -82,7 +83,7 @@ theorem polarization (lf : Legal F)
     unfold interaction bridge
     focus_sum; intro; focus_sum; intro; rw [metric]; cash
   rw [← h.interact_swap (f := fun i _ => q i) (by legal)] at eq
-  trop only [eq,h.interact_left lq mq]
+  xtrop (tier := 0) only [eq,h.interact_left lq mq]
 
 end Good
 
@@ -109,9 +110,9 @@ private theorem slope_rule {b D N : G.R}
       refine ⟨?_,?_,?_⟩ <;> cash only [p]
     exact ⟨l.1,l.2.1,by cash only [l]⟩
   have e := h d t.1 t.2.1
-  have : d*D ≺ₐ[b] 1 := by trop only [e,p,t]
+  have : d*D ≺ₐ[b] 1 := by xtrop (tier := 0) only [e,p,t]
   unfold d at this
-  trop only [this,p,m]
+  xtrop (tier := 0) only [this,p,m]
 
 
 private theorem potential_scale (X) (s : G.R) (ns : 0 < s)
@@ -135,20 +136,20 @@ theorem root {a} {b bank} {X}
   fits := hx
   prox Y y := by
     rw [k.target_eq F H X,k.target_eq F H Y]
-    trop only [prox Y y]
+    xtrop (tier := 0) only [prox Y y]
   main := by
     have r : k.potential F H X + k.bid * (dot X X / 2) ≤ₐ[b] 0 := by
       refine slope_rule (N := k.bid * (dot X X / 2)) ?_ ?_
       · intro d u l
-        have t : 0 < (1-d).val ∧ (1-d).val < 1 := by rtrop only [u,l]
+        have t : 0 < (1-d).val ∧ (1-d).val < 1 := by xrtrop (tier := 0) only [u,l]
         have y := prox _ ((hx.scale (1-d).val (1-d).mod).mono
           (by cash only [p,t]) (by cash))
         rw [k.potential_scale F H X (1-d) (by cash)] at y
-        trop +ring only [y]
-      · trop only [h.bid,dot_small hx hx p m]
+        xtrop (tier := 0) only [y]
+      · xtrop (tier := 0) only [h.bid,dot_small hx hx p m]
     unfold potential at r
     rw [k.radius_form F X]
-    trop +ring only [earn,r.mul_left_nonneg h.mass.1 h.mass.2,
+    xtrop (tier := 0) only [earn,r.mul_left_nonneg h.mass.1 h.mass.2,
       h.polarization F lf (fun i => dot (F i) (F i))
         (fun i => dot_small (hf i) (hf i) p m)
         (fun i j => dot (F i) (F j)) (fun _ _ => rfl)]

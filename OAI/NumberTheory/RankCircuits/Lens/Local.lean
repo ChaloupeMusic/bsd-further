@@ -3,6 +3,7 @@
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RSum
 public import OAI.NumberTheory.RankCircuits.Cash.NSA
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -25,12 +26,12 @@ theorem telescope_interval {f : ℝˢ → ℝˢ → G.R} (hG : g ≤ G) (hab : a
     (lf : Legal (f a) := by legal) :
     (f a b).val ≤ₐ[g.v] 0 := by
   by_contra bad
-  have pos : 0 < (f a b).val := by trop
+  have pos : 0 < (f a b).val := by xtrop (tier := 0)
   let ε := min 1 ((f a b).val / (4 + 2*(b-a)))
   have p : 0 < ε := by unfold ε; cash
   have q : ε ≤ 1 := min_le_left _ _
   have eq : 4*ε + 2*ε*(b-a) ≤ (f a b).val := by unfold ε; cash
-  have em : g.Mod ε⁻¹ := by unfold ε; trop
+  have em : g.Mod ε⁻¹ := by unfold ε; xtrop (tier := 0)
   obtain ⟨δ,d0,d1,dm,hsmall⟩ := small ε p q em
 
   obtain ⟨n,t,bounds,endpt,step,lim⟩ : ∃ n : ℕˢ, ∃ t : HFin n ⟶ᵢ fixed ℝ,
@@ -53,9 +54,9 @@ theorem telescope_interval {f : ℝˢ → ℝˢ → G.R} (hG : g ≤ G) (hab : a
     · push_cast; linarith [Nat.floor_le p]
   have np : 0 ≤ (n:ℝˢ) := by standardize; positivity
   have : Nonempty (HFin n) := ⟨endpt.choose⟩
-  have : G.Small (HFin n) := Scale.small_hFin (by trop)
+  have : G.Small (HFin n) := Scale.small_hFin (by xtrop (tier := 0))
   have l : Legal (fun x => f a (t x) - G.res (2*ε*(t x-a))) := by
-    have m (x) : G.Mod (2*ε*(t x-a)) := by trop [bounds x]
+    have m (x) : G.Mod (2*ε*(t x-a)) := by xtrop (tier := 0) [bounds x]
     change Legal (fun x => f a (t x) - G.res' _ (m x))
     legal
   obtain ⟨z,hz⟩ := l.exists_max
@@ -68,16 +69,16 @@ theorem telescope_interval {f : ℝˢ → ℝˢ → G.R} (hG : g ≤ G) (hab : a
     specialize hz i
     rw [e] at hz
     dsimp [y]
-    rtrop
+    xrtrop (tier := 0)
 
   change a ≤ y at ya; change y ≤ b at yb
   by_cases near : y-a ≤ δ
   · have ed : ε * δ ≤ ε := by cash only [d1,p]
-    trop [maxe b endpt,hsmall a y le_rfl ya yb near]
+    xtrop (tier := 0) [maxe b endpt,hsmall a y le_rfl ya yb near]
   · have en : y - (y - δ) ≤ δ := by cash only
     have ax : a ≤ y - δ := by cash only [near]
     have xy : y - δ ≤ y := by cash only [d0]
-    trop +ring [maxe (y - δ) (step z near),hsmall _ _ ax xy yb en,add _ _ ax xy yb]
+    xtrop (tier := 0) [maxe (y - δ) (step z near),hsmall _ _ ax xy yb en,add _ _ ax xy yb]
 
 
 theorem telescope_quadratic {f : ℝˢ → ℝˢ → G.R} (hG : g ≤ G) (hab : a ≤ b) (hb : g.Mod (b-a))
@@ -93,11 +94,11 @@ theorem telescope_quadratic {f : ℝˢ → ℝˢ → G.R} (hG : g ≤ G) (hab : 
   let δ := ε/(|C|+1)
   have d0 : 0 < δ := by unfold δ; cash
   have d1 : δ ≤ 1 := by unfold δ; cash
-  refine ⟨δ,d0,d1,by unfold δ; trop,?_⟩
+  refine ⟨δ,d0,d1,by unfold δ; xtrop (tier := 0),?_⟩
   intro x y h1 h2 h3 h4
   have cost : C*(y-x) ≤ ε := by cash [C*δ, |C| * δ]
   have : C * (y-x)^2 ≤ ε * δ := by cash -zeta
-  trop only [small x y h1 h2 h3,this]
+  xtrop (tier := 0) only [small x y h1 h2 h3,this]
 
 
 theorem telescope_chunk {f : ℝˢ → ℝˢ → G.R} (hG : g ≤ G) (hab : a ≤ b) (hb : g.Mod (b-a))
@@ -110,8 +111,8 @@ theorem telescope_chunk {f : ℝˢ → ℝˢ → G.R} (hG : g ≤ G) (hab : a �
     (f a b).val ≤ₐ[g.v] 0 := by
   apply telescope_interval hG hab hb add
   intro ε p _ _
-  refine ⟨min d 1,by trop,min_le_right ..,by trop,?_⟩
+  refine ⟨min d 1,by xtrop (tier := 0),min_le_right ..,by xtrop (tier := 0),?_⟩
   intro x y h1 h2 h3 h4
-  trop [small x y h1 h2 h3 (le_trans h4 (min_le_left ..))]
+  xtrop (tier := 0) [small x y h1 h2 h3 (le_trans h4 (min_le_left ..))]
 
 end OAI.NumberTheory.RankCircuits.NSA

@@ -37,7 +37,7 @@ structure Boiler (F : Cab z) (K : Deck z p X) where
 namespace Boiler
 variable {F : Cab z} {K : Deck z p X} (B : Boiler F K)
 
-lemma mod : z.main.G.Mod B.mult := by trop only [B.bound]
+lemma mod : z.main.G.Mod B.mult := by xtrop (tier := 0) only [B.bound]
 
 def heat (Y : (z.main.X B.s).Flag) : X.Flag :=
   (B.surj.push (z.main.dyHome B.s p .canon Y)).scale B.mult B.mod
@@ -52,23 +52,23 @@ attribute [local trop_trigger hintCast] hintCast_hnatCast
 
 lemma vaulted : z.main.Vaulted pin B.s p B.e := by
   have he : (B.e:ℝˢ) ≤ volLong := by exact_mod_cast B.limit
-  exact ⟨⟨by trop only, by trop only [B.good], B.d.prime, by trop only [B.logp],
-    by trop only [B.logp,he]⟩, by trop only [B.good], by trop only [B.fare]⟩
+  exact ⟨⟨by xtrop (tier := 0) only, by xtrop (tier := 0) only [B.good], B.d.prime, by xtrop (tier := 0) only [B.logp],
+    by xtrop (tier := 0) only [B.logp,he]⟩, by xtrop (tier := 0) only [B.good], by xtrop (tier := 0) only [B.fare]⟩
 
 
 lemma ratio :
     (z.main.vault B.s p B.e).volumeUnit ≼ X.dim := by
   have h := B.vaulted.volume
-  rw [← Scale.res_mul (by trop only [B.vaulted]) (by trop only [B.good])] at h
-  trop only [B.size,h,B.vaulted.volume_large]
+  rw [← Scale.res_mul (by xtrop (tier := 0) only [B.vaulted]) (by xtrop (tier := 0) only [B.good])] at h
+  xtrop (tier := 0) only [B.size,h,B.vaulted.volume_large]
 
 include B
 lemma large : 1 ≼ₐ[z.main.G.res pin.v] X.dim := by
-  trop only [B.ratio,B.vaulted.volume_large]
+  xtrop (tier := 0) only [B.ratio,B.vaulted.volume_large]
 
 lemma volume : X.volumeUnit = X.dim := by
   apply volumeUnit_eq
-  rtrop only [B.large,X.dim_nonneg]
+  xrtrop (tier := 0) only [B.large,X.dim_nonneg]
 
 
 private lemma fac :
@@ -102,8 +102,8 @@ private lemma heat_d₁ {Y Z} (h : (vat Y).nd₁ (vat Z) ≺ₐ[δ] 1) :
     (B.heat Y).nd₁ (B.heat Z) ≺ₐ[δ] 1 := by
   rw [Flag.nd₁_eq] at h
   rw [Flag.nd₁_eq,B.volume,heat,heat,Flag.d₁_scale]
-  have r : z.main.G.res B.mult ≼ₐ[δ] 1 := by rtrop only [B.bound]
-  trop only [h,r,B.ratio,B.brew_d₁ Y Z,(brew Y).d₁_nonneg (brew Z), (z.main.vault B.s p B.e).volumeUnit_pos]
+  have r : z.main.G.res B.mult ≼ₐ[δ] 1 := by xrtrop (tier := 0) only [B.bound]
+  xtrop (tier := 0) only [h,r,B.ratio,B.brew_d₁ Y Z,(brew Y).d₁_nonneg (brew Z), (z.main.vault B.s p B.e).volumeUnit_pos]
 
 
 lemma box_brew : (brew (F.lamp B.s B.q)).box amplitude := by
@@ -113,30 +113,30 @@ lemma box_brew : (brew (F.lamp B.s B.q)).box amplitude := by
   exact ((F.lamp_box B.s B.ns).map _).map B.surj.cutMap
 
 lemma loft : Loft B.steam :=
-  ⟨by trop, B.volume, (B.box_brew.scale B.mult B.mod).mono (by trop only [B.bound])⟩
+  ⟨by xtrop (tier := 0), B.volume, (B.box_brew.scale B.mult B.mod).mono (by xtrop (tier := 0) only [B.bound])⟩
 
 
 lemma lift_mist {u v w t} (h : Caravan u w) (k : Caravan v t)
     (m : Mist δ (u B.s • F.lamp B.s B.q) (v B.s • F.lamp B.s B.q)) :
     Mist δ (w _ _ K • B.steam) (t _ _ K • B.steam) := by
-  apply Mist.of_d₁ (by trop) (by trop) (B.loft.move _) (B.loft.move _)
+  apply Mist.of_d₁ (by xtrop (tier := 0)) (by xtrop (tier := 0)) (B.loft.move _) (B.loft.move _)
   rw [steam,← B.heat_caravan h,← B.heat_caravan k]
   apply B.heat_d₁
   let Y := u B.s • F.lamp B.s B.q
   let Z := v B.s • F.lamp B.s B.q
-  have s := F.lamp_stable (s:=B.s) (by trop only [B.good]) B.ns
-  have y := s.move B.d.slot (by trop) (h.neat B.s)
-  have z' := s.move B.d.slot (by trop) (k.neat B.s)
+  have s := F.lamp_stable (s:=B.s) (by xtrop (tier := 0) only [B.good]) B.ns
+  have y := s.move B.d.slot (by xtrop (tier := 0)) (h.neat B.s)
+  have z' := s.move B.d.slot (by xtrop (tier := 0)) (k.neat B.s)
   have t := (B.vaulted.contract y z').nd₁ (B.vaulted.contract z' y)
   have l : Y.nd₁ Z ≺ₐ[δ] 1 := by
     change Mist δ Y Z at m
     unfold Flag.nd₁
-    trop only [m, Y.unitPt.d₁_le_d Z.unitPt, (z.main.X B.s).mass_unitView_le,
+    xtrop (tier := 0) only [m, Y.unitPt.d₁_le_d Z.unitPt, (z.main.X B.s).mass_unitView_le,
       Scale.R.sqrt_props (z.main.X B.s).unitView.mass]
   unfold Flag.nd₁ at l t ⊢
   unfold Station.band Scale.res' at t
   unfold Y Z at l
-  rtrop only [l,t]
+  xrtrop (tier := 0) only [l,t]
 
 
 lemma lift_bye {u : (z.main.X B.s).End} {v : (z.main.Y B.s p .canon).End} {w : X.End}
@@ -154,21 +154,21 @@ lemma lift_bye {u : (z.main.X B.s).End} {v : (z.main.Y B.s p .canon).End} {w : X
     rw [Hom.image_leAt]
     exact LeAt.trans (B.vaulted.room.inclusion (h t)) (.of_le (g.gc.le_u_l _))
   have unscaled : Bye (brew (F.lamp B.s B.q)) w :=
-    Bye.of_cut ⟨by trop, B.volume, B.box_brew.mono (by trop)⟩ _
-      (fun t => by rw [B.volume]; rtrop only [B.large,(key t).tiny])
+    Bye.of_cut ⟨by xtrop (tier := 0), B.volume, B.box_brew.mono (by xtrop (tier := 0))⟩ _
+      (fun t => by rw [B.volume]; xrtrop (tier := 0) only [B.large,(key t).tiny])
   unfold Bye at *
   rw [unit_leak] at unscaled
   rw [unit_leak,steam,heat,Flag.leak_scale,mul_div_assoc]
-  rtrop only [B.bound,unscaled]
+  xrtrop (tier := 0) only [B.bound,unscaled]
 
 
 lemma linen : Linen K.helm B.steam where
   toLoft := B.loft
   fueled := K.fueled
-  log := by unfold PackLog; rtrop only [z.spect_mod]
+  log := by unfold PackLog; xrtrop (tier := 0) only [z.spect_mod]
   seat P h :=
     B.lift_bye (B.d.spec_seat h) (B.link.seat P)
-      ((F.dawn_ret B.ns).seatY (by trop only [B.good]) h)
+      ((F.dawn_ret B.ns).seatY (by xtrop (tier := 0) only [B.good]) h)
 
 
 lemma slip : Slip δ (K.mast F.torch) B.steam := by
@@ -180,12 +180,12 @@ lemma slip : Slip δ (K.mast F.torch) B.steam := by
 
 
 lemma skid : Skid δ K.helm (K.gun F.torch) B.steam :=
-  (K.trio F.torch).skid B.linen (by rtrop) B.slip
+  (K.trio F.torch).skid B.linen (by xrtrop (tier := 0)) B.slip
 
 lemma skid_tag (j) :
     Skid δ K.helm ((K.retag j).gun F.torch) B.steam := by
   have h := (K.retag j).trio F.torch
   rw [K.retag_helm,K.retag_mast] at h
-  exact h.skid B.linen (by rtrop) B.slip
+  exact h.skid B.linen (by xrtrop (tier := 0)) B.slip
 
 end Boiler

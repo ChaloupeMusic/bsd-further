@@ -2,6 +2,7 @@ module
 public import OAI.NumberTheory.RankCircuits.Trop
 public import OAI.NumberTheory.RankCircuits.XTrop.Tactic
 public import OAI.NumberTheory.EllipticRank.Rebase.MM
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -18,8 +19,8 @@ theorem log_close {g : Scale} {x y : ℝˢ} (xp : 0 < x) (yp : 0 < y)
     standardize with a b
     rw [← Real.log_div a.ne' b.ne',sub_mul,mul_inv_cancel₀ b.ne',← div_eq_mul_inv]
     exact Real.log_le_sub_one_of_pos (div_pos a b)
-  have j : g.Mod y⁻¹ := by trop
-  trop [h xp yp,h yp xp]
+  have j : g.Mod y⁻¹ := by xtrop (tier := 0)
+  xtrop (tier := 0) [h xp yp,h yp xp]
 
 theorem inv_close {g : Scale} {x y : ℝˢ} (e : x =ₐ[g.v] y) (xp : 0 < x) (i : g.Mod x⁻¹) :
     x⁻¹ =ₐ[g.v] y⁻¹ := by xtrop
@@ -45,17 +46,17 @@ theorem ell : s.ell =ₐ[z.G.v] t.ell := by
   have e (s : Slot) : s.ell = hlog (s.b/s.a) := by standardize; rfl
   rw [e s, e t]
   rw [div_eq_mul_inv,div_eq_mul_inv]
-  refine log_close ?_ ?_ ?_ (b.mul (inv_close a (by trop) (by trop)) (by trop) (by trop)) <;> trop
+  refine log_close ?_ ?_ ?_ (b.mul (inv_close a (by xtrop (tier := 0)) (by xtrop (tier := 0))) (by xtrop (tier := 0)) (by xtrop (tier := 0))) <;> xtrop (tier := 0)
 
 theorem mu : s.mu =ₐ[z.G.v] t.mu := by
-  exact h.near_t.mul h.ell (by trop [h.left]) (by trop)
+  exact h.near_t.mul h.ell (by xtrop (tier := 0) [h.left]) (by xtrop (tier := 0))
 
 theorem nu : s.nu =ₐ[z.G.v] t.nu := by
   rcases h with ⟨_,_,_,a,b,d⟩
   unfold Slot.nu
-  have i := inv_close a (by trop) (by trop)
-  have j := inv_close b (by trop) (by trop)
-  exact d.mul (by trop only [i,j]) (by trop) (by trop)
+  have i := inv_close a (by xtrop (tier := 0)) (by xtrop (tier := 0))
+  have j := inv_close b (by xtrop (tier := 0)) (by xtrop (tier := 0))
+  exact d.mul (by xtrop (tier := 0) only [i,j]) (by xtrop (tier := 0)) (by xtrop (tier := 0))
 
 theorem self : s.self =ₐ[z.G.v] t.self := by
   have e := h.ell
@@ -66,9 +67,9 @@ theorem self : s.self =ₐ[z.G.v] t.self := by
   have mod_s : z.G.Mod (hlog (2/s.ell)) := by
     have b := s.self_bounds
     unfold Slot.self at b
-    trop
+    xtrop (tier := 0)
   unfold Slot.self
-  exact (d.mul n (by trop) (by trop)).mul l (by trop) mod_s
+  exact (d.mul n (by xtrop (tier := 0)) (by xtrop (tier := 0))).mul l (by xtrop (tier := 0)) mod_s
 
 theorem meet : ∃ u : Slot, u ≤ s ∧ u ≤ t ∧ z.Peer s u := by
   have q : s.ell * s.a ≤ s.b - s.a := by
@@ -77,11 +78,11 @@ theorem meet : ∃ u : Slot, u ≤ s ∧ u ≤ t ∧ z.Peer s u := by
     exact Real.log_le_sub_one_of_pos (div_pos s.pos' s.pos)
   have p : max s.a t.a < min s.b t.b := by
     cases h
-    trop
-  let I := HB.mk _ _ (by trop) p
+    xtrop (tier := 0)
+  let I := HB.mk _ _ (by xtrop (tier := 0)) p
   have a : I.a = max s.a t.a := HB.a_mk ..
   have b : I.b = min s.b t.b := HB.b_mk ..
-  let u := Slot.mk I (min s.t t.t) (by trop) (by
+  let u := Slot.mk I (min s.t t.t) (by xtrop (tier := 0)) (by
     rw [a,b]
     exact (min_le_left ..).trans (s.b_le.trans (by gcongr; exact le_max_left ..)))
   have Iu : u.I = I := Slot.I_mk ..
@@ -93,9 +94,9 @@ theorem meet : ∃ u : Slot, u ≤ s ∧ u ≤ t ∧ z.Peer s u := by
     rw [Slot.le_def,HB.subset,Iu,a,b,tu]
     exact ⟨⟨le_max_right ..,min_le_right ..⟩,min_le_right ..⟩
   refine ⟨_,us,ut,h.left,h.left.mono us,h.pos,?_,?_,?_⟩
-  · rw [Slot.a,Slot.a,Iu,a]; trop only [h.near_a]
-  · rw [Slot.b,Slot.b,Iu,b]; trop only [h.near_b]
-  · rw [tu]; trop only [h.near_t]
+  · rw [Slot.a,Slot.a,Iu,a]; xtrop (tier := 0) only [h.near_a]
+  · rw [Slot.b,Slot.b,Iu,b]; xtrop (tier := 0) only [h.near_b]
+  · rw [tu]; xtrop (tier := 0) only [h.near_t]
 
 end Peer
 end Params
@@ -105,6 +106,6 @@ theorem Plates.MM_peer {plain} (z : Plates plain) [Pages z] {s t x y A}
     z.MM s x y A = z.MM t x y A := by
   obtain ⟨u,i,j,q⟩ := p.meet
   rw [z.MM_slot p.left i hx hy q.mu c,
-      z.MM_slot p.right j hx hy (by trop [q.mu,p.mu]) c]
+      z.MM_slot p.right j hx hy (by xtrop (tier := 0) [q.mu,p.mu]) c]
 
 end OAI.NumberTheory.RankCircuits.Square

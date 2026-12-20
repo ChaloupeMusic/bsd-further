@@ -1,6 +1,7 @@
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Mass
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -43,7 +44,7 @@ variable {x y : ℝˢ}
 
 private theorem slice_mod (P : RadialView X) (m : g.Mod U.dim.val) (x y : ℝˢ) :
     g.Mod ((P.slice x y).image U).dim.val := by
-  rtrop [(P.slice x y).dim_image_le U, ((P.slice x y).image U).dim_nonneg]
+  xrtrop (tier := 0) [(P.slice x y).dim_image_le U, ((P.slice x y).image U).dim_nonneg]
 
 theorem hlMass_upper (p : P.On s.a s.b) (hs : s.Warm g G) (m : g.Mod U.dim.val) :
     (P.hlMass s U).Upper s g where
@@ -53,23 +54,23 @@ theorem hlMass_upper (p : P.On s.a s.b) (hs : s.Warm g G) (m : g.Mod U.dim.val) 
   subadd := by
     intro x y z c d
     unfold hlMass
-    rtrop [p.hl_slice_le_add U c.2.1 d.2.1]
+    xrtrop (tier := 0) [p.hl_slice_le_add U c.2.1 d.2.1]
 
 theorem scale_iff {a b x : ℝˢ} {g : Scale}
     (h : 0 < x) (m : g.Mod x) (n : g.Mod x⁻¹) :
     (x⁻¹*a ≤ₐ[g.v] b ↔ a ≤ₐ[g.v] x*b) ∧
     (b ≤ₐ[g.v] x⁻¹*a ↔ x*b ≤ₐ[g.v] a) := by
   have e : x*(b-x⁻¹*a) = x*b - a := by cash
-  trop
+  xtrop (tier := 0)
 
 theorem hlMass_ratio (p : P.On s.a s.b) (hs : s.Warm g G) (m : g.Mod U.dim.val) (c : s.Cell x y) :
     x * (P.hlMass s U x y).val ≤ₐ[g.v] (P.dimMass U x y).val ∧
       (P.dimMass U x y).val ≤ₐ[g.v] y * (P.hlMass s U x y).val := by
   have := s.b_le
-  rw [← (scale_iff (by trop) (by trop) (by trop)).1,
-    ← (scale_iff (by trop) (by trop) (by trop)).2]
+  rw [← (scale_iff (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0))).1,
+    ← (scale_iff (by xtrop (tier := 0)) (by xtrop (tier := 0)) (by xtrop (tier := 0))).2]
   unfold hlMass dimMass
-  rtrop [p.hl_slice_at hs c (Hom.image_le_range _ U) (slice_mod _ m _ _),
+  xrtrop (tier := 0) [p.hl_slice_at hs c (Hom.image_le_range _ U) (slice_mod _ m _ _),
     p.hl'_le ((P.slice x y).image U)]
 
 end On
@@ -94,16 +95,16 @@ private theorem same_k {f : ℝˢ → ℝˢ → ℝˢ} (mf : ∀ x y, G.Mod (f x
   unfold CellMass.Same
   apply forall₃_congr
   intro x y c
-  rtrop +ring [mf x y,k.val*((G.res (f x y)).val - f x y)]
+  xrtrop (tier := 0) [mf x y,k.val*((G.res (f x y)).val - f x y)]
 
 /-- Proportionality transfer from vertical to horizontal and back. -/
 theorem Split.proportional (u : P.Split g U) (p : P.On s.a s.b) (hs : s.Warm g G)
     (m : g.Mod U.dim.val) (k : G.R) (k0 : 0 ≤ k) (mk : g.Mod k.val) :
     (∀ {x y}, s.Cell x y → ((P.slice x y).image U).dim.val =ₐ[g.v] k.val * s.muOn x y) ↔
     (∀ {x y}, s.Cell x y → (P.hl s ((P.slice x y).image U)).val =ₐ[g.v] k.val * s.nuOn x y) := by
-  exact ((same_k (f:=s.muOn) (by intros; trop) hs.2.le (P.dimMass U) k).symm.trans
+  exact ((same_k (f:=s.muOn) (by intros; xtrop (tier := 0)) hs.2.le (P.dimMass U) k).symm.trans
     ((u.dual p hs m).same (hs.dual.scale k0 mk) hs)).trans
-    (same_k (f:=s.nuOn) (by intros; trop) hs.2.le (P.hlMass s U) k)
+    (same_k (f:=s.nuOn) (by intros; xtrop (tier := 0)) hs.2.le (P.hlMass s U) k)
 
 namespace Sized
 
@@ -111,11 +112,11 @@ variable {k : G.R}
 
 theorem hl_slice_top (p : P.Sized s k) (hs : s.Warm g G) {x y : ℝˢ} (c : s.Cell x y) :
     (P.hl s (P.slice x y).range).val =ₐ[g.v] k.val * s.nuOn x y := by
-  apply (Split.top.proportional p.toOn hs (p.dim_mod hs.1 ⊤) k p.k0 (by trop [p.klim])).mp _ c
+  apply (Split.top.proportional p.toOn hs (p.dim_mod hs.1 ⊤) k p.k0 (by xtrop (tier := 0) [p.klim])).mp _ c
   intro x y c
   change (P.slice x y).rank.val =ₐ[g.v] _
   rw [p.rank c]
-  rtrop +ring [k.val*((G.res (s.muOn x y)).val - s.muOn x y)]
+  xrtrop (tier := 0) [k.val*((G.res (s.muOn x y)).val - s.muOn x y)]
 
 theorem hl_top (p : P.Sized s k) (hs : s.Warm g G) :
     (P.hl s ⊤).val =ₐ[g.v] k.val * s.nu := by

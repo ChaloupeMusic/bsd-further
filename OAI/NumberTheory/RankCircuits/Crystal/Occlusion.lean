@@ -2,6 +2,7 @@ module
 public import OAI.NumberTheory.RankCircuits.Crystal.Sole
 public import OAI.NumberTheory.RankCircuits.Crystal.Round
 public import OAI.NumberTheory.RankCircuits.Crystal.Burst
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section
@@ -46,7 +47,7 @@ lemma coin_one (b) : coin (1 : Ore b) = 1 := by standardize; simp
   standardize; exact_mod_cast Nat.succ_le_of_lt b.q_pos
 @[scoped trop_trigger normRoot] lemma normRoot_pos (b) :
     0 < normRoot b ∧ normRoot b ^ 2 = primePower b := by
-  unfold normRoot; trop
+  unfold normRoot; xtrop (tier := 0)
 
 @[trop_unfold] abbrev chink := Q 1000000
 
@@ -73,36 +74,36 @@ lemma slantOre_zero (b u r) : slantOre b u r 0 = 0 := by
 variable {u : ℝˢ} {r : Hy Bool}
 
 lemma strandRatio_main (b u r) (h : r ≠ std true) : strandRatio b u r = 1 := by
-  simp [strandRatio, freq, rayOre, h, coin_one, div_self (show hsqrt anchorFreq ≠ 0 by trop)]
+  simp [strandRatio, freq, rayOre, h, coin_one, div_self (show hsqrt anchorFreq ≠ 0 by xtrop (tier := 0))]
 
 lemma Flashes.ray_size (h : Flashes b u) (r) :
     hnorm (coin (rayOre b r)) ≼ₐ[shoeScale] 1 := by
   unfold rayOre; split
-  · rw [gen_norm]; trop
-  · rw [coin_one]; trop
+  · rw [gen_norm]; xtrop (tier := 0)
+  · rw [coin_one]; xtrop (tier := 0)
 
 @[trop_unfold] def Tinsel (x : ℂˢ) : Prop := hnorm x =ₐ[chink] 1
 
 lemma Tinsel.of_sq {x} (h : Tinsel (x*x)) : Tinsel x := by
-  trop +ring [(hnorm x - 1)*(hnorm x + 1)]
+  xtrop (tier := 0) [(hnorm x - 1)*(hnorm x + 1)]
 
 lemma Tinsel.inv {x} (h : Tinsel x) : Tinsel x⁻¹ := by
-  have : (hnorm x)⁻¹ * hnorm x = 1 := inv_mul_cancel₀ (by trop)
-  trop +ring [(hnorm x)⁻¹ * (hnorm x - 1)]
+  have : (hnorm x)⁻¹ * hnorm x = 1 := inv_mul_cancel₀ (by xtrop (tier := 0))
+  xtrop (tier := 0) [(hnorm x)⁻¹ * (hnorm x - 1)]
 
 lemma Tinsel.mul {x y} (h : Tinsel x) (k : Tinsel y) : Tinsel (x*y) := by
-  trop +ring [hnorm x * (hnorm y - 1)]
+  xtrop (tier := 0) [hnorm x * (hnorm y - 1)]
 
 lemma Flashes.ratio (h : Flashes b u) (r) : Tinsel (strandRatio b u r) := by
   by_cases e : r = std true
   · refine Tinsel.of_sq ?_
     rw [Tinsel, Foggy.mul, ← sq, strandRatio, Foggy.mul, Foggy.real,
       mul_pow, sq_abs, div_pow, freq, rayOre, ite_eq_left e, ite_eq_left e, gen_norm,
-      (normRoot_pos b).2, show hsqrt u ^ 2 = u by trop,
-      show hsqrt anchorFreq ^ 2 = anchorFreq by trop,
+      (normRoot_pos b).2, show hsqrt u ^ 2 = u by xtrop (tier := 0),
+      show hsqrt anchorFreq ^ 2 = anchorFreq by xtrop (tier := 0),
       show u / anchorFreq * primePower b = primePower b * u / anchorFreq by ring]
     exact h.2.2
-  · rw [strandRatio_main _ _ _ e]; trop
+  · rw [strandRatio_main _ _ _ e]; xtrop (tier := 0)
 
 /-- Diagonal correcting the slant ratio π·√(u/R). -/
 @[internal] def tulle (x : ℂˢ) : PlaneV :=
@@ -138,7 +139,7 @@ lemma Flashes.tinsel (h : Flashes b u) (r i) : Tinsel (lace b u r i) :=
   (h.ratio _).tulle_arg _
 
 lemma Flashes.strand (h : Flashes b u) (r s) : Strand s (lace b u r) := by
-  intro i; trop [h.tinsel r i]
+  intro i; xtrop (tier := 0) [h.tinsel r i]
 
 lemma Flashes.lace_pair (h : Flashes b u) (r) :
     lace b u r 0 * lace b u r 1 = 1 := by
@@ -151,10 +152,10 @@ lemma round_slant (x z) :
   have e : (hsqrt x / hsqrt anchorFreq) * z =
       (1 / reach) * (z * (shearBase * hsqrt x)) := by
     unfold reach
-    have : 0 < shearBase := by trop
+    have : 0 < shearBase := by xtrop (tier := 0)
     field_simp
-  rw [e, ← mul_sub, abs_mul, abs_of_pos (by trop : 0 < 1/reach)]
-  refine mul_le_of_le_one_right (by trop) ?_
+  rw [e, ← mul_sub, abs_mul, abs_of_pos (by xtrop (tier := 0) : 0 < 1/reach)]
+  refine mul_le_of_le_one_right (by xtrop (tier := 0)) ?_
   standardize
   rw [abs_of_nonpos (sub_nonpos.mpr (Int.floor_le _)), neg_sub]
   exact (Int.fract_lt_one _).le
@@ -164,11 +165,11 @@ lemma Flashes.slant_near (h : Flashes b u) {z : ℝˢ} (hz : |z| ≤ shoeScale) 
       (lace b u r 1 / lace b u r 0 * z) := by
   rw [lasting_apply, lasting_apply, span_h, span_v, lace, tulle_ratio,
     slantOre, coin_smul]
-  refine ⟨by trop [h.ratio r], ?_⟩
+  refine ⟨by xtrop (tier := 0) [h.ratio r], ?_⟩
   have val := round_slant (freq u r) z
   rw [← mul_assoc, strandRatio, mul_right_comm _ _ (z:ℂˢ), ← sub_mul,
     ← hcOfReal_div, ← hcOfReal_hintCast, ← hcOfReal_mul, ← hcOfReal_mul, ← hcOfReal_sub]
-  trop [h.ray_size r]
+  xtrop (tier := 0) [h.ray_size r]
 
 lemma Flashes.slant_mesh (h : Flashes b u) {z : ℝˢ} (hz : |z| ≤ shoeScale) (r) :
     Mesh shoeScale
@@ -209,7 +210,7 @@ lemma Tour.silken_mesh (t : Tour f c z d w) (h : Flashes b u) :
 
 lemma Tour.satin_mesh (t : Tour f c z d w) (h : Flashes b u) :
     Mesh shearBase (satin b u f) (satin b u f) :=
-  ((t.silken_mesh h).grow (by trop)).wrap lasting_strand.recip lasting_strand.recip
+  ((t.silken_mesh h).grow (by xtrop (tier := 0))).wrap lasting_strand.recip lasting_strand.recip
 
 lemma Fits.satin_det (t : Fits f c z d w) (h : Flashes b u) :
     hdet (satin b u f) = 1 := by
