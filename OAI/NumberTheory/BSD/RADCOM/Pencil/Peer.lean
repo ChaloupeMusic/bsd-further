@@ -66,12 +66,6 @@ end
 section Pull
 variable [T.BasicLaws] {s : Finset ℕ}
 
-lemma pull (p : F.Peer G) {P} (hp : FitsPull s F.supp P) {b}
-    (nf : (F.pull s P b).dom.Nonempty) (ng : (G.pull s P b).dom.Nonempty) :
-    (F.pull s P b).Peer (G.pull s P b) :=
-  ⟨p.left.pull hp nf, p.right.pull (p.supp ▸ hp) ng, rfl,
-      p.iso.elim fun _ h => ⟨_,h.pull s hp.allowed b⟩⟩
-
 lemma ren (p : F.Peer G) {f} (hf : ∀ i ∈ s, color (f i) = color i)
     (hm : Set.MapsTo f s F.supp)
     (nf : (F.ren s f).dom.Nonempty) (ng : (G.ren s f).dom.Nonempty) :

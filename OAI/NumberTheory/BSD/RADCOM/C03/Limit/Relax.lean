@@ -65,21 +65,6 @@ theorem lower_bound (hx : a.g.Cut xs x) (ev : ∀ᶠ i in U, (W i).Reg (a.src i)
     V.Reg a.tgt x ∧ t ≤ V.deg a.tgt x :=
   a.relax.lower_bound hx ev ht le
 
-theorem recover_bot : a.Recover ⊥ ⊥ := by
-  apply a.recover_iff.mpr
-  refine ⟨a.valCone.bot, a.bundle_tgt.law.bot, a.ev_law.mono (fun _ hi => hi.bot), ?_⟩
-  rw [a.bundle_tgt.law.deg_bot]
-  exact tendsto_const_nhds.congr' (a.ev_law.mono fun _ hi => hi.deg_bot.symm)
-
-theorem tendsto_H (ht : Tendsto ts U (𝓝 t)) :
-    Tendsto (fun i => ((W i).D (a.src i)).H (ts i)) U (𝓝 ((V.D a.tgt).H t)) :=
-  a.relaxed.tendsto_H ht
-
-theorem opt (hx : a.g.Cut xs x) (ht : Tendsto ts U (𝓝 t))
-    (hopt : ∀ᶠ i in U, ((W i).D (a.src i)).Opt (ts i) (xs i)) :
-    a.Recover xs x ∧ (V.D a.tgt).Opt t x :=
-  (a.relaxed.opt hx ht hopt).imp_left a.recover_iff.mpr
-
 namespace Recover
 
 variable {a}

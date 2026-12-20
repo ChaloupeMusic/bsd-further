@@ -79,10 +79,6 @@ lemma Graded.mem_closure_coeff {A : QMat ι κ} {c : ι → Color} {d : κ → C
 
 variable {s : Finset ℕ}
 
-lemma Tint.mem_closure_allowed {A : QMat ℕ ℕ} (hA : A.Tint) (hs : A.On s) :
-    A ∈ closure {x : QMat ℕ ℕ | x.Allowed ∧ x.On s} :=
-  hA.mem_closure_coeff hs.1 hs.2
-
 lemma TintRay.mem_closure_ray {v : QRow ℕ} {k} (hv : v.TintRay k) (hs : v.Cols s) :
     v ∈ closure {x : QRow ℕ | x.Ray k ∧ x.Cols s} :=
   closure_mono (by rintro x ⟨h,_,hc⟩; exact ⟨h,hc⟩) (hv.mem_closure_coeff v.rows_univ hs)

@@ -67,17 +67,11 @@ theorem Trim.profile (h : Trim g t v) (ge : QS 700 ≤ g)
   rw [profiled]; unfold swing
   trop [h b,brace_size b]
 
-theorem Tracks.trim {d} (h : Tracks t v d) : Trim gS t v := h.beamMod
-
 theorem Trim.add (h : Trim g t v) (k : Trim g t w) : Trim g t (v+w) :=
   fun b => by rw [beam_add]; trop [h b,k b]
 
 theorem Trim.zero : Trim g t 0 :=
   fun b => by rw [beam_zero]; trop
-
-theorem Trim.smul (h : Trim g t v) (k : ℤˢ) (m : g.Mod (k:ℝˢ)) :
-    Trim g t (k • v) :=
-  fun b => by rw [beam_smul]; trop [h b]
 
 theorem Trim.follow (h : Trim g t v)
     {a} (det : |hdet (hm a)| = 1) (m : Mild g a) (ge : QS 700 ≤ g) :

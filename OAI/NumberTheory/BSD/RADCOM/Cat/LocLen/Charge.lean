@@ -128,7 +128,4 @@ theorem loc_completeOn : q.loc.CompleteOn U ↔ q.CompleteOn U := by
     (show ∀ᶠ n in atTop, seq n ≤ (⟨_,h.isLocal⟩ : q.loc.Dom) from .of_forall ha))
   exact ⟨x.val, hx, tendsto_iff_dist_tendsto_zero.mp h⟩
 
-theorem CompleteOn.of_le (h : q.CompleteOn V) (le : U ≤ V) : q.CompleteOn U :=
-  loc_completeOn.mp (h.loc.of_le le)
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Charge

@@ -174,9 +174,6 @@ def bundleCusp (h : InvAt k Γ f) (hd : MDiff f) (hb : Decays k f) : CuspForm Γ
 lemma Bounded.infty (hb : Bounded k f) : IsBoundedAtImInfty f := by
   simpa only [SlashAction.slash_one] using hb 1
 
-lemma Decays.bounded (hb : Decays k f) : Bounded k f :=
-  fun γ => (hb γ).isBoundedAtImInfty
-
 lemma Bounded.weak [NeZero N] (hb : Bounded k f) (h : InvAt k Γ(N) f) (hd : MDiff f) :
     Weak N k f where
   fixed := h

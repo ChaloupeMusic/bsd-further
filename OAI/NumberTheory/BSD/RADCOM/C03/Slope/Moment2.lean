@@ -80,11 +80,6 @@ variable {ι : Type*} {s : Finset ι} {f : ι → SLaw}
 @[simp] lemma square_sum : (∑ i ∈ s, f i).Square ↔ ∀ i ∈ s, (f i).Square := by
   simp [square_iff]
 
-lemma ms_sum (h : ∀ i ∈ s, (f i).Square) :
-    (∑ i ∈ s, f i).ms = ∑ i ∈ s, (f i).ms := by
-  simp_rw [← toReal_moment2, moment2_sum]
-  exact ENNReal.toReal_sum fun i hi => (h i hi).moment2_ne_top
-
 @[simp] lemma moment2_smul (a : SLaw) (c : ℝ≥0) :
     (c • a).moment2 = c * a.moment2 := by simp [moment2]; rfl
 
@@ -150,14 +145,6 @@ lemma ms_mul (ha : a.Square) (hb : b.Square) :
   simp only [ms, moment, mass, smul_eq_mul]
   ring
 
-lemma Square.prod (h : ∀ i ∈ s, (f i).Square) : (∏ i ∈ s, f i).Square := by
-  classical
-  induction s using Finset.induction with
-  | empty => simp
-  | insert i s hi ih =>
-    simp only [Finset.prod_insert hi]
-    exact (h i (by simp)).mul (ih (fun j hj => h j (by simp [hj])))
-
 lemma Square.shift (ha : a.Square) (s : ℝ) : (a.shift s).Square :=
   ha.mul (square_dirac _)
 
@@ -193,9 +180,6 @@ lemma square_left_of_mul (h : (a*b).Square) (hb : b ≠ 0) : a.Square := by
   rw [← square_shift y, Square, μ_shift,
     integrable_map_measure (by fun_prop) (by fun_prop)]
   exact hy
-
-lemma Square.restrict (ha : a.Square) (s : Set ℝ) : (a.restrict s).Square :=
-  ha.integrable.restrict
 
 lemma square_of_abs_le {M : ℝ} (h : ∀ᵐ x ∂a.μ, |x| ≤ M) : a.Square := by
   apply Integrable.of_bound (by fun_prop) (M ^ 2)
@@ -290,17 +274,6 @@ lemma VarGood.prod {d u : ι → ℝ} (h : ∀ i ∈ s, (f i).VarGood (d i) (u i
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, Finset.sum_insert hi, Finset.sum_insert hi]
     exact (h i (by simp)).mul (ih (fun j hj => h j (by simp [hj])))
-
-lemma VarGood.shift (h : a.VarGood δ m) (t : ℝ) : (a.shift t).VarGood δ (m+t) := by
-  simpa only [SLaw.shift, add_zero] using h.mul (varGood_dirac t)
-
-lemma VarGood.dilate (h : a.VarGood δ m) (c : ℝ) :
-    (a.dilate c).VarGood (c^2 * δ) (c*m) where
-  square := h.square.dilate c
-  mean := by rw [moment_dilate, mass_dilate, h.mean, mul_left_comm]
-  bound := by
-    rw [ms_dilate, mass_dilate]
-    linarith [mul_le_mul_of_nonneg_left h.bound (sq_nonneg c)]
 
 /-- Variance via a single call at the mean; no lower variance input. -/
 lemma varGood_of_call {l u : ℝ} (hl : a.Lower l) (hu : a.Upper u)

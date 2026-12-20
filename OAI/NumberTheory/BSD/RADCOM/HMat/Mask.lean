@@ -109,10 +109,6 @@ theorem On.onSet_eq_filter {u} (h : A.On u) [DecidablePred (· ∈ s)] :
   change _ = A.onSet (↑u ∩ s)
   rw [← onSet_onSet, (onSet_eq_self_coe ..).mpr h]
 
-theorem EntriesIn.onSet {S : Type} [SetLike S ℍ] [ZeroMemClass S ℍ] {U : S}
-    (h : A.EntriesIn U) : (A.onSet s).EntriesIn U :=
-  (QMat.EntriesIn.rowsOn _ h).colsOn _
-
 end
 
 theorem pull_onSet (M : QMat ι κ) : (A.onSet s).pull M = A.pull (M.rowsOn s) := by

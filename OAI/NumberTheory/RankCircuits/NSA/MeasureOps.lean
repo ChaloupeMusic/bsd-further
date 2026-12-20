@@ -77,9 +77,6 @@ instance : Add (HMeasure I) := ⟨fun μ ν => ★(μ+ν)⟩
 @[simp] theorem mass_scale (a : ℝˢ) (μ : HMeasure I) :
     mass (scale a μ) = max a 0 * mass μ := by standardize; rfl
 
-theorem zero_eval (f : I → ℝˢ) : heval 0 f = 0 := by
-  unfold heval; generalize opackOn _ f = g; standardize; rfl
-
 @[simp] theorem supp_zero : supp (0 : HMeasure I) = ∅ := by
   standardize
   ext

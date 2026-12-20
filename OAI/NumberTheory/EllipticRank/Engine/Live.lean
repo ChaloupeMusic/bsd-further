@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Home
 public import OAI.NumberTheory.EllipticRank.Engine.Persist
@@ -57,9 +58,6 @@ def Plays (M : Market B) (o : Obs G) (u : Op s) :=
 variable {f : Socket s} {u v : Op s}
 
 namespace Ready
-
-theorem home (p : M.Ready o f) : M.Valid o f.range.home ∧ f.range ⊆ f.range.home.area :=
-  let ⟨_,v,h⟩ := p; Region.spec v h
 
 theorem comp (p : M.Ready o f) (i) : M.Ready o (f.comp i) := by
   obtain ⟨_,v,h⟩ := p

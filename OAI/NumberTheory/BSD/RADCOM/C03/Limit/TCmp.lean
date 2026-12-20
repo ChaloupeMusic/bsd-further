@@ -70,14 +70,6 @@ theorem Same.of_pres (num : x.num.Same y.num)
 
 variable [L.ArrowLaws]
 
-theorem Arr.cmp (h : x.Arr y f f') (k : z.Arr w f g') :
-    g' ⊚ x.cmp z = y.cmp w ⊚ f' := by
-  have e := h.host.and k.host
-  have s := e.mono fun _ ⟨hi,ki⟩ => hi.src.symm.trans ki.src
-  have t := e.mono fun _ ⟨hi,ki⟩ => hi.tgt.symm.trans ki.tgt
-  exact (k.comp (arr_cmp s)).eq_of ((arr_cmp t).comp h)
-    (h.host.mono fun _ hi => by rw [comp_id hi.src, id_comp hi.tgt])
-
 namespace Same
 
 theorem trans (h : x.Same y) (k : y.Same z) : x.Same z := by
@@ -95,21 +87,8 @@ theorem symm (h : x.Same y) : y.Same x := by
 
 omit [L.CutLaws]
 
-theorem plus (h : x.Same z) (k : y.Same w) : (x.plus y).Same (z.plus w) :=
-  ⟨by simpa only [src_plus,tgt_plus,id_plus_id] using h.id.plus k.id⟩
-
 theorem mul (h : x.Same z) (k : y.Same w) : (x * y).Same (z * w) :=
   ⟨by simpa only [src_mul,tgt_mul,Pi.mul_apply,Ob.id_mul] using h.id.mul k.id⟩
-
-theorem mulLeft (h : x.Same y) (k : a.Same b) :
-    (x.mulLeft a).Same (y.mulLeft b) :=
-  ⟨by simpa only [src_mulLeft,tgt_mulLeft,Pi.mul_apply,Ob.id_mul]
-      using h.id.mulLeft ((BLink.Arr.id a).same (.refl _) k)⟩
-
-theorem mulRight (h : x.Same y) (k : a.Same b) :
-    (x.mulRight a).Same (y.mulRight b) :=
-  ⟨by simpa only [src_mulRight,tgt_mulRight,Pi.mul_apply,Ob.id_mul]
-      using h.id.mulRight ((BLink.Arr.id a).same (.refl _) k)⟩
 
 end Same
 
@@ -130,10 +109,6 @@ theorem Cut.map_cmp (h : x.Cut A B) (s : ∀ᶠ i in U, x.src i = y.src i) :
 theorem Cut.same (h : x.Cut A B) (s : x.Same y) : y.Cut A B := by
   have p := h.map_cmp s.src
   rwa [s.cmp, Ob.map_id, inf_eq_left.mpr h.le] at p
-
-theorem Same.cut (s : x.Same y) : x.cut = y.cut := funext fun A =>
-  ((x.cut_restrict A).same s).eq_of (y.cut_restrict A)
-    (s.src.mono fun _ hi => by rw [hi])
 
 end TLink
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

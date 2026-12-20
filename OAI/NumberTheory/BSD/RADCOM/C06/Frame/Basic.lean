@@ -196,13 +196,5 @@ lemma Pure.r_add (h : F.Pure Ω) (hp : (↑p : Set Pos) ⊆ Ω) (hq : (↑q : Se
       ← F.v_sample (hu.good hp), ← F.v_sample (hv.good hq)]
   exact h.mult hp hq d hu hv
 
-lemma Pure.mono (h : F.Pure Ω) (e : Ω' ⊆ Ω) : F.Pure Ω' where
-  toReady := h.ready.mono e
-  one := h.one
-  mult _ _ hp hq d _ _ hu hv := by
-    rw [F.v_sample ((hu.add hv d).good (union_sub hp hq)),
-        F.v_sample (hu.good hp), F.v_sample (hv.good hq)]
-    exact h.r_add (hp.trans e) (hq.trans e) d hu hv
-
 end Frame
 end OAI.NumberTheory.BSD.RADCOM.SF

@@ -142,10 +142,6 @@ theorem sub {f f' g g'} (hf : a.Spec b p f f') (hg : a.Spec b p g g') :
     a.Spec b p (f-g) (f'-g') := by
   simpa only [sub_eq_add_neg] using hf.add hg.neg
 
-theorem copair {f f' g g'} (hf : a.Spec c p f f') (hg : b.Spec c p g g') :
-    (a ×ᵥ b).Spec c p (f.copair g) (f'.copair g') :=
-  (hf.comp (a.spec_fst b hf.mem)).add (hg.comp (a.spec_snd b hf.mem))
-
 theorem via_epi {g g' f f'} (hg : a.Spec b p g g')
     (hs : g'.Surjective)
     (h : a.Spec c p (f.comp g) (f'.comp g')) :

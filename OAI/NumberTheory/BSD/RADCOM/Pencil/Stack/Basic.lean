@@ -189,15 +189,6 @@ theorem homOn_snd (D) :
 
 variable {F G} {F' G' H : Pen T C} {a b : HMat ℕ → C.Arr}
 
-theorem HomOn.pair (ha : H.HomOn F a D) (hb : H.HomOn G b D) :
-    H.HomOn (F.plus G) (fun u => (a u).pair (b u)) D where
-  on hu := (ha.on hu).pair (hb.on hu)
-  natural hu hv hs := by
-    have := ha.on hu; have := ha.on hv
-    have := hb.on hu; have := hb.on hv
-    rwₒ [plus_map, Arr.plus_pair, Arr.pair_comp,
-      ha.natural hu hv hs, hb.natural hu hv hs]
-
 theorem HomOn.copair (ha : F.HomOn H a D) (hb : G.HomOn H b D) :
     (F.plus G).HomOn H (fun u => (a u).copair (b u)) D where
   on hu := (ha.on hu).copair (hb.on hu)
@@ -207,24 +198,11 @@ theorem HomOn.copair (ha : F.HomOn H a D) (hb : G.HomOn H b D) :
     rwₒ [plus_map, Arr.comp_copair, Arr.copair_plus,
       ha.natural hu hv hs, hb.natural hu hv hs]
 
-theorem HomOn.plus (ha : F.HomOn F' a D) (hb : G.HomOn G' b D) :
-    (F.plus G).HomOn (F'.plus G') (fun u => a u ⊞ b u) D where
-  on hu := (ha.on hu).plus (hb.on hu)
-  natural hu hv hs := by
-    have := ha.on hu; have := ha.on hv
-    have := hb.on hu; have := hb.on hv
-    rwₒ [plus_map, plus_map, Arr.plus_comp_plus, Arr.plus_comp_plus,
-      ha.natural hu hv hs, hb.natural hu hv hs]
-
 private theorem plus_sub (F G : Pen T C) (i : Bool) :
     (F.plus G).dom ⊆ (cond i G F).dom :=
   match i with
   | false => Set.inter_subset_left
   | true => Set.inter_subset_right
-
-theorem Act.plus (hF : F.Act) (hG : G.Act) : (F.plus G).Act :=
-  (stacked_plus F G).act (Bool.forall_bool.mpr ⟨hF, hG⟩)
-    ⟨fun hu => hF.width hu.1⟩ (plus_sub F G)
 
 theorem Linear.plus [C.Linear KB] (hF : F.Linear) (hG : G.Linear) :
     (F.plus G).Linear :=

@@ -77,11 +77,6 @@ end
 section
 variable [F.PP] [G.PP]
 
-theorem Pres.cmp_cut (p : η.Pres) (h : l.src = m.src) (U : C.Cut) :
-    (η.cmp l m).map (l.cut U) ≤ m.cut U := by
-  rw [Link.cut, Link.cut, ← map_comp, cmp_iso, map_comp, ← h]
-  exact m.iso.map_mono (p _ l.dom _ inf_le_right)
-
 theorem Respects.cmp_cut (p : η.Respects) (h : l.src = m.src) (U : C.Cut) :
     (η.cmp l m).map (l.cut U) = m.cut U := by
   rw [Link.cut, Link.cut, ← map_comp, cmp_iso, map_comp, ← h,
@@ -208,9 +203,6 @@ theorem quot [C.Coker] [D.Coker] (k : η.Respects) (d : F.Dom (l.src.quot U)) :
   rwₒ [cmp_quot, p.cmp, ← p.cut k, quotMap_id, Link.tgt_quot]
 end
 
-theorem comp (q : θ.Rel m n) (p : η.Rel l m) : (θ.comp η).Rel l n :=
-  ⟨p.src.trans q.src, by rw [p.iso, q.iso, comp_app, comp_assoc, p.src]⟩
-
 theorem zero (η : F.Trans G) : η.Rel 0 0 :=
   ⟨by wt, by rwₒ [Link.iso_zero, Link.iso_zero, zero_comp, src_app, Link.src_zero]⟩
 
@@ -256,12 +248,6 @@ end
 
 theorem IsIso.rel_send (k : η.IsIso) (l : F.Link) : η.Rel l (η.send l) :=
   Trans.rel_send (k _ l.dom)
-
-theorem Rel.send (p : η.Rel l m) : η.send l = m :=
-  (rel_send p.iso_app).right p
-
-theorem Rel.pull (p : η.Rel l m) : η.pull m = l :=
-  (rel_pull (p.src ▸ l.dom) (p.src ▸ p.iso_app)).left p
 
 /-- F-model on G's output at X, if in domain and component is iso. -/
 def link (η : F.Trans G) (X : C.Ob) : F.Link :=

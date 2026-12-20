@@ -79,17 +79,5 @@ lemma lo_eq (a : W.Semi A s) : W.lo A s = ⊥ := a.bundle.upper_iff_lo.mp a.uppe
 omit [W.Strict] [W.TensorCompat] in
 lemma hi_eq (a : W.Semi A s) : W.hi A s = (W.η.ob A).full := a.bundle.lower_iff_hi.mp a.lower
 
-lemma lo_left (a : W.Semi A s) (b : W.Bundle B) (t) :
-    W.lo (A*B) (s+t) = (W.η.ob A).full * W.lo B t := by
-  apply le_antisymm
-  · simpa only [a.lo_eq, Ob.cross_bot_left] using lo_cross a.bundle b s t
-  · rw [← a.hi_eq]; exact hi_mul_lo a.bundle b s t
-
-lemma hi_right (b : W.Semi B t) (a : W.Bundle A) (s) :
-    W.hi (A*B) (s+t) = W.hi A s * (W.η.ob B).full := by
-  apply le_antisymm
-  · simpa only [b.lo_eq, Ob.cross_bot_right] using hi_cross_hi_lo a b.bundle s t
-  · rw [← b.hi_eq]; exact hi_mul a b.bundle s t
-
 end Semi
 end OAI.NumberTheory.BSD.RADCOM.Coh

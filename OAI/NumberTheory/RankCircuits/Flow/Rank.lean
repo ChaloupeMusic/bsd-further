@@ -48,11 +48,6 @@ theorem FullAt.retime {x : Deck F A} (h : x.FullAt d) (g) :
   obtain ⟨c, f, hi, rfl⟩ := h
   exact ⟨c, f, hi, rfl⟩
 
-theorem StartsGE.mono {x : Deck F A} (h : x.StartsGE d) (l : r ≤ d) :
-    x.StartsGE r := by
-  obtain ⟨c, s, f, hi, rfl⟩ := h
-  exact ⟨c, s, f, fun i ↦ l.trans (hi i), rfl⟩
-
 theorem startsGE_reset (x : Deck F A) (d) :
     (x.retime (fun _ ↦ d)).StartsGE d := by
   induction x using induction with

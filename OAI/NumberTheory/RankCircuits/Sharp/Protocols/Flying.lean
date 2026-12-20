@@ -81,12 +81,6 @@ theorem copy {x y : Batch P K} (c : x.Copy y) :
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left c.h (by lcash)) (by positivity)
   exact ⟨e,h,sub_le_sub h (by rw [e])⟩
 
-theorem units : t.hu N / t.a = t.eu K N * dimℚ K := by
-  unfold eu hu
-  have p : 0 < t.a := by lcash
-  have d : 0 < dimℚ K := by lcash
-  field_simp
-
 variable [Nonempty N]
 
 theorem per_lane :

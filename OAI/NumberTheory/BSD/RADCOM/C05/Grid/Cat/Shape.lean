@@ -42,19 +42,6 @@ theorem GridDom.Freeze.pre (r : D.Freeze F A E) (h : E' ≤ D) : E'.Freeze F A E
   step p := r.step (h.step p)
   allows b := r.allows (h.allows b)
 
-theorem GridDom.Freeze.post (r : D.Freeze F A E) (h : E ≤ E') : D.Freeze F A E' where
-  node n := h.node (r.node n)
-  valid a := h.valid (r.valid a)
-  step p := h.step (r.step p)
-  allows b := h.allows (r.allows b)
-
-theorem GridDom.Freeze.comp (r : E.Freeze G B E') (q : D.Freeze F A E) :
-    D.Freeze (G ∪ F) (B + A) E' where
-  node n := by rw [Finset.union_assoc]; exact r.node (q.node n)
-  valid a := by rw [add_assoc]; exact r.valid (q.valid a)
-  step p := r.step (q.step p)
-  allows b := r.allows (q.allows b)
-
 namespace Shape
 
 variable {k : Kinds}

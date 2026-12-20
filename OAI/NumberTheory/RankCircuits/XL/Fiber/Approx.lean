@@ -44,8 +44,6 @@ private def restr (h : Safe K) (v : AV F) : AV (stage h) :=
 /-- Agreeing after potential rescaling. -/
 def Twins (K : Span F) (v w : AV F) := cutBall K v = cutBall K w
 
-lemma Twins.symm (h : Twins K v w) : Twins K w v := Eq.symm h
-
 lemma twins_iff :
     Twins K v w ↔ ∀ ⦃x⦄, x ∈ K → (v x ≤ 1 ↔ w x ≤ 1) := by
   unfold Twins cutBall
@@ -146,10 +144,6 @@ lemma slide_na (g : G) (hv : IsNonarchimedean v) : IsNonarchimedean (slide g v) 
   fun _ _ => by rw [slide_apply,smul_add]; exact hv ..
 
 variable {H : Subgroup G}
-
-lemma Like.slide (e : Like K v w) (stay : Stays H K) {g} (hg : g ∈ H) :
-    Like K (slide g v) (slide g w) :=
-  fun _ hx => e (stay (H.inv_mem hg) hx)
 
 lemma Rolls.slide_finite (h : Rolls H K) (v : AV F) :
     (cutBall K '' ((fun g : G => slide g v) '' H)).Finite := by

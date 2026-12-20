@@ -42,10 +42,6 @@ theorem Compat.on (h : Compat l s) (k : Compat m t)
   filter_upwards [q,h.eq,k.eq] with i qi hi ki
   rwa [hi, ki]
 
-theorem Lane.arr_self (d : Lane U s t) (h : Compat l s) (k : Compat m t) :
-    l.Arr m (via s t) (l.arr m (via s t)) :=
-  l.arr_self m (h.on k d.on)
-
 theorem Lane.exists_right (d : Lane U s t) (h : Compat l s) :
     ∃ m : F.UPLink, m.src = (fun i => (t i).obj) ∧ Under l s m t := by
   obtain ⟨m, a, b, c⟩ := l.exists_up_step (d.near.fits h.fits)
@@ -152,10 +148,6 @@ theorem replace (e : ∀ᶠ i in (U : Filter ι), (s i).Same (u i))
 end
 
 theorem refl (h : Compat l s) : Align l s l s := (Under.refl h).align
-
-theorem same (h : Compat l s) (e : ∀ᶠ i in (U : Filter ι), (s i).Same (t i)) :
-    Align l s l t :=
-  (Under.same h e).align
 
 theorem same_link (h : Align l s m s) : l.Same m :=
   (Under.refl h.src).unique_right (h.under (.refl h.src.valid))

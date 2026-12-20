@@ -21,7 +21,6 @@ instance : One Beta := ⟨⟨1, one_pos, le_rfl⟩⟩
 
 variable (β : Beta)
 
-theorem ne : (β : ℝ) ≠ 0 := β.pos.ne'
 theorem nonneg : 0 ≤ (β : ℝ) := β.pos.le
 
 abbrev blocks : Blocks where

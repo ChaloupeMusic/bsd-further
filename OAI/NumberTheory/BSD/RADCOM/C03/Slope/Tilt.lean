@@ -60,9 +60,6 @@ lemma continuous_deg_tilt (X : C.Cut) :
 
 variable {D x y}
 
-lemma Same.tilt {D' : Deg C.Cut ℝ} (h : D.Same D') (x : ι → U.Flag) :
-    (D.tilt x).Same (D'.tilt x) := h.plus _
-
 lemma Law.tilt (h : D.Law) (le : ∀ ⦃X⦄, D.Reg X → X ≤ U) (x : ι → U.Flag) :
     (D.tilt x).Law where
   bot := h.bot

@@ -211,8 +211,6 @@ instance : MulAction X.Aut X.Sub where
   one_smul := image_one
   mul_smul := image_mul
 
-theorem smul_eq (U : X.Sub) : u • U = u.image U := rfl
-
 @[legal] theorem legal_smul : Legal (fun (X : C.Obj) (u : X.Aut) (U : X.Sub) => u • U) := by
   legal
 

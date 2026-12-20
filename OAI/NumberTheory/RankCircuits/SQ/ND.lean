@@ -127,9 +127,6 @@ theorem ntr (hx : X.Fits g) : g.Mod X.ntr.val := by
 theorem nd (hx : X.Fits g) (hy : Y.Fits g) : g.Mod (X.nd Y).val := by
   rtrop only [X.nd_nonneg Y, X.nd_le Y, hx.nnorm, hy.nnorm]
 
-theorem npair (hx : X.Fits g) (hy : Y.Fits g) : g.Mod (X.npair Y).val := by
-  rtrop only [X.abs_npair Y, hx.nnorm, hy.nnorm]
-
 theorem nd₁ (hx : X.Fits g) (hy : Y.Fits g) : g.Mod (X.nd₁ Y).val := by
   rtrop only [X.nd₁_nonneg Y, X.nd₁_le_nd Y, hx.nd hy]
 
@@ -143,14 +140,6 @@ theorem nowe (hx : X.Fits g) (hy : Y.Fits g) (ma : g.Mod a.val) : g.Mod (X.nowe 
   rw [←e]
   change g.Mod (Z.nowe Y 0).val
   rtrop only [Z.nowe_nonneg Y 0, Z.nowe_le_nd₁ Y, h.nd₁ hy]
-
-theorem ntail (hx : X.Fits g) (hy : Y.Fits g) (ma : g.Mod a.val) : g.Mod (X.ntail Y a).val := by
-  let Z := X.shift a.val a.mod
-  have h : Z.Fits g := hx.shift ma
-  have e := X.ntail_shift Y 0 a.mod
-  rw [zero_add, Scale.res_val] at e
-  rw [←e]; change g.Mod (Z.ntail Y 0).val
-  rtrop only [Z.ntail_nonneg Y 0, Z.ntail_le_nd Y, h.nd hy]
 
 theorem tiny_nd_iff (hx : X.Fits g) (hy : Y.Fits g) :
     g.Tiny (X.nd Y).val ↔ g.Tiny (X.nd₁ Y).val := by

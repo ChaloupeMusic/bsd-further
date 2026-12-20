@@ -93,10 +93,6 @@ theorem hIndep.of {D : Obj.{0}} {X : P ⟶ᵢ B} {Y : P ⟶ᵢ C} (h : hIndep X 
     {U : P ⟶ᵢ I} {W : P ⟶ᵢ D} (u : hFactors U X) (w : hFactors W Y) :
     hIndep U W := by standardize with f n h u w; exact h.of u w
 
-theorem hIndep.of_uniform [g : HFinite B] [u : HFinite C] [r : Nonempty B] [s : Nonempty C]
-    {X : P ⟶ᵢ B} {Y : P ⟶ᵢ C} (h : hUniform (joint X Y)) : hIndep X Y := by
-  standardize with f n g u r s h; exact Indep.of_uniform h
-
 theorem hUniform.H_eq [g : HFinite B] [r : Nonempty B] {X : P ⟶ᵢ B}
     (h : hUniform X) : hH X = Ramp.info B := by
   standardize with f n g r h; exact h.H_eq

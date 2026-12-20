@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C06.EPoly.Along
@@ -166,16 +167,10 @@ lemma mul (ha : A.On s) (hb : B.On s) : (A * B).On s :=
 lemma smul (ha : A.On s) (r : ℝ) : (r • A).On s :=
   fun _ hf => by rw [map_smul, ha hf]
 
-lemma pow (ha : A.On s) (n : ℕ) : (A ^ n).On s :=
-  fun _ hf => by rw [map_pow, ha hf]
-
 variable {ι : Type*} {I : Finset ι} {f : ι → DiffOp (HMat ℕ)}
 
 lemma prod (hf : ∀ i ∈ I, (f i).On s) : (∏ i ∈ I, f i).On s :=
   fun _ hg => by rw [map_prod]; exact Finset.prod_congr rfl fun i hi => hf i hi hg
-
-lemma sum (hf : ∀ i ∈ I, (f i).On s) : (∑ i ∈ I, f i).On s :=
-  fun _ hg => by rw [map_sum]; exact Finset.sum_congr rfl fun i hi => hf i hi hg
 
 end On
 end DiffOp

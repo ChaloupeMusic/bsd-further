@@ -85,8 +85,4 @@ theorem Integral.isogeny {u : W.G.Arr} (h : W.Integral A B u) (hi : u.Iso) :
   refine ⟨h.left, h.right, W.lift_on .., ?_⟩
   rwa [h.eta_lift]
 
-theorem Below.isogeny (h : W.Below A B) :
-    W.Isogeny A B (W.incl A B) :=
-  h.toIntegral.isogeny (by wt)
-
 end OAI.NumberTheory.BSD.RADCOM.Coh

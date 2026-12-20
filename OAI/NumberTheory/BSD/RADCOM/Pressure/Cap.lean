@@ -222,18 +222,11 @@ lemma le_cap (hy : W.Reg A y) (l : y ≤ x) (t : ℝ) :
     W.deg A y + t * len y ≤ W.cap A x t :=
   h.good.le_cap hy l t
 
-lemma deg_le_cap (hx : W.Reg A x) (t : ℝ) :
-    W.deg A x ≤ W.cap A x t - t * len x :=
-  h.good.deg_le_cap hx t
-
 lemma cap_nonneg (x : W.G.Cut) (t : ℝ) : 0 ≤ W.cap A x t :=
   h.good.cap_nonneg x t
 
 lemma cap_bot (t : ℝ) : W.cap A ⊥ t = 0 :=
   h.good.cap_bot t
-
-lemma cap_le_H (x : W.G.Cut) (t : ℝ) : W.cap A x t ≤ (W.D A).H (-t) :=
-  h.good.cap_le_H x t
 
 lemma cap_mono (l : x ≤ y) (t : ℝ) :
     W.cap A x t ≤ W.cap A y t :=
@@ -245,9 +238,6 @@ lemma monotone_cap (x : W.G.Cut) : Monotone (W.cap A x) :=
 lemma convexOn_cap (x : W.G.Cut) : ConvexOn ℝ univ (W.cap A x) :=
   h.good.convexOn_cap x
 
-lemma lipschitz_cap (x : W.G.Cut) : LipschitzWith (len x).toNNReal (W.cap A x) :=
-  h.good.lipschitz_cap x
-
 lemma continuous_cap (x : W.G.Cut) : Continuous (W.cap A x) :=
   h.good.continuous_cap x
 
@@ -257,12 +247,6 @@ lemma abs_sub_cap (x : W.G.Cut) (s t : ℝ) :
 
 lemma antitone_sub_cap (x : W.G.Cut) : Antitone (fun t => W.cap A x t - t * len x) :=
   h.good.antitone_sub_cap x
-
-lemma add_cap_le_iff :
-    W.cap A x s + W.cap A y t ≤ c ↔
-      ∀ a, W.Reg A a → a ≤ x → ∀ b, W.Reg A b → b ≤ y →
-      (W.deg A a + s * len a) + (W.deg A b + t * len b) ≤ c :=
-  h.good.add_cap_le_iff
 
 lemma cap_sort (x y : W.G.Cut) (l : s ≤ t) :
     W.cap A x s + W.cap A y t ≤ W.cap A (x ⊓ y) s + W.cap A (x ⊔ y) t :=

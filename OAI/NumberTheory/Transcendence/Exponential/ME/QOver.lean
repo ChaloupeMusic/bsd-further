@@ -41,10 +41,6 @@ lemma iff_coeff {w : ℤ} (F : ModularForm 𝒮ℒ w) :
     exact ha _
   · exact fun h => ⟨_, h, sum_modular F⟩
 
-lemma log (hf : QOver R f) : LogQ 0 f := by
-  obtain ⟨_, _, h⟩ := hf
-  exact LogQ.of_inQ (inQ_ofHasSum h)
-
 private lemma const_sum (c : ℂ) (z : ℍ) :
     HasSum (fun n : ℕ => (if n = 0 then c else 0) * qmap z ^ n) c := by
   simpa using hasSum_single (f := fun n : ℕ => (if n = 0 then c else 0) * qmap z ^ n)
@@ -87,13 +83,6 @@ lemma pow (hf : QOver R f) (n : ℕ) : QOver R (f ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact const R.one_mem
   | succ n ih => rw [pow_succ]; exact ih.mul hf
-
-lemma sum {ι : Type*} (s : Finset ι) (f : ι → ℍ → ℂ) (h : ∀ i, QOver R (f i)) :
-    QOver R (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact const R.zero_mem
-  | insert i s hi ih => rw [Finset.sum_insert hi]; exact (h i).add ih
 
 variable (R)
 

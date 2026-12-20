@@ -96,9 +96,4 @@ theorem Supermodular.lift_add (s : Supermodular h) (X Y : V.Flag)
     Z.lift_nonneg _ (fun a => s.defect F a) (F.defect_bot h) (F.defect_top h)
   rw [x.lift_add y o h]; linarith [p X,p Y]
 
-theorem Submodular.lift_add (s : Submodular h) (X Y : V.Flag)
-    (l : Legal h := by legal) :
-    (X+Y).lift h ≤ X.lift h + Y.lift h := by
-  simpa only [Obj.Flag.lift_neg _ _ l,← neg_add,neg_le_neg_iff] using s.neg.lift_add X Y
-
 end OAI.NumberTheory.RankCircuits

@@ -103,14 +103,6 @@ private lemma interval_of_restrict {p : ∀ i, Deg (L i) ℝ} {T : Deg M ℝ}
   filter_upwards [ht.net.fin, hx.ev, le] with i hi hx hxy
   exact (hi.feasible.H_interval_score hx hxy _).symm
 
-lemma ELimit.tendsto_H_interval {p : ∀ i, Deg (L i) ℝ} {T : Deg M ℝ}
-    (ht : ELimit C p T)
-    (hx : Recover u C.Rep p T xs x) (hy : Recover u C.Rep p T ys y)
-    (le : ∀ᶠ i in u, xs i ≤ ys i) (hr : Tendsto rs u (𝓝 r)) :
-    Tendsto (fun i => ((p i).interval (xs i) (ys i)).H (rs i)) u
-      (𝓝 ((T.interval x y).H r)) :=
-  interval_of_restrict ht.flow hx hy le hr (ht.tendsto_H_restrict hx hy le hr)
-
 namespace EILimit
 variable (h : EILimit C d D e E)
 include h

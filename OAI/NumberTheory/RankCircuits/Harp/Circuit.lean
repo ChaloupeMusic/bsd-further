@@ -16,9 +16,6 @@ variable {E : Env} {I A : Obj.{0}} {g : Scale} {P : Pool E I}
 /-- Size criterion for repetitions. -/
 def Short (k : Counts A) := ∀ z, alto.Mod (k z)
 
-theorem Short.onPins {k : Counts I} (h : Short k) : Short (onPins k) :=
-  fun p => by rw [onPins_apply]; exact h _
-
 theorem Ready.make_circuit [HFinite I] (r : P.Ready g) {u} (h : P.Valid g u) :
     ∃ (a : QPack E I (extraPages I)) (k : Counts (pins I)),
       let w := 2 * u.rate

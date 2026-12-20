@@ -43,10 +43,6 @@ theorem Arr.list_ten (h : ∀ j ∈ l, (x j).Arr (y j) (fun i => f i j) (a j)) :
     rw [List.forall_mem_cons] at h
     exact h.1.mul (ih h.2)
 
-theorem Arr.ten (h : ∀ j ∈ s, (x j).Arr (y j) (fun i => f i j) (a j)) :
-    (s.ten x).Arr (s.ten y) (fun i => s.ten (f i)) (s.ten a) :=
-  Arr.list_ten (l := s.toList) (by simpa using h)
-
 section
 variable [D.Rectangle] [F.PP] [F.Rect] {A : ∀ i, ι → (C i).Cut} {B : ι → D.Cut}
 
@@ -57,10 +53,6 @@ theorem Cut.list_ten (h : ∀ j ∈ l, (x j).Cut (fun i => A i j) (B j)) :
   | cons j l ih =>
     rw [List.forall_mem_cons] at h
     exact h.1.mul (ih h.2)
-
-theorem Cut.ten (h : ∀ j ∈ s, (x j).Cut (fun i => A i j) (B j)) :
-    (s.ten x).Cut (fun i => s.ten (A i)) (s.ten B) :=
-  Cut.list_ten (l := s.toList) (by simpa using h)
 
 end
 

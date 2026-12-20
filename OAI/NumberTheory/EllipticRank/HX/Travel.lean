@@ -53,11 +53,6 @@ theorem travel_sort (U V W Z : C.Zone A) :
     sup_le (inf_le_inf le_sup_left le_sup_left) (inf_le_inf le_sup_right le_sup_right)
   linarith [dim_inf_add_sup U V, dim_inf_add_sup W Z, dim_inf_add_sup (U ⊓ W) (V ⊓ Z), dim_mono d]
 
-theorem travel_prod (U : C.Zone A) (V : C.Zone B) (W : C.Zone A) (Z : C.Zone B) :
-    (U.prod V).travel (W.prod Z) = U.travel W + V.travel Z := by
-  simp only [travel,leak_prod]
-  ring
-
 end Zone
 
 namespace Obj.Sub

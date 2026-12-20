@@ -68,19 +68,5 @@ theorem popt (hp : p.Nonneg) (hle : ∀ i, p.tgt i ≤ (W.η.ob A).full)
 
 variable [W.Metric] [V.Metric]
 
-theorem hi (ha : W.Bundle A) (t : ℝ) :
-    V.hi (F.c.ob A) t = F.g.cut (W.hi A t) :=
-  (F.hmap ha).hi ha.good.closedLaw (F.bundle ha).good.closedLaw t
-
-theorem lo (ha : W.Bundle A) (t : ℝ) :
-    V.lo (F.c.ob A) t = F.g.cut (W.lo A t) :=
-  (F.hmap ha).lo ha.good.closedLaw (F.bundle ha).good.closedLaw t
-
-theorem PHi (ha : W.Bundle A) (hp : p.Nonneg)
-    (hle : ∀ i, p.tgt i ≤ (W.η.ob A).full) (t : ℝ) :
-    (V.D (F.c.ob A)).PHi (p.map F.g.cut) t = F.g.cut ((W.D A).PHi p t) :=
-  (F.hmap_penalize ha hp hle).hi (ha.good.penalize hp).closedLaw
-    ((F.bundle ha).good.penalize (hp.map _)).closedLaw (-t)
-
 end Strong
 end OAI.NumberTheory.BSD.RADCOM.Coh

@@ -108,12 +108,6 @@ lemma SplitMono.block [Fintype n] [DecidableEq m] [Fintype q] [DecidableEq p]
   obtain ⟨c,h⟩ := ha; obtain ⟨d,k⟩ := hb
   exact ⟨Mat.block c d, by rw [block_mul, h, k, block_one]⟩
 
-lemma SplitEpi.block [DecidableEq n] [Fintype m] [DecidableEq q] [Fintype p]
-    {a : Matrix n m R} {b : Matrix q p R} (ha : SplitEpi a) (hb : SplitEpi b) :
-    SplitEpi (block a b) := by
-  obtain ⟨c,h⟩ := ha; obtain ⟨d,k⟩ := hb
-  exact ⟨Mat.block c d, by rw [block_mul, h, k, block_one]⟩
-
 section
 
 variable [Fintype m] [DecidableEq m] [Fintype p] [DecidableEq p]
@@ -204,9 +198,6 @@ lemma mem_to_free_iff_row :
   simp only [mem_hom, free_act, Matrix.one_mul]
   exact ⟨fun h i _ t => congrArg (Mat.row · i) (h t), fun h _ t => Mat.row_ext (fun i => h i t)⟩
 
-lemma rows_mem {a : n → Matrix Unit m X.Fn} (h : ∀ i, a i ∈ V.hom (free X Unit)) :
-    Mat.rows a ∈ V.hom (free X n) := mem_to_free_iff_row.mpr h
-
 lemma mem_to_twist_free (L : Line X) :
     f ∈ V.hom ((free X n).twist L) ↔ ∀ i, Mat.row f i ∈ V.hom L.bundle := by
   have h {k : Type} [Fintype k] [DecidableEq k] :
@@ -267,11 +258,6 @@ lemma mem_biprod_left {a : Matrix n (m ⊕ p) X.Fn} :
     a ∈ (V.biprod P).hom W ↔ a.toCols₁ ∈ V.hom W ∧ a.toCols₂ ∈ P.hom W := by
   rw [← mem_fromCols, Matrix.fromCols_toCols]
 
-lemma Frame.biprod {a : Matrix m m X.Fn} {b : Matrix n n X.Fn}
-    (ha : V.Frame a) (hb : W.Frame b) : (V.biprod W).Frame (Mat.block a b) where
-  mem := by simpa only [biprod_free] using block_mem ha.mem hb.mem
-  unit := Mat.block_unit ha.unit hb.unit
-
 variable (V W)
 
 lemma inl_mem : Matrix.fromRows 1 0 ∈ V.hom (V.biprod W) :=
@@ -323,11 +309,6 @@ lemma reindex_mem (d : n ≃ q) (e : m ≃ p) (hf : f ∈ V.hom W) :
   change (f.map t.tgt).submatrix d.symm e.symm * (V.act t).submatrix e.symm e.symm =
     (W.act t).submatrix d.symm d.symm * (f.map t.src).submatrix d.symm e.symm
   rw [Matrix.submatrix_mul_equiv, Matrix.submatrix_mul_equiv, hf t]
-
-lemma Frame.reindex {a : Matrix m m X.Fn} (ha : V.Frame a) (e : m ≃ p) :
-    (V.reindex e).Frame (Matrix.reindex e e a) where
-  mem := by simpa only [reindex_free] using reindex_mem e e ha.mem
-  unit := Mat.reindex_unit e ha.unit
 
 end Bundle
 

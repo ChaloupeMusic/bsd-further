@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Leakage
@@ -73,8 +74,6 @@ theorem sum_step (h : V.Sub → G.R) (l : Legal h := by legal) :
 
 theorem post_eq_pre {i} (z : F.mass i = 0) : F.post i = F.pre i := by
   exact (Sub.eq_of_le_of_dim_ge (F.pre_le_post i) (sub_eq_zero.mp z).le).symm
-
-theorem step_zero {i} (z : F.mass i = 0) (h) : F.step h i = 0 := by simp [step,F.post_eq_pre z]
 
 theorem cross_zero {i} (h : F.low i ≤ F.high i) : F.mass i = 0 := by
   have k : F.post i ≤ F.high i := by rw [← F.join]; exact sup_le (F.pre_le_high i) h

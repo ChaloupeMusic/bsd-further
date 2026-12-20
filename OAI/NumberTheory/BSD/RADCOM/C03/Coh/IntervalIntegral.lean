@@ -145,21 +145,6 @@ end Integral
 
 namespace Isom
 
-theorem subMap (h : W.Isom A B f) (hx : W.Reg A X) (e : f.map X = Y) :
-    W.Isom (W.pre A X) (W.pre B Y) (f.subMap X Y) := by
-  subst Y
-  have hy := h.reg_map hx
-  apply (h.toIntegral.subMap hx hy le_rfl).isom (h.iso.subMap rfl)
-  rw [hy.d_pre, hx.d_pre, h.deg_map hx]
-
-theorem quotMap (h : W.Isom A B f) (hx : W.Reg A X) (e : f.map X = Y) :
-    W.Isom (W.post A X) (W.post B Y) (f.quotMap X Y) := by
-  subst Y
-  have hy := h.reg_map hx
-  apply (h.toIntegral.quotMap hx hy le_rfl).isom
-    (h.iso.quotMap (by rw [h.on.src]; exact hx.le) rfl)
-  rw [hy.d_post, hx.d_post, h.deg_map hx, h.d]
-
 end Isom
 
 namespace Below

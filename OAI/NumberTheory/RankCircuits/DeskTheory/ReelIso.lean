@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Roll
@@ -110,10 +111,6 @@ lemma Iso.reaches {a : Reel C Ω α} {b : Reel C Ω' β}
 
 lemma Iso.roll (h : x.Iso y e E) (hy : y.Roll) : x.Roll :=
   ⟨h.pulse hy.toPulse,h.reaches h hy.reaches⟩
-
-lemma Iso.stock (h : x.Iso y e E) (hy : y.Stock) : x.Stock :=
-  ⟨h.pulse hy.toPulse,h.onto hy.onto,h.ported hy.ported,
-      h.joined h h hy.joined,h.hom hy.hom⟩
 
 lemma Iso.price (h : x.Iso y e E) (hy : y.Roll) (v : Flavor K)
     {T : Config S K β} (hT : T.Good) :

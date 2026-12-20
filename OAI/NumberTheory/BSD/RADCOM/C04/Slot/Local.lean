@@ -74,26 +74,6 @@ theorem LocalEpi.mul (hf : v.LocalEpi f) (hg : v.LocalEpi g) : v.LocalEpi (f * g
   rw [← v.redArr_mul_redArr]
   exact (hf d hd).mul (hg d hd)
 
-theorem LocalEpi.of_square (hf : v.LocalEpi f) (hi : v.LocalIso i) (hj : v.LocalIso j)
-    (m₁ : g.tgt = j.src) (m₂ : i.tgt = f.src) (sq : j ⊚ g = f ⊚ i) :
-    v.LocalEpi g := by
-  intro d hd
-  have := ((hj d hd).inv.epi).comp
-    ((hf d hd).comp ((hi d hd).epi) (by wt))
-    (by rwₒ [← v.redArr_comp, ← sq]; wt)
-  rwₒ [← v.redArr_comp, ← sq, v.redArr_comp, ← comp_assoc, (hj d hd).inv_comp,
-    id_comp] at this
-  exact this
-
-theorem LocalEpi.plus (hf : v.LocalEpi f) (hg : v.LocalEpi g) : v.LocalEpi (f ⊞ g) := by
-  intro d hd
-  have sq := mulPlus_nat (v.tape d).id f g
-  have hj := iso_mulPlus (v.tape d).id.tgt f.tgt g.tgt
-  unfold LocalEpi redArr at *
-  rwₒ [← id_comp (f := (v.tape d).id * (f ⊞ g)) (X := (mulPlus _ _ _).src), ← hj.inv_comp,
-    comp_assoc, sq]
-  exact hj.inv.epi.comp (((hf d hd).plus (hg d hd)).comp (by wt) (by wt)) (by wt)
-
 theorem LocalEpi.of_comp (h : v.LocalEpi (g ⊚ f)) (mid : f.tgt = g.src) :
     v.LocalEpi g :=
   fun d hd ↦ Epi.of_comp (v.redArr_comp d mid ▸ h d hd)

@@ -77,9 +77,4 @@ lemma Local.krull_mem (l : Local R m) (h : Noeth R R)
   obtain ⟨y,_,_,_⟩ := l.box.krull_mem h l.pocket f n a
   silk [y⁻¹]
 
-lemma Local.krull (l : Local R m) (h : Noeth R R)
-    (f : FG R M) (n : Over R N) : (⨅ t : ℕ, N + m ^ t * M) = N :=
-  le_antisymm (fun _ g => l.krull_mem h f n (Span.mem_iInf.mp g))
-    (le_iInf fun _ => le_sup_left)
-
 end OAI.NumberTheory.RankCircuits.XL.Silk

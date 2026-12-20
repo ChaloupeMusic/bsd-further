@@ -112,7 +112,4 @@ lemma full : e.Full ↔ d.Full :=
   ⟨fun he => { toGood := h.good.mp he.toGood, top := h.reg_top.mp he.top },
    fun hd => { toGood := h.good.mpr hd.toGood, top := h.reg_top.mpr hd.top }⟩
 
-lemma shift (t : ℝ) : (d.shift t).Transfer (e.shift t) c f :=
-  h.plus (fun x _ => by rw [h.len_eq, smul_eq_mul, mul_left_comm])
-
 end OAI.NumberTheory.BSD.RADCOM.Deg.Transfer

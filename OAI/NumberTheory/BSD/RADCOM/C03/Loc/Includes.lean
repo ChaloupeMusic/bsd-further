@@ -52,9 +52,6 @@ theorem killed (a : w.Killed h A) : v.Killed h A :=
 theorem isLocal (a : w.Local A) : v.Local A :=
   let ⟨_, a⟩ := a; (i.killed a).isLocal
 
-theorem coprime (c : v.Coprime z) : w.Coprime z :=
-  coprime_of_disjoint (fun _ a b => c.eq_zero (i.isLocal a) b)
-
 variable (p : 0 ≤ h)
 include p
 

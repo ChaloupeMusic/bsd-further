@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Align
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Slice.Tensor
@@ -129,11 +130,6 @@ theorem mul_left (h : Align l s m t) (k : Compat n u)
     (h.near.src.mono fun _ vi => vi.hi_le) ?_ (k.valid.mono fun _ vi => vi.hi_le) hu)
   filter_upwards [h.near.host, h.near.tgt] with i e vi
   exact e.symm ▸ vi.hi_le
-
-theorem whole_mul (h : Align l s m t) (n : F.UPLink) :
-    Align (n * l) (fun i => (n.src i).whole * s i)
-      (n * m) (fun i => (n.src i).whole * t i) :=
-  h.mul_left (.whole n) n.fits
 
 theorem mul (h : Align l s m t) (k : Align n u p v)
     (hs : UP.Fits U (fun i => (s i).host))

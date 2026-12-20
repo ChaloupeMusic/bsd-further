@@ -264,7 +264,6 @@ include i in
 theorem mass : W.mass = V.mass := i.embeds.mass
 
 theorem map_add : i (X + Y) = i X + i Y := i.embeds.add ..
-theorem map_smul (a : g.R) : i (a • X) = a • i X := i.embeds.smul ..
 theorem map_shift (a : g.R) : i (X.shift a) = (i X).shift a := i.embeds.shift ..
 theorem map_seg (a : g.R) : i (X.seg Y a) = (i X).seg (i Y) a := i.embeds.seg ..
 theorem map_sup : i (X ⊔ Y) = i X ⊔ i Y := i.embeds.sup ..

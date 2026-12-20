@@ -263,12 +263,6 @@ theorem desc {v : c.idx → Ev C.Arr} (hc : c.Valid W s) (hd : d.Valid W s)
     Mat W s c d (fun t F A => (c.stack W t F A).desc (d.X W t F A) (v · t F A)) :=
   sumAll hc hd (fun i => (hv i).comp (pr hc i))
 
-theorem mat {v : d.idx → c.idx → Ev C.Arr} (hc : c.Valid W s) (hd : d.Valid W s)
-    (hv : ∀ j i, Mat W s (c.lane i).single (d.lane j).single (v j i)) :
-    Mat W s c d (fun t F A => (c.stack W t F A).mat (d.stack W t F A)
-      (fun j i => v j i t F A)) :=
-  lift hd hc (fun j => desc hc (hd.lane j).single (hv j))
-
 theorem diag {ι : Type} [Fintype ι] {l l' : ι → Lane C} {v : ι → Ev C.Arr}
     (hs : W.Has s) (hv : ∀ i, Mat W s (l i).single (l' i).single (v i)) :
     Mat W s (family l) (family l')

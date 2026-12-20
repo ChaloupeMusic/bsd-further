@@ -104,10 +104,6 @@ theorem sca_rep (x : L.TLink) (hc : R.Compatible L.g) (a : K) :
 
 variable [V.Linear k] [L.Linear k]
 
-theorem sca (x : L.TLink) (a : k) :
-    x.Arr x (fun i => (x.src i).sca a) (x.tgt.sca a) :=
-  sca_rep x (ScalarReps.compatible_const _) a
-
 end TLink.Arr
 end Transport
 

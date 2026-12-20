@@ -114,11 +114,6 @@ lemma box [W.Strict] (u : P.Cut x) (w : P.Cut y) :
 section
 variable [W.Strict]
 
-lemma plus (u : P.Cut x) (w : P.Cut y) :
-    v.cut (P.plus u w) = (A.host x).box (A.host y) (v.cut u) (v.cut w) := by
-  rw [Carpet.plus, Carpet.block, v.sup, v.map, v.map, A.arr_eq, A.arr_eq]
-  simp [A.host_eq, Ob.box]
-
 end
 
 include v in

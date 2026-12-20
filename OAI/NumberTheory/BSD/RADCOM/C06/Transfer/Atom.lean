@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Transfer.Arity
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Ren
@@ -98,11 +99,6 @@ theorem exists_on (u : Atom) : ∃ s, u.On s := by
   cases u with
   | wall p => exact p.v.exists_cols
   | perm σ => exact σ.exists_on
-
-theorem On.go (h : u.On s) (a : A.On s) : (u.go A).On s := by
-  cases u with
-  | wall p => exact a.add ((QMat.Cols.sq h).smul _)
-  | perm σ => exact (FPerm.On.image h) ▸ (a.ren σ)
 
 theorem On.go_add (h : u.On s) (b : B.On t) (d : Disjoint s t) :
     u.go (A+B) = u.go A + B := by

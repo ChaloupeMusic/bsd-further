@@ -28,9 +28,6 @@ theorem Screen.ok (s : Screen z p w h) (ab : Shell p a b) :
     OK ⟨p,a,b,w,h⟩ z :=
   ⟨s.1,ab.1,ab.2.1,ab.2.2,s.2⟩
 
-theorem OK.screen {r : Aperture} (h : r.OK z) : Screen z r.p r.w r.h :=
-  ⟨h.1,h.2.2.2.2⟩
-
 theorem Screen.width (s : Screen z p w h) : z.Width w := by trop
 
 def barLength (z : Station) (h : ℝˢ) : z.G.R :=

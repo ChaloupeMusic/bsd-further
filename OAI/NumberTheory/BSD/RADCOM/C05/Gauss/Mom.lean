@@ -25,10 +25,6 @@ namespace HasMom
   stronglyMeasurable := stronglyMeasurable_const
   moments _ := integrable_const _
 
-theorem measurable [MeasurableSpace Y] [BorelSpace Y]
-    (hf : HasMom μ f) : Measurable f :=
-  hf.stronglyMeasurable.measurable
-
 variable {E : Type*} [NormedAddCommGroup E]
 
 theorem integrable {g : X → E} (hg : HasMom μ g) : Integrable g μ :=
@@ -46,16 +42,6 @@ theorem integrable_comp {g : Y → E} (hf : HasMom μ f) (hg : Pleasant g) :
     HasMom μ (fun x ↦ g (f x)) where
   stronglyMeasurable := hg.comp_stronglyMeasurable hf.stronglyMeasurable
   moments n := hf.integrable_comp (g := fun y ↦ (1 + dist (g y) 0)^n) (by fun_prop)
-
-theorem mono {g : X → ℝ} (hg : HasMom μ g) (hf : StronglyMeasurable f)
-    (h : ∀ᵐ x ∂μ, dist (f x) 0 ≤ g x) : HasMom μ f where
-  stronglyMeasurable := hf
-  moments n := by
-    apply (hg.moments n).mono'
-    · fun_prop
-    · filter_upwards [h] with x hx
-      rw [Real.norm_of_nonneg (by positivity)]
-      exact pow_le_pow_left₀ (by positivity) (by simpa using hx.trans (le_abs_self _)) _
 
 @[fun_prop] theorem prodMk {g : X → Z} (hf : HasMom μ f) (hg : HasMom μ g) :
     HasMom μ (fun x ↦ (f x, g x)) where
@@ -75,9 +61,6 @@ theorem mono {g : X → ℝ} (hg : HasMom μ g) (hf : StronglyMeasurable f)
 section
 variable {ι : Type*} [Fintype ι] {F : ι → Type*}
   [∀ i, PseudoMetricSpace (F i)] [∀ i, Zero (F i)]
-
-theorem eval {g : X → ∀ i, F i} (hg : HasMom μ g) (i : ι) :
-    HasMom μ (fun x ↦ g x i) := hg.comp (Pleasant.apply i)
 
 end
 
@@ -113,9 +96,6 @@ theorem avg_mono_ae {f g : X → ℝ} (hf : HasMom μ f) (hg : HasMom μ g)
 theorem avg_mono {f g : X → ℝ} (hf : HasMom μ f) (hg : HasMom μ g)
     (h : ∀ x, f x ≤ g x) : avg μ f ≤ avg μ g :=
   hf.avg_mono_ae hg (Eventually.of_forall h)
-
-theorem avg_nonneg {f : X → ℝ} (hf : HasMom μ f) (h : ∀ x, 0 ≤ f x) : 0 ≤ avg μ f := by
-  rw [avg_eq hf.integrable]; exact integral_nonneg h
 
 @[fun_prop] theorem id [PseudoMetricSpace X] [Zero X] [Nice μ] :
     HasMom μ (fun x ↦ x) where

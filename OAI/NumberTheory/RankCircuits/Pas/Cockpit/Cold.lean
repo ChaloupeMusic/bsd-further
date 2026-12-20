@@ -63,14 +63,6 @@ lemma trio (hs : z.main.Live s) :
 
 variable {k : Steps z}
 
-lemma gun_eq (k) : T.gun s k = T.cold s (T.rock k) := rfl
-lemma mast_eq (k) : T.mast s k = T.cold s (uniform (T.flag k)) := rfl
-lemma yaw_eq (k) : T.yaw s k = T.cold s (T.pivot k) := rfl
-
-lemma gun_hom (hs : z.main.Live s) (hk : LoadsRaw k) :
-    (T.gun s k).hom = z.main.br s (T.branch (T.rock k)) :=
-  T.cold_hom hs (hk.safe_rock T)
-
 lemma mast_hom (hs : z.main.Live s) (hk : LoadsRaw k) :
     (T.mast s k).hom = z.main.ver s (T.vertical (T.flag k)) :=
   T.cold_uniform_hom hs (hk.safe_flag T)

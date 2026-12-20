@@ -266,11 +266,6 @@ theorem EntriesIn.tcompress (hi : I.EntriesIn R) (hc : C.EntriesIn R) (hw : W.En
     (I.tcompress C W).EntriesIn R :=
   hw.pull (hi.tproj hc)
 
-theorem EntriesIn.tinv (hi : I.EntriesIn R) (hc : C.EntriesIn R) (hw : W.EntriesIn R) :
-    (I.tinv C W).EntriesIn R := by
-  rw [EntriesIn, mat_tinv]
-  exact (hi.tcompress hc hw).mat.pinv
-
 theorem Graded.tproj (hi : I.Graded K c) (hc : C.Graded K c) :
     (I.tproj C).Graded K c c :=
   hi.mat.rowProj.sub hc.mat.rowProj

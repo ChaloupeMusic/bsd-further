@@ -78,11 +78,6 @@ theorem Semi.of_iso (h : W.Semi A t) (hf : f :ₒ A ⟶ B) (i : f.Iso) : W.Semi 
   rw [semi_iff_balanced, ← hf.tgt]
   exact h.iso i
 
-theorem Semi.shortExact (h : W.Semi f.src t) (k : W.Semi g.tgt t)
-    (s : ShortExact f g) : W.Semi f.tgt t := by
-  rw [semi_iff_balanced] at *
-  exact h.ses k s
-
 theorem Semi.plus (h : W.Semi A t) (k : W.Semi B t) : W.Semi (A ⊞ B) t :=
   (W.wide_semi t).plus h k
 

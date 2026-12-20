@@ -72,10 +72,6 @@ theorem map : KernelPartFam lo' hi' s y where
   stable hi hj hne a := he _ hj a ▸
     (h.part hi).map_stable hf (he _ hi) (h.stable hi hj hne a)
 
-theorem map_stable (hu : FamKerStable lo hi s x u) :
-    FamKerStable lo' hi' s y (f u) :=
-  ⟨hf.mem hu.mem, fun hi => (h.part hi).map_stable hf (he _ hi) (hu.stable hi)⟩
-
 end KernelPartFam
 end Map
 
@@ -100,12 +96,6 @@ theorem rank (s : Set G) :
     rw [kerSet_insert, Finite.toFinset_insert, Finset.sum_insert (by simpa), ← ih]
     rw [eq_sub_iff_add_eq.mpr he]
     ring
-
-theorem gap (hu : KerStable lo hi x u) (s : Set G) :
-    rankGap r u (kerSet hi x s) =
-      ∑ i ∈ s.toFinite.toFinset, rankGap r u (x i) := by
-  rw [rankGap, ← hu.lower_kerSet]
-  exact (h.lower hu).rank (hr.below hu.mem) s
 
 end KernelPart
 
@@ -160,10 +150,6 @@ variable [Fintype G] {P : ι → G → ℝ → L} {d : ι → G → ℝ}
 variable (h : IsFanFam lo hi s a P) (hd : ∀ i ∈ s, ∀ g, 0 ≤ d i g)
   (ht : ∀ i ∈ s, ∑ g, d i g = a i)
 include h hd ht
-
-theorem kerStable (hu : FamStable lo hi s a P u) :
-    FamKerStable lo hi s (fun i g => P i g (d i g)) u :=
-  ⟨hu.mem, fun hi => (h.fan hi).kerStable (hd _ hi) (ht _ hi) (hu.stable hi)⟩
 
 end Finite
 

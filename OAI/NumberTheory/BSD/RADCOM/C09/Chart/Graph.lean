@@ -294,14 +294,6 @@ lemma comp_aux (hc : c.Law) (hf : c.Rational A B f) (hg : c.Rational B C g) :
   rw [← m.eq hi, Law.triple] at h
   linear_combination h + j.2.2
 
-theorem pair (hf : c.Rational A B f) (hc : c.Law) (hg : c.Rational A C g) :
-    c.Rational A (S.plus B C) (f.pair g) :=
-  (pair_aux hc hf hg).1
-
-theorem copair (hf : c.Rational A C f) (hc : c.Law) (hg : c.Rational B C g) :
-    c.Rational (S.plus A B) C (f.copair g) :=
-  (copair_aux hc hf hg).1
-
 theorem comp (hg : c.Rational B C g) (hc : c.Law) (hf : c.Rational A B f) :
     c.Rational A C (g ⊚ f) :=
   (comp_aux hc hf hg).1

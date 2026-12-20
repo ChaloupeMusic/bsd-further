@@ -82,7 +82,4 @@ variable {J} {t} {x : J.K}
 lemma Stamp.mono (h : J.Stamp t x) {s} (e : t ≤ s) : J.Stamp s x :=
   ⟨h.cost.mono (J.postage_mono e), h.ne, h.unit⟩
 
-lemma Stamp.ht_le (h : J.Stamp t x) (e : 0 ≤ t) : ht x ≤ t + (J.k:ℝ)^7 :=
-  (h.cost.ht_le (J.postage_nonneg e)).trans (J.postage_deg t)
-
 end OAI.NumberTheory.RankCircuits.EC.Job

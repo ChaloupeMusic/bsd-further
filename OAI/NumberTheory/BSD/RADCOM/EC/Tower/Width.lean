@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Color
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Defs
@@ -76,26 +77,17 @@ lemma mono {S' : Type} [SetLike S' ℍ] {K' : C → S'}
     (h : A.Graded K c) (hle : ∀ i, (K i : Set ℍ) ⊆ K' i) :
     A.Graded K' c := h.mat.mono hle
 
-lemma colored (h : A.Graded K c) : A.Colored c := h.mat.colored
-
 lemma coeff {c : ι → Color} {g : Prop} (h : A.Integral g c) :
     A.Graded Color.coeff c := h.mat.coeff
 
 lemma tint {c : ι → Color} (h : A.Graded Color.coeff c) :
     A.Graded Color.tintCoeff c := h.mat.tint
 
-lemma entriesIn {S' : Type} [SetLike S' ℍ] {F : S'}
-    (h : A.Graded K c) (hle : ∀ i, (K i : Set ℍ) ⊆ F) : A.EntriesIn F :=
-  h.mat.entriesIn hle
-
 lemma rat_smul {F : C → QField} (h : A.Graded F c) (r : ℚ) :
     (r • A).Graded F c := h.mat.rat_smul r
 
 lemma smul {c : ι → Color} (h : A.Graded Color.tintCoeff c) (r : ℝ) :
     (r • A).Graded Color.tintCoeff c := h.mat.smul r
-
-lemma scalar {x : ℝ} {a : C} (hx : (x:ℍ) ∈ K a) :
-    (scalar x).Graded K (fun _ => a) := QMat.Graded.scalar hx
 
 lemma width {A : HMat ℕ} {s} (h : A.Allowed) (hs : A.On s) : A.Width s := ⟨h,hs⟩
 

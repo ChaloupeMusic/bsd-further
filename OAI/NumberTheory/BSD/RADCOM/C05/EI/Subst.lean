@@ -200,10 +200,6 @@ theorem Surj.transpose (h : S.Surj) : S.transpose.Inj := by
   obtain ⟨R,h⟩ := surj_iff.mp h
   exact inj_iff.mpr ⟨R.transpose, by rw [← transpose_comp, h, transpose_id]⟩
 
-theorem Inj.transpose (h : S.Inj) : S.transpose.Surj := by
-  obtain ⟨R,h⟩ := inj_iff.mp h
-  exact surj_iff.mpr ⟨R.transpose, by rw [← transpose_comp, h, transpose_id]⟩
-
 theorem Inj.pull_PD (h : S.Inj) {A : Form v} (ha : A.PD) : (S.pull A).PD := by
   intro i x hx
   rw [← Form.ev_eq, ev_pull]

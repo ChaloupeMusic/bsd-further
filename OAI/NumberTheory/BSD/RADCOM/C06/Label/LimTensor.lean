@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.Lim
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.Tensor
@@ -90,9 +91,6 @@ section Pi
 variable {κ : Type*} {A : κ → Type*} [∀ j, TopologicalSpace (A j)] [∀ j, MeasurableSpace (A j)]
 variable [∀ j, BorelSpace (A j)]
 variable {J : ∀ i, Label (X i).End (∀ j, A j)} {K : Label Y.End (∀ j, A j)}
-
-lemma coord (h : l.Lim J K) (j) : l.Lim (fun i ↦ (J i).coord j) (K.coord j) :=
-  h.map_ae (measurable_pi_apply j) (Eventually.of_forall fun _ ↦ (continuous_apply j).continuousAt)
 
 variable [Countable κ] [∀ j, SecondCountableTopology (A j)] [∀ j, PseudoMetrizableSpace (A j)] [F.PP]
 

@@ -180,12 +180,6 @@ theorem hom (hf : ULFits U F D) (hg : ULFits U G E)
   (hf.mono Set.inter_subset_left).homOn (hg.mono Set.inter_subset_right)
     (fun _ hu => (hf.mem hu.1).and (hg.mem hu.2)) ha
 
-theorem iso (hf : ULFits U F D) (hg : ULFits U G E)
-    (ha : ∀ᶠ i in (U : Filter ι), (F i).Iso (G i) (a i)) :
-    (ul U F S D).Iso (ul U G S' E) (fun u => UP.arr U (fun i => a i u)) :=
-  (hf.mono Set.inter_subset_left).isoOn (hg.mono Set.inter_subset_right)
-    (fun _ hu => (hf.mem hu.1).and (hg.mem hu.2)) ha
-
 end ULFits
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

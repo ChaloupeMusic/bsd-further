@@ -58,10 +58,6 @@ variable {s s' : C.Stack ι} {t t' : D.Stack ι} {p p' : ι → F.Link}
   {w w' : F.Link} (h : LinkedStack s t p w) {X : C.Ob}
 include h
 
-theorem reindex (e : κ ≃ ι) :
-    LinkedStack (s.reindex e) (t.reindex e) (fun i => p (e i)) w :=
-  ⟨fun i => h.part_src (e i), fun i => h.part_tgt (e i), h.src, h.tgt, fun i => h.arr_inc (e i)⟩
-
 theorem inc_on (i) : s.inc i :ₒ (p i).src ⟶ w.src := by simp [h.part_src,h.src]
 theorem pr_on (i) : s.pr i :ₒ w.src ⟶ (p i).src := by simp [h.part_src,h.src]
 
@@ -214,9 +210,6 @@ namespace LinkedStack
 variable {s : C.Stack ι} {t : D.Stack ι} {p : ι → F.Link} {w : F.Link}
   (h : LinkedStack s t p w)
 include h
-
-theorem dom (i) : F.Dom (s.part i) :=
-  (h.part_src i) ▸ (p i).dom
 
 end LinkedStack
 

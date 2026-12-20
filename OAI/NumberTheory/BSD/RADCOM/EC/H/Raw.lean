@@ -110,8 +110,6 @@ lemma ext (hx : Rep x d) (hy : Rep y e)
   have he : d = e := by funext w R z hz; exact h w z hz
   hx.unique (he ▸ hy)
 
-lemma cl (z : (complex V T).Z n) : Rep (cl _ _ _ z) (read z.val) := ⟨z,rfl,rfl⟩
-
 lemma cSection (T : ι → X.Sub) (s : V.sects) :
     Rep (cSection V T s) (fun _ _ x _ => s.val.map (Fn.eval x)) :=
   ⟨zSection V T s,(cSection_eq _).symm,rfl⟩

@@ -83,11 +83,6 @@ theorem scale_add : (X + Y).scale a ma = (X.scale a ma) + (Y.scale a ma) := by
   rw [(x.seg x t).eq_iff (x)]
   intro i _; simp; ring
 
-theorem seg_comm (t) : X.seg Y t = Y.seg X (1-t) := by
-  obtain ⟨F,x,y,_⟩ := X.frame Y
-  rw [(x.seg y t).eq_iff (y.seg x (1-t))]
-  intro i _; simp; rw [show min (max (1-t) 0) 1 = 1 - min (max t 0) 1 by trop]; ring
-
 theorem sup_scale : (X ⊔ Y).scale a ma = (X.scale a ma) ⊔ (Y.scale a ma) := by
   obtain ⟨F,x,y,_⟩ := X.frame Y
   rw [((x.sup y).scale a ma).eq_iff ((x.scale a ma).sup (y.scale a ma))]

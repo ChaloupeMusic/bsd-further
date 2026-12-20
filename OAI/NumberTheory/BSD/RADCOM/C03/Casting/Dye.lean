@@ -107,11 +107,6 @@ def act (σ : ι ≃ κ) (g : ι → (A ⟶ᵍ B)) (d : Dye S A ι) : Dye S B κ
   hue v := Tile.act σ g (d.hue v)
   rare := d.rare.mono fun v h => by simp [h]
 
-lemma act_seq (σ : ι ≃ κ) (g : ι → (A ⟶ᵍ B)) (e : κ ≃ τ) (f : κ → (B ⟶ᵍ C))
-    (d : Dye S A ι) :
-    act e f (act σ g d) = act (σ.trans e) (fun i => g i ≫ᵍ f (σ i)) d :=
-  Dye.ext (funext fun _ => Tile.act_seq ..)
-
 def perm (σ : ι ≃ κ) (d : Dye S A ι) : Dye S A κ :=
   act σ (fun _ => S.F.id A) d
 
@@ -136,14 +131,6 @@ lemma tensor_act (σ : ι ≃ τ) (g : ι → (A ⟶ᵍ A)) (d : Dye S A ι)
 lemma tensor_swap (z' : B ▣ A ⟶ᵍ C) (d : Dye S A ι) (e : Dye S B κ) :
     act (Equiv.prodComm ..) (fun _ => z⁻¹ᵍ ≫ᵍ S.F.swap _ _ ≫ᵍ z') (tensor z d e) =
       tensor z' e d := Dye.ext (funext fun _ => Tile.tensor_swap ..)
-
-lemma tensor_assoc {D E T : S.F} (p : A ▣ B ⟶ᵍ D) (q : D ▣ C ⟶ᵍ T)
-    (r : B ▣ C ⟶ᵍ E) (s : A ▣ E ⟶ᵍ T)
-    (h : p ⊠ᵍ S.F.id C ≫ᵍ q = S.F.assoc A B C ≫ᵍ S.F.id A ⊠ᵍ r ≫ᵍ s)
-    (x : Dye S A ι) (y : Dye S B κ) (t : Dye S C τ) :
-    perm (Equiv.prodAssoc ..) (tensor q (tensor p x y) t) =
-      tensor s x (tensor r y t) :=
-  Dye.ext (funext fun _ => Tile.tensor_assoc _ _ _ _ h ..)
 
 def Part (e : ι → κ) (d : Dye S A ι) (a : Dye S A κ) :=
   ∀ v, Tile.Part e (d.hue v) (a.hue v)
@@ -174,16 +161,6 @@ lemma Part.tensor (p : Part e x y) {f : τ → υ}
     {x' : Dye S B τ} {y'} (q : Part f x' y') :
     Part (Prod.map e f) (tensor z x x') (tensor z y y') :=
   fun v => (p v).tensor z (q v)
-
-lemma part_unit_right (u : S.F.unit ⟶ᵍ B) (p : A ▣ B ⟶ᵍ A)
-    (h : S.F.id A ⊠ᵍ u ≫ᵍ p = S.F.unitor A) (x : Dye S A ι) (j : κ) :
-    Part (fun i => (i,j)) x (tensor p x 0) :=
-  fun _ => Tile.part_unit_right u p h _ j
-
-lemma part_unit_left (u : S.F.unit ⟶ᵍ B) (p : B ▣ A ⟶ᵍ A)
-    (h : u ⊠ᵍ S.F.id A ≫ᵍ p = S.F.swap _ _ ≫ᵍ S.F.unitor A) (x : Dye S A ι) (j : κ) :
-    Part (fun i => (j,i)) x (tensor p 0 x) :=
-  fun _ => Tile.part_unit_left u p h _ j
 
 lemma test {y t : Dye S A κ}
     (h : ∀ j, ∃ (ι : Type) (_ : Fintype ι) (e : ι → κ) (x x' : Dye S A ι),

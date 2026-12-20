@@ -264,11 +264,6 @@ theorem pull_pull [T.BasicLaws] (F : Pen T C) (b)
   · intros; simp only [pull_obj, HMat.add_pull, HMat.pull_mul, add_assoc]
   · intros; simp only [pull_map, HMat.add_pull, HMat.pull_mul, add_assoc, T.pull_pull hq hp.allowed]
 
-theorem FitsPull.comp (hp : FitsPull S U P) (hq : FitsPull U V Q) :
-    FitsPull S V (P*Q) where
-  allowed := hp.allowed.mul hq.allowed
-  width hu := by rw [HMat.pull_mul]; exact hq.width (hp.width hu)
-
 theorem pull_diagId_dom (F : Pen T C) (hs : S ⊆ U) (b) :
     (F.pull S (.diagId U) b).dom = (F.slice S b).dom := by
   ext u
@@ -304,8 +299,6 @@ theorem Widths.shift_zero (h : Widths F.supp F.dom) :
   · intro u; simp only [shift, slice_obj, add_zero]
   · intro u v s; simp only [shift, slice_map, add_zero]
 
-theorem Act.shift (h : F.Act) (b) : (F.shift b).Act := h.slice _ _
-
 theorem Linear.shift [C.Linear KB] (h : F.Linear) (b) : (F.shift b).Linear := h.slice _ _
 
 theorem Lex.shift (h : F.Lex) (b) : (F.shift b).Lex :=
@@ -314,19 +307,9 @@ theorem Lex.shift (h : F.Lex) (b) : (F.shift b).Lex :=
 theorem Ex.shift (h : F.Ex) (b) : (F.shift b).Ex :=
   h.slice (Finset.Subset.refl _) _
 
-theorem RawLex.shift (h : F.RawLex) (b) : (F.shift b).RawLex :=
-  h.slice (Finset.Subset.refl _) _
-
-theorem RawEx.shift (h : F.RawEx) (b) : (F.shift b).RawEx :=
-  h.slice (Finset.Subset.refl _) _
-
 theorem Hom.shift {a} (h : F.Hom G a) (b) :
     (F.shift b).Hom (G.shift b) (fun u => a (u+b)) where
   on hu := h.on ⟨hu.1.2, hu.2.2⟩
   natural hu hv hs := h.natural ⟨hu.1.2, hu.2.2⟩ ⟨hv.1.2, hv.2.2⟩ (T.mem_shift hs b)
-
-theorem Iso.shift {a} (h : F.Iso G a) (b) :
-    (F.shift b).Iso (G.shift b) (fun u => a (u+b)) :=
-  { Hom.shift h.toHomOn b with isIso hu := h.isIso ⟨hu.1.2, hu.2.2⟩ }
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

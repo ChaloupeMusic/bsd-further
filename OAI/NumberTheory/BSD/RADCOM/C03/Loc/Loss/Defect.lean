@@ -151,11 +151,6 @@ theorem defect_zero_epi (p : 0 ≤ h) (t : f.tgt = B) (b : W.Bundle B)
     v.defect h f = 0 ↔ (v.redArr h f).Epi := by
   rw [v.defect_zero_im p t b, e.im, W.η.tgt_arr, t, v.spec_full p b, Epi, tgt_redArr, t, eq_comm]
 
-theorem defect_le (p : 0 ≤ h) (f : W.C.Arr) :
-    v.defect h f ≤ v.weight * h * len (W.η.arr f) := by
-  rw [defect, sub_le_self_iff, ← W.charge.zero]
-  exact (v.tor_red p f.tgt).strict.mono_le (by wt) bot_le
-
 section
 variable (p : 0 ≤ h) (hf : f :ₒ A ⟶ B) (a : W.Bundle A) (b : W.Bundle B)
 include p hf a b

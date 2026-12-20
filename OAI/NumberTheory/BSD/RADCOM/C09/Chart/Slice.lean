@@ -96,11 +96,6 @@ theorem change_tgt {Z : G.Ob} (e : c.Isom B D Z.id) :
   let ⟨_, hi, hp⟩ := hs.tight
   ⟨hs.valid, _, hi, hp.change_tgt hc e⟩
 
-theorem change_src {Z : G.Ob} (e : c.Isom A C Z.id) :
-    c.Sliced C s B :=
-  let ⟨_, hi, hp⟩ := hs.tight
-  ⟨hs.valid, _, hi.change_tgt hc e, hp⟩
-
 theorem plus (ht : c.Sliced C t D) :
     c.Sliced (S.plus A C) (s ⊞ t) (S.plus B D) :=
   let ⟨_, hi, hp⟩ := hs.tight
@@ -133,14 +128,6 @@ private theorem over_aux (w : s.Over t f g) (hf : c.Rational A C f) :
   apply (hk.pole_post hc hq.toIntegral).trans
   rw [← hj.pole_post_eq hc ht.valid.mono hk, ← wi]
   exact hf.pole_pre hc hi.toIntegral
-
-theorem rational (w : s.Over t f g) (hf : c.Rational A C f) :
-    c.Rational B D g :=
-  (hs.over_aux hc ht w hf).1
-
-theorem pole_le (w : s.Over t f g) (hf : c.Rational A C f) :
-    c.pole B D g ≤ c.pole A C f :=
-  (hs.over_aux hc ht w hf).2
 
 theorem integral (w : s.Over t f g) (hf : c.Integral A C f) :
     c.Integral B D g :=
@@ -291,10 +278,6 @@ theorem sub (hx : c.Reg A X) :
   rw [p_subSlice, ← src_incl, h.on.src]
   exact (hc.isom_id h.ok_src).toTight
 
-theorem quot (hx : c.Reg A X) :
-    c.Sliced A ((S.η A).quotSlice X) (q.quot A X) :=
-  ⟨valid_quotSlice .., _, (hc.isom_id (hc.ok hx)).toTight, hf.proj hx⟩
-
 end Full
 
 theorem Law.sliceOK [G.Ab] (hc : c.Law) {Y : G.Cut}
@@ -338,13 +321,6 @@ theorem flatten (ht : c.Sliced B t C) (w : s.Flatten t u) :
   have hi := hf.slice_i hc ((hs.ok_flatten_iff hc w).mpr (ht.ok hc))
   exact ⟨w.tot, _, hi, hs.flatten_p hc ht w hi⟩
 
-theorem same (e : s.Same t) :
-    c.Sliced A t B := by
-  have ok : c.SliceOK A t :=
-    ⟨e.tgt, e.host.symm.trans hs.host, e.lo ▸ hs.lo hc, e.hi ▸ hs.hi hc⟩
-  have ht := hf.slice hc ok
-  exact ht.change_tgt hc (ht.isom_same hc hs e.symm)
-
 end Sliced
 
 namespace Sliced
@@ -355,22 +331,6 @@ theorem postHost (h : c.Tight A C f) (m : f.Mono) :
     c.Sliced C (s.postHost f) B :=
   let ⟨_, hi, hp⟩ := hs.tight
   ⟨hs.valid.postHost (h.on.src.trans hs.host.symm) m, _, h.comp_mono hc m hi, hp⟩
-
-theorem postObj (h : c.Tight B D f) (e : f.Epi) :
-    c.Sliced A (s.postObj f) D :=
-  let ⟨_, hi, hp⟩ := hs.tight
-  ⟨hs.valid.postObj (h.on.src.trans hs.obj.symm) e, _, hi, h.comp_epi hc hp hs.valid.epi⟩
-
-theorem transfer [G.Ab] {q : S.Shapes} (full : c.Full q)
-    (w : s.Over t f g) (hf : c.Isom A C f)
-    (lo : f.map s.lo = t.lo) (hi : f.map s.hi = t.hi) :
-    c.Sliced C t D ↔ c.Isom B D g := by
-  refine ⟨fun ht => hs.isom hc ht w hf lo hi, fun e => ?_⟩
-  have ht := full.slice hc
-    (show c.SliceOK C t from ⟨w.tgt, w.arr.tgt.symm.trans hf.on.tgt,
-      lo ▸ hf.map hc (hs.lo hc), hi ▸ hf.map hc (hs.hi hc)⟩)
-  have eg := hs.isom hc ht w hf lo hi
-  exact ht.change_tgt hc (eg.isom_tgt hc e.toTight e.iso.epi rfl)
 
 end Sliced
 end OAI.NumberTheory.BSD.RADCOM.Chart

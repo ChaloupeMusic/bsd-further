@@ -135,18 +135,6 @@ lemma Pays.sc_inv {x : ℕ → KB} (h : Pays a (scalar x)) (deg : a.deg ≤ 0) :
   · rw [Bill.principal_inv, smul_neg, sub_eq_add_neg, add_assoc (dsq D • a), neg_add_cancel_left]
     simpa
 
-lemma Pays.inf (h : Pays a s) (k : Pays b s) : Pays (a ⊓ b) s := by
-  intro ε he
-  filter_upwards [h.pair k he] with D h
-  obtain ⟨e,he0,p,f,g⟩ := h
-  refine ⟨e,he0,p,fun x hx r v => ?_⟩
-  rw [Bill.smul_apply, Bill.add_apply, Bill.inf_apply]
-  rcases le_total (a v) (b v) with l|l
-  · rw [inf_eq_left.mpr l]
-    exact f x hx v
-  · rw [inf_eq_right.mpr l]
-    exact g x hx v
-
 lemma Paid.exists_over (h : Paid s) (g : Ground) :
     ∃ d : Bill, d.Over g ∧ 0 ≤ d ∧ Pays d s := by
   obtain ⟨a,h⟩ := h

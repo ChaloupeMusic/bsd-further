@@ -237,14 +237,6 @@ theorem plus {κ : Type*} [Finite κ] {t : G.Stack κ} {b : κ → S.F}
     · exact (hs.pr i).comp hc (hc.integral_fst hs.ok ht.ok)
     · exact (ht.pr j).comp hc (hc.integral_snd hs.ok ht.ok)
 
-theorem prod {κ : Type*} [Finite κ] {t : ι → G.Stack κ}
-    {b : ι → κ → S.F} (ht : ∀ i, c.Stable (t i) (b i) (a i)) {h} :
-    c.Stable (s.prod t h) (fun p => b p.1 p.2) A where
-  ok := hs.ok
-  total := hs.total
-  inc p := (hs.inc p.1).comp hc ((ht p.1).inc p.2)
-  pr p := ((ht p.1).pr p.2).comp hc (hs.pr p.1)
-
 theorem change_total {Z : G.Ob} (e : c.Isom A B Z.id) :
     c.Stable s a B where
   ok := e.ok_tgt

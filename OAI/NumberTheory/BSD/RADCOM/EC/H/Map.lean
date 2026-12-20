@@ -70,12 +70,6 @@ lemma Hmap_leftInverse (ha : a ∈ V.hom W) {c : Matrix m p X.Fn}
   intro x
   rw [←Hmap_mul, Hmap_congr _ V.one_mem e, Hmap_one]
 
-lemma Hmap_bijective (ha : a ∈ V.hom W) {c : Matrix m p X.Fn}
-    (h : c * a = 1) (k : a * c = 1) (n : ℕ) :
-    Bijective (Hmap ha n) :=
-  let hc := inv_mem ha h k
-  ⟨(Hmap_leftInverse ha hc h n).injective, (Hmap_leftInverse hc ha k n).surjective⟩
-
 /-- Congruence of cohomology under literal equality of bundles. -/
 def Hcongr {V' : Bundle X m} (e : V = V') (n : ℕ) : V.H n ≃ₗ[A] V'.H n :=
   e ▸ LinearEquiv.refl _ _
@@ -158,9 +152,6 @@ def Hcongr (h : L = M) (n : ℕ) : L.H n ≃ₗ[A] M.H n :=
 lemma Concentrated.of_pic {i : ℕ} (h : L.Concentrated i) (e : L.pic = M.pic) :
     M.Concentrated i :=
   fun n hn => let := h n hn; (nonempty_H_equiv e n).some.surjective.subsingleton
-
-lemma Vanishes.of_pic (h : L.Vanishes) (e : L.pic = M.pic) : M.Vanishes :=
-  fun n => let := h n; (nonempty_H_equiv e n).some.surjective.subsingleton
 
 end Line
 end OAI.NumberTheory.BSD.RADCOM.AG

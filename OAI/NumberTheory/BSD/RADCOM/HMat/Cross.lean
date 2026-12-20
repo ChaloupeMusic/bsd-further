@@ -86,10 +86,6 @@ theorem cross_sum {α : Type*} (s : Finset α) (f : α → QMat ι κ) :
     X.cross (∑ i ∈ s, f i) = ∑ i ∈ s, X.cross (f i) :=
   map_sum (crossLinear X) _ _
 
-theorem sum_cross {α : Type*} (s : Finset α) (f : α → QMat ι κ) :
-    (∑ i ∈ s, f i).cross X = ∑ i ∈ s, (f i).cross X :=
-  map_sum (crossLinear.flip X) _ _
-
 theorem cross_le : X.cross Y ≤ X.sq + Y.sq := by
   rw [← sub_nonneg, ← sq_sub]
   exact sq_nonneg _

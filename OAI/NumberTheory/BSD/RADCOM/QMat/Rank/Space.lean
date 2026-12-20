@@ -81,10 +81,6 @@ theorem RowLE.mul_eq_zero (h : A.RowLE B) {X : QMat κ δ} (he : B * X = 0) :
   obtain ⟨Z, rfl⟩ := h
   rw [mul_assoc, he, mul_zero]
 
-theorem RowLE.cols (h : A.RowLE B) {s} (hb : B.Cols s) : A.Cols s := by
-  obtain ⟨Z, rfl⟩ := h
-  exact hb.mul _
-
 @[simp] theorem rowLE_diagId {s} : A.RowLE (diagId s) ↔ A.Cols s := by
   rw [rowLE_iff_mul_rowProj, rowProj_diagId, mul_diagId_eq_self]
 
@@ -173,10 +169,6 @@ theorem ColLE.trans (h : A.ColLE B) (h' : B.ColLE C) : A.ColLE C := by
 theorem ColLE.mul_right (h : A.ColLE B) (X : QMat ι δ) : (A * X).ColLE B :=
   (mul_colLE A X).trans h
 
-theorem ColLE.mul_left (h : A.ColLE B) (X : QMat δ κ) : (X * A).ColLE (X * B) := by
-  obtain ⟨Y, rfl⟩ := h
-  exact ⟨Y, by rw [← mul_assoc]⟩
-
 theorem ColLE.adj (h : A.ColLE B) : A.adj.RowLE B.adj := by
   obtain ⟨X, rfl⟩ := h
   exact ⟨X.adj, by rw [adj_mul]⟩
@@ -189,9 +181,6 @@ theorem ColLE.sub (h : A.ColLE B) (h' : A'.ColLE B) : (A - A').ColLE B := by
 
 theorem ColLE.neg (h : A.ColLE B) : (-A).ColLE B := by
   rw [colLE_iff_colProj_mul, mul_neg, h.colProj_mul]
-
-theorem ColLE.smul (h : A.ColLE B) (x : ℝ) : (x • A).ColLE B := by
-  rw [colLE_iff_colProj_mul, mul_smul, h.colProj_mul]
 
 @[simp] theorem zero_colLE (B : QMat κ η) : (0 : QMat κ ι).ColLE B := by
   rw [colLE_iff_colProj_mul, mul_zero]

@@ -117,11 +117,6 @@ theorem roll_le_self (U : C.Zone A) (t : G.R) : U.roll t ≤ U := by
   obtain ⟨_,h,rfl⟩ := mem_roll.mp hx
   exact U.roll_mem t h
 
-theorem roll_mono (h : U ≤ V) (t : G.R) : U.roll t ≤ V.roll t := by
-  intro s x hx
-  obtain ⟨_,h',rfl⟩ := mem_roll.mp hx
-  exact V.roll_mem_roll t (h h')
-
 end Zone
 
 namespace Obj.El

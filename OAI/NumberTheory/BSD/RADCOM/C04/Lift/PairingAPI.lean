@@ -87,10 +87,4 @@ theorem Rel.call_eq (hx : p.Rel x x') (hy : p.Rel y y') (t : ℝ) :
     call x y t = call x' y' t :=
   hy.gap_eq (p.rel_shift hx t)
 
-theorem Rel.dist_eq (hx : p.Rel x x') (hy : p.Rel y y') :
-    dist x y = dist x' y' := by
-  apply (sq_eq_sq₀ dist_nonneg dist_nonneg).mp
-  rw [← area_eq (bt_tight _) (bt_tight _), ← area_eq (bt_tight _) (bt_tight _)]
-  simp_rw [area, hx.call_eq hy, hy.call_eq hx]
-
 end OAI.NumberTheory.BSD.RADCOM.C04.Lift.Pairing

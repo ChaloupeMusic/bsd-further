@@ -52,14 +52,6 @@ lemma map_of_smul [SMul ℝ V'] {g : V → V'} (hg : ∀ v, g (c • v) = c • 
   deg hx := (congrArg g (h.deg hx)).trans (hg _)
   range := h.range
 
-lemma restrict {p : L → Prop} {q : M → Prop} (he : ∀ x, q (f x) ↔ p x) :
-    (d.restrict p).Transfer (e.restrict q) c f where
-  toEmbed := h.toEmbed
-  pos := h.pos
-  iff x := and_congr (h.iff x) (he x)
-  deg hx := h.deg hx.1
-  range hy := h.range hy.1
-
 lemma congr {d' e'} (hd : d.Same d') (he : e.Same e') :
     d'.Transfer e' c f where
   toEmbed := h.toEmbed
@@ -89,9 +81,6 @@ end
 
 section
 variable [MulAction ℝ V]
-
-lemma refl (d : Deg L V) : d.Transfer d 1 id :=
-  Same.transfer ⟨fun _ => .rfl, fun _ => rfl⟩
 
 lemma comap_iso (e : Deg M V) (g : RIso L M) : (e.comap g).Transfer e 1 g where
   toEmbed := g.embed
@@ -211,29 +200,6 @@ lemma eClosed [TopologicalSpace V] [ContinuousConstSMul ℝ V] :
 
 end
 
-lemma interval [AddCommGroup V] [Module ℝ V] (h : d.Transfer e c f)
-    {a b : L} [Fact (a ≤ b)] [Fact (f a ≤ f b)] (ha : d.Reg a) :
-    (d.interval a b).Transfer (e.interval (f a) (f b)) c
-      (fun x => ⟨f x, h.mono x.2.1, h.mono x.2.2⟩) where
-  nonneg := h.nonneg
-  top := rfl
-  mono := fun _ _ hxy => h.mono hxy
-  len_eq x := by
-    change len (f x) - len (f a) = c * (len (x:L) - len a)
-    rw [h.len_eq, h.len_eq, mul_sub]
-  inf x y := Subtype.ext (h.inf x y)
-  pos := h.pos
-  iff x := h.iff x
-  deg {x} hx := by
-    change e.deg (f x) - e.deg (f a) = c • (d.deg x - d.deg a)
-    rw [h.deg hx, h.deg ha, smul_sub]
-  range {y} hy := by
-    obtain ⟨x,hx⟩ := h.range hy
-    have hi : a ≤ x ∧ x ≤ b := by
-      rw [← h.le_iff h.pos, ← h.le_iff h.pos (x := x), hx]
-      exact y.2
-    exact ⟨⟨x,hi⟩, Subtype.ext hx⟩
-
 section
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] (h : d.Transfer e c f)
 include h
@@ -253,18 +219,6 @@ lemma fd_of_ae {x : F L} (ht : d.Reg ⊤) (hx : ∀ᵐ t, d.Reg (cut x t)) :
 lemma fd {x : F L} (hx : d.FinReg x) :
     e.fd (pushF f x) = c • d.fd x :=
   h.fd_of_ae hx.top_mem (.of_forall hx.mem)
-
-lemma adm {x : F L} (ht : d.Reg ⊤) :
-    e.Adm (pushF f x) ↔ d.Adm x := by
-  constructor
-  · rintro ⟨hy, hi⟩
-    simp only [h.toPush.cut_pushF, h.iff] at hy
-    exact ⟨hy,(hi.smul c⁻¹).congr (hy.mono fun t ht' => by
-      change c⁻¹ • e.slab _ t = _
-      rw [h.slab ht ht', inv_smul_smul₀ h.pos.ne'])⟩
-  · intro hx
-    exact ⟨by simpa only [h.toPush.cut_pushF, h.iff] using hx.ae,
-      (hx.integrable.smul c).congr (hx.ae.mono fun _ h' => (h.slab ht h').symm)⟩
 
 variable [One V] [Preorder V] [PosSMulMono ℝ V]
 

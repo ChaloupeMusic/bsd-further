@@ -83,21 +83,6 @@ theorem spec_single (hp : p ∈ t.primes) (i : I)
       (Hom.single (fun j => A' j p) i) := by
   exact (arrow_single α i).spec hp
 
-theorem red_pi (hp : p ∈ t.primes) (U : ∀ i, (A i).Sub)
-    (hA : Legal A := by legal) (hA' : Legal A' := by legal)
-    (hα : Legal α := by legal) (hU : Legal U := by legal) :
-    (pi α hA hA' hα).red p (Sub.pi U) =
-      Sub.pi (fun i => (α i).red p (U i)) := by
-  ext x
-  rw [Sub.mem_pi]
-  constructor
-  · intro hx i
-    exact Hom.map_mem ((spec_eval α hp i).red_maps (Hom.image_eval_pi ..).le) hx
-  · intro hx
-    rw [← El.sum_single_eval x]
-    exact Sub.sum_mem _ (fun i => Hom.map_mem ((spec_single α hp i).red_maps
-      (Hom.image_le.mpr (Hom.preimage_single_pi ..).ge)) (hx i))
-
 variable (β)
 
 variable (I)

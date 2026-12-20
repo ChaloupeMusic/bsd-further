@@ -80,8 +80,6 @@ theorem sideline (hu : n.Invariant B sh p s u) : n.Sideline B sh (p.axes s) u :=
   · obtain ⟨i,hi,rfl⟩ := Pairing.inr_axes.mp hk
     exact hu.horiz hi
 
-theorem mem (hu : n.Invariant B sh p s u) : u ∈ Icc n.lo n.hi := hu.band.mem
-
 theorem mono (hu : n.Invariant B sh p s u) (hs : t ⊆ s) :
     n.Invariant B sh p t u :=
   (hu.sideline.mono (p.axes_mono hs)).invariant

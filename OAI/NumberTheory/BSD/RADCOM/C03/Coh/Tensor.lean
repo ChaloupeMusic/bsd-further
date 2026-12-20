@@ -89,11 +89,6 @@ theorem charge_mul (h : W.Saturated A U) (a : W.Bundle A) (v : V ≤ B.full) :
     W.charge (U * V) = len (W.η.cut U) * W.charge V + W.charge U * len (W.η.cut V) :=
   W.charge_mul_aux h.le v (a.sub _) (h.shortExact_mul B).mono
 
-theorem charge_mul' (h : W.Saturated B V) (b : W.Bundle B) (u : U ≤ A.full) :
-    W.charge (U * V) = len (W.η.cut U) * W.charge V + W.charge U * len (W.η.cut V) := by
-  rw [W.charge_mul_comm u h.le, h.charge_mul b u, add_comm]
-  exact congrArg₂ _ (mul_comm ..) (mul_comm ..)
-
 end Saturated
 
 variable {U' V' : W.C.Cut}

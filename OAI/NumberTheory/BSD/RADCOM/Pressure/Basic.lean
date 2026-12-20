@@ -229,9 +229,6 @@ lemma pObj_le_P (p : Pens ι L) (t : ℝ) (hx : D.Reg x) :
 lemma P_le_iff : D.P p t ≤ c ↔ ∀ x, D.Reg x → D.pObj p t x ≤ c :=
   h.feasible.P_le_iff
 
-lemma lt_P_iff : c < D.P p t ↔ ∃ x, D.Reg x ∧ c < D.pObj p t x :=
-  h.feasible.lt_P_iff
-
 lemma popt_iff : D.POpt p t x ↔ D.Reg x ∧ ∀ y, D.Reg y → D.pObj p t y ≤ D.pObj p t x :=
   h.feasible.popt_iff
 
@@ -239,27 +236,12 @@ lemma P_nonneg (p : Pens ι L) (t : ℝ) : 0 ≤ D.P p t := h.feasible.P_nonneg 
 
 lemma monotone_P (p : Pens ι L) : Monotone (D.P p) := h.feasible.monotone_P p
 
-lemma convexOn_P (p : Pens ι L) : ConvexOn ℝ univ (D.P p) := h.feasible.convexOn_P p
-
-lemma continuous_P (p : Pens ι L) : Continuous (D.P p) := h.feasible.continuous_P p
-
 variable [ContinuousInf L] [ContinuousLen L] {α : Type*}
-
-lemma tendsto_P {l : Filter α} {f : α → Pens ι L} {g : α → ℝ}
-    (hf : Tendsto f l (𝓝 p)) (hg : Tendsto g l (𝓝 t)) :
-    Tendsto (fun i ↦ D.P (f i) (g i)) l (𝓝 (D.P p t)) := h.feasible.tendsto_P hf hg
-
-lemma continuous_P' [TopologicalSpace α] {f : α → Pens ι L} {g : α → ℝ}
-    (hf : Continuous f) (hg : Continuous g) :
-    Continuous (fun i ↦ D.P (f i) (g i)) := h.feasible.continuous_P' hf hg
 
 end Good
 
 lemma FullOn.lipschitz_P (h : D.FullOn u) (p : Pens ι L) :
     LipschitzWith (len u).toNNReal (D.P p) :=
   h.feasible.lipschitz_P p fun _ ↦ h.le
-
-lemma Weak.P_nonneg (h : D.Weak) (p : Pens ι L) (t : ℝ) : 0 ≤ D.P p t :=
-  h.feasible.P_nonneg h.toLaw p t
 
 end OAI.NumberTheory.BSD.RADCOM.Deg

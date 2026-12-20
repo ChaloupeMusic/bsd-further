@@ -202,10 +202,6 @@ theorem after_after (W : PadGrid T C) (L R : Slot k) :
     (W.after L).after R = W.after (L+R) := by
   simp [after, freeze, Grid.freeze_freeze, Finset.union_assoc, add_assoc]
 
-theorem after_comm (W : PadGrid T C) (L R : Slot k) :
-    (W.after L).after R = (W.after R).after L := by
-  rw [after_after, after_after, add_comm]
-
 variable [C.Tensor]
 
 theorem Split.rebase (g : W.Split s rw p Y) (h : s.Same t) : W.Split t rw p Y where

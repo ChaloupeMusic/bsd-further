@@ -50,10 +50,6 @@ lemma comp {R : ρ → X.Sub} {g : κ → ι} {f : ρ → κ}
     (h : Refines S T g) (k : Refines R S f) : Refines R T (g ∘ f) :=
   fun i => (k i).trans (h (f i))
 
-lemma pre {g : κ → ι} (h : Refines S T g) (f : Y' ⟶ X.base φ) :
-    Refines (pre S f) (pre T f) g :=
-  fun j {R} x => @h j (R.restrict φ) (f x)
-
 lemma pull {g : κ → ι} (h : Refines S T g) (f : Y ⟶ X) :
     Refines (pull S f) (pull T f) g :=
   fun j _ x => h j (f x)

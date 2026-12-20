@@ -32,16 +32,6 @@ namespace QMat
   classical
   exact ext (by simp [diag_apply, one_apply])
 
-theorem diag_add (d e : ι → ℍ) : diag (d+e) = diag d + diag e := by
-  classical
-  apply ext; intro i j
-  by_cases h : i = j <;> simp [diag_apply, h]
-
-theorem diag_smul (t : ℝ) (d : ι → ℍ) : diag (t • d) = t • diag d := by
-  classical
-  apply ext; intro i j
-  by_cases h : i = j <;> simp [diag_apply, h]
-
 theorem diag_mul_apply (d : ι → ℍ) (M : QMat ι κ) (i j) :
     (diag d * M) i j = d i * M i j := by
   classical

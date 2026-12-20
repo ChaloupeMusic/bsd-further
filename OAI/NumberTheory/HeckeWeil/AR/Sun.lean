@@ -126,9 +126,6 @@ lemma OrderedSolar.inCap {x : X} {a b : ℝ} (hx : InCap a b x) : InCap a b (R x
 lemma OrderedSolar.capped {x : X} : Capped x → Capped (R x) :=
   fun ⟨a, b, h⟩ => ⟨a, b, hR.inCap h⟩
 
-lemma OrderedSolar.tight (x : X) : Tight (R x) :=
-  map_mem_closure hR.continuous (bt_tight x) fun _ => hR.capped
-
 end
 
 lemma sort_slack {Y : Type*} [WBT Y] {a b x y : Y}

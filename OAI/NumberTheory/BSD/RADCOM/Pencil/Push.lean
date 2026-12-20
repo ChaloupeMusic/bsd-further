@@ -74,14 +74,6 @@ theorem IsoOn.push (h : F.IsoOn G a R) (hf : ∀ u ∈ R, L.Dom (F.obj u)) :
   have hg u (hu : u ∈ R) : L.Dom (G.obj u) := (h.tgt hu) ▸ L.dom_iso (h.isIso hu) (hs u hu)
   exact ⟨h.toHomOn.push L hf hg, fun hu => L.iso_arr (h.isIso hu) (hs _ hu)⟩
 
-theorem Hom.push (h : F.Hom G a) (hf : F.All L.Dom) (hg : G.All L.Dom) :
-    (F.push L).Hom (G.push L) (fun u => L.arr (a u)) :=
-  HomOn.push L h (fun _ hu => hf hu.1) (fun _ hu => hg hu.2)
-
-theorem Iso.push (h : F.Iso G a) (hf : F.All L.Dom) :
-    (F.push L).Iso (G.push L) (fun u => L.arr (a u)) :=
-  IsoOn.push L h (fun _ hu => hf hu.1)
-
 theorem Act.push (h : F.Act) (hf : F.All L.Dom) : (F.push L).Act := by
   unfold All at hf
   exact {

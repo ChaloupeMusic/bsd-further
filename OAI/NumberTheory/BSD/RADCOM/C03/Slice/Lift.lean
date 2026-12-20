@@ -135,9 +135,4 @@ theorem sliceLift_spec (v : z.Valid) (a : z.host = W.η.ob A)
   generalize (Classical.epsilon _ : W.C.Slice) = s at *
   rw [← q]; exact ⟨p,e⟩
 
-theorem Sat.sliceLift (h : W.Sat s) :
-    W.sliceLift s.host (W.η.slice s) = s := by
-  have e := sliceLift_spec h.eta rfl h.reg_lo h.reg_hi
-  exact e.1.ext h rfl e.2
-
 end OAI.NumberTheory.BSD.RADCOM.Coh

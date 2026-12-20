@@ -38,23 +38,6 @@ theorem hi : g.hi = a.box (fun i => (f i).hi) := by
   · exact (a.le_box_iff (hb.host ▸ hb.total.hi_le)).mpr fun i => (hb.pr i).span.hi
   · exact a.box_le_iff.mpr fun i => (hb.inc i).span.hi
 
-theorem push_box (U : ι → C.Cut) :
-    g.push (a.box U) = b.box (fun i => (f i).push (U i)) := by
-  apply le_antisymm
-  · refine (b.le_box_iff (hb.obj ▸ hb.total.push_le _)).mpr fun i => (hb.pr i).map_push_le ?_
-    rw [Stack.map_pr_box']
-    exact inf_le_left
-  · exact b.box_le_iff.mpr fun i => (hb.inc i).map_push_le (a.map_inc_le_box U i)
-
-theorem pull_box (U : ι → C.Cut) :
-    g.pull (b.box U) = a.box (fun i => (f i).pull (U i)) := by
-  apply le_antisymm
-  · refine (a.le_box_iff (hb.host ▸ hb.total.pull_le _)).mpr fun i =>
-      (hb.pr i).map_le_iff.mp ?_
-    rw [Stack.map_pr_box']
-    exact inf_le_left
-  · exact a.box_le_iff.mpr fun i => (hb.inc i).map_le_iff.mp (b.map_inc_le_box U i)
-
 theorem over_of_inc (hh : h.Valid)
     (hx : x :ₒ a.total ⟶ h.host) (hy : y :ₒ b.total ⟶ h.obj)
     (he : ∀ i, (f i).Over h (x ⊚ a.inc i) (y ⊚ b.inc i)) :
@@ -107,39 +90,6 @@ theorem over_desc (hh : h.Valid) {x y : ι → C.Arr}
   · exact he i
   · exact fun j => hb.obj_part j ▸ (he j).obj
   · exact fun j => hb.host_part j ▸ (he j).arr
-
-theorem over_diag {a' b' : C.Stack ι} {f' : ι → C.Slice}
-    (hb' : Bundle f' h a' b') {x y : ι → C.Arr}
-    (he : ∀ i, (f i).Over (f' i) (x i) (y i)) :
-    g.Over h (a.diag a' x) (b.diag b' y) := by
-  rw [Stack.diag_eq_lift, Stack.diag_eq_lift, hb.host, hb.obj]
-  exact hb'.over_lift hb.total fun i => (he i).comp (hb.pr i)
-
-theorem over_mat {κ : Type*} [Finite κ] {a' b' : C.Stack κ}
-    {f' : κ → C.Slice} (hb' : Bundle f' h a' b')
-    {x y : κ → ι → C.Arr} (he : ∀ j i, (f i).Over (f' j) (x j i) (y j i)) :
-    g.Over h (a.mat a' x) (b.mat b' y) := by
-  rw [Stack.mat_eq_lift, Stack.mat_eq_lift, hb.host, hb.obj]
-  apply hb'.over_lift hb.total
-  intro j
-  rw [hb'.host_part, hb'.obj_part]
-  exact hb.over_desc (hb'.valid j) (he j)
-
-theorem over_compare {a' b' : C.Stack ι} (hb' : Bundle f h a' b') :
-    g.Over h (a.compare a') (b.compare b') := by
-  rw [Stack.compare_eq_lift, Stack.compare_eq_lift, hb.host, hb.obj]
-  exact hb'.over_lift hb.total hb.pr
-
-theorem reindex {κ : Type*} [Finite κ] (e : κ ≃ ι) :
-    Bundle (fun i => f (e i)) g (a.reindex e) (b.reindex e) where
-  valid i := hb.valid (e i)
-  total := hb.total
-  host := hb.host
-  obj := hb.obj
-  host_part i := hb.host_part (e i)
-  obj_part i := hb.obj_part (e i)
-  inc i := hb.inc (e i)
-  pr i := hb.pr (e i)
 
 end Bundle
 

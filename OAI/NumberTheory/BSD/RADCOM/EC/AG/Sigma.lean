@@ -229,9 +229,6 @@ lemma lines_act {S} (t : X.Test S) :
 lemma pull_lines (u : Y ⟶ X) :
     (lines L).pull u = lines (fun i => (L i).pull u) := rfl
 
-lemma base_lines (φ : A →+* B) :
-    (lines L).base φ = lines (fun i => (L i).base φ) := rfl
-
 lemma lines_zero : lines (fun _ : ι => (0 : Line X)) = free X ι := by
   simp only [lines, Line.bundle_zero, sigma_free, reindex_free]
 

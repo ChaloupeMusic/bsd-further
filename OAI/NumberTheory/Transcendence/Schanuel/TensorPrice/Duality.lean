@@ -487,11 +487,6 @@ lemma mul (h : Single A m x p) (g : Single A n y q) :
   exact word_mul (words_mono Set.subset_union_left a)
     (words_mono Set.subset_union_right b)
 
-lemma word (h : x ∈ Words A m) : Single A m x 0 := by
-  refine word_induction h (one _) (fun _ _ hm h => atom h hm)
-    (fun _ _ _ _ h g => ?_)
-  simpa using h.mul g
-
 lemma pow (h : Single A m x p) (n : ℕ) : Single A (m*n) (x^n) (p*n) := by
   induction n with
   | zero => simpa using one A

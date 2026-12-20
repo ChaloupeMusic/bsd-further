@@ -71,14 +71,6 @@ lemma Heads.sup (hx : Heads x a) (hy : Heads y b) :
     Heads (fun t => x t ⊔ y t) (a ⊔ b) :=
   map₂ (f := fun x y => x ⊔ y) (fun _ _ _ _ => dist_sup_le ..) hx hy (a.heads_sup b)
 
-lemma Rayed.inf (hx : Rayed x) (hy : Rayed y) :
-    Rayed (fun t => x t ⊓ y t) :=
-  (hx.heading.inf hy.heading).rayed
-
-lemma Rayed.sup (hx : Rayed x) (hy : Rayed y) :
-    Rayed (fun t => x t ⊔ y t) :=
-  (hx.heading.sup hy.heading).rayed
-
 lemma Heads.le (hx : Heads x a) (hy : Heads y b) (h : ∀ᶠ t in atTop, x t ≤ y t) :
     a ≤ b := fun s => le_of_tendsto_of_tendsto (hx.radial s) (hy.radial s)
       (h.mono fun _ ht => chord_mono le_rfl ht _)
@@ -132,10 +124,6 @@ end Tits
 lemma Heads.gap (hx : Heads x a) (hy : Heads y b) :
     Tendsto (fun t => gap (x t) (y t) / t) atTop (𝓝 (gap a b)) :=
   (hx.len.sub (hx.inf hy).len).congr' (.of_forall fun _ => by simp only [AR.gap, sub_div])
-
-lemma Heads.call (hx : Heads x a) (hy : Heads y b) (r : ℝ) :
-    Tendsto (fun t => call (x t) (y t) (t * r) / t) atTop (𝓝 (call a b r)) :=
-  hy.gap (hx.shift r)
 
 end
 

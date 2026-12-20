@@ -189,9 +189,6 @@ theorem aparte_peel {i} (h : Removes i f) :
 
 variable [Finite ι]
 
-theorem colors : c.obj.Colors (Set.range c.color) :=
-  colors_ten fun i _ => (colors_tag _ _).mono (Set.singleton_subset_iff.mpr ⟨i,rfl⟩)
-
 theorem obj_split (d : Divides f g) : c.obj = (c.pull f).obj * (c.pull g).obj :=
   batch_split c.pairwise_obj d
 theorem obj_peel {i} (d : Removes i f) : c.obj = (c.slot i).obj * (c.pull f).obj :=

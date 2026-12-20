@@ -125,8 +125,6 @@ instance : Lattice (Divisor K) :=
 instance : IsOrderedAddMonoid (Divisor K) :=
   Function.Injective.isOrderedAddMonoid val (fun _ _ => rfl) .rfl
 
-lemma le_iff : a ≤ b ↔ ∀ v, a v ≤ b v := .rfl
-
 @[simp] lemma sup_apply : (a ⊔ b) v = max (a v) (b v) := rfl
 @[simp] lemma inf_apply : (a ⊓ b) v = min (a v) (b v) := rfl
 

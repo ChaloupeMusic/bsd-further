@@ -29,9 +29,6 @@ lemma atom (R : Span F) (x : F) : FG R (R * ⌜x⌝) := by
 
 lemma self (R : Span F) : FG R R := by simpa using atom R 1
 
-lemma range {ι : Type*} [Finite ι] (R : Span F) (f : ι → F) :
-    FG R (R * Silk.hull (Set.range f)) := hull R (Set.finite_range _)
-
 lemma add (h : FG R M) (g : FG R N) : FG R (M + N) := by
   obtain ⟨s,rfl⟩ := h
   obtain ⟨t,rfl⟩ := g
@@ -116,11 +113,6 @@ lemma clear (h : FG R M) {s : Set F} (d : Denom R s)
   have : x ∈ Silk.den N s := by silk [d.box]
   obtain ⟨b,hb,_⟩ := (d.den_mem_iff o).mp this
   exact ⟨a*b,d.mul ha hb, by silk +rotate [d.le ha,d.le hb]⟩
-
-lemma fraction (h : FG R M) (r : Box R) (le : M ≤ frac R) :
-    ∃ a ∈ R, a ≠ 0 ∧ ⌜a⌝ * M ≤ R := by
-  obtain ⟨a,⟨ha,g⟩,w⟩ := h.clear r.zero_prime.surround r.over le
-  exact ⟨a,ha, by silk,w⟩
 
 end FG
 

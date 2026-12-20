@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Test
@@ -46,9 +47,6 @@ theorem Fresh.add_right (h : Fresh J a) {z : Z} (hz : pr z ∈ J.main) :
   rw [Fresh, map_add]
   exact ⟨J.full.add_mem h.1 (J.main_full hz),
     mt (J.main.add_mem_cancel_right hz).mp h.2⟩
-
-theorem Fresh.add_left (h : Fresh J a) {z : Z} (hz : pr z ∈ J.main) :
-    Fresh J (z+a) := add_comm a z ▸ h.add_right hz
 
 theorem fresh_multiple (J : Job E) (n : ℤ) (hn : n ≠ 0) (hn' : n.natAbs ≤ 100) :
     Fresh J (n • J.b.up) := by

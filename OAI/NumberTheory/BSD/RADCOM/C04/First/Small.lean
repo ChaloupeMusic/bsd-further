@@ -34,14 +34,6 @@ lemma mul_assoc (A : IMat d e) (B : IMat e f) (C : IMat f g) :
     (A.mul B).mul C = A.mul (B.mul C) :=
   funext fun _ => Matrix.mul_assoc _ _ _
 
-lemma mul_add (A : IMat d e) (B C : IMat e f) :
-    A.mul (B + C) = A.mul B + A.mul C :=
-  funext fun _ => Matrix.mul_add _ _ _
-
-lemma add_mul (A B : IMat d e) (C : IMat e f) :
-    mul (A + B) C = A.mul C + B.mul C :=
-  funext fun _ => Matrix.add_mul _ _ _
-
 @[simp] lemma neg_mul (A : IMat d e) (B : IMat e f) :
     mul (-A) B = -(A.mul B) :=
   funext fun _ => Matrix.neg_mul _ _

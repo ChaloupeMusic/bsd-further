@@ -33,12 +33,6 @@ theorem Triangle.triangle (h : Y.Triangle pool) {s : Finset ℕ}
   rw [← e]
   exact h (hs hi) (hs hj) hij
 
-theorem Triangle.pair (h : Y.Triangle pool) {i j} (hi : i ∈ pool) (hj : j ∈ pool) :
-    (Y.wall {i,j}).Triangle {i,j} := by
-  apply h.triangle
-  · simpa using Set.pair_subset_iff.mpr ⟨hi, hj⟩
-  · exact Finset.card_le_two
-
 variable [C.Tensor] {D D' E E' : Finset ℕ → WallDom}
 
 private theorem step_mono {d e : WallDom} (h : d ≤ e) {p : Wall ℤ}
@@ -73,10 +67,6 @@ theorem Coherent.restrict (h : Y.Coherent pool D) (hsub : pool' ⊆ pool)
 
 private theorem dom_refl (d : WallDom) : d ≤ d :=
   ⟨fun h => h, fun h => h, fun h => h⟩
-
-theorem RightAction.mono (h : W.RightAction pool D E Y) (hsub : pool' ⊆ pool) :
-    W.RightAction pool' D E Y :=
-  h.restrict hsub (fun _ _ => dom_refl _) (fun _ _ => dom_refl _)
 
 theorem Coherent.mono (h : Y.Coherent pool D) (hsub : pool' ⊆ pool) :
     Y.Coherent pool' D :=

@@ -23,9 +23,6 @@ structure PencilPair (s : Rod E) (T H : Pick E) : Prop where
   vivid : Vivid (probeLine s T)
   mate : Vivid (probeLine s H)
 
-theorem PencilPair.symm {s : Rod E} {T H} (p : PencilPair s T H) :
-    PencilPair s H T := ⟨p.ne.symm,p.mate,p.vivid⟩
-
 theorem dyed_probe_zero (T : Pick E) {I : NSA.Obj.{0}} (c : ToneSpace E ⟶ᵢ I) :
     Dyed c (probeLine 0 T) := by standardize; intros; rfl
 

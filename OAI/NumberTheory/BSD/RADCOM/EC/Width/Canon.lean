@@ -230,10 +230,6 @@ theorem symm (h : (M-L).Ready o) : (L-M).Ready o := neg_sub M L ▸ h.neg
 theorem trans (h : (M-L).Ready o) (k : (N-M).Ready o) : (N-L).Ready o :=
   (h.rigid.trans k.rigid).ready
 
-theorem sum {S : Finset ι} {L : ι → Line X}
-    (h : ∀ i ∈ S, (L i).Ready o) : (∑ i ∈ S, L i).Ready o :=
-  (Rigid.prod fun i hi => (h i hi).rigid).ready
-
 theorem pull (h : L.Ready o) (f : Y ⟶ X) (hf : y ≫ f = o) :
     (L.pull f).Ready y := (h.rigid.comap f hf).ready
 

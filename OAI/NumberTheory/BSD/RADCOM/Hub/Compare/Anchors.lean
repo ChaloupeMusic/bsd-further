@@ -200,11 +200,6 @@ lemma link_cut {U} (h : U ≤ A.top x) : (v.link x).cut U = P.cut x U := by
   rw [(v.link x).cut_eq h]
   exact v.cut h
 
-lemma link_arr (f : OAI.NumberTheory.BSD.RADCOM.Log.Hom x y) :
-    (v.link x).arr (v.link y) (A.arr f) = B.arr f := by
-  rw [v.link_eval, v.link_eval y, A.arr_eq, B.arr_eq]
-  exact Link.arr_eval _ (fun _ => rfl) (fun _ => rfl) f
-
 end Via
 
 variable (P : Comparison A B) {U U' : W.G.Cut}
@@ -220,10 +215,6 @@ lemma dist_cut (h : U ≤ A.top x) (h' : U' ≤ A.top x) :
 lemma inj (h : U ≤ A.top x) (h' : U' ≤ A.top x) :
     P.cut x U = P.cut x U' ↔ U = U' := by
   rw [← dist_eq_zero, P.dist_cut h h', dist_eq_zero]
-
-lemma cut_le_cut (h : U ≤ A.top x) (h' : U' ≤ A.top x) :
-    P.cut x U ≤ P.cut x U' ↔ U ≤ U' := by
-  rw [← sup_eq_right, ← P.sup h h', P.inj (sup_le h h') h', sup_eq_right]
 
 include P in
 lemma rk (x) : (B.host x).rk = (A.host x).rk := by

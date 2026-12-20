@@ -438,14 +438,6 @@ lemma invariant_scale {t : K} (ht : t ≠ 0) :
 
 variable [CharZero K]
 
-lemma nonsingular (h : disc p q ≠ 0) {u : K} (hu : 4*u^3 - p*u - q = 0) :
-    6*u^2 - p / 2 ≠ 0 := by
-  intro e
-  have hp : p = 12*u^2 := by linear_combination -2*e
-  rw [hp] at h hu
-  have hq : q = -8*u^3 := by linear_combination -hu
-  exact h (by rw [hq, disc]; ring)
-
 lemma singular (h : disc p q = 0) :
     ∃ u : K, 4*u^3 - p*u - q = 0 ∧ 6*u^2 - p / 2 = 0 := by
   unfold disc at h

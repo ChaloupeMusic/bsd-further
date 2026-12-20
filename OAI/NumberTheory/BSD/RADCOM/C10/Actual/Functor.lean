@@ -78,9 +78,6 @@ lemma ancRetag_comp (t u v : I ↪ ℕ) :
   rwₒ [ten_comp_ten]
   exact Finset.ten_congr' (fun _ _ => s.retag_comp ..)
 
-lemma rk_anc (t : I ↪ ℕ) : (s.anc t).rk = 1 := by
-  simp [anc, s.rk_ten, s.rk_plug_anc]
-
 /-! ## Pin arrays -/
 
 section

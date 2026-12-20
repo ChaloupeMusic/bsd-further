@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.WorldBasic
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.WorldGood
@@ -149,13 +150,6 @@ theorem Active.trans (h : W.TestEdge t u e) (g : W.Test s t F A) :
 theorem Active.plug (h : W.TestEdge s t e) (g : W.At s F A) :
     W.Edge t (e.freeze F A) :=
   h.freeze_of_on le_rfl (fun _ _ => g.plug)
-
-theorem Active.weaken (h : W.TestEdge t u e) (hs : s ⊆ t) :
-    W.TestEdge s u e := by
-  simpa using h.trans (.zero (show W.Above s t from ⟨h.above.base, hs⟩))
-
-theorem Active.ambient (h : W.TestEdge s t e) : W.Edge t e := by
-  simpa using h.plug (.zero h.above.base)
 
 theorem Active.union_left (he : W.Edge u e) (h : W.At t F A)
     (hd : Disjoint t u) :

@@ -282,8 +282,6 @@ theorem dsq_swap : p.swap.dsq q.swap = p.dsq q := by simp [swap, dsq, add_comm]
 
 @[fun_prop] theorem continuous_swap : Continuous (swap (n := n)) := by unfold swap; fun_prop
 
-theorem dist_c : dist p.c q.c ≤ 2 * dist p q := (p.chamber 0).dist_c (q.chamber 0)
-
 /-! ## Vertical prices and their gradient flow lines -/
 
 def price (x : n → ℝ) : ℝ := exp p.b * p.c.eval x

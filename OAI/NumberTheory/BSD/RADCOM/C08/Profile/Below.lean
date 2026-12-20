@@ -65,12 +65,6 @@ lemma inf_right (h : P ≪ₚ Q) (h' : P ≪ₚ R) : P ≪ₚ Q ⊓ R := by
   rw [CompactlyBelow, hypo_inf]
   exact subset_inter h h'
 
-lemma sup (h : P ≪ₚ Q) (h' : R ≪ₚ S) : P ⊔ R ≪ₚ Q ⊔ S :=
-  (h.trans_le le_sup_left).sup_left (h'.trans_le le_sup_right)
-
-lemma inf (h : P ≪ₚ Q) (h' : R ≪ₚ S) : P ⊓ R ≪ₚ Q ⊓ S :=
-  (h.of_le_left inf_le_left).inf_right (h'.of_le_left inf_le_right)
-
 lemma slack (h : P ≪ₚ Q) (hl : Q.Lsc) :
     ∃ δ > 0, ∀ ⦃x y⦄, 0 < P x → dist x y ≤ δ → P x + δ ≤ Q y := by
   obtain ⟨δ, hd, hd'⟩ :=
@@ -86,10 +80,6 @@ lemma pull (h : P ≪ₚ Q) (e : Z G ≃ₜ Z G) : P.pull e ≪ₚ Q.pull e := b
   have hf : MapsTo f (P.pull e).hypo P.hypo := fun _ hp => hp
   intro _ hp
   exact h (hf.closure (by unfold f; fun_prop) hp)
-
-lemma rt (h : P ≪ₚ Q) (x : Z G) : P.rt x ≪ₚ Q.rt x := h.pull _
-
-lemma ltv (h : P ≪ₚ Q) (x : Z G) : P.ltv x ≪ₚ Q.ltv x := h.pull _
 
 lemma weight (h : P ≪ₚ Q) (w : Z G → ℝ) (hw : Continuous w) (h0 : ∀ x, 0 < w x) :
     P.weight w hw (fun x => (h0 x).le) ≪ₚ Q.weight w hw (fun x => (h0 x).le) := by
@@ -155,9 +145,6 @@ lemma rt (h : P.Rect R S) (z : Z G) : P.Rect (R.rt z) (S.rt z) := by
     convert this using 1 <;> first | rfl | ring
   rw [← Z.R_mul, ← Z.R_mul, show y * x⁻¹ = (y*z⁻¹) * (x*z⁻¹)⁻¹ by group]
   exact h hx hy
-
-lemma mono (h : P.Rect R S) (hle : P ≤ Q) : Q.Rect R S :=
-  fun {_ y} hx hy => (h hx hy).trans (mul_le_mul_of_nonneg_left (hle _) y.R_pos.le)
 
 end Rect
 

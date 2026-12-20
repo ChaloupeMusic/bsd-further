@@ -166,10 +166,6 @@ theorem ColOver.same (h : l.ColOver m a A e) (hl : l.Same k) (hm : m.Same n) :
   inc j := (h.inc j).same hl hm
   pr j := (h.pr j).same hm hl
 
-theorem Col.same (h : l.Col m a A) (hl : l.Same k) (hm : m.Same n) :
-    k.Col n a A :=
-  (h.choose_spec.same hl hm).col
-
 section Plus
 
 variable {b : ∀ i, (x i).Col} {B : X.Col} {d : ∀ i, B.I ≃ (b i).I}

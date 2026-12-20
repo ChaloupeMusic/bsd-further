@@ -106,9 +106,6 @@ lemma late (h : Φ.Orbit A x) (h' : Φ.Orbit A y) :
 
 end Orbit
 
-lemma orbit_iff : Φ.Orbit A x ↔ Φ.Core A (x 1) ∧ Φ.tr A (x 1) = x :=
-  ⟨fun h => ⟨h.core _, funext (h.tr_eq rfl)⟩, fun ⟨h,e⟩ => e ▸ h.orbit⟩
-
 lemma isClosed_core (Φ : CoreAction W G) [Φ.Basic] (A : W.C.Ob) :
     IsClosed {X | Φ.Core A X} := Basic.closed _
 
@@ -198,14 +195,6 @@ lemma tr_tr_inv (h : Φ.Core A X) (z) : Φ.tr A (Φ.tr A X z) z⁻¹ = X := by
 lemma tr_inv_tr (h : Φ.Core A X) (z) : Φ.tr A (Φ.tr A X z⁻¹) z = X := by
   rw [h.tr_tr, inv_mul_cancel, h.tr_one]
 
-lemma early (h : Φ.Core A X) (h' : W.Visible A Y) :
-    Tendsto (fun z => len (Φ.tr A X z ⊓ Y)) Z.early (𝓝 (⨅ z, len (Φ.tr A X z ⊓ Y))) :=
-  h.orbit.early h'
-
-lemma late (h : Φ.Core A X) (h' : Φ.Core A Y) :
-    Tendsto (fun z => len (Φ.tr A X z ⊓ Y)) Z.late (𝓝 (⨅ z, len (Φ.tr A X z ⊓ Y))) := by
-  simpa only [h'.tr_one] using h.orbit.late h'.orbit
-
 end Core
 
 section InfSup
@@ -231,7 +220,6 @@ namespace Code
 
 lemma neutral (h : Φ.Code A X) : W.Neutral A := h.core.neutral
 lemma bundle (h : Φ.Code A X) : W.Bundle A := h.core.bundle
-lemma visible (h : Φ.Code A X) : W.Visible A X := h.core.visible
 lemma host (h : Φ.Code A X) : W.Host A X := h.core.host
 lemma le (h : Φ.Code A X) : X ≤ (W.η.ob A).full := h.core.le
 

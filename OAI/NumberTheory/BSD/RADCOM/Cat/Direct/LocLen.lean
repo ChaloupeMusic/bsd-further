@@ -21,11 +21,6 @@ lemma _root_.Finset.SupIndep.loc_sup (h : s.SupIndep U) (hl : ℓ.Local (s.sup U
 namespace Direct
 variable [Fintype ι] {X : C.Ob}
 
-lemma loc_sup (h : Direct X U)
-    (hl : ℓ.Local X.full) (ha : ∀ i, A i ≤ U i) :
-    ℓ (univ.sup A) = ∑ i, ℓ (A i) :=
-  (h.indep_sub ha).loc_sup ℓ (hl.of_le (Finset.sup_le fun i _ => (ha i).trans (h.le i)))
-
 variable [ℓ.Strict]
 
 end Direct

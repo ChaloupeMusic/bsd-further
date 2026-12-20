@@ -66,18 +66,6 @@ theorem pinv_gram_right : A.adj * (A * A.adj).pinv = A.pinv := by
 
 variable {A}
 
-theorem IsFullCol.pinv_eq [Finite κ] (h : A.IsFullCol) :
-    A.pinv = (A.adj * A)⁻¹ * A.adj := by
-  have hg : (A.adj * A).IsFullCol := by
-    rwa [← QMat.rowSpace_eq_top, rowSpace_gram, QMat.rowSpace_eq_top]
-  rw [← pinv_eq_inv hg.isUnit, pinv_gram_left]
-
-theorem IsFullRow.pinv_eq [Finite ι] (h : A.IsFullRow) :
-    A.pinv = A.adj * (A * A.adj)⁻¹ := by
-  have hg : (A * A.adj).IsFullRow := by
-    rwa [← QMat.colSpace_eq_top, colSpace_gram, QMat.colSpace_eq_top]
-  rw [← pinv_eq_inv hg.isUnit, pinv_gram_right]
-
 end Gram
 end QMat
 

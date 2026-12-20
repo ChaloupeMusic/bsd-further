@@ -48,10 +48,6 @@ lemma le (h : Part S L M) (X) : L X ≤ M X := by
   obtain ⟨R,_,rfl⟩ := h.split
   rw [add_apply]; cash
 
-lemma mono (h : Part S L M) (e : S ⊆ T) : Part T L M := by
-  obtain ⟨R,r,rfl⟩ := h.split
-  exact (h.small.mono e).inl (r.mono e)
-
 lemma trans (h : Part S L M) (g : Part S M N) : Part S L N := by
   obtain ⟨_,s,rfl⟩ := g.split
   obtain ⟨_,r,rfl⟩ := h.split

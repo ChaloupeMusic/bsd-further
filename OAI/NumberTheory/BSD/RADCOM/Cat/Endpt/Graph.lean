@@ -109,16 +109,6 @@ theorem of_epi (h : Align l s n u) (d : Near U t v)
   obtain ⟨_, _, k⟩ := d.exists_align c
   exact k.links (.refl _) (.of_epi (h.arr k o r hf) hg epi)
 
-theorem of_mono (h : Align m t p v) (d : Near U s u)
-    (o : ∀ᶠ i in (U : Filter ι), (s i).Over (t i) (j i) (f i))
-    (r : ∀ᶠ i in (U : Filter ι), (u i).Over (v i) (j i) (g i))
-    (hf : l.Arr m f a) (hg : n.Arr p g a) (mono : a.Mono) :
-    Align l s n u := by
-  have c : Compat l s := ⟨d.src,
-    (o.and hf.host).mono fun _ e => e.2.src.symm.trans e.1.obj.src⟩
-  obtain ⟨_, _, k⟩ := d.exists_align c
-  exact k.links (.refl _) (.of_mono (k.arr h o r hf) hg mono)
-
 theorem image (h : Align l s m t)
     (o : ∀ᶠ i in (U : Filter ι), (s i).Over (u i) (j i) (f i))
     (r : ∀ᶠ i in (U : Filter ι), (t i).Over (v i) (j i) (g i))
@@ -148,22 +138,6 @@ theorem post {y : D.Ob} (h : Align l s m t)
     (hl : a :ₒ l.tgt ⟶ y) (hm : a :ₒ m.tgt ⟶ y) (i : a.Iso) :
     Align (l.post hl i) s (m.post hm i) t :=
   h.relink (l.arr_post hl i) (m.arr_post hm i)
-
-theorem postHost (h : Align l s m t)
-    (src : ∀ᶠ i in (U : Filter ι), (j i).src = (s i).host)
-    (mono : ∀ᶠ i in (U : Filter ι), (j i).Mono) :
-    Align l (fun i => (s i).postHost (j i)) m (fun i => (t i).postHost (j i)) := by
-  refine h.image (j := j) (g := fun i => (m.src i).id) ?_ ?_ (.of_forall fun _ => Ob.iso_id _)
-    (.of_forall fun _ => Ob.iso_id _)
-    (.of_forall fun _ => (Slice.hi_postHost ..).symm)
-    (.of_forall fun _ => (Slice.hi_postHost ..).symm) (.id l) (by
-      rw [h.eq]; exact .id m)
-  · filter_upwards [h.src.eq,h.near.src,src,mono] with i e v s m
-    rw [e]
-    exact v.over_postHost s m
-  · filter_upwards [h.tgt.eq,h.near.tgt,h.near.host,src,mono] with i e v d s m
-    rw [e]
-    exact v.over_postHost (s.trans d) m
 
 /-! ## Graph test -/
 

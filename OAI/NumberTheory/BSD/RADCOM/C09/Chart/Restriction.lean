@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Defs
 
@@ -64,10 +65,6 @@ theorem tight : c'.Tight (u A) (u B) f ↔ c.Tight A B f := by
     rw [h.deg, h.deg, h.d]
     exact g.deg_ker_im
 
-theorem isom : c'.Isom (u A) (u B) f ↔ c.Isom A B f :=
-  ⟨fun g => ⟨h.tight.mp g.toTight, g.iso⟩,
-   fun g => ⟨h.tight.mpr g.toTight, g.iso⟩⟩
-
 theorem matches_iff : c'.Match (u A) (u B) f ↔ c.Match A B f := by
   constructor
   · intro g
@@ -88,11 +85,6 @@ theorem matches_iff : c'.Match (u A) (u B) f ↔ c.Match A B f := by
     · intro X
       rw [h.reg, h.deg, h.deg]
       exact g.eq
-
-theorem closed [G.Length] (hc : c'.Closed) : c.Closed := by
-  intro A hA
-  rw [← h.D]
-  exact hc (h.ok.mpr hA)
 
 theorem law (hc : c'.Law) : c.Law where
   ok := by

@@ -98,8 +98,6 @@ namespace Guard
 
 theorem On.mono (hg : g.On U) (l : U ⊆ V) : g.On V := fun c m => (hg c m).mono l
 
-theorem On.down (hg : g.On U) (l : h ≤ g) : h.On U := fun c m => hg c (l m)
-
 theorem On.transform (hg : g.On U) (u : Op s)
     (r : ∀ a (x : Expr a), x.On U → (u ⋆ₑ x).On V) :
     (u ▷ g).On V := by

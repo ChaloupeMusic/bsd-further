@@ -91,10 +91,6 @@ theorem map_dil (s : ℝ) (x : U.Flag) : F (dil s x) = dil s (F x) := by
   rw [h.function_eq]
   apply h.push.pushF_dil
 
-theorem gap_map_le (x y : U.Flag) : gap (F x) (F y) ≤ c * gap x y := by
-  rw [h.function_eq]
-  apply h.push.gap_pushF_le
-
 theorem d1_map_le (x y : U.Flag) : d1 (F x) (F y) ≤ c * d1 x y := by
   rw [h.function_eq]
   apply h.push.d1_pushF_le
@@ -106,12 +102,6 @@ theorem dist_map_sq_le (x y : U.Flag) : dist (F x) (F y) ^ 2 ≤ c * dist x y ^ 
 theorem continuous_map : Continuous F := by
   rw [h.function_eq]
   apply h.push.continuous_pushF
-
-theorem map_chord {x y : U.Flag}
-    (e : dist (F x) (F y) ^ 2 = c * dist x y ^ 2) (t : I) :
-    F (chord x y t) = chord (F x) (F y) t := by
-  rw [h.function_eq] at e ⊢
-  apply h.push.pushF_chord e
 
 theorem map_cadd {x y : U.Flag}
     (e : dist (F x) (F y) ^ 2 = c * dist x y ^ 2) :
@@ -230,10 +220,5 @@ theorem ViaGrade.comp (hg : ViaGrade d g G) (hf : ViaGrade c f F) :
     ViaGrade (d * c) (g ∘ f) (G ∘ F) where
   toVia := hg.toVia.comp hf.toVia
   len_f a := by rw [Function.comp_apply, hg.len_f (hf.le a), hf.len_f a, mul_assoc]
-
-theorem ViaEmbed.comp (hg : ViaEmbed d g G) (hf : ViaEmbed c f F) :
-    ViaEmbed (d * c) (g ∘ f) (G ∘ F) where
-  toViaGrade := hg.toViaGrade.comp hf.toViaGrade
-  inf_f a b := (congrArg g (hf.inf_f a b)).trans (hg.inf_f (hf.le a) (hf.le b))
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet

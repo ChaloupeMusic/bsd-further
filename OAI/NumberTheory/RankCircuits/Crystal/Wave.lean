@@ -67,10 +67,6 @@ lemma flatOn_iff (ρ : Registry E) :
     thread a v (ipair (duetRow a i) j) = v j i := by
   standardize; exact Wire.thread_at ..
 
-lemma thread_out (v : Cord E) (k) (hk : ∀ i, duetRow a i ≠ k) (j) :
-    thread a v (ipair k j) = 0 := by
-  standardize with hk; exact Wire.thread_out _ _ hk _
-
 @[internal] def castCord (f : CoupleAut E) (v : Cord E) : Cord E := ★(Wire.castCord f v)
 lemma castCord_apply (f : CoupleAut E) (v) (j) :
     castCord f v j = caper f (v j) := by standardize; rfl
@@ -117,9 +113,5 @@ abbrev Note (E : EC.Env) (a : Duet) := Legs ⟶ᵢ Letter E (ifst a)
 @[internal] def note (x : Packet E) : Note E a := ★(Wire.note a x)
 
 @[internal] def playCell : HPerm (Packet E) := ★(Wire.playNote a f)
-
-lemma spin_obs (x) :
-    observe (spin a f x) = hearPod (playCell a f) (observe x) := by
-  standardize; exact Wire.spin_obs ..
 
 end OAI.NumberTheory.RankCircuits.Crystal.Deck

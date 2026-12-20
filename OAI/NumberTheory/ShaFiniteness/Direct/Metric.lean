@@ -100,13 +100,6 @@ lemma Fits.exists_incl {b : Blocks L ι} {x} (hx : b.Fits x) :
 section
 variable {b} {x y : F L}
 
-lemma Fits.len_eq (hx : b.Fits x) :
-    len x = ∑ i, len (restr (b.block i) x) := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  simp_rw [restr_incl]
-  refine ((b.embed_assembleCut.toGrade.len_push x).trans (one_mul _)).trans ?_
-  simpa using WProd.len_get x
-
 lemma Fits.size_sq (hx : b.Fits x) :
     size x ^ 2 = ∑ i, size (restr (b.block i) x) ^ 2 := by
   obtain ⟨x, rfl⟩ := hx.exists_incl
@@ -138,24 +131,6 @@ lemma Fits.dist_sq (hx : b.Fits x) (hy : b.Fits y) :
   refine ((b.embed_assembleCut.dist_push_sq x y).trans (one_mul _)).trans ?_
   simpa using WProd.dist_sq_get x y
 
-lemma Fits.d1_eq (hx : b.Fits x) (hy : b.Fits y) :
-    d1 x y = ∑ i, d1 (restr (b.block i) x) (restr (b.block i) y) := by
-  simp_rw [OAI.NumberTheory.HeckeWeil.AR.d1_eq, hx.gap_eq hy, hy.gap_eq hx, Finset.sum_add_distrib]
-
-lemma Fits.inf (hx : b.Fits x) (hy : b.Fits y) : b.Fits (x ⊓ y) := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  obtain ⟨y, rfl⟩ := hy.exists_incl
-  rw [← show b.incl (x ⊓ y) = b.incl x ⊓ b.incl y from
-    b.embed_assembleCut.push_inf x y]
-  apply fits_incl
-
-lemma Fits.sup (hx : b.Fits x) (hy : b.Fits y) : b.Fits (x ⊔ y) := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  obtain ⟨y, rfl⟩ := hy.exists_incl
-  rw [← show b.incl (x ⊔ y) = b.incl x ⊔ b.incl y from
-    b.embed_assembleCut.push_sup x y]
-  apply fits_incl
-
 lemma Fits.cadd (hx : b.Fits x) (hy : b.Fits y) : b.Fits (cadd x y) := by
   obtain ⟨x, rfl⟩ := hx.exists_incl
   obtain ⟨y, rfl⟩ := hy.exists_incl
@@ -170,19 +145,6 @@ lemma Fits.restr_cadd (hx : b.Fits x) (hy : b.Fits y) (i : ι) :
   rw [← show b.incl (OAI.NumberTheory.HeckeWeil.AR.cadd x y) = OAI.NumberTheory.HeckeWeil.AR.cadd (b.incl x) (b.incl y) from
     b.embed_assembleCut.push_cadd x y]
   simp
-
-lemma Fits.chord (hx : b.Fits x) (hy : b.Fits y) (t : I) : b.Fits (chord x y t) := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  obtain ⟨y, rfl⟩ := hy.exists_incl
-  rw [← show b.incl (chord x y t) = chord (b.incl x) (b.incl y) t from
-    b.embed_assembleCut.push_chord x y t]
-  apply fits_incl
-
-lemma Fits.dil (hx : b.Fits x) (s : ℝ) : b.Fits (dil s x) := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  rw [← show b.incl (dil s x) = dil s (b.incl x) from
-    b.embed_assembleCut.toPush.push_dil s x]
-  apply fits_incl
 
 end
 

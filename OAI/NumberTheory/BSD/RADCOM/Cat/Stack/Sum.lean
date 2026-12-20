@@ -108,15 +108,6 @@ theorem sum_map_le (X Y : C.Ob) (h : ∀ i ∈ s, (f i).map U ≤ V) :
   exact V.sum_mem fun i hi =>
     Y.id_mem_of_mem (h i hi ((f i).mem_map_of_mem (X.id_mem_of_mem hx)))
 
-theorem sum_comm (X Y : C.Ob) (s : Finset ι) (t : Finset κ) (a : ι → κ → C.Arr) :
-    X.sum Y s (fun i => X.sum Y t fun j => a i j) =
-      X.sum Y t (fun j => X.sum Y s fun i => a i j) :=
-  Arr.ext rfl rfl fun x => by
-    rw [sum_apply (s := s), sum_apply (s := t) (f := fun j => X.sum Y s fun i => a i j)]
-      <;> try exact fun _ _ => ⟨rfl,rfl⟩
-    simp only [sum_apply']
-    exact Finset.sum_comm
-
 variable [Finite ι]
 
 theorem sumAll_congr (X Y : C.Ob) (h : ∀ i, f i = g i) :

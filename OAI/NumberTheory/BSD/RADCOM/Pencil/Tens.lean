@@ -181,14 +181,6 @@ theorem Ex.tensR_of_flat_tgt (h : F.Ex) (hf : F.All Ob.Flat) (X : C.Ob) :
   .mk' h.toDomain (h.toAct.tensR X) fun hu ho hs hp =>
     (h.exAt hu ho hs hp).tensR_of_flat_tgt (hf (h.add_step (h.add_step hu ho hs) ho hs)) _
 
-theorem RawEx.tensR_of_flat_tgt (h : F.RawEx) (hf : F.All Ob.Flat) (X : C.Ob) :
-    (F.tensR X).RawEx := by
-  refine { h.toGrid, h.toAct.tensR X with exists_ex := ?_ }
-  · intro _ hi
-    obtain ⟨q,s,t,hq,hp,he⟩ := h.exists_ex hi
-    exact ⟨q,s,t,hq,hp, fun u hu => (he u hu).tensR_of_flat_tgt
-      (hf (h.step (h.step hu hi hq.le) hi hq.le)) _⟩
-
 theorem ExAt.tensL_of_flat_tgt {u d s t} (h : F.ExAt u d s t)
     (hf : (F.obj (u+d+d)).Flat) (X : C.Ob) :
     (F.tensL X).ExAt u d s t := by

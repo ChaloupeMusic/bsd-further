@@ -48,14 +48,5 @@ def complete (h : IsBasisLattice D) : CompleteSublattice L :=
 
 theorem subset_complete : D ⊆ h.complete := subset_closure
 
-theorem restrict (S : CompleteSublattice L) : IsBasisLattice {x : S | (x : L) ∈ D} where
-  supClosed _ ha _ hb := h.sup_mem ha hb
-  infClosed _ ha _ hb := h.inf_mem ha hb
-  bot_mem := h.bot_mem
-  top_mem := h.top_mem
-
-theorem dense : Dense {x : h.complete | (x : L) ∈ D} :=
-  Subtype.dense_iff.mpr <| closure_mono (fun x hx => ⟨⟨x, h.subset_complete hx⟩, hx, rfl⟩)
-
 end IsBasisLattice
 end OAI.NumberTheory.ShaFiniteness

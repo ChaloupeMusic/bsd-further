@@ -134,7 +134,6 @@ variable {a b : I → V.Sub} {la : Legal a} {lb : Legal b}
 theorem emit_mono (h : ∀ i, a i ≤ b i) : emit m a la ≤ emit m b lb :=
   mono ⟨a,la⟩ ⟨b,lb⟩ h
 
-theorem bot : (⊥ : QF) = emit m (fun _ => ⊥) := rfl
 theorem top : (⊤ : QF) = emit m (fun _ => ⊤) := rfl
 
 

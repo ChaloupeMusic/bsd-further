@@ -199,20 +199,6 @@ theorem arr_quotMap [C.Coker] [D.Coker] (l m : F.Link)
   apply quotMap_eq (by wt)
   rwₒ [src_arr, tgt_arr, ← arr_proj, ← arr_proj, ← arr_comp, ← arr_comp, t.quotMap_proj]
 
-theorem cmp_sub [C.Reg] [D.Reg] (l m : F.Link)
-    (h : l.src = m.src) (d : F.Dom (l.src.sub U)) :
-    (l.sub U).cmp (m.sub U) = (l.cmp m).subMap (l.cut U) (m.cut U) := by
-  have e : F.Dom (m.src.sub U) := h ▸ d
-  rwₒ [← arr_id_cmp (X := l.src.sub U), ← subMap_id,
-    arr_subMap _ _ _ (by rw [map_id]; exact inf_le_left) d e, arr_id_cmp]
-
-theorem cmp_quot [C.Coker] [D.Coker] (l m : F.Link)
-    (h : l.src = m.src) (d : F.Dom (l.src.quot U)) :
-    (l.quot U).cmp (m.quot U) = (l.cmp m).quotMap (l.cut U) (m.cut U) := by
-  have e : F.Dom (m.src.quot U) := h ▸ d
-  rwₒ [← arr_id_cmp (X := l.src.quot U), ← quotMap_id,
-    arr_quotMap _ _ _ (by rw [map_id]; exact inf_le_left) d e, arr_id_cmp]
-
 section
 variable [C.Ab] [D.Ab] {L H : C.Cut}
 
@@ -230,12 +216,6 @@ def cell (l : F.Link) (L H : C.Cut) : F.Link :=
     (l.cell L H).tgt = l.tgt.cell (l.cut L) (l.cut H) := by
   unfold Ob.cell at *
   rwₒ [cell, tgt_quot, tgt_sub, cut_comap _ l, arr_incl]
-
-theorem arr_cls (l : F.Link)
-    (d : F.Dom (l.src.sub H)) (e : F.Dom (l.src.cell L H)) :
-    (l.sub H).arr (l.cell L H) (l.src.cls L H) = l.tgt.cls (l.cut L) (l.cut H) := by
-  unfold Ob.cell at e
-  rwₒ [cell, cls, arr_proj_of, tgt_sub, cut_comap _ l, arr_incl, cls]
 
 end
 

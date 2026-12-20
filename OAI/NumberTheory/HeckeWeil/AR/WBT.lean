@@ -375,9 +375,6 @@ lemma Tight.dil (hx : Tight x) (s : ℝ) : Tight (dil s x) := by
 lemma Capped.cadd (hx : Capped x) (hy : Capped y) : Capped (cadd x y) :=
   (hx.chord hy halfTime).dil 2
 
-lemma Tight.cadd (hx : Tight x) (hy : Tight y) : Tight (cadd x y) :=
-  (hx.chord hy halfTime).dil 2
-
 /-- Squared norm satisfies the valuation identity. Compare squared norms of
 midpoints using the rectangle law. -/
 lemma size_sq_sort (x y : X) :

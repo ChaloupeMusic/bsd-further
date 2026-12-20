@@ -63,10 +63,6 @@ lemma put_mul (t) : (a * b).put t = ∫ x, b.put (t - x) ∂a.μ := by
 lemma put_mul_int (t) : Integrable (fun x ↦ b.put (t - x)) a.μ := by
   simpa only [put, ← sub_sub] using (a.prod_int b ((a * b).put_int t)).integral_prod_left
 
-lemma dev_mul (t) : (a * b).dev t = ∫ x, b.dev (t - x) ∂a.μ := by
-  rw [dev, a.integral_mul_iter b ((a * b).dev_int t)]
-  simp only [dev, show ∀ x y, x + y - t = y - (t - x) by intros; ring]
-
 lemma call_mul_le (s t) :
     (a * b).call (s + t) ≤ a.call s * b.mass + a.mass * b.call t := by
   rw [call, integral_mul _ _ ((a * b).call_int _), call, call,
@@ -232,9 +228,6 @@ end
 @[simp] lemma shift_zero : a.shift 0 = a := by simp [shift]
 @[simp] lemma shift_shift (s t) : (a.shift s).shift t = a.shift (s + t) := by
   simp [shift, mul_assoc]
-lemma shift_mul_shift (s t) : a.shift s * b.shift t = (a * b).shift (s+t) := by
-  unfold shift; rw [mul_mul_mul_comm, dirac_mul]
-
 @[simp] lemma μ_shift (t) : (a.shift t).μ = a.μ.map (· + t) := Measure.conv_dirac ..
 
 instance : NoZeroDivisors SLaw where

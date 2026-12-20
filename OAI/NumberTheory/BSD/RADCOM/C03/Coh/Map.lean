@@ -114,10 +114,6 @@ theorem charge_d1 (u : U ≤ A.full) (v : D ≤ A.full) :
 theorem len_cut {A : W.G.Ob} (x : X ≤ A.full) : len (F.g.cut X) = len X :=
   F.g.len_cut (by wt) x
 
-theorem gap_cut {A : W.G.Ob} (x : X ≤ A.full) (y : Y ≤ A.full) :
-    gap (F.g.cut X) (F.g.cut Y) = gap X Y :=
-  F.g.gap_cut (by wt) x y
-
 theorem dist_cut {A : W.G.Ob} (x : X ≤ A.full) (y : Y ≤ A.full) :
     dist (F.g.cut X) (F.g.cut Y) = dist X Y :=
   F.g.dist_cut (by wt) x y

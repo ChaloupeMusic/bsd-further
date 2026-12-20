@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Bud
 import OAI.NumberTheory.RankCircuits.XL.Classic.Score
@@ -21,13 +22,6 @@ theorem Step.level (hs : Step p N r t) (d : N ∣ M) : Step p M r t := by
            slash_action_eq' := fun γ h => f.slash_action_eq' γ (hΓ h)
            holo' := f.holo'
            bdd_at_cusps' := fun h => f.bdd_at_cusps' (h.mono hΓ) }, hf⟩
-
-theorem Bud.level (h : Bud p N t) {k : ℕ} (d : N ∣ M * p.val^k) : Bud p M t := by
-  intro r
-  obtain ⟨e,h⟩ := h r
-  refine ⟨k + e, h.level ?_⟩
-  rw [pow_add, ← mul_assoc]
-  exact mul_dvd_mul_right d _
 
 theorem Bud.step (h : Bud p N t) (r k : ℕ) :
     ∃ e, k ≤ e ∧ Step p (N * p.val^e) r t := by

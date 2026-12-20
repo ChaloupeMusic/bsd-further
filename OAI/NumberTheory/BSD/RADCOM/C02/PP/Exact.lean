@@ -110,8 +110,6 @@ lemma left (h : Grade p i) : Bal S A := by
   obtain ⟨e, _⟩ := h.chart
   exact e.bal.trans h.bal.left
 
-lemma right (h : Grade p i) : Bal S B := h.left.trans h.bal
-
 lemma zero (h : Grade p i) : p ⋄ i = 0 := by
   obtain ⟨e, rfl, rfl⟩ := h.chart
   simp
@@ -167,11 +165,6 @@ lemma std₂ (bal : Bal A B) : Proj (snd : Mat (A.sum B) B) := by
 
 lemma add (A : Rows ι) : Proj (fst + snd : Mat (A.sum A) A) :=
   (Grade.shear A).proj
-
-lemma pre (h : Proj p) (e : Iso T S) : Proj (p ⋄ e.hom) := by
-  obtain ⟨B,b,f,rfl⟩ := h.chart
-  rw [assoc]
-  exact of_chart b (e.trans f)
 
 lemma post (h : Proj p) (e : Iso A B) : Proj (e.hom ⋄ p) := by
   obtain ⟨C,b,f,rfl⟩ := h.chart

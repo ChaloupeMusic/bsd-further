@@ -16,10 +16,6 @@ theorem Penalty.coarsen (hf : Penalty f) (le : G ≤ H)
     (h : ∀ i, (f i).val =ₐ[G.v] (g i).val) : Penalty g :=
   Reward.coarsen hf le (fun i => by rtrop only [le,h i])
 
-theorem TwoWay.coarsen (hf : TwoWay f) (le : G ≤ H)
-    (h : ∀ i, (f i).val =ₐ[G.v] (g i).val) : TwoWay g :=
-  ⟨hf.1.coarsen le h,hf.2.coarsen le h⟩
-
 theorem Petit.represent (hg : Petit g) :
     ∃ x : I → ℝˢ, Petit x ∧ (∀ i, G.Mod (x i)) ∧ ∀ i, G.res (x i) = g i := by
   obtain ⟨_,r,_,l,rfl⟩ := hg.factor

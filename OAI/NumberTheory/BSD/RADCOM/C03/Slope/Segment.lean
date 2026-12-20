@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Slope
 
@@ -260,10 +261,6 @@ lemma put_subadd (t) :
     (D.seg a c).put t ≤ (D.seg a b).put t + (D.seg b c).put t := by
   rw [(h.trans k).put, h.put, k.put]
   linarith [h.H_le k t]
-
-lemma call_mono (t) : (D.seg a b).call t ≤ (D.seg a c).call t := by
-  rw [h.call, (h.trans k).call]
-  exact sub_le_sub (h.H_mono_left k t) le_rfl
 
 lemma put_mono (t) : (D.seg b c).put t ≤ (D.seg a c).put t := by
   rw [k.put, (h.trans k).put]

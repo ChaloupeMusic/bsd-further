@@ -91,12 +91,5 @@ lemma patch_shift_on (S : Zone r) (h c : ℝ) (A : X.Mat Y) :
 namespace Map
 variable {W} {V : Coh} [V.Coords] (F : W.Map V) [F.Coords]
 
-lemma patch (p : 0 ≤ h) (ha : A.Local S c) :
-    F.c.arr (W.patch S h c A) = V.patch S h c A := by
-  obtain ⟨_,m⟩ := ha.masked p
-  have s := (W.specializes_patch p m).push (F.place r)
-  rw [(F.place r).shift, F.lit_obj ha.src, F.lit_obj ha.tgt, F.lit_map m.gl] at s
-  exact (V.patch_eq m s).symm
-
 end Map
 end OAI.NumberTheory.BSD.RADCOM.Coh

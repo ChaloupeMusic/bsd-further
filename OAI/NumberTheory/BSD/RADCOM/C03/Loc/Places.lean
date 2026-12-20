@@ -73,9 +73,6 @@ theorem step (s t A) : F.c.arr (v.step s t A) = w.step s t (F.c.ob A) := by
 theorem incoming (h A) : F.c.arr (v.incoming h A) = w.incoming h (F.c.ob A) := by
   rw [v.incoming_eq, p.step, w.incoming_eq]
 
-theorem outgoing (h A) : F.c.arr (v.outgoing h A) = w.outgoing h (F.c.ob A) := by
-  rw [v.outgoing_eq, p.step, w.outgoing_eq]
-
 theorem power (h A) : F.c.cut (v.power h A) = w.power h (F.c.ob A) := by
   unfold Place.power
   rw [F.c.cut_imT, p.incoming]
@@ -159,20 +156,10 @@ theorem lat (b : v.Lat A B) :
   obtain ⟨l,u,b⟩ := b
   exact ⟨l,u,p.bound b⟩
 
-theorem modif {h U} (e : U ≤ (v.red h A).full) :
-    F.c.ob (v.modif h A U) = w.modif h (F.c.ob A) (F.c.cut U) := by
-  unfold Place.modif
-  rwₒ [F.c.ob_subT, F.c.cut_comapT, p.reduce]
-
 theorem latticeOf {l u U} (e : U ≤ (v.win l u A).full) :
     F.c.ob (v.latticeOf l u A U) = w.latticeOf l u (F.c.ob A) (F.c.cut U) := by
   unfold Place.latticeOf
   rwₒ [F.c.ob_subT, F.c.cut_comapT, p.shift, p.winProj]
-
-theorem latticeCut {l u} (b : v.Bound l u A B) :
-    F.c.cut (v.latticeCut l u A B) = w.latticeCut l u (F.c.ob A) (F.c.ob B) := by
-  unfold Place.latticeCut
-  rwₒ [F.c.cut_mapT, p.winProj, F.c.cut_imT, F.arr_incl b.hi, p.shift]
 
 theorem val (A B) :
     w.val (F.c.ob A) (F.c.ob B) = v.val A B := by
@@ -182,15 +169,6 @@ theorem val (A B) :
 end Places
 
 namespace SpecPlaces
-
-theorem comp (q : G.SpecPlaces w z) (p : F.SpecPlaces v w) :
-    (G.comp F).SpecPlaces v z where
-  toPlaces := q.toPlaces.comp p.toPlaces
-  left := p.left
-  right := q.right
-  spec h x := by
-    rw [comp_c_cut, p.spec h x, q.spec h (F.host x)]
-    rfl
 
 variable (p : F.SpecPlaces v w)
 include p

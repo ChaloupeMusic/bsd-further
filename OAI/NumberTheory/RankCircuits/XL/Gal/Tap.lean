@@ -200,8 +200,6 @@ def ker : Subalgebra ℤ_[p] (ι → QL p) where
     obtain ⟨b,hb⟩ := T.dry y hy
     exact ⟨R.mul_mem hx hy, by rw [T.mul hx hy ha hb, ex, ey, zero_mul, mul_zero, add_zero]⟩
 
-lemma mem_ker {x} : x ∈ T.ker ↔ x ∈ R ∧ T.d x = 0 := Iff.rfl
-
 end Tap
 
 end OAI.NumberTheory.RankCircuits.XL.Gal

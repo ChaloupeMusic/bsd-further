@@ -184,10 +184,6 @@ variable (u : Ev α) (F G : Face) (H K : HMat ℕ) (s : Finset ℕ) (A : HMat �
 
 @[simp] theorem shift_zero : u.shift 0 = u := by funext _ _ _; simp
 
-theorem freeze_freeze :
-    (u.freeze F H).freeze G K = u.freeze (F ∪ G) (H + K) := by
-  funext _ _ _; simp [Finset.union_assoc, add_assoc]
-
 theorem shift_shift : (u.shift H).shift K = u.shift (H + K) := by
   funext _ _ _; simp [add_assoc]
 

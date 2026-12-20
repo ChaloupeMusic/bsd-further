@@ -146,10 +146,6 @@ lemma Within.mmul {S : Type*} [SetLike S KB] [SubringClass S KB] {s : S}
   rw [entries_subset] at ha hb ⊢
   exact fun i j => sum_mem fun t _ => mul_mem (ha i t) (hb t j)
 
-lemma Whole.mmul (ha : Whole (entries A)) (hb : Whole (entries B)) :
-    Whole (entries (fun D => A D * B D)) :=
-  Within.mmul ha hb
-
 lemma Based.mmul {g : Ground} (ha : Based g (entries A)) (hb : Based g (entries B)) :
     Based g (entries (fun D => A D * B D)) := by
   rw [based_via] at ha hb ⊢

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Room
 
@@ -67,10 +68,6 @@ namespace Rich
 theorem base (h : Rich k s t A) : Generates k t (World.rows s) A :=
   (h 0).anti le_sup_left
 
-theorem valid (h : Rich k s t A) : k.Valid t true A := h.base.valid
-
-
-theorem nonneg (h : Rich k s t A) : 0 ≤ A := h.base.nonneg
 
 theorem zero : Rich k s t 0 := fun _ => .zero
 

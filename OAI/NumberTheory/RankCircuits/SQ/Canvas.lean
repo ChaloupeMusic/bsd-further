@@ -133,11 +133,4 @@ theorem FixedFlag.deficit_nonneg [Tight] (h : k.FixedFlag X) :
   · rw [h.fits.far m, sub_self]
     left; exact le_rfl
 
-theorem CleanFlag.mod_height (h : k.CleanFlag C X) : k.f.Mod (k.height X).val := by
-  have b := h.fits.mod_lift (fun W => k.globalSec.d W / z.G.res k.len)
-    (fun t => by xrtrop only [(h.cut t).mod_height])
-  rw [X.lift_div (fun W => k.globalSec.d W) (z.G.res k.len)] at b
-  unfold height Bundle.dg; rw [neg_div]
-  rtrop only [b]
-
 end OAI.NumberTheory.RankCircuits.SQ.Setup

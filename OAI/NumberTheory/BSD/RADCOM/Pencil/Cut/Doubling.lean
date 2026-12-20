@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Rank
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Row
@@ -208,13 +209,6 @@ lemma map_ker (hf : F.Lex) (hl : F.IsLocal ℓ) (hp : T.Pencil d s t)
   intro ε hε
   obtain ⟨q',hq',h⟩ := hr.exists_small hε
   exact ⟨_, hr.mem hq', h, q-q', by rw [add_assoc, ← add_smul, add_sub_cancel]⟩
-
-lemma mono_map [ℓ.Strict] (hf : F.Lex) (hl : F.IsLocal ℓ) (hp : T.Pencil d s t)
-    {q : ℚ} (hq : 0 < q) :
-    (F.map (u+q • d) (u+q • d+d) s).Mono := by
-  have hloc : ℓ.Local (F.map (u+q • d) (u+q • d+d) s).src.full := by
-    simpa using hl (hr.mem hq)
-  exact ℓ.eq_bot hloc.ker (hr.map_ker hf hl hp hq).le
 
 end ZeroRay
 

@@ -25,10 +25,6 @@ lemma lap_iid (p : HP S A) (k : S ⟶ᵢ I) :
     lap p k (iid A) = k := by standardize; funext; simp
 
 
-lemma hpFree.atPort {p : HP S A} {k : S ⟶ᵢ I}
-    (h : hpFree p k) (i : A) : atPort p k i = k := by
-  standardize with h; exact funext fun _ => h ..
-
 lemma Fits.lap {d e : A ⟶ᵢ A} {P : zMat A} (h : Fits P d e)
     (p : HP S A) (k : S ⟶ᵢ I) :
     Fits (hpInf p P) (lap p k d) (lap p k e) := by

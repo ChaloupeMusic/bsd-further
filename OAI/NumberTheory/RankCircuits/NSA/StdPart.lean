@@ -107,8 +107,6 @@ lemma cast_one : g.ofReal (1) = 1 :=
   EmbedStd.one (K:=g.R)
 lemma cast_ofNat (n : ℕ) [n.AtLeastTwo] : g.ofReal (ofNat(n)) = ofNat(n) :=
   EmbedStd.ofNat (K:=g.R) n
-lemma cast_natCast (n : ℕ) : g.ofReal (↑n) = ↑n :=
-  EmbedStd.natCast (K:=g.R) n
 lemma cast_neg (a : ℝ) : g.ofReal (-a) = -(g.ofReal a) :=
   EmbedStd.neg (K:=g.R) a
 lemma cast_inv (a : ℝ) : g.ofReal (a⁻¹) = (g.ofReal a)⁻¹ :=
@@ -214,12 +212,6 @@ lemma ofNat (n : ℕ) [n.AtLeastTwo] : HasSt (ofNat(n) : K) (ofNat(n)) := by
   trop
 lemma natCast (n : ℕ) : HasSt (↑n : K) (↑n) := by
   rw [HasSt, EmbedStd.natCast]
-  trop
-lemma intCast (n : ℤ) : HasSt (↑n : K) (↑n) := by
-  rw [HasSt, EmbedStd.intCast]
-  trop
-lemma ratCast (n : ℚ) : HasSt (↑n : K) (↑n) := by
-  rw [HasSt, EmbedStd.ratCast]
   trop
 lemma neg (h : HasSt x a) : HasSt (-x) (-a) := by
   rw [HasSt, EmbedStd.neg]

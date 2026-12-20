@@ -90,9 +90,6 @@ lemma gram_deriv (hw : W.On F.supp) (hu : U.On F.supp) (hc : U.Tint) (hr : U.Ent
   rw [← h.ext_empty hf]
   exact (h.tensorial hf).gram_deriv h.test hw hu hc hr
 
-lemma gram_nonneg (hn : ∀ X, P X → 0 ≤ ν X) (hw : W ∈ F.dom) : 0 ≤ F.gram Y ν W :=
-  (h.tensorial hf).gram_nonneg h.test (h.positive hf hn hw)
-
 end
 
 open QMat

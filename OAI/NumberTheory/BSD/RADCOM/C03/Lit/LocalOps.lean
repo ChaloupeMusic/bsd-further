@@ -51,9 +51,6 @@ lemma shrink (ha : A.Local S c) (le : R ≤ S) : A.Local R c :=
 lemma mono (ha : A.Local S c) (le : c ≤ d) : A.Local S d :=
   ⟨ha.toGood, fun v hv => (ha.low v hv).mono le⟩
 
-lemma sup (ha : A.Local S c) (ha' : A.Local R c) : A.Local (S ⊔ R) c :=
-  ⟨ha.toGood, fun v hv => hv.elim (ha.low v) (ha'.low v)⟩
-
 lemma low_all (ha : A.Local (⊤ : Zone r) c) (v : Abs r) :
     Low v c (entries A) := ha.low v (by simp)
 

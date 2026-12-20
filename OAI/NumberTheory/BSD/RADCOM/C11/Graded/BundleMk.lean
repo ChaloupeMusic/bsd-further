@@ -81,8 +81,6 @@ include hf ha
 
 theorem amp_spec : Amp f (f.amp a b hb) a b := ⟨bundle_spec (fun _ => hf) ha hb, hf⟩
 
-theorem amp : (f.amp a b hb).Valid := (hf.amp_spec ha hb).total
-
 omit ha
 variable (ι)
 
@@ -92,10 +90,6 @@ theorem cols_spec : Amp f (f.cols ι) (f.base.colsStack ι) (f.gr.colsStack ι) 
 theorem cols : (f.cols ι).Valid := (hf.cols_spec ι).total
 
 end Valid
-
-theorem Chain.amp [LinearOrder γ] (hf : f.Chain)
-    (ha : ∀ i, a.part i = f.base) (hb : ∀ i, b.part i = f.gr) :
-    (f.amp a b hb).Chain := (hf.amp_spec ha hb).chain hf
 
 theorem Chain.cols [LinearOrder γ] (hf : f.Chain) (ι : Type*) [Finite ι] :
     (f.cols ι).Chain := (hf.cols_spec ι).chain hf

@@ -242,13 +242,6 @@ variable (I) (x y : Deck F A)
 theorem block_mono {x y : Deck F A} (h : x ≤ y) : x.block I ≤ y.block I :=
   pi_mono (fun _ ↦ h)
 
-theorem Full.block {x : Deck F A} (h : x.Full) : (x.block I).Full :=
-  full_pi (fun _ ↦ h)
-
-theorem Budget.block {x : Deck F A} {h} (b : x.Budget h) :
-    (x.block I).Budget (Fintype.card I * h) := by
-  simpa using! budget_pi (fun _ : I ↦ b)
-
 @[simp] theorem ent_block [Laws F] :
     (x.block I).ent = Fintype.card I * x.ent := by simp [block]
 

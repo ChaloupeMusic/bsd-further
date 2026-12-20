@@ -236,10 +236,6 @@ structure Solid (a : B.Label X) : Prop where
 
 variable {a : B.Label X} {b : B.Label Y}
 
-theorem Cheap.prod {U V} (h : a.Cheap U) (k : b.Cheap V) :
-    (a.prod b).Cheap (U.prod V) := by
-  trop [a.d_prod b U V]
-
 theorem Solid.cut (sa : a.Solid) (sb : b.Solid) {f} (h : a.Arrow b f)
     {U V} (u : a.Cheap U) (v : b.Cheap V) :
     a.Cheap (f.stop U V) ∧ b.Cheap (f.pass U V) := by

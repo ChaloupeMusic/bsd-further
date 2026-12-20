@@ -270,8 +270,6 @@ theorem tr_fintype [Fintype ι] (A : HMat ι) :
 
 @[simp] theorem tr_one [Finite ι] : (1 : HMat ι).tr = Nat.card ι := QMat.tr_one
 
-theorem norm_one [Finite ι] : ‖(1 : HMat ι)‖ = √(Nat.card ι) := QMat.norm_one
-
 @[simp] theorem diagonal_one [Finite ι] (i : ι) : (1 : HMat ι).diagonal i = 1 := by
   classical
   simp [diagonal, QMat.one_apply]

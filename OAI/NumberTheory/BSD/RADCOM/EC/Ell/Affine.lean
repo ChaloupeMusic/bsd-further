@@ -55,13 +55,6 @@ def ringLift (f : A →+* B) (x y : B) (h : E.On x y) : E.Coord A →+* B :=
   rw [← Double.incl_C]
   simp [ringLift]
 
-theorem ringHom_ext {f g : E.Coord A →+* B}
-    (hc : ∀ a, f (algebraMap A _ a) = g (algebraMap A _ a))
-    (hx : f (E.coordX A) = g (E.coordX A))
-    (hy : f (E.coordY A) = g (E.coordY A)) :
-    f = g :=
-  Double.ringHom_ext_poly hc hx hy
-
 def map (E : Curve) (f : A →+* B) : E.Coord A →+* E.Coord B :=
   ringLift ((algebraMap B _).comp f) _ _ (E.on_coord B)
 

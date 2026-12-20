@@ -81,10 +81,6 @@ theorem reindex (hu : FamKerStable lo hi s x u) {t : Set κ} (f : κ → ι)
     FamKerStable lo hi t (x ∘ f) u :=
   ⟨hu.mem, fun hi => hu.stable (hf hi)⟩
 
-theorem subset (hu : FamKerStable lo hi s x u) (ht : t ⊆ s) :
-    FamKerStable lo hi t x u :=
-  hu.reindex id ht
-
 theorem sup (hu : FamKerStable lo hi s x u) (hv : FamKerStable lo hi s x v) :
     FamKerStable lo hi s x (u ⊔ v) :=
   ⟨⟨hu.mem.1.trans le_sup_left, sup_le hu.mem.2 hv.mem.2⟩,
@@ -142,10 +138,6 @@ theorem famStable (hj : j ∈ s) (g) : FamKerStable lo hi s x (x j g) := by
   · exact (h.part hi).stable g
   · exact h.stable hi hj hne g
 
-theorem reindex {t : Set κ} (f : κ → ι) (hf : MapsTo f t s) :
-    KernelPartFam lo hi t (x ∘ f) :=
-  ⟨h.le, fun hi => h.part (hf hi), fun hi hj _ g => (h.famStable (hf hj) g).stable (hf hi)⟩
-
 omit [IsModularLattice L] in
 theorem subset (ht : t ⊆ s) : KernelPartFam lo hi t x :=
   ⟨h.le, fun hi => h.part (ht hi), fun hi hj => h.stable (ht hi) (ht hj)⟩
@@ -164,12 +156,6 @@ theorem stable_upper_iff (hu : FamKerStable lo hi s x u) :
   · rintro ⟨hv,hle⟩
     exact ⟨⟨hle, hv.mem.2⟩, fun hi =>
       ((h.part hi).stable_upper_iff (hu.stable hi)).mpr ⟨hv.stable hi, hle⟩⟩
-
-theorem upper (hu : FamKerStable lo hi s x u) :
-    KernelPartFam u hi s (fun i g => u ⊔ x i g) :=
-  ⟨hu.mem.2, fun hi => (h.part hi).upper (hu.stable hi),
-    fun hi hj _ g =>
-      ((h.stable_upper_iff hu).mpr ⟨hu.sup (h.famStable hj g), le_sup_left⟩).stable hi⟩
 
 theorem stable_kerSet (hi' : i ∈ s) (t) : FamKerStable lo hi s x (kerSet hi (x i) t) :=
   h.stable_hi.kerSet fun g _ => h.famStable hi' g

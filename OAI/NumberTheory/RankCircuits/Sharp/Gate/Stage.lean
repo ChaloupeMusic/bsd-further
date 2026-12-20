@@ -94,9 +94,6 @@ lemma neg (h : R.Tot f x) : R.Tot (fun i => -f i) (-x) := by
 lemma sub (h : R.Tot f x) (h' : R.Tot g y) : R.Tot (fun i => f i - g i) (x-y) := by
   simpa only [sub_eq_add_neg] using h.add h'.neg
 
-lemma smul (h : R.Tot f x) (c : K) : R.Tot (fun i => c • f i) (c • x) := by
-  simpa only [Algebra.smul_def] using h.left (algebraMap K R.A c)
-
 lemma slice (h : R.Tot f x) (j) :
     R.Tot (fun i => R.slice j (f i)) (R.slice j x) :=
   R.slice_tot h j

@@ -44,10 +44,4 @@ instance : Neg (HGridAut n) := ⟨fun f => ★(-f)⟩
 @[simp] theorem zscale_zero : zscale (n:=n) 0 = 0 := by
   standardize; exact zero_smul ℤ (AddMonoidHom.id (Grid n))
 
-theorem HGridAut.add_apply (f g : HGridAut n) (x : HGrid n) :
-    (f+g) x = f (g x) := by standardize; rfl
-
-theorem HGridEnd.add_apply (f g : HGridEnd n) (x : HGrid n) :
-    (f+g) x = f x + g x := by standardize; rfl
-
 end OAI.NumberTheory.RankCircuits.EC

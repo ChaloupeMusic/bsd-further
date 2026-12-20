@@ -30,11 +30,6 @@ lemma mono {l' : Filter ι} (h : VagueTendsto μ l ν) (hl : l' ≤ l) :
     VagueTendsto μ l' ν :=
   fun f hc hs ↦ (h f hc hs).mono_left hl
 
-lemma comp {α : Type*} {u : α → ι} {l' : Filter α} (h : VagueTendsto μ l ν)
-    (hu : Tendsto u l' l) :
-    VagueTendsto (fun i ↦ μ (u i)) l' ν :=
-  fun f hc hs ↦ (h f hc hs).comp hu
-
 lemma of_ultrafilter
     (h : ∀ U : Ultrafilter ι, U.toFilter ≤ l → VagueTendsto μ U ν) :
     VagueTendsto μ l ν :=

@@ -222,10 +222,6 @@ theorem fan {i} (hi : i ∈ s) :
     FanMap X Y f (a i) (P i) (Q i) :=
   ⟨h.typed, h.source.fan hi, h.target.fan hi, h.map_le hi⟩
 
-theorem subset {s' : Set ι} (hs : s' ⊆ s) :
-    FanFamMap X Y f s' a P Q :=
-  ⟨h.typed, h.source.subset hs, h.target.subset hs, fun hi => h.map_le (hs hi)⟩
-
 theorem map_stable (hu : FamStable ⊥ X.full s a P u) :
     FamStable ⊥ Y.full s a Q (f.map u) :=
   ⟨⟨bot_le, h.typed.tgt ▸ f.map_le_full _⟩,

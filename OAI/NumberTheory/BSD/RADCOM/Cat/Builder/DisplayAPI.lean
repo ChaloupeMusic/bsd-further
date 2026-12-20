@@ -97,14 +97,6 @@ theorem arr_copair (f : Hom A K) (g : Hom B K) :
     F.arr (P.copair f g) = (F.arr f).copair (F.arr g) := by
   simp [Preadd.copair, arr_add, arr_comp, h.arr_fst, h.arr_snd, Arr.copair]
 
-theorem cut_box (u : Cut A) (v : Cut B) :
-    F.cut (s.box u v) = (F.obj A).box (F.obj B) (F.cut u) (F.cut v) := by
-  rw [s.box_eq, cut_sup, cut_map, cut_map, h.arr_inl, h.arr_inr, Ob.box]
-
-theorem cut_graph (f : Hom A B) :
-    F.cut (s.map (P.pair (P.id A) f) ⊤) = (F.arr f).graph := by
-  rw [← im_arr, h.arr_pair, arr_id, Arr.graph, src_arr]
-
 end Strict
 
 namespace ExactCopy

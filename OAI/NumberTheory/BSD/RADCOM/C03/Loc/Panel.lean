@@ -84,10 +84,6 @@ theorem comm (b : v.Lat A B) : W.Comm A B := by
   obtain ⟨_,_,h⟩ := b
   exact h.comm
 
-theorem meet (b : v.Lat A B) (c : v.Lat A C) : v.Lat A (W.meet B C) := by
-  obtain ⟨_,_,h,k⟩ := b.common c
-  exact (h.meet k).lat
-
 theorem join (b : v.Lat A B) (c : v.Lat A C) : v.Lat A (W.join B C) := by
   obtain ⟨_,_,h,k⟩ := b.common c
   exact (h.join k).lat

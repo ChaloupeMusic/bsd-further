@@ -57,9 +57,6 @@ theorem Refines.trans (h : H.Refines G) (g : G.Refines F) : H.Refines F := by
 
 @[simp] theorem refines_empty (F : Face) : F.Refines ∅ := .of_subset (Finset.empty_subset _)
 
-theorem Rational.subset (h : G.Rational) (hs : F ⊆ G) : F.Rational :=
-  fun _ hp => h (hs hp)
-
 @[simp] theorem cost_empty : cost ∅ = 0 := Finset.sum_empty
 
 @[simp] theorem cost_singleton (p : Wall ℤ) : cost {p} = p.wt := Finset.sum_singleton _ _

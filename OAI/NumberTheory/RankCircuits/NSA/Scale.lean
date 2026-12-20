@@ -154,8 +154,6 @@ theorem Tiny.mono (h : G.Tiny x) (e : H ≤ G) : H.Tiny x := by
 theorem mod_one (G : Scale) : G.Mod 1 := by trop
 theorem Tiny.mod (h : G.Tiny x) : G.Mod x := by trop
 theorem Mod.mul (h : G.Mod x) (j : G.Mod y) : G.Mod (x*y) := by trop
-theorem Tiny.mul_mod (h : G.Tiny x) (j : G.Mod y) : G.Tiny (x*y) := by trop
-
 
 theorem mod_zero (G : Scale) : G.Mod 0 := by trop
 theorem Mod.neg (h : G.Mod x) : G.Mod (-x) := by trop
@@ -169,9 +167,6 @@ theorem Tiny.neg (h : G.Tiny x) : G.Tiny (-x) := by trop
 theorem Tiny.abs (h : G.Tiny x) : G.Tiny |x| := by trop
 theorem Tiny.add (h : G.Tiny x) (j : G.Tiny y) : G.Tiny (x+y) := by trop
 theorem Tiny.sub (h : G.Tiny x) (j : G.Tiny y) : G.Tiny (x-y) := by trop
-theorem Tiny.max (h : G.Tiny x) (j : G.Tiny y) : G.Tiny (max x y) := by trop
-theorem Tiny.min (h : G.Tiny x) (j : G.Tiny y) : G.Tiny (min x y) := by trop
-
 theorem Mod.pow (h : G.Mod x) (n : ℕ) : G.Mod (x^n) := by
   induction n with
   | zero => rw [pow_zero]; exact mod_one G

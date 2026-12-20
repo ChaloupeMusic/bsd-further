@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Axes
@@ -117,9 +118,6 @@ theorem flag (i) : u.g (fun n => ‖(p n).flag i‖) ≼ 1 := by
     refine Line.sum_bound fun ⟨j,s⟩ _ => ?_
     gtrop u [h.slope, h.e_pure j j s]
   gtrop u [fun n => (p n).flag_le i, hh, h.e_K]
-
-theorem row (i) : u.g (fun n => ‖(p n).row i‖) ≼ 1 :=
-  u.bdd_of_le (fun _ => norm_nonneg _) (fun n => (p n).row_le i) (h.flag i)
 
 theorem b_row (i) :
     u.g (fun n => (A n).b (p n).h ((p n).axis i) (p n).K) ≈ᵢ u.g (fun _ => 0) := by

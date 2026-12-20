@@ -80,8 +80,6 @@ instance : Shift (Point p X) :=
 
 instance : Len (Point p X) := ⟨fun x => len x.showAt - len (p.tip X)⟩
 
-lemma length (x : Point p X) : len x = len x.showAt - len (p.tip X) := rfl
-
 lemma diff (x y : Point p X) : len x - len y = len x.showAt - len y.showAt :=
   sub_sub_sub_cancel_right _ _ _
 

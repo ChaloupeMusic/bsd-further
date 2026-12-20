@@ -40,11 +40,6 @@ theorem isom_id (h : W.Form A X) : W.Isom A A X.id := by
 theorem integral_id (h : W.Form A X) : W.Integral A A X.id :=
   h.isom_id.toIntegral
 
-theorem integral_zero (h : W.Form A X) (k : W.Form B Y) :
-    W.Integral A B (X.zero Y) := by
-  rw [← h.eta, ← k.eta]
-  exact W.integral_zero h.bundle k.bundle
-
 theorem below_iff (h : W.Form A X) :
     W.Below A B ↔ W.Integral A B X.id := by
   rw [← h.eta]; exact ⟨fun g => g.toIntegral, fun g => ⟨g⟩⟩
@@ -63,12 +58,6 @@ theorem transport_isom (h : W.Form A X)
     (s : f.src = X) (i : f.Iso) :
     W.Isom A (W.transport A f) f :=
   W.transport_isom h.bundle (s.trans h.eta.symm) i
-
-theorem transport (h : W.Form A X)
-    (hf : f :ₒ X ⟶ Y) (i : f.Iso) :
-    W.Form (W.transport A f) Y :=
-  let h' := h.transport_isom hf.src i
-  ⟨h'.right, h'.on.tgt.symm.trans hf.tgt⟩
 
 end Form
 

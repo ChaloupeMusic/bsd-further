@@ -71,9 +71,6 @@ def pre (g : Mat A B) : Mat B C →ₗ[ℚ] Mat A C where
 @[simp] lemma comp_sub (f : Mat B C) (g h : Mat A B) :
     f ⋄ (g - h) = f ⋄ g - f ⋄ h := map_sub (post f) g h
 
-lemma sum_comp {I : Type*} (s : Finset I) (f : I → Mat B C) (h : Mat A B) :
-    (∑ i ∈ s, f i) ⋄ h = ∑ i ∈ s, f i ⋄ h := map_sum (pre h) f _
-
 lemma comp_sum {I : Type*} (f : Mat B C) (s : Finset I) (g : I → Mat A B) :
     f ⋄ (∑ i ∈ s, g i) = ∑ i ∈ s, f ⋄ g i := map_sum (post f) g _
 

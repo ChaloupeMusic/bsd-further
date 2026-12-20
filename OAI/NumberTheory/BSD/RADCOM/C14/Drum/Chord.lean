@@ -44,9 +44,6 @@ theorem Chord.adjust (f : D.Chord F) {k} (r : ℝ → ℝ) (adj : GaloisConnecti
     D.Chord (fun t => F (k t)) :=
   ⟨f.comp r adj, fun _ => f.stitched _⟩
 
-theorem Chord.bumped (f : D.Chord F) (c) : D.Chord (bump F c) :=
-  f.adjust (· + c) (fun _ _ => sub_le_iff_le_add)
-
 theorem Chord.total (f : D.Chord F) (B w) :
     pay (fun s => len (F s B w)) = W.r (D.S B w) * D.mean F := by
   rw [mean, ← pay_const_mul]

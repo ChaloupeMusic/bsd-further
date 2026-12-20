@@ -143,12 +143,6 @@ variable [NeZero N]
 lemma comp_q (hs : HasExpansion N f s) : cuspFunction N f ∘ q N =ᶠ[atImInfty] f :=
   (ofDisk hs.atZero).eventuallyEq hs
 
-lemma eventually_ne (hs : HasExpansion N f s) (hs₀ : s ≠ 0) :
-    ∀ᶠ z in atImInfty, f z ≠ 0 := by
-  filter_upwards [hs.comp_q, (tendsto_q N).eventually (hs.atZero.eventually_ne hs₀)]
-  rintro z hz h
-  exact hz ▸ h
-
 lemma inv (hs : HasExpansion N f s) : HasExpansion N f⁻¹ s⁻¹ :=
   (ofDisk hs.atZero.inv).congr hs.comp_q.inv
 

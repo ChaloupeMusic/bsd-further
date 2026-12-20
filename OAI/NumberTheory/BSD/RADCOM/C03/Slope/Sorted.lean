@@ -170,14 +170,6 @@ lemma Sortable.smul (h : D.Sortable) {c : ℝ} (hc : 0 ≤ c) :
 
 variable [TopologicalSpace L]
 
-lemma ClosedLaw.restrict (h : D.ClosedLaw) {r : L → Prop}
-    (ne : ∃ x, D.Reg x ∧ r x)
-    (sup : ∀ x y, r x → r y → r (x ⊔ y))
-    (inf : ∀ x y, r x → r y → r (x ⊓ y))
-    (hc : IsClosed {x | r x}) :
-    (D.restrict r).ClosedLaw :=
-  ⟨h.toSortable.restrict ne sup inf, h.usc.restrict hc⟩
-
 lemma ClosedLaw.restrict_le [OrderClosedTopology L] (h : D.ClosedLaw)
     (ne : ∃ x, D.Reg x ∧ x ≤ b) :
     (D.restrict (· ≤ b)).ClosedLaw :=
@@ -202,13 +194,6 @@ lemma ClosedLaw.plus (h : D.ClosedLaw) (f : L → ℝ)
 
 lemma ClosedLaw.smul (h : D.ClosedLaw) {c : ℝ} (hc : 0 < c) :
     (c • D).ClosedLaw := ⟨h.toSortable.smul hc.le, h.usc.smul hc⟩
-
-lemma RelativeLaw.restrict (h : D.RelativeLaw) {r : L → Prop}
-    (ne : ∃ x, D.Reg x ∧ r x)
-    (sup : ∀ x y, r x → r y → r (x ⊔ y))
-    (inf : ∀ x y, r x → r y → r (x ⊓ y)) :
-    (D.restrict r).RelativeLaw :=
-  ⟨h.toSortable.restrict ne sup inf, h.usc.mono fun _ hx ↦ hx.1⟩
 
 lemma RelativeLaw.restrict_le (h : D.RelativeLaw)
     (ne : ∃ x, D.Reg x ∧ x ≤ b) :

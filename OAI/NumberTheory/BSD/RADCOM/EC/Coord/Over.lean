@@ -204,9 +204,6 @@ lemma of_proj {u : X ⟶ Space.pi G}
   refine eq_of_proj fun i => ?_
   simpa only [twist_comp, twist_proj] using h i σ hσ
 
-lemma pi {u : ∀ i, X ⟶ G i} (h : ∀ i, Over F (u i)) : Over F (Hom.pi u) :=
-  of_proj h
-
 variable [Y.Group] [Y.GalStableGroup]
 
 lemma zero : Over F (0 : X ⟶ Y) :=
@@ -226,9 +223,6 @@ lemma nsmul (hf : Over F f) (n : ℕ) : Over F (n • f) :=
 
 lemma zsmul (hf : Over F f) (n : ℤ) : Over F (n • f) :=
   fun σ h => by rw [twist_zsmul, hf σ h]
-
-lemma translate {p : pt KB ⟶ Y} (hp : Over F p) : Over F (Space.translate p) :=
-  fun σ h => by rw [twist_translate, hp σ h]
 
 end Over
 end Hom

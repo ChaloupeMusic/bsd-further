@@ -101,10 +101,6 @@ theorem map (ha : s.BlockDiag t f a) (U : ι → C.Cut) :
     a.map (s.box U) = t.box (fun i => (f i).map (U i)) := by
   rw [ha.diag, map_diag_box s t ha.part]
 
-theorem comap (ha : s.BlockDiag t f a) (U : ι → C.Cut) :
-    a.comap (t.box U) = s.box (fun i => (f i).comap (U i)) := by
-  rw [ha.diag, comap_diag_box s t ha.part]
-
 variable [C.Tensor] {X Y : C.Ob}
 
 theorem tensorRight (ha : s.BlockDiag t f a) (hb : b :ₒ X ⟶ Y) :

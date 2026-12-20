@@ -39,8 +39,6 @@ def toOpMat (s : C.Stack ι) (t : C.Stack κ) (hs : ∀ i, s.part i = W)
 variable (s : C.Stack ι) (t : C.Stack κ) (M : Matrix κ ι W.End) (r : ι → W.End)
 
 theorem opMat_on : s.opMat t M :ₒ s.total ⟶ t.total := ⟨rfl, rfl⟩
-theorem opRow_on : s.opRow r :ₒ s.total ⟶ W := ⟨rfl, rfl⟩
-
 @[simp] theorem src_opMat : (s.opMat t M).src = s.total := rfl
 @[simp] theorem tgt_opMat : (s.opMat t M).tgt = t.total := rfl
 @[simp] theorem src_opRow : (s.opRow r).src = s.total := rfl

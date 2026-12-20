@@ -179,15 +179,6 @@ lemma FullOn.penalize {x : L} (h : D.FullOn x) (hp : p.Nonneg) :
   top := h.top
   le := h.le
 
-lemma Weak.penalize (h : D.Weak) (hp : p.Nonneg) : (D.penalize p).Weak where
-  toLaw := h.toLaw.penalize hp
-  bdd := h.bdd.imp fun _ hc _ hx ↦ (sub_le_self _ (hp.loss_nonneg _)).trans (hc hx)
-  host := h.host
-  usc := by
-    have hf : Continuous (fun x ↦ -p.loss x) := (Pens.continuous_loss continuous_const continuous_id).neg
-    show UpperSemicontinuousOn (fun x ↦ D.deg x - p.loss x) {x | D.Reg x}
-    simpa only [sub_eq_add_neg] using h.usc.add hf.continuousOn.upperSemicontinuousOn
-
 end Law
 
 lemma Good.weak [Lattice L] [OrderBot L] [TopologicalSpace L]

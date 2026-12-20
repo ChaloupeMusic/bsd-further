@@ -67,10 +67,6 @@ theorem iSup_le [Nonempty ι] (hf : ∀ i, f i ∈ Icc a b) (hle : ∀ i, f i �
     (⨆ i, f i) ≤ x :=
   h.sSup_le (range_nonempty _) (range_subset_iff.mpr hf) (forall_mem_range.mpr hle)
 
-theorem le_iInf [Nonempty ι] (hf : ∀ i, f i ∈ Icc a b) (hle : ∀ i, x ≤ f i) :
-    x ≤ ⨅ i, f i :=
-  h.le_sInf (range_nonempty _) (range_subset_iff.mpr hf) (forall_mem_range.mpr hle)
-
 theorem iSup_mem [Nonempty ι] (hf : ∀ i, f i ∈ Icc a b) : (⨆ i, f i) ∈ Icc a b :=
   h.sSup_mem (range_nonempty _) (range_subset_iff.mpr hf)
 

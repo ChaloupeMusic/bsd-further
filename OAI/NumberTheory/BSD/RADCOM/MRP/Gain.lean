@@ -195,10 +195,6 @@ theorem adequate_start (f : C.Arr) (X : C.Ob) (U V : C.Cut) :
   exact (sub_le_self _ (gain_nonneg ..)).trans
     ((min_le_right ..).trans (sub_le_self _ V.len_nonneg))
 
-theorem Adequate.mono (h : f.Adequate X U V δ) {ε : ℝ} (k : δ ≤ ε) :
-    f.Adequate X U V ε :=
-  LE.le.trans h (mul_le_mul_of_nonneg_right k X.rk_nonneg)
-
 theorem Adequate.transport (h : f.Adequate X U V δ)
     (hf : f :ₒ X ⟶ X) (hu : U ≤ X.full) (hv : V ≤ X.full)
     {i g : C.Arr} (hi : i :ₒ X ⟶ Y) (ki : i.Iso) (e : g ⊚ i = i ⊚ f) :

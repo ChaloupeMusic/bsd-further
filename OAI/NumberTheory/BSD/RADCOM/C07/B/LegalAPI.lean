@@ -55,10 +55,6 @@ lemma Valid.pdOpen_legal (hq : q.Valid B p.s) (hp : p.Valid s s) :
     exact scale_level (ha.pos (hp.left (hq.sub hi))) (ha.pos (hp.right _ (hq.sub hi))) hq.price
       (h i hi)
 
-lemma Legal.level (h : q.Legal B p A) {i} (hi : i ∈ q.s) {t} (ht : t ∈ B.cc) :
-    q.price.level t < cap (A.diagonal i) (A.diagonal (p.j i)) t :=
-  h i hi t ht
-
 end Test
 
 lemma Atom.Valid.pdOpen_legal {v : Atom} (hv : v.Valid B p.s) (hp : p.Valid s s) :
@@ -113,8 +109,5 @@ lemma tail_inf_left : tail (.inf e f) s B p ⊆ e.tail s B p :=
   tail_mono Set.subset_union_left
 
 end Event
-
-lemma Rect.Legal.mem_tail {r : Rect Λ} (h : r.Legal A) (ha : A.DP s) : A ∈ r.tail s :=
-  ha.mem_dpHull h
 
 end OAI.NumberTheory.BSD.RADCOM.Cones

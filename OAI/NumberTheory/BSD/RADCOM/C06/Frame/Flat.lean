@@ -354,10 +354,6 @@ lemma Ent.im (h : F.Ent Ω G f) (hf : F.Ready Ω) (hg : G.Ready Ω) : G.Lifts Ω
   obtain ⟨_,ha,rfl⟩ := h
   exact (ha.im hf hg).lifts
 
-lemma Ent.ker (h : F.Ent Ω G f) (hf : F.Ready Ω) (hg : G.Ready Ω) : F.Lifts Ω f.ker := by
-  obtain ⟨_,ha,rfl⟩ := h
-  exact (ha.ker hf hg).lifts
-
 lemma Ent.r_le_quot (h : F.Ent Ω G f) (hf : F.Ready Ω) (hg : G.Ready Ω)
     (he : f.Epi) (hx : F.Flat Ω X) (hker : X 0 ≤ f.ker) (hu : Good Ω u) :
     G.r u ≤ (F.quot X).r u := by

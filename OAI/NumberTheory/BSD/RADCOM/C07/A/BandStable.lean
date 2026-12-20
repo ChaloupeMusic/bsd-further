@@ -72,11 +72,6 @@ theorem inf [IsModularLattice L] (hu : g.BandStable B u) (hv : g.BandStable B v)
     g.BandStable B (u ⊓ v) :=
   ⟨inf_mem_Icc hu.mem hv.mem, fun _ _ d => (hu.splits d).meet (hv.splits d)⟩
 
-theorem fjoin {ι : Type*} {s : Finset ι} {f : ι → L}
-    (hu : g.BandStable B u) (hf : ∀ i ∈ s, g.BandStable B (f i)) :
-    g.BandStable B (fjoin u s f) :=
-  fjoin_mem (fun _ _ => sup) hu hf
-
 variable [SupSet L] [InfSet L] {s : Set L}
   (h : HasBoundsOn g.lo g.hi) (hn : s.Nonempty) (hs : ∀ x ∈ s, g.BandStable B x)
 include h hn hs

@@ -196,12 +196,6 @@ theorem univ : Geoconvex (Set.univ : Set X) :=
 theorem inter (hs : Geoconvex s) (hu : Geoconvex u) : Geoconvex (s ∩ u) :=
   fun _ ha _ hb t => ⟨hs ha.1 hb.1 t, hu ha.2 hb.2 t⟩
 
-theorem iInter {ι : Sort*} {S : ι → Set X} (h : ∀ i, Geoconvex (S i)) :
-    Geoconvex (⋂ i, S i) := by
-  intro a ha b hb t
-  simp only [Set.mem_iInter] at *
-  exact fun i => h i (ha i) (hb i) t
-
 theorem closure (hs : Geoconvex s) : Geoconvex (closure s) := by
   intro a ha b hb t
   refine map_mem_closure₂ (f := fun x y => chord x y t) ?_ ha hb (fun _ hx _ hy => hs hx hy t)
@@ -245,10 +239,6 @@ theorem fixed {f : X → X} (hf : LipschitzWith 1 f) :
   simpa [eq_comm] using equalizer isometry_id hf
 
 end Geoconvex
-
-theorem val_chord {s : Set X} [Space s] (a b : s) (t : I) :
-    ((chord a b t : s) : X) = chord (a : X) b t :=
-  map_chord isometry_subtype_coe a b t
 
 /-- Polarization on two directed chords. -/
 def cross (a b c d : X) : ℝ :=

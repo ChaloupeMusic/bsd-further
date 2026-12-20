@@ -107,18 +107,6 @@ theorem vRecover_charges {xs x} :
 
 variable [PartialOrder V]
 
-theorem FlagRec.charges [CompleteSpace V]
-    {xs x} (hx : FlagRec C d D xs x)
-    (hd : ∀ᶠ i in l, (d i).EBase) (hD : D.EBase) :
-    FlagRec C (fun i => (d i).charges (f i) (a i)) (D.charges g A) xs x where
-  rep := hx.rep
-  reg := hx.reg
-  ev := hx.ev
-  lim := by
-    rw [(hD.adm hx.reg).fd_charges]
-    exact (hx.lim.add (tendsto_charge_sum hf ha hx.rep)).congr'
-      ((hd.and hx.ev).mono fun _ hi => ((hi.1.adm hi.2).fd_charges _ _).symm)
-
 variable [IsOrderedAddMonoid V]
 
 theorem VRelax.charges (h : VRelax l C.Rep d D) :

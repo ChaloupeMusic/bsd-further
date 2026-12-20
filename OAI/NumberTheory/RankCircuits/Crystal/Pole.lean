@@ -164,9 +164,6 @@ theorem Mild.sub (hf : Mild A f) (hg : Mild A g) : Mild A (f-g) :=
   ⟨hf.mer.sub hg.mer,fun t => (hf.bd t).sub (hg.bd t)⟩
 theorem Mild.mul (hf : Mild A f) (hg : Mild B g) : Mild (A+B) (f*g) :=
   ⟨hf.mer.mul hg.mer,fun t => (hf.bd t).lmul (hg.bd t)⟩
-theorem Mild.pow (hf : Mild A f) (n : ℕ) : Mild (n • A) (f^n) :=
-  ⟨hf.mer.pow _,fun t => (hf.bd t).pow₀ _⟩
-
 theorem mild_const {c} (hc : s.p.B 0 c) : Mild A (fun _ => c) := by
   rw [show (fun _ : s.G => c) = c • (1 : s.G → ℂ) from funext fun _ => (mul_one c).symm]
   exact mild_one.smul hc
@@ -192,11 +189,6 @@ theorem bd (hf : Approx n A f) (t) : s.p.B 0 (f t) :=
   let ⟨_, h,v⟩ := hf; (v t).bound (h.bd t) (by omega)
 theorem inflate (hf : Approx n A f) (h : A ≤ B) : Approx n B f :=
   let ⟨_, hf,v⟩ := hf; ⟨_,hf.inflate h,v⟩
-theorem haze {m} (hf : Approx n A f) (h : m ≤ n) : Approx m A f :=
-  let ⟨_, hf,v⟩ := hf; ⟨_,hf,fun t => (v t).mono (by omega)⟩
-theorem near (hf : Approx n A f) (h : ∀ t, s.p.Same n (g t) (f t)) : Approx n A g :=
-  let ⟨_, hf,v⟩ := hf; ⟨_,hf,fun t => (h t).trans (v t)⟩
-
 theorem add (hf : Approx n A f) (hg : Approx n A g) : Approx n A (f+g) :=
   let ⟨_,hf,v⟩ := hf; let ⟨_,hg,w⟩ := hg; ⟨_,hf.add hg,fun t => (v t).add (w t)⟩
 theorem sub (hf : Approx n A f) (hg : Approx n A g) : Approx n A (f-g) :=
@@ -204,8 +196,6 @@ theorem sub (hf : Approx n A f) (hg : Approx n A g) : Approx n A (f-g) :=
 theorem neg (hf : Approx n A f) : Approx n A (-f) :=
   let ⟨_,hf,v⟩ := hf; ⟨_,hf.neg,fun t => (v t).neg⟩
 
-theorem smul {c} (hf : Approx n A f) (hc : s.p.B 0 c) : Approx n A (c • f) :=
-  let ⟨_,hf,v⟩ := hf; ⟨_,hf.smul hc,fun t => hc.same (v t)⟩
 /-- Scaling by a constant (possibly with loss of precision). -/
 theorem scale {c i} {m : ℕ} (hf : Approx n A f) (hc : s.p.B i c) (cost : (m : ℤ) ≤ i+n)
     (bd : ∀ t, s.p.B 0 (c*f t)) : Approx (m : ℕ) A (c • f) := by

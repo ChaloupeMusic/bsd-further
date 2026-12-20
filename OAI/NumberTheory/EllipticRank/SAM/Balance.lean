@@ -93,11 +93,6 @@ theorem ravg_equiv [Testable I] [Testable J] [Nonempty I] [Nonempty J]
 
 namespace Balanced
 
-theorem comp {f : J ⟶ᵢ K} {g : I ⟶ᵢ J} (hf : Balanced f) (hg : Balanced g) :
-    Balanced (icomp f g) := by
-  standardize with hf hg
-  exact hf.comp hg
-
 theorem witness {f : I ⟶ᵢ J} (h : Balanced f) :
     ∃ K : Obj.{0}, ∃ e : HEquiv I (J ×ᵢ K), ∀ i, ifst (e i) = f i := by
   standardize with h

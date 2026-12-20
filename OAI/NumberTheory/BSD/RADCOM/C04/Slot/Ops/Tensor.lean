@@ -55,21 +55,6 @@ private theorem preserves_left (b : W.Neutral Z) :
   redArr p d f := ((W.place p).mul_redArr d Z.id f).symm
   sharp h := h.id_mul b.bundle
 
-theorem IsTape.right (h : X.IsTape P) (b : W.Neutral Z) : (X.right Z).IsTape P :=
-  (preserves_right b).isTape h
-
-theorem Bound.right (h : F.Bound K) (b : W.Neutral Z) : (F.right Z).Bound K :=
-  (preserves_right b).bound h
-
-theorem BaseRF.right (h : F.BaseRF P) (b : W.Neutral Z) : (F.right Z).BaseRF P :=
-  (preserves_right b).baseRF h
-
-theorem PeriodRF.right (h : F.PeriodRF P) (b : W.Neutral Z) : (F.right Z).PeriodRF P :=
-  (preserves_right b).periodRF h
-
-theorem SharpRF.right (h : F.SharpRF P) (b : W.Neutral Z) : (F.right Z).SharpRF P :=
-  (preserves_right b).sharpRF h
-
 theorem WeakRF.right (h : F.WeakRF P) (b : W.Neutral Z) : (F.right Z).WeakRF P :=
   (preserves_right b).weakRF h
 
@@ -85,26 +70,5 @@ omit [W.Here] in
 theorem ρ_right (F : W.C.RF) (Z : W.C.Ob) :
     (F.right Z).ρ = F.ρ * W.r Z :=
   W.r_mul ..
-
-theorem IsTape.left (h : X.IsTape P) (b : W.Neutral Z) : (X.left Z).IsTape P :=
-  (preserves_left b).isTape h
-
-theorem Bound.left (h : F.Bound K) (b : W.Neutral Z) : (F.left Z).Bound K :=
-  (preserves_left b).bound h
-
-theorem BaseRF.left (h : F.BaseRF P) (b : W.Neutral Z) : (F.left Z).BaseRF P :=
-  (preserves_left b).baseRF h
-
-theorem PeriodRF.left (h : F.PeriodRF P) (b : W.Neutral Z) : (F.left Z).PeriodRF P :=
-  (preserves_left b).periodRF h
-
-theorem SharpRF.left (h : F.SharpRF P) (b : W.Neutral Z) : (F.left Z).SharpRF P :=
-  (preserves_left b).sharpRF h
-
-theorem WeakRF.left (h : F.WeakRF P) (b : W.Neutral Z) : (F.left Z).WeakRF P :=
-  (preserves_left b).weakRF h
-
-theorem IsRF.left (h : F.IsRF P) (b : W.Neutral Z) : (F.left Z).IsRF P :=
-  (preserves_left b).isRF h
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Table

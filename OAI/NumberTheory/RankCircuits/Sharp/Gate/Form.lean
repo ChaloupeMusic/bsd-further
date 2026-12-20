@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Rates
@@ -105,9 +106,6 @@ lemma above (hc : c ≠ 0) : R.Blade (R.above c) :=
 lemma below (hc : c ≠ 0) : R.Blade (R.below c) :=
   ⟨.of_map _ (fun _ _ h => h.below c),fun _ _ h => h.below hc⟩
 
-lemma slab (ha : a ≠ 0) (hb : b ≠ 0) : R.Blade (R.slab a b) :=
-  (above ha).comp (below hb)
-
 end Blade
 
 /-- A bilinear operator suitable for selector gates. -/
@@ -206,10 +204,6 @@ lemma pos (hf : R.Form f) (hx : R.Pos x) (hy : R.Pos y) :
 lemma rate (hf : R.Form f) (hx : R.Rate a x) (hy : R.Rate b y) :
     R.Rate (a+b) (f x y) :=
   ⟨hf.ge hx.ge hy.ge,hf.le hx.le hy.le⟩
-
-lemma mark (hf : R.Form f) (hl : l.axis ≠ spindle) (hx : R.Mark l a x) (hy : R.Mark l b y) :
-    R.Mark l (a+b) (f x y) :=
-  hf.pass (mark_hardy hl) (mark_hardy hl) (mark_hardy hl) mark_prod hx hy
 
 end Form
 

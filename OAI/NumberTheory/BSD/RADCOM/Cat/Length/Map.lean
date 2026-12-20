@@ -128,9 +128,5 @@ theorem gap_cut (l : F.Link) (u : U ≤ l.src.full) (V : C.Cut) :
     gap (l.cut U) (l.cut V) = gap U V :=
   F.preserves_length.link_gap l u V
 
-theorem dist_cut (l : F.Link) (u : U ≤ l.src.full) (v : V ≤ l.src.full) :
-    dist (l.cut U) (l.cut V) = dist U V := by
-  rw [Cut.dist_eq, d1_eq, l.gap_cut u V, l.gap_cut v U, Cut.dist_eq, d1_eq]
-
 end Link
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map

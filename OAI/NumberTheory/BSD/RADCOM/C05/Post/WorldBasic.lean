@@ -94,9 +94,6 @@ theorem base (h : W.Has s) (v : W.Valid s A) : W.Test s s ∅ A :=
 theorem withWidth (h : W.On r t F A) (v : W.Valid t B) : W.On r t F B :=
   ⟨h.axes, h.face, v⟩
 
-theorem withFace (h : W.On r t F A) (g : W.IsFace (r.tail t) G) : W.On r t G A :=
-  ⟨h.axes, g, h.valid⟩
-
 theorem add (h : W.On r t F A) (v : W.Valid t B) : W.On r t F (A + B) :=
   h.withWidth (h.valid.add v)
 

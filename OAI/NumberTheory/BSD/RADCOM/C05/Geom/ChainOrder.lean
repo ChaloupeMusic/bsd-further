@@ -277,10 +277,6 @@ def Refine.of (p : d.ι → c.ι) (hp : Monotone p)
     (lo : ∀ i, c.lo (p i) ≤ d.lo i) (hi : ∀ i, d.hi i ≤ c.hi (p i)) : Refine c d :=
   ⟨p, hp, lo, hi, telesc_children lo hi⟩
 
-theorem Refine.telesc' (r : Refine c d) (j) (f : L → A) :
-    ∑ i with r.parent i = j, (f (d.hi i) - f (d.lo i)) = f (c.hi j) - f (c.lo j) :=
-  telesc_children r.lo_le r.le_hi j f
-
 def Refine.refl (c : FChain L) : Refine c c :=
   .of id monotone_id (fun _ => le_rfl) fun _ => le_rfl
 

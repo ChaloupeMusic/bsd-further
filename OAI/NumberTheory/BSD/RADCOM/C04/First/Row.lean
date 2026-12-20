@@ -26,9 +26,6 @@ lemma tendsto_ratio (S : Row d) :
   rw [← Module.finrank_pi KB]
   exact_mod_cast Submodule.finrank_le _
 
-lemma ratio_nonneg (S : Row d) : 0 ≤ S.ratio :=
-  ge_of_tendsto' S.tendsto_ratio fun _ => by positivity
-
 lemma ratio_bot : ratio (⊥ : Row d) = 0 :=
   tendsto_nhds_unique (tendsto_ratio _) (by simp)
 

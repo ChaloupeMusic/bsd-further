@@ -71,8 +71,6 @@ lemma Open.grows {f m} (hx : x.Open h a) (g : x.Grows f m y') (vy : y'.valid) :
   rw [hc, ← Scene.shift_core]
   exact ((hx.held.shift m).pull f).add
 
-lemma Sub.refl (x : Session S v Ω) : x.Sub x := ⟨⟨0,by simp⟩,⟨0,by simp⟩⟩
-
 lemma Sub.trans (a : x.Sub y) (b : y.Sub z) : x.Sub z := by
   obtain ⟨⟨d,d'⟩,u,u'⟩ := a
   obtain ⟨⟨e,e'⟩,w,w'⟩ := b

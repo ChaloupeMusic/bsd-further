@@ -163,16 +163,6 @@ variable [C.Coker]
 lemma Stable.proj (h : L.Stable U) : L.Intertwines (L.quot U) (X.proj U) :=
   Stable.push (by rwa [Ob.ker_proj h.le_full]) (by wt) (by wt)
 
-lemma Intertwines.quot (h : L.Intertwines M f)
-    (hU : L.Stable U) (hV : M.Stable V) (huv : f.map U ≤ V) :
-    (L.quot U).Intertwines (M.quot V) (f.quotMap U V) := by
-  have hf := h.on
-  apply hU.proj.cancel_epi (by wt) (by wt)
-  have he := Arr.quotMap_proj huv
-  rw [hf.src,hf.tgt] at he
-  rw [he]
-  exact hV.proj.comp h
-
 end Quot
 
 section Commutes
@@ -197,10 +187,6 @@ variable [Nonempty β]
 lemma Commutes.sub [C.Reg] (hc : L.Commutes A) (h : L.Stable U) (k : A.Stable U) :
     (L.sub U).Commutes (A.sub U) :=
   commutes_of_mono h.incl k.incl (by wt) hc
-
-lemma Commutes.quot [C.Coker] (hc : L.Commutes A) (h : L.Stable U) (k : A.Stable U) :
-    (L.quot U).Commutes (A.quot U) :=
-  commutes_of_epi h.proj k.proj (by wt) hc
 
 lemma Commutes.push_iso (hc : L.Commutes A) (hf : f :ₒ X ⟶ Y) (hi : f.Iso) :
     (L.push Y f).Commutes (A.push Y f) :=

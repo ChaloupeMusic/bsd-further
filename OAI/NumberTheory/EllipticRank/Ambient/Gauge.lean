@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Playhouse
@@ -133,10 +134,6 @@ example : Legal (@(z.gauge .high).red) := by legal
 theorem δ : (z.gauge v).δ = v.level.res ((ScaleSeq.Ej 15)⁻¹) := by
   change (z.fuel v).δ = (z.input v).G.res _
   rw [(z.fuel v).δ_eq, (z.input v).d_eq, (z.coin v).1]
-
-theorem lip : (z.gauge v).lip = v.level.res (ScaleSeq.Ej 16) := by
-  change (z.fuel v).lip = (z.input v).G.res _
-  rw [(z.fuel v).lip_eq, (z.coin v).2]
 
 end Playhouse
 end OAI.NumberTheory.EllipticRank.Casting

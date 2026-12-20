@@ -37,6 +37,4 @@ tensor product of vertical slot and horizontal literal objects. -/
 abbrev slot (B : Box) (w : ℝ) : Pen T W.C :=
   v.vertex z (.slot B w)
 
-theorem slot_supp (B w) : (v.slot z B w).supp = v.y ∪ z := rfl
-
 end OAI.NumberTheory.BSD.RADCOM.VMark

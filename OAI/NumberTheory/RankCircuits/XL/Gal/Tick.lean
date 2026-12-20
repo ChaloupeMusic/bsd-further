@@ -73,8 +73,6 @@ variable {X Y : ι → Mat (QL p)} {A B D E : Mat (ZMod p)}
 lemma match_d (h : T.MTick X A D) (k : T.MTick Y B E) (w : ∀ i, X i = Y i) : D = E :=
   Matrix.ext fun i j => (h i j).match_d (k i j) (fun _ => by rw [w])
 
-lemma mem (h : T.MTick X A D) : MatIn R X := fun _ _ => (h ..).mem
-
 lemma zero_iff (h : T.MTick X A D) : D = 0 ↔ MatIn T.ker X := by
   constructor
   · rintro rfl i j

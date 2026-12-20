@@ -177,9 +177,6 @@ lemma Box.mem_frac (r : Box R) : x ∈ frac R ↔ ∃ a ∈ R, a ≠ 0 ∧ a*x �
 lemma Box.frac_le (r : Box R) (b : Safe K) : frac R ≤ K ↔ R ≤ K :=
   ⟨fun h => r.le_frac.trans h, fun h => r.zero_prime.surround.den_le_safe b h⟩
 
-lemma Safe.frac_eq (b : Safe K) : frac K = K :=
-  le_antisymm ((b.box.frac_le b).mpr le_rfl) b.box.le_frac
-
 lemma Box.frac_mono (r : Box R) (b : Box S) (h : R ≤ S) : frac R ≤ frac S :=
   (r.frac_le b.safe_frac).mpr (h.trans b.le_frac)
 

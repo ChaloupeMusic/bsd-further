@@ -80,8 +80,6 @@ variable {g : Scale} {A B K : X.Flag}
 lemma trans (h : Match g A B) (k : Match g B K) : Match g A K :=
   fun t => (h t).trans (k t)
 
-lemma push (h : Match g A B) {u : X ⟶ₕ Y} (e : u.Surjective) :
-    Match g (e.push A) (e.push B) := fun t => ee_image u (h t)
 end Match
 
 lemma Board.near (P : Board G) (s : P.Sized X) {A B : X.Flag}

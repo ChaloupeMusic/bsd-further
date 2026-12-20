@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Bay
 
@@ -27,9 +28,6 @@ structure Gentle (p : G.R) (f : Curve G) (d : ℝˢ) : Prop where
 namespace Gentle
 variable {f : Curve G} {d} (h : f.Gentle p d)
 include h
-
-theorem nn : 0 ≤ d := by
-  trop only [h.lip (show 0 ≤ 1 by trop), f.mono (show 0 ≤ 1 by trop)]
 
 theorem mod : G.Mod d := by rtrop only [h.small]
 

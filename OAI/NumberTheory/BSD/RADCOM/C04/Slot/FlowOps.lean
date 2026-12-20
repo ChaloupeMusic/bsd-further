@@ -33,10 +33,6 @@ theorem IsFlow.plus (h : X.IsFlow Q) (k : Y.IsFlow Q) : (X ⊞ Y).IsFlow Q where
       h.rad_comm hp hq hu hu' he, k.rad_comm hp hq hu hu' he]
   isSharp hp _ _ hu := (h.isSharp hp hu).plus (k.isSharp hp hu)
 
-theorem FlowsIn.plus (h : X.FlowsIn Q B) (k : Y.FlowsIn Q B) : (X ⊞ Y).FlowsIn Q B where
-  toIsFlow := h.toIsFlow.plus k.toIsFlow
-  sharp hp _ _ hu := (h.sharp hp hu).plus (k.sharp hp hu)
-
 theorem IsFlow.right (h : X.IsFlow Q) (a : W.Bundle A) : (X.right A).IsFlow Q where
   valid := h.valid.map A.tensorRight
   two := h.two
@@ -64,9 +60,5 @@ theorem IsFlow.left (h : X.IsFlow Q) (a : W.Bundle A) : (X.left A).IsFlow Q wher
     simp only [rad_left]
     rwₒ [← id_mul_comp, ← id_mul_comp, h.rad_comm hp hq hu hu' he]
   isSharp hp _ _ hu := let ⟨_,_,s⟩ := h.isSharp hp hu; (s.id_mul a).isSharp
-
-theorem FlowsIn.left (h : X.FlowsIn Q B) (a : W.Bundle A) : (X.left A).FlowsIn Q B where
-  toIsFlow := h.toIsFlow.left a
-  sharp hp _ _ hu := (h.sharp hp hu).id_mul a
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Table

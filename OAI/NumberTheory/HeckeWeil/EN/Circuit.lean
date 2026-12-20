@@ -43,11 +43,6 @@ lemma trans {h : Gate B C} (t : Trip x g y r) (u : Trip y h z s') :
   refine (dist_triangle _ (h.act y) _).trans (add_le_add u ?_)
   rw [Gate.dist_act]; exact t
 
-lemma ten {h : Gate C D} (t : Trip x g y r) (u : Trip z h w s') :
-    Trip (x ⊗ₑ z) (g.prod h) (y ⊗ₑ w) (r + s') := by
-  rw [Trip, Gate.act_prod]
-  exact (dist_tensor_le ..).trans (add_le_add t u)
-
 lemma left (t : Trip x g y r) (z : G C) :
     Trip (x ⊗ₑ z) (g.prod (.refl _)) (y ⊗ₑ z) r := by simpa [Trip] using t
 
@@ -81,17 +76,6 @@ lemma swap : Trip (x ⊗ₑ y) (.swap _ _) (y ⊗ₑ x) 0 := exact (Gate.act_swa
 
 lemma last : Trip ((x ⊗ₑ y) ⊗ₑ z) (.last _ _ _) ((x ⊗ₑ z) ⊗ₑ y) 0 :=
   exact (Gate.act_last ..)
-
-lemma first : Trip (x ⊗ₑ y ⊗ₑ z) (.first _ _ _) (y ⊗ₑ x ⊗ₑ z) 0 :=
-  exact (Gate.act_first ..)
-
-lemma inter :
-    Trip ((x ⊗ₑ y) ⊗ₑ z ⊗ₑ w) (.inter _ _ _ _) ((x ⊗ₑ z) ⊗ₑ y ⊗ₑ w) 0 :=
-  exact (Gate.act_inter ..)
-
-lemma ctrl (p : ∀ i, A i → (B i ≃ B i)) {u t : ℝ} (h : u ≤ t) :
-    Trip (anch G A t ⊗ₑ anch G B u) (.ctrl p) (anch G A t ⊗ₑ anch G B u) 0 :=
-  exact (G.control p h)
 
 /-- Change total gate and bound. Can also close displacement inequalities directly. -/
 lemma finish {h : Gate A B} (t : Trip x h y r) (cost : r ≤ s') (gate : h = g) :

@@ -130,9 +130,6 @@ lemma add_cfg (a : Legit h x w) (hy : y.Good) : Legit h (x+y) w :=
 lemma left (a : Legit h x (w+u)) : Legit h x w :=
   ⟨a.valid, fun q hq => a.held q (Multiset.mem_add.mpr (.inl hq))⟩
 
-lemma right (a : Legit h x (w+u)) : Legit h x u :=
-  ⟨a.valid, fun q hq => a.held q (Multiset.mem_add.mpr (.inr hq))⟩
-
 end Legit
 
 namespace Lab

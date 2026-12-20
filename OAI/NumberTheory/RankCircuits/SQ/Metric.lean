@@ -88,11 +88,6 @@ theorem nd₁ (h : k.Portrait s X U) (g : k.Portrait s Y V) :
   rw [Flag.nd₁_eq_nowe, Flag.nd₁_eq_nowe]
   trop only [h.nowe_zero hs g, g.nowe_zero hs h]
 
-theorem ntail (h : k.Portrait s X U) (g : k.Portrait s Y V) (m : k.f.Mod a.val) :
-    (z.weave s U).ntail (z.weave s V) a ≤ₐ[z.G.res k.f.v] X.ntail Y a :=
-  Flag.ntail_le_approx (by trop only)
-    (h.weave_dist hs).left (g.weave_dist hs).left m (fun _ n _ => h.nowe hs g n)
-
 theorem nd (h : k.Portrait s X U) (g : k.Portrait s Y V) :
     (z.weave s U).nd (z.weave s V) ≤ₐ[z.G.res k.f.v] X.nd Y :=
   Flag.nd_le_approx (by trop only) (h.weave_dist hs).left (g.weave_dist hs).left
@@ -103,9 +98,6 @@ theorem nd_le (h : k.Portrait s X U) (g : k.Portrait s Y V) :
   have hw := k.weftOK hs
   xtrop only [h.nd hs g, (hw.nd U V).2, @Station.WeftOK.ratio_two z s,
     (z.weave s U).nd_nonneg (z.weave s V)]
-
-theorem unique (h : k.Portrait s X U) (g : k.Portrait s X V) : k.f.Tiny (U.nd V).val := by
-  rtrop only [h.nd_le hs g, X.nd_self, U.nd_nonneg V]
 
 variable {m : Scale}
 variable (h : k.Portrait s X U) (g : k.Portrait s Y V)

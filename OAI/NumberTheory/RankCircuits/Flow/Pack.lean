@@ -42,10 +42,6 @@ theorem budget_point (a : A) : (point a : Deck F A).Budget 0 := by
 section
 variable {x : Deck F A} {y : Deck F B} {h k : ℝ}
 
-theorem Budget.nonneg [Laws F] (p : x.Budget h) : 0 ≤ h := by
-  obtain ⟨_, _, _, _, l⟩ := p
-  exact le_trans (Finset.sum_nonneg (fun _ _ ↦ Laws.ht_nonneg _)) l
-
 theorem Budget.mono (p : x.Budget h) (l : h ≤ k) : x.Budget k := by
   obtain ⟨c, s, f, e, b⟩ := p
   exact ⟨c, s, f, e, b.trans l⟩
@@ -155,16 +151,6 @@ def map (f : A → B) (inj : Function.Injective f) : Packet F B :=
 end Packet
 
 namespace Deck
-
-theorem fresh [Good F] {s : Set A} (hs : s.Finite) (ne : s.Nonempty) :
-    ∃ p : Packet F A, p.deck.support = s ∧ F.ht p.desk = 0 ∧
-      p.deck.ent = Real.log (Nat.card s) := by
-  let := hs.fintype
-  have : Nonempty s := ne.coe_sort
-  obtain ⟨q, surj, ht, e⟩ := Good.fresh (F := F) s
-  let p := q.map Subtype.val Subtype.val_injective
-  refine ⟨p, ?_, ht, p.ent_deck.trans e⟩
-  exact (surj.range_comp Subtype.val).trans Subtype.range_coe
 
 variable [AddCommGroup A] [AddCommGroup B] [Good F]
 

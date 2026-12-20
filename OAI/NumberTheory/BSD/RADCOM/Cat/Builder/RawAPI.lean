@@ -90,10 +90,6 @@ theorem cut_inf (hu : r.good U) (hv : r.good V) :
     r.cut _ (r.good_inf hu hv) = r.cut U hu ⊓ r.cut V hv :=
   Cut.sg_injective (AddSubgroup.map_inf U V _ (r.single_injective A))
 
-theorem cut_sup (hu : r.good U) (hv : r.good V) :
-    r.cut _ (r.good_sup hu hv) = r.cut U hu ⊔ r.cut V hv :=
-  Cut.sg_injective (AddSubgroup.map_sup U V (r.single A))
-
 theorem cut_congr {U V : AddSubgroup (E A)} {hu : r.good U} {hv : r.good V}
     (e : U = V) : r.cut U hu = r.cut V hv := by subst e; rfl
 
@@ -108,12 +104,6 @@ theorem eval_mem_piece (A) {S x} (hx : x ∈ S) : r.eval A x ∈ r.piece A S := 
 theorem piece_mono (A) : Monotone (r.piece A) := fun _ _ h => AddSubgroup.map_mono h
 
 @[simp] theorem piece_bot (A) : r.piece A ⊥ = ⊥ := AddSubgroup.map_bot (r.eval A)
-
-theorem piece_inf (A S T) : r.piece A (S ⊓ T) = r.piece A S ⊓ r.piece A T :=
-  (show r.Adm S.sg from S.adm).down_inf T.adm A
-
-theorem piece_sup (A S T) : r.piece A (S ⊔ T) = r.piece A S ⊔ r.piece A T :=
-  AddSubgroup.map_sup S.sg T.sg (r.eval A)
 
 @[simp] theorem piece_cut (h : r.good U) : r.piece A (r.cut U h) = U := r.down_embed U
 

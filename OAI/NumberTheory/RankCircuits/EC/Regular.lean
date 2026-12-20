@@ -120,24 +120,6 @@ lemma Ell.pow (hf : T.Ell s f) (n : ℕ) : T.Ell s fun x ↦ f x ^ n := by
   | zero => simpa using T.ell_const (s := s) 1
   | succ n ih => simpa [pow_succ] using ih.mul hf
 
-lemma Ell.sum {ι : Type*} {t : Finset ι} {f : ι → Pt → ℂ}
-    (h : ∀ i ∈ t, T.Ell s (f i)) : T.Ell s fun x ↦ ∑ i ∈ t, f i x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using T.ell_const (s := s) 0
-  | @insert i t hi ih =>
-    simp only [Finset.sum_insert hi]
-    exact (h i (by simp)).add (ih fun j hj ↦ h _ (by simp [hj]))
-
-lemma Ell.prod {ι : Type*} {t : Finset ι} {f : ι → Pt → ℂ}
-    (h : ∀ i ∈ t, T.Ell s (f i)) : T.Ell s fun x ↦ ∏ i ∈ t, f i x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using T.ell_const (s := s) 1
-  | @insert i t hi ih =>
-    simp only [Finset.prod_insert hi]
-    exact (h i (by simp)).mul (ih fun j hj ↦ h _ (by simp [hj]))
-
 lemma Ell.translate (hf : T.Ell s f) (P : Pt) (h : ∀ x ∈ s', x+P ∈ s) :
     T.Ell s' fun x ↦ f (x+P) := by
   simpa [Ell] using hf.regular.translate P.up (S' := pr ⁻¹' s') (fun x hx ↦ by

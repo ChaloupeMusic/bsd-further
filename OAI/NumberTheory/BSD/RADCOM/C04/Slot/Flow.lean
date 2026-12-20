@@ -35,9 +35,6 @@ theorem const (c : ℝ) : HasRate (fun _ ↦ c) 0 :=
 theorem id : HasRate (fun x ↦ x) 1 :=
   fun _ _ ↦ (one_mul _).symm
 
-theorem mul_add (s b : ℝ) : HasRate (fun x ↦ s * x + b) s :=
-  fun _ _ ↦ by ring
-
 include hf
 
 theorem eq (x : ℝ) : f x = s * x + f 0 := by linarith only [hf 0 x]
@@ -47,9 +44,6 @@ theorem add (hg : HasRate g t) : HasRate (fun x ↦ f x + g x) (s+t) := by
 
 theorem sub (hg : HasRate g t) : HasRate (fun x ↦ f x - g x) (s-t) := by
   intro x y; linarith only [hf x y, hg x y]
-
-theorem const_mul (c : ℝ) : HasRate (fun x ↦ c * f x) (c*s) := by
-  intro x y; rw [← mul_sub, hf x y, mul_assoc]
 
 theorem cong (e : ∀ x, f x = g x) : HasRate g s :=
   fun x y ↦ by rw [← e, ← e, hf x y]

@@ -77,16 +77,10 @@ lemma add (hs : L.Small v s) (ht : L.Small v t) : L.Small v (s+t) :=
 lemma sub (hs : L.Small v s) (ht : L.Small v t) : L.Small v (s-t) :=
   ⟨Submodule.sub_mem _ hs.mem ht.mem, hs.le.sub' ht.le⟩
 
-lemma smul (hs : L.Small v s) {c : KB} (h : v.abs c ≤ 1) : L.Small v (c • s) :=
-  ⟨L.sects.smul_of_tower_mem _ hs.mem, by simpa using hs.le.smul h⟩
-
 lemma one : (0 : Line X).Small v 1 := ⟨one_mem, .one⟩
 
 lemma mul (hs : L.Small v s) (ht : M.Small v t) : (L+M).Small v (s*t) :=
   ⟨mul_mem hs.mem ht.mem, by simpa using hs.le.mul ht.le⟩
-
-lemma pow (hs : L.Small v s) (n : ℕ) : (n • L).Small v (s^n) :=
-  ⟨pow_mem hs.mem n, by simpa using hs.le.pow n⟩
 
 end Small
 
@@ -295,24 +289,7 @@ lemma pow (hs : Good A s a) (n : ℕ) : Good (n • A) (s^n) (n*a) := by
     rw [pow_succ, succ_nsmul, Nat.cast_succ, add_mul, one_mul]
     exact ih.mul hs
 
-lemma sum {ι : Type*} {s : Finset ι} {f : ι → LitMult E}
-    (ha : A.Allowed) (h : ∀ i ∈ s, Good A (f i) a) :
-    Good A (∑ i ∈ s, f i) a :=
-  Finset.sum_induction _ (fun x => Good A x a) (fun _ _ => add) (zero ha) h
 
-
-
-lemma prod {ι : Type*} {s : Finset ι} {f : ι → LitMult E}
-    {A : ι → HMat ℕ} {a : ι → ℝ}
-    (h : ∀ i ∈ s, Good (A i) (f i) (a i)) :
-    Good (∑ i ∈ s, A i) (∏ i ∈ s, f i) (∑ i ∈ s, a i) := by
-  classical
-  induction s using Finset.induction with
-  | empty => simpa using (Good.one (E := E))
-  | insert b s hb ih =>
-    rw [Finset.sum_insert hb, Finset.sum_insert hb, Finset.prod_insert hb]
-    rw [Finset.forall_mem_insert] at h
-    exact h.1.mul (ih h.2)
 
 lemma of_nice (ha : A.Allowed)
     (ho : ∃ F : NF, ∀ᶠ D in divFilter, (s D).Over F)
@@ -355,19 +332,11 @@ lemma add (hs : Adm A s) (ht : Adm A t) : Adm A (s+t) := by
 lemma sub (hs : Adm A s) (ht : Adm A t) : Adm A (s-t) := by
   rw [sub_eq_add_neg]; exact hs.add ht.neg
 
-lemma smul (hs : Adm A s) (c : KB) : Adm A (c • s) :=
-  hs.imp fun _ h => h.smul c
-
 lemma mul (hs : Adm A s) (ht : Adm B t) : Adm (A+B) (s*t) :=
   hs.elim fun _ h => ht.elim fun _ j => (h.mul j).adm
 
 lemma pow (hs : Adm A s) (n : ℕ) : Adm (n • A) (s^n) :=
   hs.elim fun _ h => (h.pow _).adm
-
-lemma sum {ι : Type*} {s : Finset ι} {f : ι → LitMult E}
-    (ha : A.Allowed) (h : ∀ i ∈ s, Adm A (f i)) :
-    Adm A (∑ i ∈ s, f i) :=
-  Finset.sum_induction _ _ (fun _ _ => add) (zero ha) h
 
 
 lemma prod {ι : Type*} {s : Finset ι} {f : ι → LitMult E}

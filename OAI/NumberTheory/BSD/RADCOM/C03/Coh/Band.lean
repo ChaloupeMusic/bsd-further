@@ -157,15 +157,6 @@ theorem integral_iff (h : W.FullCut A U) (k : W.FullCut B V)
     W.Integral (A.sub U) (B.sub V) p ↔ (W.lift A B p).map U ≤ V := by
   rw [h.below.integral_between k.below i, h.im_incl, k.im_incl]
 
-theorem sub_sub (h : W.FullCut A U) (k : W.FullCut (A.sub U) V) :
-    (A.sub U).sub V = A.sub ((A.incl U).map V) := by
-  rw [← h.incl]
-  conv_rhs =>
-    arg 2
-    arg 2
-    rw [← k.im_incl]
-  rw [k.below.im_trans h.below, (k.below.trans h.below).sub_im]
-
 end FullCut
 
 /-! ## Bands -/

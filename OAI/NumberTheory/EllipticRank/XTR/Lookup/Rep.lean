@@ -88,13 +88,6 @@ theorem echo_word (e : FieldPatch n I U) (g) : echo e g = hword (echo_path e g) 
 theorem echo_off (e : FieldPatch n I U) (g x u) (h : ∀ j i, u ≠ slotAt e j i) :
     echo e g x u = x u := by standardize with h; exact Local.echo_off _ _ _ _ h
 
-theorem echo_at (e : FieldPatch n I U) (g x j) (z : Packet I)
-    (h : ∀ i, x (slotAt e j i) = z i) (i) :
-    echo e g x (slotAt e j i) = g z i := by
-  standardize with h
-  have k : Local.peek (Local.row e j) x = z := funext h
-  exact k ▸ Local.echo_at ..
-
 /-- For a target menu element implanted in a patch and preserving the read partition
 there, jointly permute data and (large) reading to allow implementing that transformation
 on the reading via pure gates from the short menu. -/

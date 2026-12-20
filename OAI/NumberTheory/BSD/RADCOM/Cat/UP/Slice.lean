@@ -141,11 +141,6 @@ theorem act (hf : l.Arr n f a)
   have ov := h.over k hf hg o
   exact ⟨ov.span, ov.act.symm ▸ hg⟩
 
-theorem span (hf : l.Arr n f a)
-    (o : ∀ᶠ i in (U : Filter ι), (s i).Span (s' i) (f i)) :
-    t.Span t' a :=
-  (h.act k hf (o.mono fun _ oi => oi.over)).1
-
 end
 
 theorem same (h : l.Slices m s t) (k : l.Slices m s' t')
@@ -156,9 +151,6 @@ theorem same (h : l.Slices m s t) (k : l.Slices m s' t')
   have b := k.over h (.id_of l k.src_host) (.id_of m k.src_obj)
     (e.mono fun _ ei => ei.symm.over)
   exact a.same (le_antisymm a.hi b.hi)
-
-theorem unique (h : l.Slices m s t) (k : l.Slices m s t') : t.Same t' :=
-  h.same k (h.src.mono fun _ hi => hi.same)
 
 theorem same_tgt (h : l.Slices m s t) (e : t.Same t') : l.Slices m s t' := by
   obtain ⟨r, _, tr, a, b⟩ := h.middle
@@ -262,12 +254,5 @@ theorem Slices.of_flatten (h : l.Slices m s t) (k : m.Slices n s' t')
     ((h.src_host.and e).mono fun _ hi => hi.1.trans hi.2.host.symm)
     ((k.src_obj.and e).mono fun _ hi => hi.1.trans hi.2.obj.symm)
   exact q.same_tgt ((h.flatten k q e).same w)
-
-theorem Slices.thenDo [∀ i, (C i).Reg] [D.Reg]
-    (h : l.Slices m s t) (k : m.Slices n s' t') :
-    l.Slices n (fun i => (s i).thenDo (s' i)) (t.thenDo t') := by
-  refine h.of_flatten k ?_ (h.tgt.flatten k.tgt (h.tgt_obj.symm.trans k.tgt_host))
-  filter_upwards [h.src, k.src, h.src_obj, k.src_host] with i a b c d
-  exact a.flatten b (c.symm.trans d)
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink

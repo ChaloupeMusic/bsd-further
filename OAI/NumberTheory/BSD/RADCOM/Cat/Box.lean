@@ -144,12 +144,6 @@ theorem le_box_iff {W : C.Cut} (hw : W ≤ (X ⊞ Y).full) :
     W ≤ X.box Y U V ↔ (X.fst Y).map W ≤ U ∧ (X.snd Y).map W ≤ V := by
   rw [box_eq, le_inf_iff, map_le_iff_le_comap, map_le_iff_le_comap] <;> exact hw
 
-theorem box_le_iff {W : C.Cut} (hu : U ≤ X.full) (hv : V ≤ Y.full) :
-    X.box Y U V ≤ W ↔ U ≤ (X.inl Y).comap W ∧ V ≤ (X.inr Y).comap W := by
-  rw [box, sup_le_iff, map_le_iff_le_comap, map_le_iff_le_comap]
-  · exact hv
-  · exact hu
-
 theorem box_le_box_iff {W T : C.Cut} (hu : U ≤ X.full) (hv : V ≤ Y.full) :
     X.box Y U V ≤ X.box Y W T ↔ U ≤ W ∧ V ≤ T := by
   rw [le_box_iff (box_le_full ..), map_fst_box, map_snd_box,
@@ -231,9 +225,6 @@ theorem Iso.plus (hf : f.Iso) (hg : g.Iso) : (f ⊞ g).Iso := iso_plus.mpr ⟨hf
 
 theorem Mono.pair_left (hf : f.Mono) (g : C.Arr) : (f.pair g).Mono :=
   Mono.of_comp (g := f.tgt.fst g.tgt) (by simpa)
-
-theorem Mono.pair_right (hg : g.Mono) (h : f.src = g.src) : (f.pair g).Mono := by
-  rw [Mono, ker_pair h, hg.ker, inf_bot_eq]
 
 theorem Epi.copair_left (hf : f.Epi) (g : C.Arr) : (f.copair g).Epi :=
   Epi.of_comp (f := f.src.inl g.src) (by simpa)

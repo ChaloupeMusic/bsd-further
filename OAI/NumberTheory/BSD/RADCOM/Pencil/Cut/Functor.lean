@@ -64,19 +64,6 @@ lemma Separated.slice (h : F.Separated) {S} (hs : S ⊆ F.supp) (b) :
       rw [slice_col]
       exact h.mono hu.2 (hon.mono hs) hd hj }
 
-lemma Separated.shift (h : F.Separated) (b) :
-    (F.shift b).Separated :=
-  h.slice (Finset.Subset.refl _) b
-
-lemma Stable.shift (h : F.Stable X) (b) :
-    (F.shift b).Stable (fun u => X (u+b)) := h.slice ..
-
-lemma LexCut.shift (h : F.LexCut X) (b) :
-    (F.shift b).LexCut (fun u => X (u+b)) := h.slice ..
-
-lemma FlatCut.shift (h : F.FlatCut X) (b) :
-    (F.shift b).FlatCut (fun u => X (u+b)) := h.slice ..
-
 /-! ## Pushforward -/
 
 variable (L : C.Map D)

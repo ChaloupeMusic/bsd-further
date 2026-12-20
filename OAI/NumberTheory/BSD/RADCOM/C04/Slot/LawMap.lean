@@ -38,9 +38,6 @@ theorem of_map (φ : C.Map D) [φ.Total] [φ.Faithful] (hx : X.Valid)
 theorem right [C.Tensor] (hx : X.RadialLaws P) (Z : C.Ob) : (X.right Z).RadialLaws P :=
   hx.map Z.tensorRight
 
-theorem left [C.Tensor] (hx : X.RadialLaws P) (Z : C.Ob) : (X.left Z).RadialLaws P :=
-  hx.map Z.tensorLeft
-
 end RadialLaws
 
 namespace RFLaws
@@ -63,9 +60,6 @@ theorem of_map (φ : C.Map D) [φ.Total] [φ.Faithful] (hx : X.Valid)
 
 theorem right [C.Tensor] (hx : X.RFLaws P) (Z : C.Ob) : (X.right Z).RFLaws P :=
   hx.map Z.tensorRight
-
-theorem left [C.Tensor] (hx : X.RFLaws P) (Z : C.Ob) : (X.left Z).RFLaws P :=
-  hx.map Z.tensorLeft
 
 end RFLaws
 

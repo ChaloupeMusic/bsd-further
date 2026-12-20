@@ -65,11 +65,6 @@ lemma grade (h : adm A) : X.grade = Y.grade := (good h).grade
 lemma sub (ha : adm A) (ha' : adm A') : adm (A-A') := by
   rw [sub_eq_add_neg]; exact add ha (neg ha')
 
-lemma sum {ι : Type*} {s : Finset ι} {A : ι → X.Mat Y}
-    (hx : ob X) (hy : ob Y) (hd : X.grade = Y.grade) (h : ∀ i ∈ s, adm (A i)) :
-    adm (∑ i ∈ s, A i) :=
-  Finset.sum_induction _ _ (fun _ _ => add) (zero hx hy hd) h
-
 lemma both {B : Z.Mat T} (ha : adm A) (hb : adm B) (hd : X.grade = Z.grade) :
     adm (A.both B) := by
   rw [Mat.both_pair]

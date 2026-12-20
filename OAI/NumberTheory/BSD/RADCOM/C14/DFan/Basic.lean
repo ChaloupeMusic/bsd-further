@@ -28,9 +28,6 @@ include h
 
 theorem stable_hi : DFanStable hi a P hi := h.dual.stable_lo
 
-theorem comp (f : Λ' → Λ) (hf : Function.Injective f) : IsDFan hi a (P ∘ f) :=
-  h.dual.comp f hf
-
 theorem pair_one (hg : g ∉ s) (hc : 0 ≤ c) (hd : ∀ i ∈ s, 0 ≤ d i) (he : c + s.sum d = a) :
     DFanPair a P (P g c) (s.sup (fun i => P i (d i))) := by
   have t := h.dual.pair_one hg hc hd he
@@ -71,10 +68,6 @@ namespace DFanStable
 
 theorem inf (hu : DFanStable hi a P u) (hv : DFanStable hi a P v) :
     DFanStable hi a P (u ⊓ v) := hu.dual.sup hv
-
-theorem fmeet {t : Finset κ} {e : κ → L} (hu : DFanStable hi a P u)
-    (k : ∀ i ∈ t, DFanStable hi a P (e i)) :
-    DFanStable hi a P (fmeet u t e) := hu.dual.fjoin (f := toDual ∘ e) k
 
 variable [IsModularLattice L]
 

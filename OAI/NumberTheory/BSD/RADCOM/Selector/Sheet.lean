@@ -148,16 +148,6 @@ theorem stable_of_le_singleton {a} (h : U ≤ P.cut {a}) : P.Stable U where
         P.cut_empty]
       exact bot_le
 
-theorem stable_iff [Finite α] (h : U ≤ X.full) :
-    P.Stable U ↔ ∀ a, (P {a}).arr.map U ≤ U := by
-  refine ⟨fun k _ ↦ k.map_le _, fun k ↦ ⟨h, fun s ↦ ?_⟩⟩
-  have hs := s.toFinite
-  induction s, hs using Set.Finite.induction_on with
-  | empty => simp
-  | @insert a s ha _ ih =>
-    rw [P.event_insert ha, Ob.Hom.arr_add]
-    exact (Arr.map_add_le ..).trans (sup_le (k a) ih)
-
 section Intertwine
 variable (Q : Selector Y.End α) {f : C.Arr}
 
@@ -179,13 +169,6 @@ variable {P Q}
 theorem map_cut_le (h : P.Intertwines Q f) (s) :
     f.map (P.cut s) ≤ Q.cut s :=
   (P.intertwines_iff Q h.on).mp h s
-
-theorem comp {R : Selector Z.End α} {g : C.Arr}
-    (k : Q.Intertwines R g) (h : P.Intertwines Q f) :
-    P.Intertwines R (g ⊚ f) where
-  on := k.on.comp h.on
-  comm s := by
-    rw [Arr.comp_assoc, h.comm, ← Arr.comp_assoc, k.comm, Arr.comp_assoc]
 
 theorem stable_map (h : P.Intertwines Q f) (hu : P.Stable U) : Q.Stable (f.map U) where
   le_full := by rw [← h.on.tgt]; exact f.map_le_full _

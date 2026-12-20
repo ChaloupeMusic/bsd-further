@@ -55,8 +55,6 @@ theorem robust : p.op.Robust c p.q p.base := h
 
 theorem good : p.op.Good c p.q p.base := h.robust.good
 
-theorem rational : p.op.Rational c p.base := h.robust.rational
-
 theorem law : c.Law := h.good.law
 
 theorem ok : S.Ok p.base := h.good.ok

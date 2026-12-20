@@ -180,10 +180,6 @@ theorem SplitAt.inter (h : SplitAt S w) (h' : SplitAt U w) : SplitAt (S ∩ U) w
   intro i j ne
   rw [Finset.mem_inter, Finset.mem_inter, h ne, h' ne]
 
-theorem SplitAt.union (h : SplitAt S w) (h' : SplitAt U w) : SplitAt (S ∪ U) w := by
-  intro i j ne
-  rw [Finset.mem_union, Finset.mem_union, h ne, h' ne]
-
 theorem SplitAt.of_on (h : w.On S) : SplitAt S w :=
   fun _ _ ne => iff_of_true (h.1 ne) (h.2 ne)
 

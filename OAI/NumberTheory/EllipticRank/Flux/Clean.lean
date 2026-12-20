@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Charge
 
@@ -110,12 +111,3 @@ theorem bare_dst (h : Clean f) (hf : f.Surjective) : Bare Y := by
   have s := h.charge_preimage hf ⊤
   rw [Hom.preimage_top,h.zero_num] at s
   exact ⟨s.symm,h.zero_den⟩
-
-theorem symm {e : X ≃ₕ Y} (h : Clean e.hom) : Clean e.symm.hom := by
-  have k := h.washed_graph.viaPre ((Spell.snd Y X).pair (Spell.fst Y X))
-    ((h.bare_dst e.surjective).prod (h.bare_src e.injective))
-  change Washed e.symm.hom.graph
-  convert k using 1
-  ext; simp
-  rw [←e.apply_inj,e.apply_symm_apply]
-  exact eq_comm

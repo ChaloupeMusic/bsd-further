@@ -67,9 +67,6 @@ theorem inv_rename (e : I ≃ K) (Y : C.Ob) :
   (iso_rename ..).inv_eq_of_left (by wt)
     (by rw [rename_rename, Equiv.symm_trans_self, rename_refl, src_rename])
 
-theorem rename_one (e : I ≃ K) : X.rename e 1 = reTen (fun _ => X) e := by
-  rw [rename, id_one, mul_one]
-
 theorem rename_mul (e : I ≃ K) (Y Z : C.Ob) :
     X.rename e (Y * Z) = X.rename e Y * Z.id := by
   rw [rename, rename, id_mul, mul_assoc]

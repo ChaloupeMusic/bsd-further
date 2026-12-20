@@ -162,8 +162,5 @@ include ha
 theorem chain [LinearOrder γ] (hg : g.Chain) : h.Chain :=
   ha.toBundle.chain fun _ => hg
 
-theorem reindex {κ : Type*} [Finite κ] (e : κ ≃ ι) :
-    Amp g h (a.reindex e) (b.reindex e) := ⟨ha.toBundle.reindex e, ha.src⟩
-
 end Amp
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Fil

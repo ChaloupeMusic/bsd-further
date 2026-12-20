@@ -62,7 +62,6 @@ theorem map_map (g : M → N) :
     (p.push w x).scale c = (p.scale c).push (c * w) x := scale_append ..
 
 theorem scale_map : (p.map f).scale c = (p.scale c).map f := rfl
-theorem scale_scale : (p.scale w).scale c = p.scale (c * w) := by ext <;> simp [mul_assoc]
 @[simp] theorem scale_one : p.scale 1 = p := by ext <;> simp
 
 @[simp] theorem empty_nonneg : (empty (L := L)).Nonneg := fun i ↦ i.elim
@@ -77,8 +76,6 @@ variable {p q w c x f}
 theorem Nonneg.map (hp : p.Nonneg) (f : L → M) : (p.map f).Nonneg := hp
 theorem Nonneg.scale (hp : p.Nonneg) (hc : 0 ≤ c) : (p.scale c).Nonneg :=
   fun i ↦ mul_nonneg hc (hp i)
-theorem Nonneg.append (hp : p.Nonneg) (hq : q.Nonneg) : (p.append q).Nonneg :=
-  (append_nonneg ..).mpr ⟨hp, hq⟩
 theorem Nonneg.push (hp : p.Nonneg) (hw : 0 ≤ w) (x : L) : (p.push w x).Nonneg :=
   (push_nonneg ..).mpr ⟨hp, hw⟩
 theorem Nonneg.reindex (hp : p.Nonneg) (r : κ → ι) : (p.reindex r).Nonneg := fun i ↦ hp (r i)

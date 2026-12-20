@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Color
@@ -84,8 +85,6 @@ lemma Ur.res (h : V.Ur) : r.Ur := by
 lemma Tame.res (h : V.Tame) : r.Tame := by
   intro g hg
   exact (V.reduction g).unique (by rw [h g hg]; exact .one)
-
-lemma Ur.tame (h : V.Ur) : V.Tame := fun g hg => h g (wild_le_inertia q hg)
 
 lemma Ur.finIn (h : V.Ur) : V.FinIn :=
   (Set.finite_singleton 1).subset (Set.range_subset_iff.mpr fun g =>

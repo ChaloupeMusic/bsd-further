@@ -99,12 +99,6 @@ lemma OK.uniform (rs : List (Row p D)) {h : E → ℝ} (i : Licit h) :
 lemma OK.full {h : E → ℝ} (i : Licit h) :
     OK (Folio.full p D h) := .uniform _ i
 
-lemma OK.comp {l : Folio p D E} (i : OK l) (g : D' →+ D) :
-    OK (l.comp g) := by
-  rintro _ hr
-  obtain ⟨_,hk,rfl⟩ := List.mem_map.mp hr
-  exact i _ hk
-
 @[simp] lemma On_nil : On Ω ([] : Folio p D E) := by simp [On]
 
 @[simp] lemma On_append :
@@ -119,12 +113,6 @@ lemma On.uniform (rs : List (Row p D)) {h : E → ℝ} (i : Within Ω h) :
 
 lemma On.full {h : E → ℝ} (i : Within Ω h) :
     On Ω (Folio.full p D h) := .uniform _ i
-
-lemma On.comp {l : Folio p D E} (i : On Ω l) (g : D' →+ D) :
-    On Ω (l.comp g) := by
-  rintro _ hr
-  obtain ⟨_,hk,rfl⟩ := List.mem_map.mp hr
-  exact i _ hk
 
 
 end Folio

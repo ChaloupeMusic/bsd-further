@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Place
 
@@ -21,10 +22,5 @@ theorem TensorLift.mul {p : Nat.Primes} {f g : Gal(K/ℚ) → K}
 
 theorem TensorLift.one (p : Nat.Primes) : TensorLift p (1 : Gal(K/ℚ) → K) :=
   fun S _ => S.one_mem
-
-theorem TensorLift.prod {p : Nat.Primes} {I : Type*} {s : Finset I}
-    {f : I → Gal(K/ℚ) → K} (h : ∀ i ∈ s, TensorLift p (f i)) :
-    TensorLift p (∏ i ∈ s, f i) :=
-  fun S k => S.prod_mem (fun i hi => h i hi S k)
 
 end OAI.NumberTheory.RankCircuits.Square

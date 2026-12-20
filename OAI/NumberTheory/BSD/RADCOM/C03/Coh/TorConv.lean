@@ -34,11 +34,6 @@ theorem congr (x : W.TorConv A l X U) (e : X =ᶠ[l] Y) : W.TorConv A l Y U :=
   ⟨x.tor, x.le, (x.eventually_le.and e).mono (fun _ ⟨u, h⟩ => h ▸ u),
     x.tends.congr' (e.mono (fun _ => congrArg (W.charge.d1 · U)))⟩
 
-theorem comp (x : W.TorConv A l X U)
-    {κ : Type*} {m : Filter κ} {f : κ → ι} (h : Tendsto f m l) :
-    W.TorConv A m (fun j => X (f j)) U :=
-  ⟨x.tor, x.le, h.eventually x.eventually_le, x.tends.comp h⟩
-
 theorem of_bound (t : W.Tor A) (u : U ≤ A.full)
     {b : ι → ℝ} (h : Tendsto b l (𝓝 0))
     (bd : ∀ᶠ i in l, X i ≤ A.full ∧ W.charge.d1 (X i) U ≤ b i) :
@@ -66,21 +61,9 @@ theorem inf (x : W.TorConv A l X U) (y : W.TorConv A l Y V) :
   filter_upwards [x.eventually_le, y.eventually_le] with i u v
   exact ⟨inf_le_left.trans u, x.tor.strict.d1_inf_le u v x.le y.le⟩
 
-theorem sup (x : W.TorConv A l X U) (y : W.TorConv A l Y V) :
-    W.TorConv A l (fun i => X i ⊔ Y i) (U ⊔ V) := by
-  have b := x.tends.add y.tends
-  rw [add_zero] at b
-  refine of_bound x.tor (sup_le x.le y.le) b ?_
-  filter_upwards [x.eventually_le, y.eventually_le] with i u v
-  exact ⟨sup_le u v, x.tor.strict.d1_sup_le u v x.le y.le⟩
-
 theorem gap (x : W.TorConv A l X U) (y : W.TorConv A l Y V) :
     Tendsto (fun i => W.charge.gap (X i) (Y i)) l (𝓝 (W.charge.gap U V)) :=
   x.charge.sub (x.inf y).charge
-
-theorem d1 (x : W.TorConv A l X U) (y : W.TorConv A l Y V) :
-    Tendsto (fun i => W.charge.d1 (X i) (Y i)) l (𝓝 (W.charge.d1 U V)) :=
-  (x.gap y).add (y.gap x)
 
 theorem le_of_le [l.NeBot] (x : W.TorConv A l X U) (y : W.TorConv A l Y V)
     (h : ∀ᶠ i in l, X i ≤ Y i) : U ≤ V :=

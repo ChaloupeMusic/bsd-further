@@ -73,8 +73,6 @@ def m : G.R := (P ⊔ Q).H - Q.H
 @[legal] theorem legal_m : Legal (@m G _ C B) := by unfold m; legal
 
 theorem k_le : P.K ≤ P.U := inf_le_left
-theorem nonneg : 0 ≤ P.H := sub_nonneg.mpr (P.a.mono P.k_le)
-
 
 @[simp] theorem mem_K {o : Obs G} {x : P.X.El o} : x ∈ₕ P.K ↔ x ∈ₕ P.U ∧ P.f x = 0 := by simp [K]
 

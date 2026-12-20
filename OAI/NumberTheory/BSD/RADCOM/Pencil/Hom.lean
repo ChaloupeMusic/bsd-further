@@ -220,14 +220,6 @@ theorem ex_congr (h : F.IsoOn G a F.dom) (hg : G.Ex) (hs : F.supp = G.supp)
     (hd : F.dom = G.dom) : F.Ex :=
   h.ex hg (le_of_eq hs) (le_of_eq hd) (by rw [hs, hd]; exact hg.toDomain)
 
-theorem rawLex_congr (h : F.IsoOn G a F.dom) (hg : G.RawLex) (hs : F.supp = G.supp)
-    (hd : F.dom = G.dom) : F.RawLex :=
-  h.rawLex hg (le_of_eq hs) (le_of_eq hd) (by rw [hs, hd]; exact hg.toGrid)
-
-theorem rawEx_congr (h : F.IsoOn G a F.dom) (hg : G.RawEx) (hs : F.supp = G.supp)
-    (hd : F.dom = G.dom) : F.RawEx :=
-  h.rawEx hg (le_of_eq hs) (le_of_eq hd) (by rw [hs, hd]; exact hg.toGrid)
-
 end IsoOn
 
 theorem EqOn.isoOn (h : F.EqOn G D) : F.IsoOn G F.id D :=
@@ -251,9 +243,6 @@ theorem Iso.toHom (h : F.Iso G a) : F.Hom G a := h.toHomOn
 theorem Hom.left (h : F.Hom G a) (hd : F.dom ⊆ G.dom) : F.HomOn G a F.dom :=
   h.mono fun _ hu => ⟨hu, hd hu⟩
 
-theorem Hom.right (h : F.Hom G a) (hd : G.dom ⊆ F.dom) : F.HomOn G a G.dom :=
-  h.mono fun _ hu => ⟨hd hu, hu⟩
-
 theorem Iso.left (h : F.Iso G a) (hd : F.dom ⊆ G.dom) : F.IsoOn G a F.dom :=
   h.mono fun _ hu => ⟨hu, hd hu⟩
 
@@ -262,11 +251,6 @@ theorem Iso.right (h : F.Iso G a) (hd : G.dom ⊆ F.dom) : F.IsoOn G a G.dom :=
 
 theorem Hom.refl (F : Pen T C) : F.Hom F F.id := HomOn.refl ..
 theorem Iso.refl (F : Pen T C) : F.Iso F F.id := IsoOn.refl ..
-
-theorem Hom.comp (hb : G.Hom H b) (ha : F.Hom G a) (hd : F.dom ∩ H.dom ⊆ G.dom) :
-    F.Hom H (fun u => b u ⊚ a u) :=
-  (hb.mono (Set.subset_inter hd Set.inter_subset_right)).comp
-    (ha.mono (Set.subset_inter Set.inter_subset_left hd))
 
 theorem Iso.comp (hb : G.Iso H b) (ha : F.Iso G a) (hd : F.dom ∩ H.dom ⊆ G.dom) :
     F.Iso H (fun u => b u ⊚ a u) :=

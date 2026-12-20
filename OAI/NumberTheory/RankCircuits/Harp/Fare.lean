@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Harp.Play
@@ -58,11 +59,6 @@ variable {E}
   ★[j := job E](∀ p, (j.floatCost n t).Cost (u p))
 
 variable {n : ℕˢ} {t : ℝˢ} {u : Line E}
-
-theorem Billed.mono (h : Billed n t u) {m : ℕˢ} {s : ℝˢ}
-    (nm : n ≤ m) (ts : t ≤ s) : Billed m s u := by
-  standardize with h nm ts
-  exact fun p => (h p).mono (Job.floatCost_mono _ nm ts)
 
 theorem Billed.mul (h : Billed n t u) {m : ℕˢ} {s : ℝˢ} {v : Line E}
     (g : Billed m s v) : Billed (n+m) (t+s) (u*v) := by

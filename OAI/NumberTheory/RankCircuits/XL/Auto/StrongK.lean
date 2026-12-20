@@ -30,12 +30,6 @@ def upper (a : ZHat) : KA := fun q => GL2.upper (a q)
 
 @[simp] lemma det_upper (a : ZHat) : det (upper a) = 1 := funext fun _ => GL2.det_upper _
 
-lemma upper_add (a b : ZHat) : upper (a+b) = upper a * upper b :=
-  funext fun _ => GL2.upper_add ..
-
-lemma upper_neg (a : ZHat) : upper (-a) = (upper a)⁻¹ :=
-  funext fun _ => GL2.upper_neg _
-
 lemma continuous_upper : Continuous upper :=
   continuous_pi fun q => GL2.continuous_upper.comp (continuous_apply q)
 

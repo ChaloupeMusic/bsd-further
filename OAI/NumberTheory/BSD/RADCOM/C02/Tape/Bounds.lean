@@ -246,9 +246,6 @@ lemma bound_of_op (h : (Op.ofMatrix A).Bound a) : A.Bound a := by
   change _ ≤ mag ((A i).mulVec _)
   simpa using h1
 
-lemma Bound.mono (h : A.Bound a) (hab : a ≤ b) : A.Bound b :=
-  bound_of_op (h.op.mono hab)
-
 omit [NumberField F] in
 lemma ofMatrix_mul (B : Mat F e r) (A : Mat F d e) :
     Op.ofMatrix (fun i => B i * A i) = (Op.ofMatrix B).comp (Op.ofMatrix A) := by

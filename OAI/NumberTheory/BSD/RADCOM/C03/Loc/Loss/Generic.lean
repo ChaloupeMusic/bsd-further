@@ -89,9 +89,5 @@ variable {W}
 theorem loss (h : W.Isogeny A B f) : W.loss f = W.d B - W.d A := by
   rw [W.loss_of_mono h.on h.target h.mono, h.generic.epi.im, (W.η.arr_on h.on).tgt, deg_full]
 
-theorem loss_eq_zero (h : W.Isogeny A B f) : W.loss f = 0 ↔ f.Iso := by
-  rw [W.loss_eq_zero_iff_epi h.on h.target h.generic.epi]
-  exact ⟨fun e => ⟨h.mono, e⟩, Arr.Iso.epi⟩
-
 end Isogeny
 end OAI.NumberTheory.BSD.RADCOM.Coh

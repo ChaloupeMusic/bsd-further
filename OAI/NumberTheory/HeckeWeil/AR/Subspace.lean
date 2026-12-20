@@ -84,13 +84,8 @@ instance : MetricSpace (Region S) := MetricSpace.induced val val_injective infer
 lemma isometry_val : Isometry (val : Region S → X) :=
   Isometry.of_dist_eq fun _ _ => rfl
 
-lemma dist_val (x y : Region S) : dist x.val y.val = dist x y := rfl
-
 @[fun_prop] lemma continuous_val : Continuous (val : Region S → X) :=
   isometry_val.continuous
-
-lemma size_val [Zero X] [Pointed S] (x : Region S) : size x.val = size x := rfl
-lemma pair_val [Zero X] [Pointed S] (x y : Region S) : pair x.val y.val = pair x y := rfl
 
 end
 
@@ -123,8 +118,6 @@ instance [Len X] : Len (Region S) := ⟨fun x => len x.val⟩
 instance [ValLat X] [Lat S] : ValLat (Region S) where
   len_mono _ _ h := len_mono (le_val.mpr h)
   len_val x y := ValLat.len_val x.val y.val
-
-lemma gap_val [ValLat X] [Lat S] (x y : Region S) : gap x.val y.val = gap x y := rfl
 
 instance [Shift X] [ShiftClosed S] : Shift (Region S) where
   shift x t := ⟨shift x.val t, ShiftClosed.shift_mem x.mem t⟩

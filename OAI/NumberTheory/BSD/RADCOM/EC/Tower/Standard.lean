@@ -34,11 +34,6 @@ lemma nsmul (h : A.Doubled g c) (n : ℕ) : (n • A).Doubled g c :=
 lemma zsmul (h : A.Doubled g c) (n : ℤ) : (n • A).Doubled g c :=
   ⟨by rw [smul_comm]; exact h.half.zsmul _⟩
 
-lemma sum {α : Type*} {s : Finset α} {f : α → HMat ι}
-    (h : ∀ i ∈ s, (f i).Doubled g c) :
-    (∑ i ∈ s, f i).Doubled g c :=
-  ⟨by rw [Finset.smul_sum]; exact .sum fun i hi => (h i hi).half⟩
-
 lemma mono {p : Prop} (h : A.Doubled g c) (hp : g → p) :
     A.Doubled p c := ⟨h.half.int_mono hp⟩
 

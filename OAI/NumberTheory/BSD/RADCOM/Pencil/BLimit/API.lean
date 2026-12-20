@@ -19,9 +19,6 @@ variable {ι : Type*} {U : Ultrafilter ι} {W : ι → Coh} {V : Coh}
   {L : Ultra U W V} {F : ∀ i, Pen T (W i).C} {G G' : Pen T V.C}
   {b b' : HMat ℕ → L.BLink} {D : Set (HMat ℕ)}
 
-theorem BSource.admissible (p : BSource L F D b) : Admissible U F D :=
-  fun _ hu => (b _).adm.congr ((p.src hu).mono fun _ e => e.symm)
-
 namespace BPass
 
 theorem r (p : BPass L F G D b) {u} (hu : u ∈ D) :

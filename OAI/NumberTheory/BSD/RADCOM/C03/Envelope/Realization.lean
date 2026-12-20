@@ -67,9 +67,6 @@ theorem d (a : S.Ok A) : W.d (r.send A) = c.d A := by
   rw [← W.deg_full, Chart.d, ← r.eta a]
   exact r.deg ((r.reg a).mp (r.bundle a).reg_full)
 
-theorem rank (a : S.Ok A) : W.r (r.send A) = (S.η A).rk := by
-  rw [Coh.r, r.eta a]
-
 theorem metric (h : r.Onto) (cm : W.G.Complete) (hc : c.Closed) :
     W.Metric where
   complete := cm
@@ -178,10 +175,6 @@ variable {q : S.Shapes}
 theorem sub (hf : c.Full q) (x : c.Reg A X) :
     r.send (q.sub A X) = W.pre (r.send A) X :=
   r.sub_of_tight (hf.incl x) x
-
-theorem quot (hf : c.Full q) (x : c.Reg A X) :
-    r.send (q.quot A X) = W.post (r.send A) X :=
-  r.quot_of_tight (hf.proj x) x
 
 theorem move (hf : c.Full q) (a : S.Ok A) (s : f.src = S.η A) (i : f.Iso) :
     r.send (q.move A f) = W.transport (r.send A) f :=

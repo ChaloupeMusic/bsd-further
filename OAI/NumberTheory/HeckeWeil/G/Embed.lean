@@ -57,9 +57,6 @@ lemma dil [Lat W] [Lat V] [Conic W] [Conic V] (t : ℝ) (x : W A) :
   intro t z
   rw [← chord_zero_left, e.chord, e.zero, chord_zero_left]
 
-lemma cadd [Lat W] [Lat V] [Conic W] [Conic V] (x y : W A) :
-    e (cadd x y) = cadd (e x) (e y) := by simp [cadd_eq, e.dil, e.chord]
-
 abbrev refl (W : Web F) : Emb W W where
   map x := x
   zero _ := rfl

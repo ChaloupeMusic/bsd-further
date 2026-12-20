@@ -14,10 +14,6 @@ variable {b : Budget} {X : Obj.{u}} {Y : Obj.{v}}
 
 namespace Brief
 
-theorem pick (hX : Brief b X) {p : IPred X} (hp : Brief b p) (h : ∃ x, x ∈ p) :
-    ∃ x, Brief b x ∧ x ∈ p :=
-  ⟨★(Classical.choose h), by brief, ★(Classical.choose_spec h)⟩
-
 /-- Recover Brief preimages. -/
 theorem pullback (hX : Brief b X) {f : X ⟶ᵢ Y} (hf : Brief b f)
     {y : Y} (hy : Brief b y) (h : ∃ x, f x = y) :

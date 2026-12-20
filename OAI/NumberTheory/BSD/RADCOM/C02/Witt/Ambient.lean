@@ -75,12 +75,6 @@ lemma Length.Chain.prodLat {t : Prop} (h : Chain t L ⊤ a) (g : Chain t K ⊤ b
   · rw [← ambMap_comp_apply, AddMonoidHom.fst_comp_inl, ambMap_id, LinearMap.id_apply, sub_self]
     exact L.zero_mem
 
-lemma Sized.prodLat (h : Sized L ⊤) (g : Sized K ⊤) : Sized (prodLat L K) ⊤ :=
-  (h.len_spec.prodLat g.len_spec).sized
-
-lemma Tight.prodLat (h : Tight L ⊤) (g : Tight K ⊤) : Tight (prodLat L K) ⊤ :=
-  (h.len_spec.prodLat g.len_spec).tight
-
 lemma Sized.prodLat_eq (h : Sized L ⊤) (g : Sized K ⊤) :
     colength (Witt.prodLat L K) = colength L + colength K :=
   (h.len_spec.prodLat g.len_spec).len_eq

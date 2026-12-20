@@ -23,10 +23,6 @@ theorem penLoss_eq (r) : z.penLoss r =
     topS.res (Q 1100) • Loss.rsum (fun i => z.leash (peg z.E r i)) :=
   z.harp.band_pen _ r
 
-theorem band_pen (a : ℝˢ) (r) :
-    z.harp.band (topAudible a) (pen z.E r) = z.penLoss r := by
-  rw [penLoss_eq]; exact z.harp.band_pen _ _
-
 theorem part_pen (r i) : Loss.Part z.sounds
     (topS.res (Q 1100) • z.leash (peg z.E r i)) (z.penLoss r) := by
   rw [penLoss_eq]

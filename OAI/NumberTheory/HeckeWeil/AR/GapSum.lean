@@ -117,30 +117,8 @@ namespace Nominal
 variable {w : α → ℝ} {e : ℝ} (h : Nominal s x w e)
 include h
 
-lemma mono {e' : ℝ} (he : e ≤ e') : Nominal s x w e' := le_trans h he
-
 lemma error : (∑ i ∈ s, |len (x i) - w i|) ≤ e :=
   le_trans (le_add_of_nonneg_right (redundancy_nonneg ..)) h
-
-lemma direct : redundancy s x ≤ e := by
-  unfold Nominal at h
-  refine le_trans (le_add_of_nonneg_left ?_) h
-  exact Finset.sum_nonneg (fun i _ => abs_nonneg _)
-
-lemma subset (ht : t ⊆ s) : Nominal t x w e :=
-  le_trans (add_le_add
-    (Finset.sum_le_sum_of_subset_of_nonneg ht (fun _ _ _ => abs_nonneg _))
-    (redundancy_subset ht x)) h
-
-lemma sum_len : |(∑ i ∈ s, len (x i)) - ∑ i ∈ s, w i| ≤ e := by
-  rw [← Finset.sum_sub_distrib]
-  exact le_trans (Finset.abs_sum_le_sum_abs ..) h.error
-
-lemma span : |len (s.sup x) - ∑ i ∈ s, w i| ≤ e := by
-  rw [len_sum_eq, sub_right_comm, ← Finset.sum_sub_distrib]
-  refine le_trans (abs_sub _ _) ?_
-  rw [abs_of_nonneg (redundancy_nonneg ..)]
-  exact le_trans (add_le_add (Finset.abs_sum_le_sum_abs ..) le_rfl) h
 
 end Nominal
 

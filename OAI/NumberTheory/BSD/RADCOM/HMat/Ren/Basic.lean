@@ -30,10 +30,6 @@ theorem ren_diagId [DecidableEq κ] (hf : Set.InjOn f s) :
     (diagId s).ren f = diagId (s.image f) :=
   ext (QMat.ren_diagId hf)
 
-theorem ren_one [Finite ι] [Finite κ] (hf : Function.Bijective f) :
-    (1 : HMat ι).ren f = 1 :=
-  ext (QMat.ren_one hf)
-
 theorem On.ren_apply (h : A.On s) (hf : Set.InjOn f s) {i j}
     (hi : i ∈ s) (hj : j ∈ s) :
     A.ren f (f i) (f j) = A i j :=
@@ -117,10 +113,6 @@ theorem posDefOn_ren (hf : Function.Injective f) :
     (A.ren f).PosDefOn (s.image f) ↔ A.PosDefOn s :=
   posDefOn_iff_of_bijOn (bijOn_finsetImage hf.injOn) fun _ _ _ _ =>
     ren_apply _ hf _ _
-
-theorem PosDefOn.ren (h : A.PosDefOn s) (hf : Function.Injective f) :
-    (A.ren f).PosDefOn (s.image f) :=
-  (posDefOn_ren hf).mpr h
 
 end Restr
 

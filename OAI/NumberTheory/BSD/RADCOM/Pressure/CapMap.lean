@@ -45,10 +45,6 @@ variable {W : Coh} {A B : W.C.Ob} {f : W.G.Arr} {x y z : W.G.Cut}
 section
 variable [W.Metric]
 
-lemma Bundle.usc_cap (hA : W.Bundle A) :
-    UpperSemicontinuous fun p : W.G.Cut × ℝ => W.cap A p.1 p.2 :=
-  hA.good.usc_cap
-
 lemma Bundle.tendsto_cap (hA : W.Bundle A) {ι : Type*} {l : Filter ι}
     {p : ι → W.G.Cut} {g : ι → ℝ} {t : ℝ}
     (tx : Tendsto p l (𝓝 x)) (le : ∀ᶠ i in l, x ≤ p i) (tt : Tendsto g l (𝓝 t)) :

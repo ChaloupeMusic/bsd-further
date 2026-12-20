@@ -73,15 +73,6 @@ lemma pull (hf : CanRen s f) (ha : A.PD s) :
     CanPull A (.selectOn s f) :=
   hf.pull_of_subset ha (Finset.Subset.refl s)
 
-lemma disjoint (hf : CanRen (s ∪ t) f) (h : Disjoint s t) :
-    Disjoint (s.image f) (t.image f) := by
-  apply Finset.disjoint_left.mpr
-  intro i hi hi'
-  obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hi
-  obtain ⟨k, hk, he⟩ := Finset.mem_image.mp hi'
-  have e := hf.inj (Finset.mem_union_right _ hk) (Finset.mem_union_left _ hj) he
-  exact Finset.disjoint_left.mp h hj (e ▸ hk)
-
 end CanRen
 
 lemma CanPull.diagId (ha : A.PD s) : CanPull A (.diagId s) where

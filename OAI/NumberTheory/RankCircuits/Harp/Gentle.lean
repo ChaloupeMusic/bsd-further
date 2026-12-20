@@ -65,25 +65,15 @@ variable {z} {c : ToneSpace z.E ⟶ᵢ I} {X Y : z.Z.Pt}
 
 namespace Mellow
 
-theorem mono (h : z.Mellow c X) {d : ToneSpace z.E ⟶ᵢ J}
-    (m : ∀ p q, c p = c q → d p = d q) : z.Mellow d X :=
-  fun u a k => h u a fun p q e => k p q (m p q e)
-
 theorem zero : z.Mellow c 0 := fun _ _ _ => (z.sound _).map_zero
 
 theorem const (s) : z.Mellow c (z.Z.const s) := fun _ _ _ => (z.sound _).map_const s
-
-theorem shift (h : z.Mellow c X) (s) : z.Mellow c (X.shift s) := by
-  intro u a k; rw [(z.sound u).map_shift,h u a k]
 
 theorem play (h : z.Mellow c X) {f} (hf : f ∈ z.sounds) : z.Mellow c (f X) := by
   intro u a k
   change (z.sound u * f) X = _
   rw [(z.sounds_comm _ (z.mem_sounds a) _ hf).eq]
   exact congrArg f (h u a k)
-
-theorem sound (h : z.Mellow c X) {u} (a : Vivid u) : z.Mellow c (z.sound u X) :=
-  h.play (z.mem_sounds a)
 
 theorem prox {L} (h : Loss.Mute z.sounds L) (w) {P : Pin → z.Z.Pt}
     (g : ∀ p, z.Mellow c (P p)) : z.Mellow c (L.prox w P) := by
@@ -94,9 +84,6 @@ theorem prox {L} (h : Loss.Mute z.sounds L) (w) {P : Pin → z.Z.Pt}
 theorem motion (h : z.Gentle X) (s) : z.Gentle (z.motion s X) := by
   intro u a k
   rw [z.sound_motion_apply a,h _ (a.reprise s) (k.reprise s)]
-
-theorem shade (h : z.Gentle X) {v} (a : Vivid (shade v)) : z.sound (shade v) X = X :=
-  h _ a (dyed_shade _)
 
 end Mellow
 

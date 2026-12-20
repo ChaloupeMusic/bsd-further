@@ -105,14 +105,6 @@ theorem killed_iff_outgoing (p : 0 ≤ h) :
 namespace Killed
 variable {v}
 
-theorem incoming (a : v.Killed h A) :
-    v.incoming h A = (v.shift (-h) A).zero A :=
-  (v.killed_iff_incoming a.nonneg).mp a
-
-theorem outgoing (a : v.Killed h A) :
-    v.outgoing h A = A.zero (v.shift h A) :=
-  (v.killed_iff_outgoing a.nonneg).mp a
-
 theorem tor (a : v.Killed h A) : W.Tor A := by
   rw [W.tor_iff, ← v.eta_power a.nonneg, a.power, W.η.cut_bot]
 

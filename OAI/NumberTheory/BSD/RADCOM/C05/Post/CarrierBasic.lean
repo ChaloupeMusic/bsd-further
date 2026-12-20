@@ -34,12 +34,6 @@ theorem Support.shift (h : l.Support k s) (v : k.Valid s true A) :
 
 theorem Valid.support (h : l.Valid W s) : l.Support W.k s := h.toSupport
 
-theorem Valid.mono (h : l.Valid W s) (le : W.Above s t) : l.Valid W t :=
-  ⟨h.support.mono le.sub, le.has⟩
-
-theorem Valid.shift (h : l.Valid W s) (v : W.Valid s A) : (l.shift A).Valid W s :=
-  ⟨h.support.shift v, h.has⟩
-
 theorem valid_iff : l.Valid W s ↔ W.At s l.face l.offset :=
   ⟨fun h => ⟨h.has, h.face, h.offset⟩, fun h => ⟨⟨h.face, h.valid⟩, h.axes⟩⟩
 
@@ -179,9 +173,6 @@ theorem pr_apply : c.pr W i t F A = (c.stack W t F A).pr i := rfl
 
 theorem piece_le_full (S : Set c.idx) : c.piece W S t F A ≤ (c.X W t F A).full :=
   c.piece_le W S t F A
-
-theorem inc_on : c.inc W i t F A :ₒ (c.lane i).X W t F A ⟶ c.X W t F A :=
-  (c.stack W t F A).inc_on i
 
 theorem mono_inc : (c.inc W i t F A).Mono :=
   (c.stack W t F A).mono_inc i

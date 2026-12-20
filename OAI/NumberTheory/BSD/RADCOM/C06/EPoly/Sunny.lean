@@ -93,11 +93,6 @@ lemma of_eps (X : HMat ℕ) (h : ∀ ε : ℚ, 0 < ε → p.Sunny (W + ε • X)
   rw [Rat.cast_smul_eq_qsmul]
   exact h ε hε
 
-lemma of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {f : ι → Poly (HMat ℕ)}
-    (hf : ∀ᶠ i in l, (f i).Sunny W) (ht : ∀ V, Tendsto (fun i => f i V) l (𝓝 (p V))) :
-    p.Sunny W :=
-  fun V hv => ge_of_tendsto (ht V) (hf.mono fun _ hi => hi hv)
-
 lemma d_of_along (h : p.Sunny W) (ha : p.Along X) (hx : 0 ≤ X) :
     (d X • p).Sunny W :=
   fun _ hv => ha.d_nonneg fun _ ht => h (hv.trans (le_add_of_nonneg_right (smul_nonneg ht hx)))

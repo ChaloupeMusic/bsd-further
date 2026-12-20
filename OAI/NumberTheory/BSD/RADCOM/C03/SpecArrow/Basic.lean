@@ -307,10 +307,6 @@ theorem epi (s : v.Specializes h A B f f') (e : v.Extended) (hp : 0 < h)
   exact eq_of_len_eq f.im_le_full (s.on.tgt.symm ▸
     mul_left_cancel₀ (mul_pos v.pos hp).ne' d.symm)
 
-theorem iso (s : v.Specializes h A B f f') (e : v.Extended) (hp : 0 < h)
-    (i : f'.Iso) : f.Iso :=
-  ⟨s.mono e hp i.mono, s.epi e hp i.epi⟩
-
 end Specializes
 
 /-! ### Projection criterion -/

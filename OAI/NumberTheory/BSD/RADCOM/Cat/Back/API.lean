@@ -214,10 +214,6 @@ theorem back_inr (X Y : C.Ob) : (X.inr Y).back = X.back.snd Y.back := by
   · rw [snd_inl, ← back_fst, ← Arr.back_comp, fst_inr, back_zero_arr]
   · rw [snd_inr, ← back_snd, ← Arr.back_comp, snd_inr, back_id]
 
-theorem back_sub [C.Ab] (X : C.Ob) (U) :
-    (X.sub U).back = X.back.quot (X.perp U) := by
-  rw [sub, ← Arr.tgt_back, back_incl]; rfl
-
 theorem back_quot [C.Ab] (X : C.Ob) (U) :
     (X.quot U).back = X.back.sub (X.perp U) := by
   rw [quot, ← Arr.src_back, back_proj]; rfl
@@ -298,12 +294,6 @@ theorem front_comp (g f : C.Back.Arr) : (g ⊚ f).front = f.front ⊚ g.front :=
 
 theorem front_add (f g : C.Back.Arr) : (f + g).front = f.front + g.front :=
   front_eq_iff.mpr (by rw [back_add, back_front, back_front])
-
-theorem front_sub (f g : C.Back.Arr) : (f - g).front = f.front - g.front :=
-  front_eq_iff.mpr (by rw [back_sub, back_front, back_front])
-
-theorem front_plus (f g : C.Back.Arr) : (f ⊞ g).front = f.front ⊞ g.front :=
-  front_eq_iff.mpr (by rw [back_plus, back_front, back_front])
 
 theorem front_mul [C.Tensor] (f g : C.Back.Arr) : (f * g).front = f.front * g.front :=
   front_eq_iff.mpr (by rw [back_mul, back_front, back_front])

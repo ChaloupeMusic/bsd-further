@@ -131,16 +131,6 @@ theorem scale_right (h : Compatible a b z k) (ht : 0 ≤ t) :
     simpa only [Prod.smul_mk, Probe.xy_smul, Probe.sq_smul, Probe.k_smul, Real.sq_sqrt ht] using
       Compatible.mixed p (√t • q) (hc.scale_right ht)
 
-theorem cons (h : Compatible a b z k)
-    {c d e : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d) (he : e^2 ≤ c*d) (he0 : z = 0 → e = 0) :
-    Compatible (a.cons c) (b.cons d) (z.cons e) k := by
-  cases h with
-  | pure ha hb =>
-    rw [he0 rfl, Side.cons_zero_zero]
-    exact .pure (Side.cons_nonneg hc ha) (Side.cons_nonneg hd hb)
-  | mixed p q hh =>
-    exact .mixed p q (hh.cons hc hd he)
-
 theorem reindex (h : Compatible a b z k) (f : τ → ι) :
     Compatible (Side.reindex f a) (Side.reindex f b) (Side.reindex f z) k := by
   cases h with

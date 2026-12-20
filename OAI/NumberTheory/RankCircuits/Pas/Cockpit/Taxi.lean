@@ -44,8 +44,6 @@ variable (T : Torch z) (s : Slot) {m : ℕˢ} (x : HP z.Spect (HFin m))
 lemma cold (u) : Neat (T.cold s u) := fun _ h => h.cold T u
 lemma gun (k) : Neat (T.gun s k) := cold ..
 lemma mast (k) : Neat (T.mast s k) := cold ..
-lemma yaw (k) : Neat (T.yaw s k) := cold ..
-lemma shift (k) : Neat ((z.helm s).shift x k) := fun _ h => h.shift ..
 lemma roll (k) : Neat (T.roll s x k) := fun _ h => h.roll ..
 lemma swing (w) : Neat (T.swing s x w) := roll ..
 

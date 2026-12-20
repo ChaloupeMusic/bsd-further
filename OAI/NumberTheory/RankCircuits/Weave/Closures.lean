@@ -106,10 +106,6 @@ end ScalarSettledFor
 
 namespace SettledFor
 
-theorem of_cut (x : X.Fits g) (e : ∀ t, StableFor z P v g (X.cut t)) :
-    SettledFor z P v g X :=
-  ⟨.of_cut x (fun t => (e t).split), .of_cut x (fun t => (e t).scalar)⟩
-
 theorem const (a ma) :
     SettledFor z P v g (V.const a ma) :=
   ⟨.const _ _, .const _ _⟩
@@ -122,17 +118,9 @@ theorem congr (x : SettledFor z P v g X) (d : g.Tiny (X.d₁ Y).val) :
     SettledFor z P v g Y :=
   ⟨x.pieced.congr d,x.scalar.congr d⟩
 
-theorem sup (x : SettledFor z P v g X) (y : SettledFor z P v g Y) :
-    SettledFor z P v g (X ⊔ Y) :=
-  ⟨x.pieced.sup y.pieced, x.scalar.sup y.scalar⟩
-
 theorem add (x : SettledFor z P v g X) (y : SettledFor z P v g Y) :
     SettledFor z P v g (X + Y) :=
   ⟨x.pieced.add y.pieced, x.scalar.add y.scalar⟩
-
-theorem shift (x : SettledFor z P v g X) (a ma) :
-    SettledFor z P v g (X.shift a ma) :=
-  ⟨x.pieced.shift a ma, x.scalar.shift a ma⟩
 
 theorem scale (x : SettledFor z P v g X) {a ma} (m : g.Mod a) :
     SettledFor z P v g (X.scale a ma) :=

@@ -87,9 +87,6 @@ def profile (H : QGroup) (u : Wave) : Profile H where
         (preimage_mono (show u.I ⊆ Icc _ _ from Ioo_subset_Icc_self)))
 
 
-lemma profile_apply (z : Z G) :
-    w.profile G z = (Z.t ⁻¹' w.I).indicator w.density z := rfl
-
 lemma profile_of_mem {z : Z G} (h : z.t ∈ w.I) : w.profile G z = w.density z :=
   indicator_of_mem (show z ∈ Z.t ⁻¹' w.I from h) _
 

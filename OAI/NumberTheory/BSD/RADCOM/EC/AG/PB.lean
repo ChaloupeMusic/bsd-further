@@ -39,10 +39,6 @@ lemma SplitEpi.fromCols {a : Matrix p m R} (ha : SplitEpi a) (b : Matrix p n R) 
     SplitEpi (a.fromCols b) :=
   let ⟨s,e⟩ := ha; ⟨s.fromRows 0, by rw [Matrix.fromCols_mul_fromRows, e, Matrix.mul_zero, add_zero]⟩
 
-lemma SplitMono.fromRows {a : Matrix m p R} (ha : SplitMono a) (b : Matrix n p R) :
-    SplitMono (a.fromRows b) :=
-  let ⟨r,e⟩ := ha; ⟨r.fromCols 0, by rw [Matrix.fromCols_mul_fromRows, e, Matrix.zero_mul, add_zero]⟩
-
 def PB (f : Matrix p m R) (g : Matrix p n R) (i : Matrix m q R) (j : Matrix n q R) :=
   Split (i.fromRows j) (f.fromCols (-g))
 
@@ -77,16 +73,6 @@ lemma lift (h : PB f g i j) {a : Matrix m d R} {b : Matrix n d R} (e : f*a=g*b) 
     (by rw [Matrix.fromCols_mul_fromRows, Matrix.neg_mul, e, add_neg_cancel])
   rw [Matrix.fromRows_mul, Matrix.fromRows_ext_iff] at k
   exact ⟨_,k⟩
-
-lemma symm (h : PB f g i j) : PB g f j i := by
-  obtain ⟨h,⟨r,u⟩,⟨s,v⟩,d⟩ := iff.mp h
-  rw [← Matrix.fromCols_toCols r, Matrix.fromCols_mul_fromRows, add_comm] at u
-  rw [← Matrix.fromRows_toRows s, Matrix.fromCols_mul_fromRows, Matrix.neg_mul, add_comm] at v
-  rw [add_comm (Fintype.card m)] at d
-  exact iff.mpr ⟨h.symm, ⟨r.toCols₂.fromCols r.toCols₁, by rw [Matrix.fromCols_mul_fromRows, u]⟩,
-    ⟨(-s.toRows₂).fromRows (-s.toRows₁), by
-      rw [Matrix.fromCols_mul_fromRows, Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_neg,
-        neg_neg, v]⟩, d⟩
 
 lemma epi (h : PB f g i j) (e : SplitEpi f) : SplitEpi j :=
   let ⟨s,k⟩ := e
@@ -126,14 +112,6 @@ lemma block_inv {a : Matrix m m R} {b : Matrix n n R} (ua : IsUnit a) (ub : IsUn
     (block a b)⁻¹ = block a⁻¹ b⁻¹ := by
   apply Matrix.inv_eq_left_inv
   rw [block_mul, inv_mul ua, inv_mul ub, block_one]
-
-lemma PB.conj (h : PB f g i j)
-    {a : Matrix m m R} {b : Matrix n n R} {c : Matrix p p R} {x : Matrix q q R}
-    (ua : IsUnit a) (ub : IsUnit b) (uc : IsUnit c) (ux : IsUnit x) :
-    PB (c⁻¹*f*a) (c⁻¹*g*b) (a⁻¹*i*x) (b⁻¹*j*x) := by
-  have k := h.split.conj ux (block_unit ua ub) uc
-  rwa [block_inv ua ub, block_mul_fromRows, Matrix.fromRows_mul, Matrix.mul_fromCols,
-    fromCols_mul_block, Matrix.mul_neg, Matrix.neg_mul] at k
 
 end Mat
 

@@ -214,10 +214,6 @@ lemma SplitEpi.of_local_map (φ : F) [IsLocalHom φ] (surj : Function.Surjective
   convert isUnit_one (M := S)
   exact ((φ : R →+* S).map_det _).trans ((congrArg Matrix.det e').trans Matrix.det_one)
 
-lemma SplitMono.of_local_map (φ : F) [IsLocalHom φ] (surj : Function.Surjective φ)
-    (h : SplitMono (f.map φ)) : SplitMono f :=
-  (SplitEpi.of_local_map (f := fᵀ) φ surj h.transpose).transpose
-
 lemma splitEpi_iff_surjective : SplitEpi f ↔ Function.Surjective (Matrix.toLin' f) := by
   constructor
   · rintro ⟨s,e⟩ x

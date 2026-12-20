@@ -43,9 +43,6 @@ theorem mem (hx : x ∈ Icc a b) : f x ∈ Icc c d :=
   ⟨h.lo.ge.trans (h.mono (left_mem_Icc.mpr hab) hx hx.1),
     (h.mono hx (right_mem_Icc.mpr hab) hx.2).trans h.hi.le⟩
 
-theorem le (hab : a ≤ b) : c ≤ d :=
-  h.lo.ge.trans (h.mem (left_mem_Icc.mpr hab)).2
-
 theorem sub (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
     s (f x) - s (f y) = k * (r x - r y) := by
   rw [← sub_sub_sub_cancel_right _ _ (s c), h.scale hx, h.scale hy, ← mul_sub,
@@ -54,11 +51,6 @@ theorem sub (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
 theorem coscale (hx : x ∈ Icc a b) :
     s d - s (f x) = k * (r b - r x) := by
   rw [← h.hi]; exact h.sub (right_mem_Icc.mpr (hx.1.trans hx.2)) hx
-
-theorem interval (hx : a ≤ x) (hy : y ≤ b) :
-    MonoScaleOn x y r (f x) (f y) s f k :=
-  ⟨rfl,rfl,h.mono.mono (Icc_subset_Icc hx hy), h.nonneg, fun hz =>
-    h.sub (Icc_subset_Icc hx hy hz) ⟨hx,hz.1.trans (hz.2.trans hy)⟩⟩
 
 theorem dual :
     MonoScaleOn (toDual b) (toDual a) (fun x => -r (ofDual x))

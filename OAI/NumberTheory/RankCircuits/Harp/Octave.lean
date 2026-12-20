@@ -78,10 +78,6 @@ theorem emit_prefix (hq : 0 < q) {i j} (h : i ≤ j) :
 /-- Above the gravel firing threshold for the next octave. -/
 @[internal, trop_unfold] def Literal (E : Env) (q : ℝˢ) := gravel < q * primeBase E ^ 2
 
-theorem literal (E : Env) (h : gravel ≤ q) : Literal E q :=
-  h.trans_lt (lt_mul_of_one_lt_right (by trop)
-    (one_lt_pow₀ (by trop) (by decide)))
-
 theorem Literal.pos (h : Literal E q) : 0 < q := by trop
 
 theorem Literal.emit (h : Literal E q) (i) : EmitAt E q 0 i ↔ i = 0 := by

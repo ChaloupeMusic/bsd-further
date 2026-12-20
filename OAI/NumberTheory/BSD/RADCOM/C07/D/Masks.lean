@@ -61,10 +61,6 @@ theorem map_im_le (hm : MeasurableSet m) (hn : MeasurableSet n) :
     (f m).map (f n).im ≤ (f n).im := by
   rw [← im_comp, h.commute hm hn]; exact im_comp_le_im ..
 
-theorem map_ker_le (hm : MeasurableSet m) (hn : MeasurableSet n) :
-    (f m).map (f n).ker ≤ (f n).ker := by
-  rw [← h.im_compl hn]; exact h.map_im_le hm hn.compl
-
 theorem im_inter (hm : MeasurableSet m) (hn : MeasurableSet n) :
     (f (m ∩ n)).im = (f m).im ⊓ (f n).im := by
   rw [h.inter hm hn]

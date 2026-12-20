@@ -53,22 +53,11 @@ lemma LexCut.map_of_epi (hx : F.LexCut X) (ha : F.HomOn G a G.dom)
     exact Arr.mem_map_of_mem _ ((detect_iff.mp (hx.detect (hd hu) (hd hv) hs hp))
       _ hx' (lift (hp.left_at _) hs') (lift (hp.right_at _) ht'))
 
-lemma FlatCut.map_of_epi (hx : F.FlatCut X) (ha : F.HomOn G a G.dom)
-    (hd : G.dom ⊆ F.dom) (he : ∀ u ∈ G.dom, (a u).Epi)
-    (hle : ∀ u ∈ G.dom, (a u).ker ≤ X u) :
-    G.FlatCut (fun u => (a u).map (X u)) :=
-  hx.map_of_lex ha hd (hx.toLexCut.map_of_epi ha hd he hle)
-
 lemma LexCut.map_proj [C.Coker] (hx : F.LexCut X) (hy : F.Stable Y)
     (hle : ∀ u ∈ F.dom, Y u ≤ X u) :
     (F.quot Y).LexCut (fun u => (F.proj Y u).map (X u)) :=
   hx.map_of_epi hy.proj (fun _ hu => hu) (fun _ _ => F.epi_proj ..)
     (fun _ hu => by rw [hy.ker_proj hu]; exact hle _ hu)
-
-lemma FlatCut.map_proj [C.Coker] (hx : F.FlatCut X) (hy : F.Stable Y)
-    (hle : ∀ u ∈ F.dom, Y u ≤ X u) :
-    (F.quot Y).FlatCut (fun u => (F.proj Y u).map (X u)) :=
-  hx.map_of_lex hy.proj (fun _ hu => hu) (hx.toLexCut.map_proj hy hle)
 
 /-! ## Images into a lex module -/
 
@@ -89,10 +78,6 @@ lemma FlatCut.map_of_mono (hx : F.FlatCut X) (ha : F.HomOn G a G.dom)
     (hf : F.Lex) (hg : G.Lex) (hd : G.dom ⊆ F.dom) (hm : ∀ u ∈ G.dom, (a u).Mono) :
     G.FlatCut (fun u => (a u).map (X u)) :=
   hx.map_of_lex ha hd (hx.toLexCut.map_of_mono ha hf hg hd hm)
-
-lemma LexCut.map_incl (hx : (F.sub Y).LexCut X) (hy : F.LexCut Y) (hf : F.Lex) :
-    F.LexCut (fun u => (F.incl Y u).map (X u)) :=
-  hx.map_of_mono hy.incl (hy.sub hf) hf (fun _ hu => hu) (fun _ _ => F.mono_incl ..)
 
 lemma FlatCut.map_incl (hx : (F.sub Y).FlatCut X) (hy : F.LexCut Y) (hf : F.Lex) :
     F.FlatCut (fun u => (F.incl Y u).map (X u)) :=
@@ -121,12 +106,6 @@ lemma LexCut.map_of_inf_ker (hx : F.LexCut X) (ha : F.HomOn G a G.dom)
   dsimp only
   rw [Arr.ker_comp (by rw [tgt_incl, ha.src hu]), Arr.comap_inf,
     ← hx.im_incl (hd hu), Arr.comap_im, inf_eq_right.mpr (Arr.comap_le_full ..)]
-
-lemma FlatCut.map_of_inf_ker (hx : F.FlatCut X) (ha : F.HomOn G a G.dom)
-    (hf : F.Lex) (hg : G.Lex) (hd : G.dom ⊆ F.dom)
-    (hk : (F.over G.dom).FlatCut (fun u => X u ⊓ (a u).ker)) :
-    G.FlatCut (fun u => (a u).map (X u)) :=
-  hx.map_of_lex ha hd (hx.toLexCut.map_of_inf_ker ha hf hg hd hk)
 
 end
 

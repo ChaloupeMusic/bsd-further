@@ -25,9 +25,6 @@ namespace IsRect
 variable {r : L → M → N} (h : IsRect r)
 include h
 
-theorem total_eq : total N = total L * total M := by
-  simpa only [h.top, total] using h.len ⊤ ⊤
-
 theorem mono {a a' : L} {b b' : M} (ha : a ≤ a') (hb : b ≤ b') : r a b ≤ r a' b' := by
   rw [← inf_eq_left, ← h.inf, inf_eq_left.mpr ha, inf_eq_left.mpr hb]
 

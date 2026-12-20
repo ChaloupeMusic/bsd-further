@@ -48,10 +48,6 @@ namespace Frame
 variable {L} {A : (L.W I).Col} {p} (h : L.Frame p A) {u : E.D.G.Cut}
 include h
 
-theorem vis : L.vis.mem A u ↔ E.Vis p u :=
-  let k := L.frame A
-  k.live.vis_iff h.live (k.isom h)
-
 theorem vertical : (L.vd A).Same (E.vertical p (L.tile I) (L.center I)) :=
   let k := L.frame A
   k.live.same_v h.live (k.isom h) _

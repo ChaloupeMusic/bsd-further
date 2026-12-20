@@ -29,9 +29,6 @@ lemma Sheet.LocLen.additiveOn (ℓ : C.LocLen) :
   kernel m e h _ := ℓ.local_of_mono m (e.mid.symm ▸ h)
   shortExact e _ h _ := e.mid.symm ▸ (ℓ.shortExact e (e.mid ▸ h)).symm
 
-lemma Sheet.LocLen.kClosed (ℓ : C.LocLen) :
-    Pen.KClosed (fun X => ℓ.Local X.full) := ℓ.additiveOn.toKClosed
-
 namespace Coh
 
 namespace Place

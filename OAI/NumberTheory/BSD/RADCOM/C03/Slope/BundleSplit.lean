@@ -81,17 +81,7 @@ lemma call_post_le_iff {b} :
   · exact fun h Y y le => sub_le_iff_le_add.mpr (h Y ⟨y,le,y.le⟩)
   · exact fun h Y y => sub_le_iff_le_add.mp (h Y y.1 y.2.1)
 
-lemma le_hi (h : (W.slope (W.pre A X)).Lower t) : X ≤ W.hi A t := by
-  rw [hx.slope_pre, hx.leftSeg.lower_iff] at h
-  exact hx.bundle.good.le_hi_of_score hx (fun y hy le => h y hy ⟨bot_le,le⟩)
-
 end Reg
-
-lemma split (o : (W.D A).Opt t X) :
-    W.slope A = W.slope (W.pre A X) + W.slope (W.post A X) := by
-  have x : W.Reg A X := o.1
-  rw [x.slope_pre, x.slope_post]
-  exact x.bundle.fullOn.split o
 
 namespace Bundle
 variable (a : W.Bundle A)

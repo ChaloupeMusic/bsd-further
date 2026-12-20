@@ -97,14 +97,6 @@ theorem Rep.indic {as : ∀ i, L i} {a} (ha : C.Rep as a) :
 theorem BRep.congr (hx : C.BRep xs x) (h : ∀ᶠ i in l, xs i = ys i) :
     C.BRep ys x := ⟨hx.uniform.congr h,(C.limF_congr h).symm.trans hx.limF⟩
 
-theorem BRep.sup (hx : C.BRep xs x) (hy : C.BRep ys y) :
-    C.BRep (fun i => xs i ⊔ ys i) (x ⊔ y) :=
-  ⟨hx.uniform.sup hy.uniform, by rw [C.limF_sup hx.uniform hy.uniform, hx.limF, hy.limF]⟩
-
-theorem BRep.inf (hx : C.BRep xs x) (hy : C.BRep ys y) :
-    C.BRep (fun i => xs i ⊓ ys i) (x ⊓ y) :=
-  ⟨hx.uniform.inf hy.uniform, by rw [C.limF_inf hx.uniform hy.uniform, hx.limF, hy.limF]⟩
-
 end ops
 
 section lim

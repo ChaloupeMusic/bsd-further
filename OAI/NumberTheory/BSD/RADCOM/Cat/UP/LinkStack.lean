@@ -55,10 +55,6 @@ theorem pr (j : J) : m.Arr (l j) (fun i => (s i).pr j) (t.pr j) := by
   rw [hi,ei]
   exact Stack.pr_on ..
 
-theorem unique (k : Stacked l s t n) (e : m.src = n.src) :
-    m = n :=
-  ext_link e (h.up.unique k.up)
-
 end Stacked
 
 section
@@ -183,11 +179,5 @@ theorem Cut.finset_sup {z : Finset J} (h : ∀ j ∈ z, m.Cut (fun i => W i j) (
   | @insert j z _ ih =>
     simp only [Finset.sup_insert]
     exact (h j (Finset.mem_insert_self ..)).sup (ih fun k hk => h k (Finset.mem_insert_of_mem hk))
-
-theorem Stacked.box (hs : Stacked l s t m) (h : ∀ j, (l j).Cut (fun i => W i j) (V j)) :
-    m.Cut (fun i => (s i).box (W i)) (t.box V) := by
-  let := Fintype.ofFinite J
-  simp only [Stack.box_eq]
-  exact Cut.finset_sup fun j _ => (hs.inc j).map (h j)
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink

@@ -78,6 +78,4 @@ variable {W} (H : V.Map Z) (G : W.Map V) (F : U.Map W)
 
 @[simp] theorem id_comp : (id W).comp F = F := by apply ext <;> intro <;> rfl
 
-theorem comp_assoc : (H.comp G).comp F = H.comp (G.comp F) := by apply ext <;> intro <;> rfl
-
 end OAI.NumberTheory.BSD.RADCOM.Coh.Map

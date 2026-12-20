@@ -310,10 +310,6 @@ theorem res_tpi [Fintype I] {X Y : I → Type} [∀ i, Finite (X i)]
   intro y
   simp only [tpi_apply, fun i => (hf i).2, Fintype.prod_sum, Finset.prod_mul_distrib, a]
 
-theorem Res.tpow [Finite X] (h : L.Res T M U) (n : ℕ) :
-    (L.pow n).Res (tpow T n) (M.pow n) (tpow U n) :=
-  res_tpi (fun _ => h)
-
 theorem Pure.res [Finite X] (h : L.Pure T) (k : L.Res T M U) : M.Pure U := by
   let := Fintype.ofFinite X
   rw [res_iff] at k

@@ -27,7 +27,6 @@ def deck (d : Landing z s p m) : Deck z p (z.main.Y s p m) where
   spin_mul ha hb := z.main.fly_mul d.slot d.prime d.mode.valid d.mode.valid d.mode.valid
     (d.flies ha) (d.flies hb)
 
-lemma spin (A) : d.deck.spin A = z.main.fly s p m m A := rfl
 lemma depth (e) : d.deck.depth e = z.main.powY s p m e := rfl
 
 lemma wind (T : Torch z) {u : Swarm z} (hu : Cooled p u) :

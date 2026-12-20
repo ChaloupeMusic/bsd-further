@@ -35,9 +35,6 @@ lemma intertwines_id : L.Intertwines L X.id := by
   refine ⟨by wt, fun s ↦ ?_⟩
   simp
 
-lemma intertwines_proj (s) : L.Intertwines L (L.proj s) :=
-  ⟨L.on_proj _, L.proj_comm s⟩
-
 variable {L} {M : Label Y.End α} {N : Label Z.End α}
   {f g : C.Arr} {U V : C.Cut}
 
@@ -234,10 +231,6 @@ end Prod
 section Pi
 variable {ι : Type*} {A : ι → Type*} [∀ i, MeasurableSpace (A i)]
   {J : Label X.End (∀ i, A i)} {K : Label Y.End (∀ i, A i)}
-
-lemma Stable.coord (h : J.Stable U) (i) : (J.coord i).Stable U := h.map _
-lemma Intertwines.coord (h : J.Intertwines K f) (i) :
-    (J.coord i).Intertwines (K.coord i) f := h.map (measurable_pi_apply i)
 
 lemma proj_coord (J : Label X.End (∀ i, A i)) {i} {s : Set (A i)} (hs : MeasurableSet s) :
     (J.coord i).proj s = J.proj ((fun x ↦ x i) ⁻¹' s) :=

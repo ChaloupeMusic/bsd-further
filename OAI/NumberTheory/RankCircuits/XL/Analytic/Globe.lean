@@ -123,10 +123,6 @@ lemma At.rep (h : At N w) (hN : 3 ≤ N) (hk : (p.val ^ k : ℕ) • w = 0) :
   obtain rfl := hx.unique (hv.raise _) (mul_ne_zero (ne k) (ne m))
   exact ⟨x,hv,hh⟩
 
-lemma At.rep_prime (h : At N w) (hN : 3 ≤ N) (hk : p.val • w = 0) :
-    ∃ x, Rep p.val w x ∧ Horiz (full N) p.val x := by
-  simpa only [pow_one] using h.rep (k := 1) hN (by rwa [pow_one])
-
 end
 
 open FieldChart HahnSeries

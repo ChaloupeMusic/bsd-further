@@ -70,10 +70,6 @@ instance : Lat W.rev where
 
 lemma le_iff {x y : W.rev A} : x ≤ y ↔ y.val ≤ x.val := .rfl
 
-lemma len_eq (x : W.rev A) : len x = -len x.val := rfl
-
-lemma gap_eq (x y : W.rev A) : gap x y = gap y.val x.val := Rev.gap_eq ..
-
 lemma val_inf (x y : W.rev A) : (x ⊓ y).val = x.val ⊔ y.val := rfl
 lemma val_sup (x y : W.rev A) : (x ⊔ y).val = x.val ⊓ y.val := rfl
 

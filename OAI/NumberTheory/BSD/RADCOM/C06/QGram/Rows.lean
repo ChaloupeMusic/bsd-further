@@ -129,9 +129,6 @@ lemma sub (h : x.RealRay c s) (k : y.RealRay c s) : (x-y).RealRay c s := by
   rw [sub_eq_add_neg]
   exact h.add k.neg
 
-lemma rat_smul (h : x.RealRay c s) (r : ℚ) : (r • x).RealRay c s := by
-  simpa only [Rat.cast_smul_eq_qsmul] using h.smul (r : ℝ)
-
 lemma mul {P : QMat ℕ ℕ} (h : x.RealRay c s) (hp : P.Tint) (hr : P.EntriesIn qReal)
     (hc : P.Cols t) : (x*P).RealRay c t :=
   ⟨h.tint.mul hp, h.real.mul hr, hc.mul x⟩

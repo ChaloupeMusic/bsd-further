@@ -255,11 +255,6 @@ lemma deg_le_uniform {U : L} (hr : d.Reg U) :
 lemma bdd : ∃ C : ℝ, ∀ ⦃U⦄, d.Reg U → d.deg U ≤ C :=
   ⟨_, fun _ => h.deg_le_uniform⟩
 
-lemma sub_deg_top_le {U : L} (hr : d.Reg U) :
-    d.deg U - d.deg ⊤ ≤ d.sigma * √(dist U ⊤) := by
-  rw [h.deg_top_eq_pair, ← h.size_opt, ← dist_sq_indic, Real.sqrt_sq dist_nonneg]
-  exact (sub_le_sub (h.deg_le_pair hr) le_rfl).trans (le_of_abs_le (abs_pair_sub_right ..))
-
 lemma abs_deg_top_le : |d.deg ⊤| ≤ d.sigma * √(total L) := by
   rw [h.deg_top_eq_pair, ← h.size_opt, show total L = len (⊤ : L) from rfl, ← size_indic]
   exact abs_pair_le ..
@@ -320,8 +315,6 @@ lemma obj_le_energy (hx : d.Adm x) : (d.obj x : EReal) ≤ d.energy := by
   exact EReal.coe_le_coe (hf.obj_le hx)
 
 end EBase
-
-lemma IsOpt.small (hx : d.IsOpt x) : d.Small := small_of_le hx.eq.le
 
 lemma IsOpt.obj_eq (hx : d.IsOpt x) : d.obj x = d.s := by
   rw [s, hx.eq]

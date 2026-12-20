@@ -142,9 +142,6 @@ theorem Mild.zero : (0:E.Ray).Mild p := by trop only [energy_zero (E := E)]
 theorem Mild.add (h : X.Mild p) (k : Y.Mild p) : (X + Y).Mild p := by
   trop only [h,k,X.ep_add Y]
 
-theorem Mild.pair (h : X.Mild p) (k : Y.Mild p) : X.pair Y ≼ₐ[p] 1 := by
-  trop only [h,k,X.cs Y]
-
 theorem Mild.near (h : X.Mild p) (k : X ≈ᵣ[p] Y) : Y.Mild p := by
   trop only [h,k.symm,Y.triangle X 0,X.d2_zero,Y.d2_zero]
 
@@ -162,11 +159,6 @@ theorem Near.energy (h : X ≈ᵣ[p] Y) (a : X.Mild p) : X.energy =ₐ[p] Y.ener
   h.pair h a a
 
 theorem Near.tr (h : X ≈ᵣ[p] Y) : X.tr =ₐ[p] Y.tr := by trop only [h,X.tr_diff Y]
-
-theorem Near.d2 (h : X ≈ᵣ[p] Y) (k : Z ≈ᵣ[p] W) (a : X.Mild p) (b : Z.Mild p) :
-    X.d2 Z =ₐ[p] Y.d2 W := by
-  rw [d2_formula,d2_formula]
-  trop only [h.energy a,k.energy b,h.pair k a b]
 
 variable (X Y) (a : ℝˢ) (m : G.Mod a)
 

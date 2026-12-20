@@ -63,9 +63,6 @@ lemma H_inj {f : α → A} (h : Function.Injective f) : x.H f = x.e :=
 
 lemma H_le (f : α → A) : x.H f ≤ Config.rangeLog f := Flow.Laws.size x.ctx f
 
-lemma e_le : x.e ≤ Real.log (Nat.card α) := by
-  simpa [Config.rangeLog] using x.H_le id
-
 end
 
 section
@@ -97,17 +94,9 @@ lemma Vanish.carry (h : x.Vanish f) (hc : x.Carries f y g) : y.Vanish g :=
 lemma Wall.carry (h : x.Wall F n f) (hc : x.Carries f y g) : y.Wall F n g :=
   fun v U i j k a => (hc v).zero F U i j a (h v U i j k a)
 
-lemma Confinement.carry (h : x.Confinement F n f) (hc : x.Carries f y g) :
-    y.Confinement F n g :=
-  fun v U i j k a => (hc v).zero F U i j.hBd a (h v U i j k a)
-
 lemma Vanish.comp (h : x.Vanish f) (a : A → B) : x.Vanish (a ∘ f) :=
   fun v F U i j b => h v F U i j (b ∘ a)
 lemma Wall.comp (h : x.Wall F n f) (a : A → B) : x.Wall F n (a ∘ f) :=
-  fun v U i j k b => h v U i j k (b ∘ a)
-
-lemma Confinement.comp (h : x.Confinement F n f) (a : A → B) :
-    x.Confinement F n (a ∘ f) :=
   fun v U i j k b => h v U i j k (b ∘ a)
 
 lemma forward (x : Desk P α) [Probing P] (v) : (x.world v).Forward :=

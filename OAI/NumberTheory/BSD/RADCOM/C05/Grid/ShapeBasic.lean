@@ -32,8 +32,6 @@ theorem Fits.symm_of_dim_le (h : s.Fits t) (g : t.dim ≤ s.dim) : t.Fits s :=
 theorem valid_self (s : Shape k) (rw : Bool) : s.Valid rw s.I :=
   ⟨.refl _, s.width.ofRat _⟩
 
-theorem Fits.valid (rw : Bool) (h : s.Fits t) : t.Valid rw s.I := ⟨h, s.width.ofRat _⟩
-
 namespace Valid
 
 theorem entries (h : s.Valid rw A) : A.EntriesIn (WallDom.field rw) := h.width.entries
@@ -135,8 +133,6 @@ namespace Allows
 
 theorem valid (rw : Bool) (h : s.Allows A) : s.Valid rw A := ⟨h.rowLE, h.mark.width.ofRat _⟩
 
-theorem entries (h : s.Allows A) : A.EntriesIn qRat := h.mark.entries
-
 theorem mono (h : s.Allows A) (hst : s.Fits t) : t.Allows A := ⟨h.rowLE.trans hst, h.mark⟩
 
 theorem zero : s.Allows 0 := ⟨QMat.zero_rowLE _, .zero⟩
@@ -148,9 +144,6 @@ theorem neg (h : s.Allows A) : s.Allows (-A) := ⟨h.rowLE.neg, h.mark.neg⟩
 
 theorem sub (h : s.Allows A) (g : s.Allows B) : s.Allows (A - B) :=
   ⟨h.rowLE.sub g.rowLE, h.mark.sub g.mark⟩
-
-theorem rat_smul (h : s.Allows A) (r : ℚ) : s.Allows (r • A) :=
-  ⟨((h.valid false).rat_smul r).rowLE, h.mark.rat_smul r⟩
 
 end Allows
 
@@ -171,9 +164,6 @@ theorem IsFace.step' (h : s.IsFace F) (hp : p ∈ F) : s.Step false p := h.step 
 
 theorem IsFace.step_bool (rw : Bool) (h : s.IsFace F) (hp : p ∈ F) : s.Step rw p :=
   (h.step' hp).ofRat rw
-
-theorem IsFace.ofRat (rw : Bool) (h : s.IsFace F) : (s.wall rw).IsFace F :=
-  ⟨fun _ => h.step_bool rw, h.pos, h.rank⟩
 
 theorem IsFace.mono_fits (h : s.IsFace F) (hst : s.Fits t) : t.IsFace F :=
   ⟨fun _ hp => (h.step' hp).mono_fits hst, h.pos, h.rank⟩
@@ -232,8 +222,6 @@ theorem allows_coord : (k.coord p).Allows A ↔ k.Allows p A :=
 theorem Valid.coord (h : k.Valid p rw A) : (k.coord p).Valid rw A := valid_coord.mpr h
 
 theorem RayOn.coord (h : k.RayOn p v) : (k.coord p).Ray v := ray_coord.mpr h
-
-theorem Allows.coord (h : k.Allows p A) : (k.coord p).Allows A := allows_coord.mpr h
 
 theorem wall_coord (k : Kinds) (p : Finset ℕ) (rw : Bool) : (k.coord p).wall rw = k.dom p rw :=
   (WallDom.mk.injEq ..).mpr

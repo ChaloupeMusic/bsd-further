@@ -82,9 +82,6 @@ theorem Basin.parent (x : a.Basin i b) (ne : b ≠ a) :
   apply ne
   standardize with t f; exact (Prod.ext f (Fin.ext t)).symm
 
-theorem Basin.mono (x : a.Basin i b) (g : i < j) : a.Basin j b :=
-  ⟨x.1, by xrtrop [x.2,chip_gap g]⟩
-
 /-- Cursor fee (span within basin). -/
 def fee (a : Bay) (i : ℕ) (b : Bay) :=
   topS.res' (min (chip i) (max 0 (a.span b))) (by trop)

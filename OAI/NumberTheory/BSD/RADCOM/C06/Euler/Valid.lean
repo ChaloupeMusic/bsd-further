@@ -81,12 +81,6 @@ lemma shell (hs : Batch S) : (Y.J S).Shell (footprint S) :=
 lemma ep_rank (hs : Batch S) {W} (hw : W ∈ (Y S).dom) :
     Y.J S W = ((Y S).obj W).rk := (h.fine hs).ep_rank hw
 
-lemma positive : PositiveAt ∅ Y.J 0 where
-  «on» := by simp
-  sunny hs := Poly.Sunny.of_eps (HMat.diagId (footprint _)) fun ε hε => by
-    rw [zero_add]
-    exact (h.fine hs.batch).sunny_rank (h.diag_mem hs.batch hε)
-
 variable [C.Rectangle] [C.ProductLength]
 
 lemma split (hs : Batch S) {A} (ha : Batch A) (hd : Disjoint (footprint S) (footprint A))

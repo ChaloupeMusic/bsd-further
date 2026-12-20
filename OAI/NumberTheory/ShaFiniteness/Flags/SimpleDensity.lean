@@ -23,10 +23,6 @@ open OAI.NumberTheory.HeckeWeil.AR Set Filter
 variable {X Y : Type*} [Flags X] [Flags Y]
 variable {D : Set (Obj X)} {x : X}
 
-theorem SimpleOn.mono {E : Set (Obj X)} (hx : SimpleOn D x) (h : D ⊆ E) :
-    SimpleOn E x :=
-  ⟨hx.simple, fun t => h (hx.mem t)⟩
-
 theorem SimpleOn.push {f : Obj X → Obj Y} {c : ℝ} {E : Set (Obj Y)}
     (hx : SimpleOn D x) (hf : Push c f) (h : MapsTo f D E) :
     SimpleOn E (push f x : Y) :=

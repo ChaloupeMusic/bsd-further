@@ -50,9 +50,6 @@ lemma le (h : C.Score z f) (i : C.Score w g)
 lemma eq (h : C.Score z f) (i : C.Score w g) (hz : z =ᵐ[μ] w) : f = g :=
   le_antisymm (h.le i hz.le) (i.le h hz.symm.le)
 
-lemma unique (h : C.Score z f) (i : C.Score z g) : f = g :=
-  h.eq i .rfl
-
 lemma hasEvent (h : C.Score z f) (t : ℝ) : C.HasEvent {r | t ≤ z r} := by
   rcases le_or_gt t 0 with ht | ht
   · exact C.hasEvent_univ.congr (h.ae_nonneg.mono fun _ hz => iff_of_true trivial (ht.trans hz))
@@ -84,23 +81,6 @@ lemma zero (hlo : C.lo = ⊥) : C.Score (fun _ => 0) 0 where
     exact C.empty
 
 
-lemma indicator (hlo : C.lo = ⊥) {A x} (hx : C.Has A x) :
-    C.Score (A.indicator fun _ => 1) (ind x) where
-  lo_bot := hlo
-  ae_nonneg := Eventually.of_forall <| indicator_nonneg (fun _ _ => zero_le_one)
-  bounded := ⟨1, Eventually.of_forall fun r => by by_cases hr : r ∈ A <;> simp [hr]⟩
-  nonneg := ind_nonneg x
-  has_cut {t} ht := by
-    rw [cut_ind, ite_eq_right (not_le.mpr ht)]
-    split
-    · rename_i ht'
-      exact hx.congr <| Eventually.of_forall fun r => by
-        by_cases hr : r ∈ A <;> simp [hr, ht', ht]
-    · rename_i ht'
-      rw [← hlo]
-      exact C.empty.congr <| Eventually.of_forall fun r => by
-        by_cases hr : r ∈ A <;> simp [hr, ht', ht]
-
 lemma dil (h : C.Score z f) (ha : 0 ≤ a) : C.Score (fun r => a * z r) (dil a f) := by
   rcases ha.eq_or_lt with he | ha'
   · simpa only [← he, zero_mul, dil_zero_left] using zero h.lo_bot
@@ -114,31 +94,6 @@ lemma dil (h : C.Score z f) (ha : 0 ≤ a) : C.Score (fun r => a * z r) (dil a f
       div_le_iff₀' ha')
 
 variable [CutTheory X]
-
-lemma inf (h : C.Score z f) (i : C.Score w g) :
-    C.Score (fun r => min (z r) (w r)) (f ⊓ g) where
-  lo_bot := h.lo_bot
-  ae_nonneg := (h.ae_nonneg.and i.ae_nonneg).mono fun _ h => le_min h.1 h.2
-  bounded := by
-    obtain ⟨b, hb⟩ := h.bounded
-    exact ⟨b, hb.mono fun _ hz => (min_le_left ..).trans hz⟩
-  nonneg := le_inf h.nonneg i.nonneg
-  has_cut ht := by
-    simp_rw [cut_inf, le_min_iff, ofPred_and]
-    exact (h.has_cut ht).inter (i.has_cut ht)
-
-lemma sup (h : C.Score z f) (i : C.Score w g) :
-    C.Score (fun r => max (z r) (w r)) (f ⊔ g) where
-  lo_bot := h.lo_bot
-  ae_nonneg := h.ae_nonneg.mono fun _ hz => hz.trans (le_max_left ..)
-  bounded := by
-    obtain ⟨b, hb⟩ := h.bounded
-    obtain ⟨c, hc⟩ := i.bounded
-    exact ⟨max b c, (hb.and hc).mono fun _ hr => max_le_max hr.1 hr.2⟩
-  nonneg := h.nonneg.trans le_sup_left
-  has_cut ht := by
-    simp_rw [cut_sup, le_max_iff, ofPred_or]
-    exact (h.has_cut ht).union (i.has_cut ht)
 
 end Score
 

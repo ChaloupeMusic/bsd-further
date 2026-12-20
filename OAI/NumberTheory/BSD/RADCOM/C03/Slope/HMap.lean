@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Attainment
 
@@ -38,9 +39,6 @@ theorem opt_iff (hx : D.Reg x) : E.Opt t (f x) ↔ D.Opt t x := by
 
 theorem opt (hx : D.Opt t x) : E.Opt t (f x) :=
   (h.opt_iff hx.1).mpr hx
-
-theorem slope : E.slope = D.slope :=
-  slope_eq_of_H h.H
 
 end
 

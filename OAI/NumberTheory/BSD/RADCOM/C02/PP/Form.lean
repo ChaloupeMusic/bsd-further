@@ -321,9 +321,6 @@ lemma rel_trans (r : L.Hom M) (s : M.Hom N) (P : Form X A L) :
     rel (r.trans s) P = rel s (rel r P) :=
   ext fun _ => by simp only [rel_eval, Model.along_trans]
 
-lemma lift_atom (x : X A L) (t) :
-    lift (atom x) t = atom (X.lift x t) := rfl
-
 lemma lift_sup (P Q : Form X A L) (t) :
     lift (P ⊔ Q) t = lift P t ⊔ lift Q t := rfl
 

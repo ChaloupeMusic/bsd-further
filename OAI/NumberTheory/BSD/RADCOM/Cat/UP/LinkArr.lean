@@ -201,11 +201,6 @@ theorem Arr.cmp (i : l.Arr m f a) (j : n.Arr p f b) :
 section
 open Sheet.Arr Ob
 
-theorem Cut.cmp [F.PP] (i : l.Cut A u) (j : m.Cut A v)
-    (h : ∀ᶠ t in (U : Filter _), l.src t = m.src t) :
-    (l.cmp m).map u = v :=
-  ((arr_cmp h).map i).unique (j.congr (i.host.mono fun _ ht => by rw [Ob.map_id, inf_eq_left.mpr ht]))
-
 theorem cmp_iso (h : ∀ᶠ i in (U : Filter _), l.src i = m.src i) :
     l.cmp m ⊚ l.iso = m.iso := Link.cmp_iso _ _ (src_ae_iff.mp h)
 
@@ -419,12 +414,6 @@ theorem Arr.same (h : l.Arr n f a) (e : l.Same m) (d : n.Same p) :
     rwa [← ei, ← di]
   eq := by rw [← e.arr d]; exact h.eq
 
-theorem Cut.same [F.PP] (h : l.Cut A u) (e : l.Same m) : m.Cut A u where
-  host := by
-    filter_upwards [h.host, e.src] with i hi ei
-    rwa [← ei]
-  eq := by rw [← e.cut]; exact h.eq
-
 /-! ## Change source or target -/
 
 section
@@ -468,12 +457,6 @@ theorem arr_post : l.Arr (l.post h j) (fun i => (l.src i).id) a := by
   rwa [l.cmp_post] at t
 
 end
-
-theorem Cut.post [F.PP] {y : D.Ob} (g : l.Cut A u)
-    (h : a :ₒ l.tgt ⟶ y) (j : a.Iso) :
-    (l.post h j).Cut A (a.map u) := by
-  have t := g.map_cmp (m := l.post h j) (.of_forall fun _ => rfl)
-  rwa [l.cmp_post] at t
 
 theorem Arr.post {y : D.Ob} (k : l.Arr m g b)
     (h : a :ₒ m.tgt ⟶ y) (j : a.Iso) :

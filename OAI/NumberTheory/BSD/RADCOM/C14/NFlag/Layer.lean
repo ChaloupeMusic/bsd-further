@@ -20,11 +20,6 @@ open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness MeasureTheory
 variable {C : Sheet} [C.Length] [C.Complete] {X : C.Ob}
   {U : C.Cut} {x y : C.NFlag} {a b : ℝ}
 
-theorem Simple.integrableOn (hx : x.Simple) (f : C.Cut → ℝ) :
-    IntegrableOn (fun t => f (x.cut t)) (Set.Ioc a b) := by
-  flag_at x.host at hx ⊢
-  exact hx.integrableOn (fun U : NC x.host => f U.val)
-
 theorem Simple.integrable (hx : x.Simple) (h : x.host = X) (f : C.Cut → ℝ)
     (hb : f ⊥ = 0) (ht : f X.full = 0) :
     Integrable (fun t => f (x.cut t)) := by

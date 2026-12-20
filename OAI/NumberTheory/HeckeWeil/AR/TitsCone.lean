@@ -64,16 +64,6 @@ instance : Cat (Tits X) where
 
 end Tits
 
-lemma Heads.chord {x y : ℝ → X} {a b} (hx : Heads x a) (hy : Heads y b) (u : I) :
-    Heads (fun t => chord (x t) (y t) u) (chord a b u) := by
-  obtain ⟨c, hc⟩ := hx.rayed.chord hy.rayed u
-  suffices c = AR.chord a b u by rwa [← this]
-  apply eq_chord
-  · exact le_of_tendsto_of_tendsto' (hc.dist hx) ((hx.dist hy).const_mul _) (fun t => by
-      rw [dist_chord_left, mul_div_assoc])
-  · exact le_of_tendsto_of_tendsto' (hc.dist hy) ((hx.dist hy).const_mul _) (fun t => by
-      rw [dist_chord_right, mul_div_assoc])
-
 namespace Tits
 
 instance : Dil (Tits X) where

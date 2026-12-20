@@ -59,13 +59,6 @@ theorem q_supermod (ha : R.OK a) (hb : R.OK b) :
     g.quadratic (g.ok_inf ha hb), g.quadratic (g.ok_sup ha hb)]
   exact (g.full x).supermod (ha.reg _) (hb.reg _)
 
-theorem vertical_law : R.vertical.Law where
-  sup := g.ok_sup
-  inf := g.ok_inf
-  bot := g.ok_bot
-  deg_bot := g.q_bot
-  supermod := g.q_supermod
-
 theorem vdeg_cov (ha : R.OK a) (x : QCol D) :
     (R.v x.cov).deg a = (R.h x).deg a :=
   (HMat.inner_cov _ x).trans (g.quadratic ha x)

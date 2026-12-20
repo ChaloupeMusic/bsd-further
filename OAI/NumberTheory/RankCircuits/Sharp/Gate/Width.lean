@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Game
@@ -123,10 +124,6 @@ lemma sum {I : Type} {x : I → Ω → K} {s : Finset I}
   refine (Finset.sum_le_sum (fun i hi => (h i hi).norm t σ hσ)).trans ?_
   rw [Finset.sum_const,nsmul_eq_mul]
   lcash only [e]
-
-lemma pull (h : Width z a x) {Ω' : Type} (f : Ω' → Ω) :
-    Width z a (x ∘ f) :=
-  ⟨h.finite.subset (Set.range_comp_subset_range ..),fun _ => h.integral _,fun _ => h.norm _⟩
 
 lemma bound (h : Width z a x) (i) : z.Bound a (x i) := ⟨h.integral i,h.norm i⟩
 

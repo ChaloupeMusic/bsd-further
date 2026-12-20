@@ -188,11 +188,6 @@ theorem le_cut_mul (x y : C.NFlag) (hc : c ≤ a+b) :
   rw [← cut_cross, mul_def]
   exact le_cut_add rfl hc
 
-theorem cut_mul_le (bc : b < c) (hu : ∀ a, x.cut a * y.cut (b-a) ≤ U) :
-    (x*y).cut c ≤ U := by
-  rw [mul_def]
-  exact cut_add_le rfl bc fun a => by rw [cut_cross]; exact hu a
-
 theorem tensor_le_iff (h : x.host*y.host = z.host) :
     x*y ≤ z ↔ ∀ a b, x.cut a * y.cut b ≤ z.cut (a+b) := by
   rwₒ [mul_def, add_le_iff]
@@ -222,11 +217,6 @@ theorem act_swap (hx : x.host = X) (hy : y.host = Y) :
       rwₒ [Arr.Iso.cut_act, cut_rr, Rectangle.map_swap, cut_ll]
   · exact ext (by wt) fun t => by
       rwₒ [Arr.Iso.cut_act, cut_ll, Rectangle.map_swap, cut_rr]
-
-theorem commute (h : x.host.Apart y.host) : Commute x y := by
-  show x*y = y*x
-  exact (by simpa only [h.swap, Arr.act_id (host_mul ..)] using
-    (act_swap (x := x) (y := y) rfl rfl))
 
 theorem act_mul {f g : C.Arr} (i : f.Iso) (j : g.Iso)
     (hx : x.host = f.src) (hy : y.host = g.src) :

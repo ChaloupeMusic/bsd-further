@@ -88,10 +88,6 @@ end Grant
 
 variable {R R' : Rect Λ}
 
-theorem Rect.Valid.mono {A A' : Finset (ℕ ⊕ ℕ)} (h : R.Valid B A)
-    (hb : B ≤ B') (ha : A ⊆ A') : R.Valid B' A' :=
-  ⟨h.sub.trans hb, h.axes.trans ha, h.nonneg⟩
-
 namespace Net
 
 variable {n : Net Λ L} {u : L} {k : ℕ ⊕ ℕ}
@@ -179,9 +175,6 @@ theorem fan_y (hi : i ∈ sh.Y) : IsFan n.lo n.hi (sh.a i) (n.y i) :=
   h.fan (Shape.inl_axes.mpr hi)
 theorem fan_z (hi : i ∈ sh.Z) : IsFan n.lo n.hi (sh.c i) (n.z i) :=
   h.fan (Shape.inr_axes.mpr hi)
-theorem a_pos (hi : i ∈ sh.Y) : 0 < sh.a i := (h.fan_y hi).pos
-theorem c_pos (hi : i ∈ sh.Z) : 0 < sh.c i := (h.fan_z hi).pos
-
 theorem anyRect_mem (hR : R.Valid B sh.axes) :
     n.anyRect R ∈ Set.Icc n.lo n.hi :=
   h.fans.packetRect_mem (h.grid.bound hR.sub) hR.axes ..
@@ -210,9 +203,6 @@ theorem horiz (hi : i ∈ p.s) : IsFan n.lo n.hi (sh.c (p.j i)) (n.z (p.j i)) :=
 
 theorem cap_pos (hi : i ∈ p.s) (v : ℝ) : 0 < sh.cap p i v :=
   Cones.cap_pos (h.vert hi).pos (h.horiz hi).pos v
-theorem continuous_cap (hi : i ∈ p.s) : Continuous (sh.cap p i) :=
-  Cones.continuous_cap (h.vert hi).pos (h.horiz hi).pos
-
 theorem rect_eq (hs : s ⊆ p.s) :
     n.rect p s r = n.anyRect (r.toRect p s) :=
   (anyRect_toRect h.pairing hs).symm

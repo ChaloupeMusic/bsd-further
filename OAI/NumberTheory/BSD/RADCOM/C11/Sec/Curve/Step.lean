@@ -90,9 +90,6 @@ lemma Boost.map_le_via (h : s.Boost s' D f) (X) :
     f.arr.map X ≤ s'.via D ⊥ :=
   (via_iff (by wt)).mpr fun _ ht ↦ (h.on X ht).le
 
-lemma Boost.image (h : s.Boost s' D f) : f.arr.im = s'.via D ⊥ :=
-  le_antisymm (h.map_le_via _) h.via_le
-
 end SectCode
 
 namespace Grid

@@ -53,11 +53,6 @@ theorem row_unword [C.Tensor] (d : Chart (X.word Unit).columnShell V) :
 
 end
 
-theorem Same.rebase {V : Type*} {c d : Chart X.columnShell V}
-    (h : c.Same d) (e : X = Y) :
-    (c.rebase e).Same (d.rebase e) :=
-  fun _ => h _
-
 variable {c : Chart X.columnShell ℝ}
 
 theorem Law.rebase (h : c.Law) (e : X = Y) :
@@ -65,9 +60,6 @@ theorem Law.rebase (h : c.Law) (e : X = Y) :
 
 theorem Columns.rebase (h : c.Columns) (e : X = Y) :
     (c.rebase e).Columns := by subst Y; exact h
-
-theorem Closed.rebase [C.Length] (h : c.Closed) (e : X = Y) :
-    (c.rebase e).Closed := by subst Y; exact h
 
 theorem Scalars.rebase {K : Type*} [Field K] [C.Linear K] (h : c.Scalars K) (e : X = Y) :
     (c.rebase e).Scalars K := by subst Y; exact h
@@ -149,10 +141,6 @@ theorem Law.law_letter (h : w.Law) (u : U) : (w.letter u).Law :=
 
 theorem Law.columns_letter (h : w.Law) (u : U) : (w.letter u).Columns :=
   (h.columns _).rebase W.word_unary
-
-theorem Law.reg_letter (h : w.Law) (u v : U) (A : W.Col) (x) :
-    (w.letter u).Reg A x ↔ (w.letter v).Reg A x :=
-  h.reg (fun _ => u) (fun _ => v) A.asWord x
 
 theorem Spectator.zero_letter [Zero U] (h : w.Spectator) {A : W.Col} {x}
     (hx : (w.letter 0).Reg A x) :

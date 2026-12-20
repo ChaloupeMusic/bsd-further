@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Sound
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Domain
@@ -33,10 +34,6 @@ lemma Fine.pushT [L.Total] (h : F.Fine) : (F.push L).Fine :=
 lemma Sound.push (h : F.Sound P) (hd : ∀ X, P X → L.Dom X)
     (hr : ∀ X, P X → R (L.ob X)) : (F.push L).Sound R :=
   (h.fine.push L (fun _ hu => hd _ (h.all hu))).sound fun _ hu => hr _ (h.all hu)
-
-lemma Sound.pushT [L.Total] (h : F.Sound P) (hr : ∀ X, P X → R (L.ob X)) :
-    (F.push L).Sound R :=
-  h.push L (fun _ _ => L.dom_all _) hr
 
 end Push
 

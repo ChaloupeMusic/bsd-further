@@ -83,9 +83,6 @@ theorem Fired.allows (h : D.Fired p S d Y) : p.Allows d := by
 
 theorem Fired.ok (h : D.Fired p S d Y) : d.OK := h.allows.ok
 
-theorem Fired.mono (h : D.Fired p S d Y) (e : p ≤ q) : D.Fired q S d Y := by
-  obtain ⟨_,_,h⟩ := h; exact (h.mono e).fired
-
 namespace Trail
 
 /-- Subharmonic induction along tag programs, with error. -/
@@ -171,13 +168,6 @@ theorem seg_res (h : D.Trail p S Y) (h' : D.Trail p S Z)
     (fun i => by cases i; exact h; exact h'; exact h)
   rw [D.cost_idle,Loss.zero_two] at t
   exact t
-
-theorem seg (h : D.Trail p S Y) (h' : D.Trail p S Z)
-    {a} (ha : 0 ≤ a ∧ a ≤ 1) : D.Trail p S (Y.seg Z a) := by
-  have e : topS.res (min (max a.val 0) 1) = a := by
-    rw [Scale.res_min (by rtrop) (by rtrop), Scale.res_max (by rtrop) (by rtrop)]
-    simp [max_eq_left ha.1,min_eq_left ha.2]
-  rw [← e]; exact h.seg_res h' (by constructor <;> trop)
 
 end Trail
 end OAI.NumberTheory.RankCircuits.Harp.Instrument

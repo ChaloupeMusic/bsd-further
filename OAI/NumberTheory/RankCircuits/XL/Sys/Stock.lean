@@ -23,8 +23,6 @@ structure Calm (p : Primes) (L : Level) : Prop extends Stock L where
 
 variable {p q : Primes} {L : Level}
 
-lemma Stock.plus (h : L.Good) : Stock L.plus := ⟨h.plus, L.central_plus⟩
-
 lemma Stock.set (h : Stock L) {U : Subgroup (Kq q)}
     (op : IsOpen (U : Set (Kq q))) (cent : Subgroup.center _ ≤ U) :
     Stock (L.set q U) :=

@@ -339,24 +339,6 @@ def sum (e : AtomEmb f A B) (e' : AtomEmb f A' B) (h : Apart e e') :
       exact congrArg star (h.cross ..)
     · exact e'.edges k l
 
-theorem Preserving.sum (he : e.Preserving) (he' : e'.Preserving) (h : Apart e e') :
-    (e.sum e' h).Preserving := by
-  have hs : Sep A.tint A'.tint := by
-    intro j j'
-    rw [← he.tint, ← he'.tint]
-    exact B.tint.injective.ne (h.spread j j')
-  have hk : Sep A.ink A'.ink := by
-    intro j j'
-    rw [← he.ink, ← he'.ink]
-    exact B.ink.injective.ne (h.individuals j j')
-  constructor
-  · rintro (j|j)
-    · exact (he.tint j).trans (stitch'_inl _ _ _).symm
-    · exact (he'.tint j).trans (stitch'_inr hs _).symm
-  · rintro (j|j)
-    · exact (he.ink j).trans (stitch'_inl _ _ _).symm
-    · exact (he'.ink j).trans (stitch'_inr hk _).symm
-
 end AtomEmb
 
 end OAI.NumberTheory.BSD.RADCOM.C10

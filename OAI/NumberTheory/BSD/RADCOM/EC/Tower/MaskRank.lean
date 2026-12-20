@@ -67,11 +67,6 @@ section
 
 variable {A : QMat ι κ} {B : QMat ι γ}
 
-theorem ColLE.rowsOn (h : A.ColLE B) (s : Set ι) : (A.rowsOn s).ColLE (B.rowsOn s) := by
-  obtain ⟨M,rfl⟩ := h
-  rw [rowsOn_mul]
-  exact mul_colLE ..
-
 theorem ColLE.colsOn (h : A.ColLE B) (s : Set κ) : (A.colsOn s).ColLE B := by
   obtain ⟨M,rfl⟩ := h
   rw [colsOn_mul]

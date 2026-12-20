@@ -138,10 +138,6 @@ theorem epi_iff (f : R.cat.Arr) : f.Epi ↔ ∀ i, ((R.pt i).arr f).Epi := by
   intro i
   rwₒ [Map.cut_im, Map.tgt_arr]
 
-theorem iso_iff (f : R.cat.Arr) : f.Iso ↔ ∀ i, ((R.pt i).arr f).Iso := by
-  unfold Iso
-  rw [R.mono_iff, R.epi_iff, forall_and]
-
 theorem exists_cut {S : N.V → C.Cut} (hs : (R.table X).IsCut S)
     (hp : P ((R.table X).sub S)) : ∃ U, U ≤ X.full ∧ R.slice U = S := by
   have h := hs.isHom_incl (R.valid X)

@@ -32,12 +32,6 @@ theorem Sisters.left (p : m.Sisters l r) : l.RadSub m :=
 theorem Sisters.right (p : m.Sisters l r) : r.RadSub m :=
   ⟨by rw [←p.1,←p.2.1]; exact l.lt.le,p.2.2.1.le,p.2.2.2.2⟩
 
-theorem Sisters.mu (p : m.Sisters l r) : l.mu + r.mu = m.mu := by
-  rw [←p.left.muOn,←p.right.muOn,p.2.1,p.1,p.2.2.1,muOn_add,muOn_full]
-
-theorem Sisters.nu (p : m.Sisters l r) : l.nu + r.nu = m.nu := by
-  rw [←p.left.nuOn,←p.right.nuOn,p.2.1,p.1,p.2.2.1,nuOn_add,nuOn_full]
-
 variable {G : Scale}
 
 /-- Statistic, additive through g under radial partitions of subarcs of s. -/

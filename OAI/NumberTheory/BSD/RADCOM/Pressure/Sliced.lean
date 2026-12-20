@@ -58,12 +58,6 @@ lemma bot : E.Reg ⊥ := (h.reg _).mpr ⟨bot_le,h.lo⟩
 lemma full : E.Reg s.obj.full :=
   (h.reg _).mpr ⟨le_rfl, by rw [h.valid.pull_full]; exact h.hi⟩
 
-lemma deg_full : E.deg s.obj.full = D.deg s.hi - D.deg s.lo := by
-  rw [h.deg h.full, h.valid.pull_full]
-
-lemma same : E.Same (D.slice s) :=
-  ⟨h.reg, fun hx => h.deg hx⟩
-
 end
 
 section Law
@@ -89,8 +83,6 @@ lemma law_of_sort
     h.valid.pull_inf, h.valid.pull_sup, ← add_sub_add_comm,
     ← add_sub_add_comm]
   exact sub_le_sub (supermod (h.pull hx) (h.pull hy)) le_rfl
-
-lemma law (hd : D.Law) : E.Law := h.law_of_sort hd.inf hd.sup hd.supermod
 
 end Law
 
@@ -140,11 +132,6 @@ lemma good (hd : D.ClosedLaw) : E.Good where
     rw [← and_assoc, ← h.reg]
     exact and_congr_right fun hx => by rw [h.deg hx, le_sub_iff_add_le]; rfl
 
-lemma fullOn (hd : D.ClosedLaw) : E.FullOn s.obj.full where
-  toGood := h.good hd
-  top := h.full
-  le := h.le
-
 end
 
 variable {ι : Type*} [Fintype ι]
@@ -173,16 +160,6 @@ lemma penalize_pull (q : Pens ι C.Cut) :
       h.valid.loss_map_pull (h.le hx), ← s.pull_bot,
       h.valid.loss_map_pull bot_le, Pens.loss_bot]
     abel
-
-lemma shift (c : ℝ) : (D.shift c).Sliced s (E.shift c) where
-  valid := h.valid
-  lo := h.lo
-  hi := h.hi
-  reg := h.reg
-  deg {x} hx := by
-    change E.Reg x at hx
-    simp only [Deg.shift, plus, h.deg hx, h.valid.len_pull (h.le hx)]
-    ring
 
 lemma score (hx : E.Reg x) (t : ℝ) :
     E.score t x = D.score t (s.pull x) - D.score t s.lo := by

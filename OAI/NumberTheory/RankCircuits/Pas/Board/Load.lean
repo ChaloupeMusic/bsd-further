@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Numbers
 public import OAI.NumberTheory.RankCircuits.Pas.Board.Matrix
@@ -43,9 +44,6 @@ lemma smul (hz : LoadsOn r z) (ha : (a : ℝˢ) ≼ₐ[pasFuel] 1) : LoadsOn r (
 
 lemma const (ha : (a : ℝˢ) ≼ₐ[pasFuel] r) : LoadsOn r (iconst S a) := by
   intro s; rw [iconst_apply]; exact ha
-
-lemma comp (hz : LoadsOn r z) (f : A ⟶ᵢ S) : LoadsOn r (icomp z f) := by
-  intro s; rw [icomp_apply]; exact hz _
 
 lemma raw (hz : Loads z) : LoadsRaw z := by intro s; trop only [hz s]
 

@@ -279,10 +279,6 @@ lemma usc_ofFun {f : L → ℝ} (hf : Continuous f) : (ofFun f).Usc := by
 
 lemma Usc.zero : (0 : Deg L ℝ).Usc := usc_ofFun continuous_const
 
-lemma Usc.sum {ι : Type*} {s : Finset ι} {D : ι → Deg L ℝ}
-    (h : ∀ i ∈ s, (D i).Usc) : (∑ i ∈ s, D i).Usc :=
-  Finset.sum_induction D (·.Usc) (fun _ _ => Usc.add) Usc.zero h
-
 lemma Usc.comap [TopologicalSpace M] (h : d.Usc) {f : M → L} (hf : Continuous f) :
     (d.comap f).Usc :=
   h.preimage ((hf.comp continuous_fst).prodMk continuous_snd)

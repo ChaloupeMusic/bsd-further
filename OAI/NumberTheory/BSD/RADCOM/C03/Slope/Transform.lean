@@ -123,8 +123,6 @@ include h
 
 lemma score_le_H (t : ℝ) (hx : D.Reg x) : D.score t x ≤ D.H t := h.feasible.score_le_H t hx
 lemma H_le_iff : D.H t ≤ c ↔ ∀ x, D.Reg x → D.score t x ≤ c := h.feasible.H_le_iff
-lemma lt_H_iff : c < D.H t ↔ ∃ x, D.Reg x ∧ c < D.score t x := h.feasible.lt_H_iff
-lemma antitone_H : Antitone D.H := h.feasible.antitone_H
 lemma continuous_H : Continuous D.H := h.feasible.continuous_H
 lemma convexOn_H : ConvexOn ℝ univ D.H := h.feasible.convexOn_H
 lemma opt_iff : D.Opt t x ↔ D.Reg x ∧ ∀ y, D.Reg y → D.score t y ≤ D.score t x :=
@@ -173,14 +171,6 @@ lemma score_le (hx : D.Opt t x) (hy : D.Reg y) :
   hx.2.symm ▸ h.score_le_H t hy
 
 variable [ContinuousLen L]
-
-lemma isClosed_opt : IsClosed {p : ℝ × L | D.Opt p.1 p.2} := by
-  have ch := h.continuous_H
-  have cf : Continuous (fun p : ℝ × L => (p.2, D.H p.1 + p.1 * len p.2)) := by fun_prop
-  convert h.closed.preimage cf using 1
-  ext p
-  change _ ∧ _ ↔ _ ∧ _
-  exact and_congr_right fun hx => (h.score_le_H p.1 hx).ge_iff_eq.symm.trans le_sub_iff_add_le
 
 open Filter in
 omit [LenZero L] in

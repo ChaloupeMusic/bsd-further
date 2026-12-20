@@ -119,9 +119,5 @@ theorem unaryTag_on : W.unaryTag t t' w :ₒ W.unary t w ⟶ W.unary t' w := by 
 @[simp] theorem unaryTag_unaryIn : W.unaryTag t t' w ⊚ W.unaryIn t w = W.unaryIn t' w := by
   rwₒ [unaryTag, Arr.comp_assoc, (W.iso_unaryIn ..).inv_comp, Arr.comp_id]
 
-theorem Map.unaryTag {W : Coh} [W.Coords] (F : W.Map V) [F.Coords] (t t' w : ℝ) :
-    F.c.arr (W.unaryTag t t' w) = V.unaryTag t t' w := by
-  rwₒ [Coh.unaryTag, Coh.unaryTag, F.c.arr_compT, F.c.arr_invT, F.unaryIn, F.unaryIn]
-
 end Coh
 end OAI.NumberTheory.BSD.RADCOM

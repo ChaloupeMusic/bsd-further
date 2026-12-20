@@ -90,10 +90,6 @@ theorem moveActor_mul (E : EC.Env) (s t : Move) :
     moveActor E (s*t) = moveActor E s * moveActor E t := by
   standardize; exact Rack.moveActor_mul ..
 
-theorem moveActor_shift (s : Move) (x : Stroke E) :
-    moveActor E s * actorShift (moveStroke s x) = actorShift x * moveActor E s := by
-  standardize; exact Rack.moveActor_shift ..
-
 instance Rack.tiles (r : Rack) : Nonempty r.Tile := Fin.pos_iff_nonempty.mp (Frames.length_pos _)
 
 instance hasTile : Nonempty Tile := by standardize; exact Rack.tiles _

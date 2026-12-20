@@ -152,9 +152,6 @@ theorem OnGrid.pay_map {α : Type*} {s : Finset ℝ} {f : ℝ → α} (hf : OnGr
   rw [pay_congr (hf.expand hb k), pay_add, pay_const, zero_add, pay_sum]
   simp only [pay_le_ite]
 
-theorem OnGrid.pay_eq {s : Finset ℝ} (hf : OnGrid s f) :
-    pay f = ∑ t ∈ s, t * (f t - after f t) := hf.pay_map id
-
 theorem Stepped.ii (hf : Stepped f) : IntervalIntegrable f volume a b := by
   obtain ⟨c,hc⟩ := hf.has_atTop
   let g (t : ℝ) := (Iic t).indicator (fun _ => f t - after f t)
@@ -207,11 +204,6 @@ theorem pay_le (hf : ∀ a b, IntervalIntegrable f volume a b)
 theorem Stepped.pay_integral (hf : Stepped f)
     (h₁ : ∀ᶠ t in atBot, f t = 0) (h₂ : ∀ᶠ t in atTop, f t = 0) :
     pay f = ∫ t, f t := (pay_compact (fun _ _ => hf.ii) h₁ h₂).2
-
-theorem Stepped.pay_nonneg (hf : Stepped f)
-    (h₁ : ∀ᶠ t in atBot, f t = 0) (h₂ : ∀ᶠ t in atTop, f t = 0)
-    (h : ∀ t, 0 ≤ f t) : 0 ≤ pay f :=
-  OAI.NumberTheory.BSD.RADCOM.C14.pay_nonneg (fun _ _ => hf.ii) h₁ h₂ h
 
 theorem Stepped.pay_le (hf : Stepped f) (hg : Stepped g)
     (h₁ : ∀ᶠ t in atBot, f t = g t) (h₂ : ∀ᶠ t in atTop, f t = g t)

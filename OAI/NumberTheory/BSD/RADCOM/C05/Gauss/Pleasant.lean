@@ -129,9 +129,6 @@ variable {ι : Type*} [Fintype ι] {E : ι → Type*}
 @[fun_prop] theorem apply (i : ι) : Pleasant (fun x : ∀ i, E i ↦ x i) :=
   of_lipschitz (LipschitzWith.eval i)
 
-theorem eval {g : X → ∀ i, E i} (hg : Pleasant g) (i : ι) :
-    Pleasant (fun x ↦ g x i) := (apply i).comp hg
-
 @[fun_prop] theorem pi {g : X → ∀ i, E i}
     (hg : ∀ i, Pleasant (fun x ↦ g x i)) : Pleasant (fun x i ↦ g x i) := by
   classical

@@ -73,15 +73,6 @@ theorem IsGrid.rat (g : W.IsGrid s rw m) : W.IsGrid s false m := by
   have h : s.dom false ≤ s.dom rw := ⟨s.wall_rat_le rw, id, id⟩
   exact ⟨g.toRegular.restrict h, g.cuts.restrict h, fun hf ha => g.rk hf (ha.ofRat rw)⟩
 
-theorem StableGrid.rat [C.Reg] (u : W.StableGrid s rw m U) :
-    W.StableGrid s false m U where
-  toStable := u.toStable.restrict ⟨s.wall_rat_le rw, id, id⟩
-  sub := u.sub.rat
-
-theorem IsAllGrid.rat (g : W.IsAllGrid s rw m) : W.IsAllGrid s false m := by
-  have h : s.all false ≤ s.all rw := ⟨s.wall_rat_le rw, id, id⟩
-  exact ⟨g.toRegular.restrict h, g.cuts.restrict h, fun hf ha => g.rk hf (ha.ofRat rw)⟩
-
 omit [C.Linear KB] in
 theorem Full.rat (h : W.Full s rw m F) : W.Full s false m F :=
   fun _ ha => h (ha.ofRat rw)

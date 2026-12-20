@@ -82,21 +82,10 @@ theorem epi_arr_iff (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
   unfold Epi
   rwₒ [← cut_im, tgt_arr, ← m.cut_full_of h.tgt, cut_inj]
 
-theorem iso_arr_iff (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
-    (l.arr m f).Iso ↔ f.Iso :=
-  and_congr (mono_arr_iff l m h) (epi_arr_iff l m h)
-
 theorem exact_arr_iff (l m n : F.Link) (hf : f :ₒ l.src ⟶ m.src) (hg : g :ₒ m.src ⟶ n.src) :
     Exact (l.arr m f) (m.arr n g) ↔ Exact f g := by
   refine ⟨fun h => ⟨by wt, ?_⟩, exact_arr l m n hf hg⟩
   rwₒ [← m.cut_inj, cut_im l, cut_ker _ n, h.eq]
-
-theorem shortExact_arr_iff (l m n : F.Link)
-    (hf : f :ₒ l.src ⟶ m.src) (hg : g :ₒ m.src ⟶ n.src) :
-    ShortExact (l.arr m f) (m.arr n g) ↔ ShortExact f g :=
-  ⟨fun h => ⟨(exact_arr_iff l m n hf hg).mp h.toExact, (mono_arr_iff l m hf).mp h.mono,
-    (epi_arr_iff m n hg).mp h.epi⟩,
-    shortExact_arr l m n hf hg⟩
 
 theorem isGraph_cut_iff (l m : F.Link) (u : U ≤ (l.src ⊞ m.src).full) :
     l.tgt.IsGraph m.tgt ((l ⊞ m).cut U) ↔ l.src.IsGraph m.src U := by
@@ -275,9 +264,6 @@ theorem cut_liftCut_of_exists (l : F.Link) {W} (h : ∃ U, U ≤ l.src.full ∧ 
 theorem cut_liftCut [F.CutSurj] (l : F.Link) {W} (w : W ≤ l.tgt.full) :
     l.cut (l.liftCut W) = W := l.cut_liftCut_of_exists (l.cut_surj w)
 
-theorem liftCut_cut [F.Reflects] (l : F.Link) (u : U ≤ l.src.full) :
-    l.liftCut (l.cut U) = U :=
-  (l.cut_inj (by wt) u).mp (l.cut_liftCut_of_exists ⟨U, u, rfl⟩)
 end Link
 
 /-- Pick a link with given target, if one exists. -/

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.DL.LabelTest
 public import OAI.NumberTheory.RankCircuits.XL.DL.Echo
@@ -144,14 +145,6 @@ structure Accord (S : Strings q) (r : Representation K (G q) V) (t : K) : Prop w
   point (N : Noble K q) (i : IntertwiningMap N.r r) :
     Function.Injective i → N.point S = t
   flat (x : V) : Flat r x → r S.D x + r S.D⁻¹ x = t • x
-
-theorem Test.accord {θ} (h : S.Test r θ)
-    (root : θ ^ (q.val ^ 2 - 1) = 1)
-    (plain : Plain r)
-    (flat : ∀ x, Flat r x → r S.D x + r S.D⁻¹ x = (θ + θ⁻¹) • x) :
-    S.Accord r (θ + θ⁻¹) := by
-  rw [period] at root
-  exact ⟨plain,fun N i e => N.test_point S (h.through i e) root,flat⟩
 
 theorem noble_upper (N : Noble K q) (S : Strings q) {x} (u : Upper N.r x) :
     N.r S.D x + N.r S.D⁻¹ x = N.point S • x := by

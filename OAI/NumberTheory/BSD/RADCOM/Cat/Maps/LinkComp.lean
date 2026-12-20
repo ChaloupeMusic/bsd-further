@@ -186,16 +186,7 @@ theorem sub [F.PP] [G.PP] [C.Reg] [D.Reg] [E.Reg]
     (l.sub U).Seq (m.sub (l.cut U)) (n.sub U) :=
   ⟨mid_sub p.mid d, by rw [← comp_sub p.mid d, p.comp]⟩
 
-theorem quot [F.PP] [G.PP] [C.Coker] [D.Coker] [E.Coker]
-    (d : (G.comp F).Dom (l.src.quot U)) :
-    (l.quot U).Seq (m.quot (l.cut U)) (n.quot U) :=
-  ⟨mid_quot p.mid d, by rw [← comp_quot p.mid d, p.comp]⟩
-
 variable [C.Tensor] [D.Tensor] [E.Tensor]
-
-theorem tag [C.Tag] [D.Tag] [E.Tag] (r : ℝ) :
-    (l.tag r).Seq (m.tag r) (n.tag r) :=
-  ⟨by rw [tgt_tag, src_tag, p.mid], by rw [comp_tag p.mid, p.comp]⟩
 
 theorem mul [F.Sym] [G.Sym] (p' : l'.Seq m' n') :
     (l * l').Seq (m * m') (n * n') :=
@@ -226,9 +217,6 @@ theorem seq_factor (h : n.src = l.src) : l.Seq (n.factor l) n := by
   apply seq_of _ h
   · rwₒ [factor, iso_linkOf, comp_assoc, Iso.inv_comp, comp_id]
   · rwₒ [factor, src_linkOf]
-
-theorem Seq.factor (p : l.Seq m n) : n.factor l = m :=
-  (seq_factor p.src).uniq_right p
 
 end Link
 

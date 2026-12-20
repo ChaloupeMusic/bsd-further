@@ -72,10 +72,6 @@ lemma height_nsmul (n : ℕ) (hp : P ∈ Algebraic E) :
     height E (n • P) = n ^ 2 * height E P :=
   (quadratic_height E).nsmul n ⟨P,hp⟩
 
-lemma height_zsmul (n : ℤ) (hp : P ∈ Algebraic E) :
-    height E (n • P) = n ^ 2 * height E P :=
-  (quadratic_height E).zsmul n ⟨P,hp⟩
-
 lemma height_auto (g : AutC) (hp : P ∈ Algebraic E) :
     height E (E.auto g P) = height E P := by
   unfold height
@@ -94,8 +90,5 @@ lemma height_add_tors (hp : P ∈ Algebraic E) (hq : IsOfFinAddOrder Q) :
   obtain ⟨n,hn,h⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp hq
   have : NeZero n := ⟨hn.ne'⟩
   exact height_add_grid hp (mem_grid.mpr h)
-
-lemma height_tors (E : Geo) (hp : IsOfFinAddOrder P) :
-    height E P = 0 := by simpa using height_add_tors (Algebraic E).zero_mem hp
 
 end OAI.NumberTheory.ShaFiniteness

@@ -242,14 +242,6 @@ theorem ker_full_rmul (A : C.Back.Ob) (g : C.Back.Arr) :
     (A.id * g).ker = A.full ⊛ g.ker := by
   simpa only [Cut.rmul_bot, comap_bot] using comap_full_rmul A (g := g) bot_le
 
-theorem comap_rmul {f : C.Back.Arr} (hu : U ≤ f.tgt.full) (hv : V ≤ B.full) :
-    f.comap U ⊛ V = f.src.full ⊛ V ⊓ (f * B.id).comap (U ⊛ V) := by
-  apply le_antisymm
-  · refine le_inf (rmul_mono (comap_le_full ..) le_rfl) ?_
-    simpa only [comap_id, inf_of_le_left hv] using comap_rmul_le (f := f) (g := B.id) U V
-  rw [← exchange_rmul (comap_le_full ..) hv, ← comap_rmul_full hu B]
-  exact le_inf (inf_le_of_right_le (comap_mono _ (rmul_mono le_rfl hv))) inf_le_left
-
 theorem Iso.map_rmul {f g : C.Back.Arr} (hf : f.Iso) (hg : g.Iso)
     (hu : U ≤ f.src.full) (hv : V ≤ g.src.full) :
     (f*g).map (U ⊛ V) = f.map U ⊛ g.map V := by
@@ -316,13 +308,6 @@ theorem im_rmul (hf : f.Mono) (hg : g.Mono) :
     exact g.im_le_full
   rw [mul_eq_comp, im_comp, hg.im_full_rmul, ← e, map_comap,
     hf.im_rmul_full, exchange_rmul f.im_le_full g.im_le_full]
-
-theorem map_rmul (hf : f.Mono) (hg : g.Mono)
-    (hu : U ≤ f.src.full) (hv : V ≤ g.src.full) :
-    (f*g).map (U ⊛ V) = f.map U ⊛ g.map V := by
-  rwₒ [← im_incl hu, ← im_incl hv,
-    ← (mono_incl ..).im_rmul (mono_incl ..), ← im_comp, ← comp_mul_comp,
-    Mono.im_rmul, im_comp, im_comp]
 
 end Arr.Mono
 end RightExact

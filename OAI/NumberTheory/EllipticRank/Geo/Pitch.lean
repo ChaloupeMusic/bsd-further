@@ -89,8 +89,6 @@ theorem Move.B_eq (h : s.Move t i k) :
     (fun j hj => congrArg p.y (h.off j hj)) hd]
   ring
 
-theorem Move.B_le (h : s.Move t i k) : t.B ≤ s.B := by rw [h.B_eq]; exact sub_le_self _ (by grows)
-
 /-- Defect increment from a zero input. -/
 theorem Move.defect_eq (h : s.Move t i k) (h₀ : s.n i = 0) :
     t.defect = s.defect + p.y k * (s.P-2) + p.x k * (2-s.B) := by

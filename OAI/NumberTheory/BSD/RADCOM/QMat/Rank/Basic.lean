@@ -303,9 +303,6 @@ theorem EntriesIn.pinv (h : A.EntriesIn s) : A.pinv.EntriesIn s := by
 theorem EntriesIn.rowProj (h : A.EntriesIn s) : A.rowProj.EntriesIn s :=
   h.pinv.mul h
 
-theorem EntriesIn.colProj (h : A.EntriesIn s) : A.colProj.EntriesIn s :=
-  h.mul h.pinv
-
 end Entries
 
 section Full
@@ -398,9 +395,6 @@ theorem isFullRow_select [Finite ι] {f : ι → κ} (hf : Function.Injective f)
 
 theorem IsFullRow.ne_zero [Nonempty ι] (h : A.IsFullRow) : A ≠ 0 :=
   fun he => h.row_ne_zero (Classical.arbitrary _) (by rw [he, mul_zero])
-
-theorem IsFullCol.ne_zero [Nonempty κ] (h : A.IsFullCol) : A ≠ 0 :=
-  fun he => h.col_ne_zero (Classical.arbitrary _) (by rw [he, zero_mul])
 
 theorem scalar_mul_eq_zero {q : ℍ} {v : QRow κ} :
     scalar q * v = 0 ↔ q = 0 ∨ v = 0 := by

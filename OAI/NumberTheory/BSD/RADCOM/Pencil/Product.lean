@@ -110,14 +110,6 @@ theorem domain (h : H.Product F G)
     (hf : Domain F.supp F.dom) (hg : Domain G.supp G.dom) : Domain H.supp H.dom := by
   rw [h.supp, h.dom]; exact hf.hull_boxDom hg h.disjoint
 
-theorem dom_eq (h : H.Product F G) : H.dom = (F.prod G).dom := h.dom
-
-theorem add_mem (h : H.Product F G)
-    (hf : Domain F.supp F.dom) (hg : Domain G.supp G.dom)
-    (hu : u.On F.supp) (hv : v.On G.supp) :
-    u+v ∈ H.dom ↔ u ∈ F.dom ∧ v ∈ G.dom := by
-  rw [h.dom]; exact add_mem_hull_boxDom hf hg h.disjoint hu hv
-
 end Product
 
 /-! ## Construction -/
@@ -202,9 +194,6 @@ include h
 
 theorem crosses : F.Crosses G :=
   h.left.crosses h.right.toAct h.linear_left h.linear_right h.disjoint
-
-theorem box_joint [T.BasicLaws] : (F.box G).Joint F G :=
-  h.crosses.box_joint
 
 theorem box_linear [T.BasicLaws] : (F.box G).Linear :=
   h.crosses.box_linear h.linear_left
@@ -346,19 +335,6 @@ theorem Joint.ready [C.Linear KB] [T.BasicLaws] (h : H.Joint F G) (hh : H.Lex)
 
 variable [T.Laws] [Laws] [C.Reg]
 
-theorem Product.ex (p : H.Product F G) (hh : H.Lex) (hf : F.Ex) (hg : G.Ex) : H.Ex := by
-  apply hh.ex_of_grid _ (by rw [p.supp]; exact p.dom.symm)
-  have j : (H.over (boxDom F.dom G.dom)).Joint F G :=
-    p.of_eqOn rfl Set.Subset.rfl (H.eqOn_over _)
-  apply (j.slices hf.toAct hg.toAct).rawEx (match_box p.disjoint)
-    (hh.toAct.over p.subset) p.supp rfl
-  · exact fun _ hv => (hf.tensR_of_lex (p.left_lex hh hf.toDomain hg.toAct hv)).rawEx
-  · intro u hu
-    apply Ex.rawEx
-    apply tens_ex.mpr
-    apply hg.tensR_of_lex
-    exact tens_lex.mp (p.right_lex hh hf.toAct hg.toDomain hu)
-
 end RightExact
 
 section
@@ -372,13 +348,6 @@ theorem Joint.linear (h : H.Joint F G) (hh : H.Lex)
   rintro _ ⟨u,hu,v,hv,rfl⟩ a
   rw [over_map, over_obj, h.obj hu hv, h.map_left ag hu hu hv (T.scalar_at u a)]
   exact (lf.tensR (G.obj v)).map_sca hu a
-
-theorem Product.linear (p : H.Product F G) (hh : H.Lex)
-    (hf : Domain F.supp F.dom) (hg : Domain G.supp G.dom)
-    (lf : F.Linear) (ag : G.Act) : H.Linear where
-  map_sca hw := by
-    obtain ⟨nf,ng⟩ := p.nonempty_iff.mp ⟨_,hw⟩
-    exact (p.toJoint.linear hh (hf.cofinal nf) (hg.cofinal ng) lf ag).map_sca hw
 
 end
 

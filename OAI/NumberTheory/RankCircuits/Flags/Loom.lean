@@ -122,25 +122,5 @@ end Relation
 
 variable (D)
 
-theorem embeds : Embeds D.map where
-  d p q := by
-    rw [Pt.d,Pt.d,(D.spec p).pair (D.spec p),(D.spec p).pair (D.spec q),
-      (D.spec q).pair (D.spec q)]
-  mono := fun {_ _} => (D.spec _).mono (D.spec _)
-  const a := by
-    have m := V.up_val a
-    refine Relation.eq ⟨fun _ => V.carrier.const a.val m,by legal,
-      fun _ => Projects.const V (by rtrop) m,?_⟩
-    convert Projects.const W (a := a) (by rtrop) m using 1
-    rw [raw,← D.iso.move_const,D.iso.move_inj]
-    ext1 t
-    simp only [Flag.cut_pi, Flag.cut_const]; split <;> simp (disch := licit)
-
-theorem projects (x : I → V.carrier.Flag) (h : ∀ i, V.Projects (x i) (p.atIdx i))
-    {b} (m : g.Mod b) (bx : ∀ i, (x i).box b) (lx : Legal x := by legal) :
-    W.Projects (D.raw x lx) (D.map p) :=
-  have fit : (D.raw x lx).Fits g := ⟨_,m,D.within_raw bx⟩
-  ⟨fit, (Relation.eq ⟨x,lx,h,W.projects_project ..⟩).symm⟩
-
 end Loom
 end OAI.NumberTheory.RankCircuits.Arena.Obj

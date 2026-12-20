@@ -109,12 +109,6 @@ theorem TStrict.eventually_strict (h : I.TStrict C W) (hC : 0 ≤ C) :
   rw [← sub_nonneg, ← sub_smul]
   exact smul_nonneg (sub_nonneg.mpr hs) hC
 
-theorem TStrict.smul (h : I.TStrict C W) {r : ℝ} (hr : 0 < r) : I.TStrict C (r • W) := by
-  obtain ⟨s, h⟩ := h
-  refine ⟨r * s, ?_⟩
-  rw [mul_smul, ← smul_add]
-  exact h.smul hr
-
 theorem TLe.of_le (hle : W ≤ Z) : C.TLe W Z := fun _ _ => quad_le hle _
 
 theorem TLe.refl (C W : HMat ι) : C.TLe W W := .of_le le_rfl

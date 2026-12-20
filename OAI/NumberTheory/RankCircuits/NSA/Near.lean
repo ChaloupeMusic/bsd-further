@@ -98,9 +98,6 @@ theorem Near.tendsto (h : Near x a) : Tendsto id (hyperFilter x) (𝓝 a) :=
 
 theorem Near.ns (h : Near x a) : NS x := ⟨a, h⟩
 
-theorem Near.unique [T2Space A] (h : Near x a) {b : A} (k : Near x b) : a = b :=
-  tendsto_nhds_unique h.tendsto k.tendsto
-
 theorem Near.mem_of_closed (h : Near x a) {S : Set A} (hc : IsClosed S) (hx : HoldsSet S x) :
     a ∈ S := hc.mem_of_tendsto h.tendsto hx
 

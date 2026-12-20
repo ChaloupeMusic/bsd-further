@@ -88,14 +88,6 @@ theorem point (h : L.Independent) : L.shape.Point L.anchor := h.critical.point
 
 theorem node (h : L.Independent) : L.shape.Node L.anchor := h.point.node
 
-theorem face (h : L.Independent) : L.shape.IsFace L.anchor := h.point.face
-
-theorem ortho (h : L.Independent) : L.anchor.Ortho L.pair :=
-  h.node.ortho L.pairing
-
-theorem cost (h : L.Independent) : L.anchor.cost = L.width :=
-  (Shape.critical_empty.mp h.critical).2
-
 theorem cap [HMat.RegionTheory] (h : L.Independent) (A) :
     L.shape.cap L.anchor A = 1 := by
   rw [← h.critical.cap_eq]
@@ -108,8 +100,6 @@ end Independent
 namespace Same
 
 @[refl, simp] theorem refl (L : Slot k) : L.Same L := ⟨.refl _, rfl, rfl⟩
-
-theorem of_eq (h : L = R) : L.Same R := h ▸ refl _
 
 @[symm] theorem symm (h : L.Same R) : R.Same L :=
   ⟨h.shape.symm,h.pair.symm,h.size.symm⟩

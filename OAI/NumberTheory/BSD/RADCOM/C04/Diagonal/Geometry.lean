@@ -25,8 +25,6 @@ variable {W : Coh} [W.Zonal] {E : Curve} (D : Duo W E)
 
 theorem gen_eq : D.gen = D.V.gen * D.H.gen := W.η.ob_mulT ..
 
-theorem bundle : W.Bundle D.amb := D.v.bundle.mul D.h.bundle
-
 theorem reg_cross (hx : W.Reg D.V.amb X) (hy : W.Reg D.H.amb Y) :
     W.Reg D.amb (D.cross X Y) :=
   (hx.mul hy.bundle.reg_full).sup (hx.bundle.reg_full.mul hy)

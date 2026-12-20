@@ -34,14 +34,6 @@ theorem Integral.reframe_tgt (h : c.Integral A B f) (hc : c.Law) (i : c.Isom B B
     c.Integral A B' f := by
   simpa [h.on.tgt, i.src_eq] using i.toIntegral.comp hc h
 
-theorem Rational.reframe_src (h : c.Rational A B f) (hc : c.Law) (i : c.Isom A A' X.id) :
-    c.Rational A' B f := by
-  simpa [h.on.src, i.src_eq] using h.comp hc (i.symm_id hc).toRational
-
-theorem Rational.reframe_tgt (h : c.Rational A B f) (hc : c.Law) (i : c.Isom B B' Y.id) :
-    c.Rational A B' f := by
-  simpa [h.on.tgt, i.src_eq] using i.toRational.comp hc h
-
 theorem Tight.reframe_src (h : c.Tight A B f) (hc : c.Law) (i : c.Isom A A' X.id) :
     c.Tight A' B f := by
   refine ⟨h.toIntegral.reframe_src hc i, ?_⟩
@@ -53,14 +45,6 @@ theorem Tight.reframe_tgt (h : c.Tight A B f) (hc : c.Law) (i : c.Isom B B' Y.id
   refine ⟨h.toIntegral.reframe_tgt hc i, ?_⟩
   have : c.deg B f.im = c.deg B' f.im := (i.same hc).eq (h.toRational.im hc)
   rw [← this, h.deg_ker_im]
-
-theorem Isom.reframe_src (h : c.Isom A B f) (hc : c.Law) (i : c.Isom A A' X.id) :
-    c.Isom A' B f :=
-  ⟨h.toTight.reframe_src hc i, h.iso⟩
-
-theorem Isom.reframe_tgt (h : c.Isom A B f) (hc : c.Law) (i : c.Isom B B' Y.id) :
-    c.Isom A B' f :=
-  ⟨h.toTight.reframe_tgt hc i, h.iso⟩
 
 variable {ι : Type*} [Finite ι] {s : G.Stack ι} {a b : ι → S.F}
 

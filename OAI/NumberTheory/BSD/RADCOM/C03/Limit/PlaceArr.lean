@@ -33,10 +33,6 @@ end
 
 variable [∀ i, (W i).Strict] [V.Strict]
 
-theorem BLink.Arr.shift (t : ℝ) (c : a.Arr b f g) :
-    (p.shift t a).Arr (p.shift t b) (fun i => (v i).shiftArr t (f i)) (w.shiftArr t g) :=
-  (BLink.Arr.id _).mul c
-
 section
 variable [L.BundleLaws]
 

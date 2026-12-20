@@ -72,10 +72,6 @@ theorem Cut.incl (h : x.Cut A B) :
     h.sub.Arr x (fun i => (x.src i).incl (A i)) (x.tgt.incl B) :=
   ArrowLaws.incl h
 
-theorem Cut.proj (h : x.Cut A B) :
-    x.Arr h.quot (fun i => (x.src i).proj (A i)) (x.tgt.proj B) :=
-  ArrowLaws.proj h
-
 end
 variable [L.CutLaws]
 

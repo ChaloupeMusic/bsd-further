@@ -147,9 +147,6 @@ lemma hasEvent_univ (C : Prechart L μ) : C.HasEvent Set.univ :=
 lemma HasEvent.nullMeasurable (h : C.HasEvent e) : NullMeasurableSet e μ :=
   h.choose_spec.nullMeasurable
 
-lemma HasEvent.union (h : C.HasEvent e) (g : C.HasEvent f) : C.HasEvent (e ∪ f) :=
-  (h.choose_spec.union g.choose_spec).hasEvent
-
 lemma HasEvent.inter (h : C.HasEvent e) (g : C.HasEvent f) : C.HasEvent (e ∩ f) :=
   (h.choose_spec.inter g.choose_spec).hasEvent
 

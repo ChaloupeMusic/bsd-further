@@ -176,10 +176,6 @@ theorem tensorLeft (v : S.Balanced s) (g : W.IsGrid s false m) (hx : X.rk ≠ 0)
     S.eval (W.tensorLeft X) (X.rk * m) = S.eval W m := by
   rw [eval, eval, ResTest.Valid.len_tensorLeft v.valid g.typed v.width, mul_div_mul_left _ _ hx]
 
-theorem tensorRight (v : S.Balanced s) (g : W.IsGrid s false m) (hx : X.rk ≠ 0) :
-    S.eval (W.tensorRight X) (m * X.rk) = S.eval W m := by
-  rw [eval, eval, ResTest.Valid.len_tensorRight v.valid g.typed v.width, mul_div_mul_right _ _ hx]
-
 end Balanced
 end ScoreTest
 

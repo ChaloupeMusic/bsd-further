@@ -74,13 +74,6 @@ lemma kunneth_induction (hW : W.Width I) (hV : V.Width J) (h : Disjoint I J)
   | tmul s t => simpa [e] using mul s t s.property t.property
   | add a b ha hb => simpa using add _ _ _ _ ha hb
 
-lemma H_add (hW : W.Width I) (hV : V.Width J) (h : Disjoint I J) :
-    T.H (W+V) = T.H W * T.H V := by
-  refine le_antisymm (fun x hx => ?_) (T.H_mul_le ..)
-  refine T.kunneth_induction hW hV h hx ?_ ?_
-  · exact fun _ _ hs ht => Submodule.mul_mem_mul hs ht
-  · exact fun _ _ _ _ a b => add_mem a b
-
 /-- Extend a balanced additive pairing to an additive map. Only values on
 `T.H (W+V)` are determined. -/
 lemma kunneth_lift (hW : W.Width I) (hV : V.Width J) (h : Disjoint I J)
@@ -121,9 +114,6 @@ lemma mul_left {u : T.A} (hs : T.Bpf s u) (ht : T.Bpf t u) : T.Bpf (s*t) u := by
   · left
     rw [map_mul]
     exact mul_ne_zero ((hs p hp).resolve_right h) ((ht p hp).resolve_right h)
-
-lemma mul_right {u : T.A} (hs : T.Bpf u s) (ht : T.Bpf u t) : T.Bpf u (s*t) :=
-  (hs.symm.mul_left ht.symm).symm
 
 lemma pow_left (h : T.Bpf s t) (n : ℕ) : T.Bpf (s ^ n) t := by
   intro p hp
@@ -190,11 +180,6 @@ lemma nonneg (h : T.Pencil W s t) : 0 ≤ W :=
 lemma kernel {a b : T.A} (h : T.Pencil W s t) (ha : a ∈ T.H V) (hb : b ∈ T.H V)
     (he : s*b = t*a) : ∃ u ∈ T.H (V-W), a = s*u ∧ b = t*u :=
   T.pencil_kernel h ha hb he
-
-lemma lift {a : T.A} (h : T.Pencil W s t) (hw : W.Step) (ha : a ∈ T.H V)
-    (hr : ∃ r : ℝ, 2 < r ∧ r • W ≤ V) :
-    ∃ u ∈ T.H (V-W), ∃ v ∈ T.H (V-W), a = s*u + t*v :=
-  T.pencil_lift h hw ha hr
 
 end Pencil
 

@@ -117,9 +117,6 @@ lemma diagPart_nz {i j} (h : A.diagPart i j ≠ 0) : i = j ∧ A i j ≠ 0 := by
   · exact ⟨‹_›,h⟩
   · exact (h rfl).elim
 
-lemma On.diagPart {s} (h : A.On s) : A.diagPart.On s :=
-  ⟨fun _ _ hz => h.1 (diagPart_nz hz).2, fun _ _ hz => h.2 (diagPart_nz hz).2⟩
-
 lemma Diagonal.graded {C S : Type} [SetLike S ℍ] [SubringClass S ℍ]
     (h : A.Diagonal) {K : C → S} {c : ι → C}
     (hmem : ∀ i, (A.diagonal i : ℍ) ∈ K (c i)) :

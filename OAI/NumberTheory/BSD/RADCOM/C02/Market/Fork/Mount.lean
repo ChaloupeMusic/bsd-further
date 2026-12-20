@@ -85,9 +85,6 @@ lemma add_cfg (a : XLegit h x w) (hy : y.Good) : XLegit h (x+y) w :=
 lemma left (a : XLegit h x (w+u)) : XLegit h x w :=
   ⟨a.valid, fun q hq => a.held q (Multiset.mem_add.mpr (.inl hq))⟩
 
-lemma right (a : XLegit h x (w+u)) : XLegit h x u :=
-  ⟨a.valid, fun q hq => a.held q (Multiset.mem_add.mpr (.inr hq))⟩
-
 end XLegit
 
 namespace XLab

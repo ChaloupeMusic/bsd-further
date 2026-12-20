@@ -226,44 +226,20 @@ end HChamber
 
 namespace NSA
 
-theorem Near.pan_a {p : HPanel n}
-    {p₀ : Panel n}
-    (hp : Near p p₀) :
-    Near (HPanel.a p) (Panel.a p₀) :=
-  Near.map (f := Panel.a) hp (by fun_prop)
-
 theorem NS.pan_a {p : HPanel n}
     (hp : NS p) :
     NS (HPanel.a p) :=
   NS.map (f := Panel.a) hp (by fun_prop)
-
-theorem Near.pan_b {p : HPanel n}
-    {p₀ : Panel n}
-    (hp : Near p p₀) :
-    Near (HPanel.b p) (Panel.b p₀) :=
-  Near.map (f := Panel.b) hp (by fun_prop)
 
 theorem NS.pan_b {p : HPanel n}
     (hp : NS p) :
     NS (HPanel.b p) :=
   NS.map (f := Panel.b) hp (by fun_prop)
 
-theorem Near.pan_c {p : HPanel n}
-    {p₀ : Panel n}
-    (hp : Near p p₀) :
-    Near (HPanel.c p) (Panel.c p₀) :=
-  Near.map (f := Panel.c) hp (by fun_prop)
-
 theorem NS.pan_c {p : HPanel n}
     (hp : NS p) :
     NS (HPanel.c p) :=
   NS.map (f := Panel.c) hp (by fun_prop)
-
-theorem Near.pan_chamber {p : HPanel n} {t : ℝˢ}
-    {p₀ : Panel n} {t₀ : ℝ}
-    (hp : Near p p₀) (ht : Near t t₀) :
-    Near (HPanel.chamber p t) (Panel.chamber p₀ t₀) :=
-  Near.map₂ (f := Panel.chamber) hp ht (by fun_prop)
 
 theorem NS.pan_chamber {p : HPanel n} {t : ℝˢ}
     (hp : NS p) (ht : NS t) :
@@ -292,44 +268,20 @@ theorem NS.pan_swap {p : HPanel n}
     NS (HPanel.swap p) :=
   NS.map (f := Panel.swap) hp (by fun_prop)
 
-theorem Near.ch_row {p : HChamber n}
-    {p₀ : Chamber n}
-    (hp : Near p p₀) :
-    Near (HChamber.row p) (Chamber.row p₀) :=
-  Near.map (f := Chamber.row) hp (by fun_prop)
-
 theorem NS.ch_row {p : HChamber n}
     (hp : NS p) :
     NS (HChamber.row p) :=
   NS.map (f := Chamber.row) hp (by fun_prop)
-
-theorem Near.ch_c {p : HChamber n}
-    {p₀ : Chamber n}
-    (hp : Near p p₀) :
-    Near (HChamber.c p) (Chamber.c p₀) :=
-  Near.map (f := Chamber.c) hp (by fun_prop)
 
 theorem NS.ch_c {p : HChamber n}
     (hp : NS p) :
     NS (HChamber.c p) :=
   NS.map (f := Chamber.c) hp (by fun_prop)
 
-theorem Near.ch_panel {p : HChamber n}
-    {p₀ : Chamber n}
-    (hp : Near p p₀) :
-    Near (HChamber.panel p) (Chamber.panel p₀) :=
-  Near.map (f := Chamber.panel) hp (by fun_prop)
-
 theorem NS.ch_panel {p : HChamber n}
     (hp : NS p) :
     NS (HChamber.panel p) :=
   NS.map (f := Chamber.panel) hp (by fun_prop)
-
-theorem Near.ch_theta {p : HChamber n}
-    {p₀ : Chamber n}
-    (hp : Near p p₀) :
-    Near (HChamber.theta p) (Chamber.theta p₀) :=
-  Near.map (f := Chamber.theta) hp (by fun_prop)
 
 theorem NS.ch_theta {p : HChamber n}
     (hp : NS p) :
@@ -416,27 +368,15 @@ variable (p q : HPanel n)
 @[simp] theorem theta_chamber (θ : ℝˢ) : (p.chamber θ).theta = θ := by
   standardize; simp [Chamber.theta]
 
-theorem dsq_chamber (θ : ℝˢ) : (p.chamber θ).dsq (q.chamber θ) = p.dsq q := by
-  standardize; exact Panel.dsq_chamber ..
 theorem hdist_chamber (θ : ℝˢ) : hdist (p.chamber θ) (q.chamber θ) = hdist p q := by
   standardize; exact Panel.dist_chamber ..
 
 @[trop_trigger price] theorem price_nonneg (x : Hy (n → ℝ)) : 0 ≤ p.price x := by
   standardize; exact Panel.price_nonneg ..
-theorem price_pos {x : Hy (n → ℝ)} (hx : x ≠ 0) : 0 < p.price x := by
-  standardize with hx; exact Panel.price_pos _ hx
 @[simp] theorem flow_zero (x : Hy (n → ℝ)) : p.flow x 0 = p := by standardize; simp
 theorem dsq_flow {x : Hy (n → ℝ)} (hx : x ≠ 0) (s t : ℝˢ) :
     (p.flow x s).dsq (p.flow x t) = 3 * (t-s)^2 := by
   standardize with hx; exact Panel.dsq_flow _ hx _ _
-
-theorem Diagonal.eq {p : HPanel n} (h : p.Diagonal) : diag p.a p.b p.logDiag = p := by
-  standardize with h; exact h.eq
-theorem Diagonal.chord {p q : HPanel n} (hp : p.Diagonal) (hq : q.Diagonal) (t : ℝˢ) :
-    (p.chord q t).Diagonal := by
-  standardize with hp hq; exact hp.chord hq t
-theorem Diagonal.flow {p : HPanel n} (hp : p.Diagonal) (i : n) (t : ℝˢ) :
-    (p.flow (std (Pi.single i 1)) t).Diagonal := by standardize with hp; exact hp.flow i t
 
 variable (u v : ℝˢ) (x : Hy (n → ℝ))
 

@@ -28,8 +28,6 @@ variable (s t h : ℝ) {A B : W.C.Ob}
 @[simp, wt] theorem tgt_step (A) : (v.step s t A).tgt = v.shift t A := by
   rw [step, shift, tgt_mul, W.tgt_incl_bundle, tgt_id]
 
-theorem step_on (A) : v.step s t A :ₒ v.shift s A ⟶ v.shift t A := by wt
-
 theorem incoming_eq (A) :
     v.incoming h A = v.step (-h) 0 A := by
   rw [step, v.zero]; rfl

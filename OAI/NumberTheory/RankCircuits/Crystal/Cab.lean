@@ -132,9 +132,6 @@ lemma branch {A : k.Gal ⟶ᵢ k.mat I I} (h : ∀ σ, k.UnitAt p (A σ)) :
     (branch A).Ignites p := by
   rintro i rfl σ; rw [branch_apply]; exact (h σ).neutral
 
-lemma vert {A : k.mat I I} (h : k.UnitAt p A) : (vert A).Ignites p := by
-  rintro i rfl σ; rw [vert_apply]; exact h.neutral
-
 end Ignites
 
 end Cab

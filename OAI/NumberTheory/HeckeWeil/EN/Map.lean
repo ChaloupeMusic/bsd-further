@@ -52,10 +52,6 @@ variable (f : Mor G H)
 @[simp] lemma anchor (t) : f (AR.anchor t : G A) = AR.anchor t := by
   simp [AR.anchor]
 
-lemma disp (x : G A) (g : Value A B) (y : G B) :
-    Ent.disp (f x) g (f y) ≤ Ent.disp x g y := by
-  simpa [Ent.disp, Gate.disp] using f.dist_le (x ⊗ₑ y) ((Gate.shear g).act (x ⊗ₑ y))
-
 @[simp] lemma len (x : G A) : AR.len (f x) = AR.len x := by
   have e := f.size (AR.shift x 1)
   rw [shift] at e

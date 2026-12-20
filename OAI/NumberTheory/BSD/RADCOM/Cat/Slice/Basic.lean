@@ -233,10 +233,6 @@ theorem exact (k : Over t u Y.id g') (mid : s.hi = u.lo) : Exact g g' := by
   refine ⟨h.obj.tgt.trans k.obj.src.symm, ?_⟩
   rw [h.im_id, k.ker_id, mid]
 
-theorem shortExact (k : Over t u Y.id g') (lo : s.lo = t.lo) (mid : s.hi = u.lo)
-    (hi : t.hi = u.hi) : ShortExact g g' :=
-  ⟨h.exact k mid, h.mono_id lo, k.epi_id hi⟩
-
 theorem id_comp (h' : Over u s f g') : Over u t f (g ⊚ g') := by
   have e := h.comp h'
   rwa [Arr.id_comp (h'.arr.tgt.trans h.host_src.symm)] at e
@@ -253,14 +249,6 @@ theorem Valid.exists_over_iso (hs : s.Valid) (ht : t.Valid) (e : s.host = t.host
   obtain ⟨g, hg⟩ := (hs.span_id ht e lo.le hi.le).exists_over
   exact ⟨g, hg, hg.iso_id lo hi⟩
 
-theorem Valid.over_slice [C.Ab] (hs : s.Valid) :
-    ∃ g, Over s (s.host.slice s.lo s.hi) s.host.id g ∧ g.Iso :=
-  hs.exists_over_iso (Ob.valid_slice _ _ _) rfl
-    (Ob.lo_slice s.lo_le_hi hs.hi_le).symm (Ob.hi_slice hs.hi_le).symm
-
-theorem Span.comp (h' : Span t u f') (h : Span s t f) : Span s u (f' ⊚ f) :=
-  (h'.over.comp h.over).span
-
 /-! ### Same -/
 
 theorem Valid.same (h : s.Valid) : Same s s := ⟨h,h,rfl,rfl,rfl⟩
@@ -275,9 +263,6 @@ theorem trans (h : Same s t) (k : Same t u) : Same s u :=
 
 theorem pull (h : Same s t) (U : C.Cut) : s.pull U = t.pull U := by
   exact Cut.ext fun x => by rw [h.src.mem_pull, h.tgt.mem_pull, h.rel]
-
-theorem push (h : Same s t) (U : C.Cut) : s.push U = t.push U := by
-  exact Cut.ext fun x => by rw [h.src.mem_push, h.tgt.mem_push, h.rel]
 
 theorem lo (h : Same s t) : s.lo = t.lo := h.pull ⊥
 

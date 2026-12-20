@@ -109,14 +109,6 @@ theorem inc :
     rw [h.reg.eta_inc]
     exact h.incl.congr (h.ev.mono fun _ hi => hi.eta_inc.symm)
 
-theorem proj :
-    a.Arr h.post (fun i => (W i).proj (a.src i) (xs i)) (V.proj a.tgt x) where
-  host := .of_forall fun _ => proj_on ..
-  on := proj_on ..
-  eta := by
-    rw [h.reg.eta_proj]
-    exact h.projG.congr (h.ev.mono fun _ hi => hi.eta_proj.symm)
-
 end Recover
 
 end Ultra.BLink

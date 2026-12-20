@@ -115,9 +115,6 @@ namespace PositiveAt
 variable (h : PositiveAt s P W)
 include h
 
-lemma mono (hu : U.On s) (hle : W ≤ U) : PositiveAt s P U :=
-  ⟨hu, fun hs => (h.sunny hs).mono hle⟩
-
 lemma congr (heq : ∀ S, Fresh s S → P S = P' S) : PositiveAt s P' W :=
   ⟨h.on, fun hs => heq _ hs ▸ h.sunny hs⟩
 

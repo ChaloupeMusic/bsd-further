@@ -160,11 +160,6 @@ lemma P_tr_le (hb : Φ.Code A b) (hp : p.Nonneg) (hc : ∀ i, Φ.Code A (p.tgt i
   simpa [hb.neutral.tr_bot Φ] using
     (hb.neutral.code_bot Φ).P_tr_Icc hb bot_le hp hc z t
 
-lemma cap_tr (hx : Φ.Code A x) (z : Z G) (t : ℝ) :
-    W.cap A (Φ.tr A x z) (z.R * t) = z.R * W.cap A x t := by
-  simpa only [Coh.cap,Deg.cap_eq_P,Φ.trPens_empty] using
-    hx.P_tr_le Pens.empty_nonneg (by simp) z t
-
 lemma H_tr_Icc (ha : Φ.Code A a) (hb : Φ.Code A b) (hab : a ≤ b)
     (z : Z G) (t : ℝ) :
     ((W.D A).restrict (· ∈ Icc (Φ.tr A a z) (Φ.tr A b z))).H (z.R * t) =

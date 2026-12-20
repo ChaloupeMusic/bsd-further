@@ -87,8 +87,6 @@ end Ade
 
 namespace B
 
-lemma continuous_mapG (r : Row) (f : K →+* L) : Continuous (mapG r f) := by fun_prop
-
 @[simp] lemma mapG_diagG (r : Row) (f : K →+* L) (x : GL2 K) :
     mapG r f (diagG r x) = diagG r (GL2.map f x) := by ext : 1 <;> simp
 

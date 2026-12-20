@@ -368,9 +368,6 @@ lemma AsymptoticOrder.run (h : AsymptoticOrder U V) [Finite S] [Nonempty S] (hx 
   rw [e, Set.image_id, pow_one] at h
   simpa using h hx _ _ g
 
-lemma AsymptoticOrder.buy (h : AsymptoticOrder U V) [Finite S] [Nonempty S] (hx : x ∈ U) : AsymptoticSpan x V := by
-  simpa using h.run hx (s := 1) (z := x) (by rw [one_mul])
-
 lemma AsymptoticOrder.trans (h : AsymptoticOrder U V) (g : AsymptoticOrder V W) (l : Live W) : AsymptoticOrder U W := by
   intro T _ _ f m x hx s z r
   by_cases hz : z = 0

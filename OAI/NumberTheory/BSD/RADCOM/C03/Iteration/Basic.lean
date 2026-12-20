@@ -69,18 +69,6 @@ theorem pass_iff {A : ∀ ω, (W ω).C.Ob} {B : ∀ i, (X i).C.Ob} {C}
     M.Pass A n C ↔ L.Pass B m C :=
   ν.glue_pass h hab
 
-theorem cut (d : ∀ ω, (W ω).G.Cut) :
-    n.cut d = m.cut (fun i => (l i).cut (fun j => d (z i j))) := by
-  let e i := (l i).cut (fun j => d (z i j))
-  have hde : ∀ᶠ i in U, (l i).Cut
-      (fun j => d (z i j) ⊓ (n.src (z i j)).full) (e i) := by
-    filter_upwards [h.src] with i hi
-    refine ((l i).cut_restrict (fun j => d (z i j))).congr ?_
-    filter_upwards [hi] with j hj
-    rw [hj]
-  exact ((h.cut_iff (d := fun ω => d ω ⊓ (n.src ω).full) hde).mp
-    (n.cut_restrict d)).eq.symm
-
 end Glue
 
 section
@@ -115,10 +103,6 @@ theorem congr (e : ∀ᶠ i in U, l i = l' i) : ν.BMGlue l' b c :=
 
 theorem mul (h' : ν.BMGlue l' b' c') : ν.BMGlue (l * l') (b * b') (c * c') :=
   ν.bm_mul h h'
-
-theorem plus (h' : ν.BMGlue l' b' c') :
-    ν.BMGlue (fun i => (l i).plus (l' i)) (b.plus b') (c.plus c') :=
-  ν.bm_plus h h'
 
 variable {d : ∀ ω, (W ω).G.Cut} {e : ∀ i, (X i).G.Cut} {f : Y.G.Cut} {t : ℝ}
 
@@ -158,38 +142,6 @@ theorem mul (h' : ν.BGlue a' b' c') : ν.BGlue (a * a') (b * b') (c * c') := by
   · filter_upwards [h.mid,h'.mid] with i hi hi' using congrArg₂ (· * ·) hi hi'
   · filter_upwards [h.src,h'.src] with i hi hi'
     filter_upwards [hi,hi'] with j hj hj' using congrArg₂ (· * ·) hj hj'
-
-theorem plus (h' : ν.BGlue a' b' c') :
-    ν.BGlue (fun i => (a i).plus (a' i)) (b.plus b') (c.plus c') := by
-  refine ⟨h.glue.plus h'.glue, ?_, ?_⟩
-  · filter_upwards [h.mid,h'.mid] with i hi hi' using congrArg₂ (· ⊞ ·) hi hi'
-  · filter_upwards [h.src,h'.src] with i hi hi'
-    filter_upwards [hi,hi'] with j hj hj' using congrArg₂ (· ⊞ ·) hj hj'
-
-theorem arr_iff (h' : ν.BGlue a' b' c')
-    {d : ∀ ω, (W ω).C.Arr} {e : ∀ i, (X i).C.Arr} {f}
-    (hde : ∀ᶠ i in U, (a i).Arr (a' i) (fun j => d (z i j)) (e i)) :
-    c.Arr c' d f ↔ b.Arr b' e f := by
-  have hiff := h.glue.arr_iff h'.glue
-    (d := fun ω => (W ω).η.arr (d ω)) (e := fun i => (X i).η.arr (e i))
-    (f := Y.η.arr f) (hde.mono fun _ hi => hi.eta)
-  constructor
-  · intro hh
-    refine ⟨?_, ?_, hiff.mp hh.eta⟩
-    · filter_upwards [hde,h.mid,h'.mid] with i hi hm hm'
-      rw [← hm, ← hm']
-      exact hi.on
-    · rw [← h.tgt, ← h'.tgt]
-      exact hh.on
-  · intro hh
-    refine ⟨?_, ?_, hiff.mpr hh.eta⟩
-    · rw [fubiniOn.eventually]
-      filter_upwards [hde,h.src,h'.src] with i hi hs hs'
-      filter_upwards [hi.host,hs,hs'] with j hj e e'
-      rw [e,e']
-      exact hj
-    · rw [h.tgt, h'.tgt]
-      exact hh.on
 
 variable {d : ∀ ω, (W ω).G.Cut} {e : ∀ i, (X i).G.Cut} {f : Y.G.Cut}
 

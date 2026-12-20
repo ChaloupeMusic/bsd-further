@@ -51,15 +51,6 @@ theorem isB_blink (h : Z.Bundle A) : D.IsB (D.blink h) A :=
 variable {D}
 namespace IsB
 
-theorem arr (ha : D.IsB a A) (hb : D.IsB b B) (hf : f :ₒ A ⟶ B) :
-    a.Arr b (fun i => (F i).c.arr f) (D.c.arr f) where
-  host := by
-    filter_upwards [ha.src,hb.src] with i h k
-    rw [h,k]
-    exact (F i).c.arr_on hf
-  on := by rw [ha.tgt,hb.tgt]; exact D.c.arr_on hf
-  eta := by rw [ha.g,hb.g]; exact (D.blink_arr ha.bundle hb.bundle hf).eta
-
 theorem plus (ha : D.IsB a A) (hb : D.IsB b B) :
     D.IsB (a.plus b) (A ⊞ B) where
   bundle := ha.bundle.plus hb.bundle

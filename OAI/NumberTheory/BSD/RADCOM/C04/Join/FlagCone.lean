@@ -57,10 +57,6 @@ lemma Uniform.dil (hx : Uniform l x) (s : ℝ) :
   · obtain ⟨_,_,g⟩ := hx
     exact ⟨_, _, g.mono fun _ hi => hi.dil h⟩
 
-lemma Uniform.clip (hx : Uniform l x) (a b : ℝ) :
-    Uniform l (fun i => clip (x i) a b) :=
-  (hx.inf (uniform_anchor b)).sup (uniform_anchor a)
-
 lemma uniform_clip (x : ∀ i, F (L i)) (h : a ≤ b) :
     Uniform l (fun i => clip (x i) a b) :=
   ⟨a,b,.of_forall fun _ => inCap_clip _ h⟩

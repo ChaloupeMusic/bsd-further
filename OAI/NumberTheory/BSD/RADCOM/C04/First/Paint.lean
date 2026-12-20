@@ -167,10 +167,6 @@ lemma map_slot_full {A : IMat d e} (hA : A.Small T.K (w-u)) (hfull : A.Full)
   rw [T.map_slot hA hu hw g, ← T.cyl_top e hu g]
   exact T.cyl_congr u B g hfull
 
-lemma drop_slot (d : Dim T.M) (hu : B.mass ≤ u) (hw : u ≤ w) (g) :
-    (T.drop d w u).map (T.slot d w B g) = T.slot d u B g :=
-  T.map_slot_full (IMat.small_one.mono (sub_nonneg.mpr hw)) IMat.full_one hu hw g
-
 end Drawing
 
 lemma _root_.iSupIndep.complemented_iSup {L : Type*} [RankLat L]

@@ -42,12 +42,6 @@ theorem Dawn.Poolpt_high (d : Dawn o) (l : Low s) :
 
 variable (r : Region z a)
 
-theorem Dawn.Poolpt (d : Dawn o) :
-    (z.Pool r.s).Projects (r.send.map (o.Y r.slot)) (o.Poolpt r.s) := by
-  cases a
-  · exact d.Poolpt_low _
-  · exact d.Poolpt_high r.low
-
 theorem Dawn.expense (d : Dawn o) (u) :
     r.expense ((o.Y r.slot).cut u) ≤ z.main.G.res (Q 4300) :=
   (div_le_iff₀ r.base_pos).mpr ((d.budget r.slot_good u).trans r.allowance_le)

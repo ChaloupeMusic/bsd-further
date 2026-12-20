@@ -69,15 +69,6 @@ lemma Over.iSup (h : ∀ i, Over R (A i)) : Over R (⨆ i, A i) := by
   rw [Over, Span.mul_iSup]
   exact iSup_mono h
 
-lemma Box.iSup [Nonempty ι] (d : Directed (· ≤ ·) A) (h : ∀ i, Box (A i)) :
-    Box (⨆ i, A i) := by
-  obtain ⟨i⟩ := ‹Nonempty ι›
-  refine ⟨(h i).one.trans (le_iSup _ _), ?_⟩
-  simp only [Over, Span.iSup_mul, Span.mul_iSup, iSup_le_iff]
-  intro j k
-  obtain ⟨l, _, _⟩ := d j k
-  silk [h l, le_iSup A l]
-
 end Lattice
 
 section Hull

@@ -242,26 +242,11 @@ variable (p : Packet)
 lemma star_shrink (n : ℕ) : star (p.shrink n) = (star p).shrink n := by
   induction p <;> simp [Wave.star_shrink, *]
 
-lemma b_shrink_le (n : ℕ) : (p.shrink n).b ≤ p.b := by
-  induction p with
-  | zero => simp
-  | wave w => simp [w.b_shrink_le]
-  | add _ _ ih jh =>
-    rw [shrink_add, b_add, b_add]
-    exact add_le_add ih jh
-
 lemma tendsto_q_shrink :
     Tendsto (fun n => (p.shrink n).q) atTop (𝓝 p.q) := by
   induction p with
   | zero => simp
   | wave w => simp [w.tendsto_q_shrink]
-  | add _ _ ih jh => simpa using ih.add jh
-
-lemma tendsto_b_shrink :
-    Tendsto (fun n => (p.shrink n).b) atTop (𝓝 p.b) := by
-  induction p with
-  | zero => simp
-  | wave w => simp [w.tendsto_b_shrink]
   | add _ _ ih jh => simpa using ih.add jh
 
 lemma tendsto_δ_shrink :

@@ -266,7 +266,5 @@ def blockL : (HMat ι × QMat ι κ × HMat κ) ≃L[ℝ] HMat (ι ⊕ κ) where
 @[simp] theorem tr_block (A : HMat ι) (B : QMat ι κ) (C : HMat κ) :
     (block A B C).tr = A.tr + C.tr := by hblock
 
-theorem block_zero : block 0 0 0 = (0 : HMat (ι ⊕ κ)) := by hblock
-
 end HMat
 end OAI.NumberTheory.BSD.RADCOM

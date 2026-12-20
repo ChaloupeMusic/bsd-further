@@ -72,20 +72,11 @@ theorem map_supermod (x : W.Reg A X) (y : W.Reg B Y) :
   linarith [h.integral.map_supermod x' y, h.below.deg_diff_le x',
     h.below.deg_le (x'.inf (h.integral.reg_comap y))]
 
-theorem le_deg_map (m : f.Mono) (x : W.Reg A X) :
-    W.deg A X ≤ W.deg B (f.map X) + W.pole A B f := by
-  have x' := h.below.reg_iff.mpr x
-  rw [h.pole_eq]
-  linarith [h.below.deg_diff_le x', h.integral.le_deg_map m x']
-
 theorem deg_ker_im :
     W.d A ≤ W.deg A f.ker + W.deg B f.im + W.pole A B f := by
   have := h.map_supermod h.left.reg_full h.right.reg_bot
   rwa [W.deg_full, h.right.deg_bot, add_zero, bot_sup_eq, Arr.map_full h.on.src,
     ← Arr.ker, inf_eq_right.mpr h.reg_ker.le] at this
-
-theorem d_le (i : f.Iso) : W.d A ≤ W.d B + W.pole A B f := by
-  linarith [(h.inv i).pole_nonneg, h.pole_inv i]
 
 /-! ## Subquotients -/
 

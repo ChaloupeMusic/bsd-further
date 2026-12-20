@@ -31,9 +31,6 @@ theorem rowSpace_vcat (A : QMat ι κ) (B : QMat η κ) :
     (vcat A B).RowLE C ↔ A.RowLE C ∧ B.RowLE C := by
   simp only [rowLE_iff_space_le, rowSpace_vcat, sup_le_iff]
 
-theorem RowLE.vcat (ha : A.RowLE C) (hb : B.RowLE C) :
-    (vcat A B).RowLE C := vcat_rowLE.mpr ⟨ha, hb⟩
-
 @[simp] theorem rowLE_vcat_left (A : QMat ι κ) (B : QMat η κ) :
     A.RowLE (vcat A B) := (vcat_rowLE.mp (.refl _)).1
 
@@ -69,10 +66,6 @@ theorem rank_vcat_le (A : QMat ι κ) (B : QMat η κ) :
     have := hb.finite
     rw [← rank_eq_card_row_iff, rank_vcat_eq_add.mpr hd, ha.rank_eq, hb.rank_eq, Nat.card_sum]
 
-theorem IsFullRow.vcat (ha : A.IsFullRow) (hb : B.IsFullRow)
-    (hd : Disjoint A.rowSpace B.rowSpace) : (vcat A B).IsFullRow :=
-  isFullRow_vcat.mpr ⟨ha,hb,hd⟩
-
 variable {M : QMat (ι ⊕ η) κ}
 
 @[simp] theorem top_rowLE (M : QMat (ι ⊕ η) κ) : M.top.RowLE M := by
@@ -82,8 +75,6 @@ variable {M : QMat (ι ⊕ η) κ}
   simpa using rowLE_vcat_right M.top M.bot
 
 theorem RowLE.top (h : M.RowLE C) : M.top.RowLE C := (top_rowLE _).trans h
-
-theorem RowLE.bot (h : M.RowLE C) : M.bot.RowLE C := (bot_rowLE _).trans h
 
 theorem isFullRow_split :
     M.IsFullRow ↔ M.top.IsFullRow ∧ M.bot.IsFullRow ∧ Disjoint M.top.rowSpace M.bot.rowSpace := by
@@ -98,10 +89,6 @@ variable {N : QMat (ι ⊕ η) δ}
 theorem ColLE.top (h : M.ColLE N) : M.top.ColLE N.top := by
   obtain ⟨X, rfl⟩ := h
   exact ⟨X, top_mul ..⟩
-
-theorem ColLE.bot (h : M.ColLE N) : M.bot.ColLE N.bot := by
-  obtain ⟨X, rfl⟩ := h
-  exact ⟨X, bot_mul ..⟩
 
 end Stack
 
@@ -173,27 +160,11 @@ variable {M : QMat κ (ι ⊕ η)}
 @[simp] theorem right_colLE (M : QMat κ (ι ⊕ η)) : M.right.ColLE M := by
   simpa using colLE_hcat_right M.left M.right
 
-theorem ColLE.left (h : M.ColLE C) : M.left.ColLE C := (left_colLE _).trans h
-
-theorem ColLE.right (h : M.ColLE C) : M.right.ColLE C := (right_colLE _).trans h
-
 theorem isFullCol_split :
     M.IsFullCol ↔ M.left.IsFullCol ∧ M.right.IsFullCol ∧ Disjoint M.left.colSpace M.right.colSpace := by
   rw [← isFullCol_hcat, hcat_left_right]
 
-theorem IsFullCol.left (h : M.IsFullCol) : M.left.IsFullCol := (isFullCol_split.mp h).1
-
-theorem IsFullCol.right (h : M.IsFullCol) : M.right.IsFullCol := (isFullCol_split.mp h).2.1
-
 variable {N : QMat δ (ι ⊕ η)}
-
-theorem RowLE.left (h : M.RowLE N) : M.left.RowLE N.left := by
-  obtain ⟨X, rfl⟩ := h
-  exact ⟨X, left_mul ..⟩
-
-theorem RowLE.right (h : M.RowLE N) : M.right.RowLE N.right := by
-  obtain ⟨X, rfl⟩ := h
-  exact ⟨X, right_mul ..⟩
 
 end Stack
 

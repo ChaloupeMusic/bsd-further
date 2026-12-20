@@ -174,9 +174,6 @@ variable {ι : Type} (R : ι → LR A) (V : Bundle (Spec A (∀ i, R i)) m)
 def piFrame : Matrix m m (Spec A (∀ i, R i)).Fn :=
   Mat.fn fun g => V.act ⟨g, Grid.proj R⟩
 
-lemma piFrame_eval {S} (g : Grid R S) :
-    (piFrame R V).map (Fn.eval g) = V.act ⟨g, Grid.proj R⟩ := rfl
-
 lemma piFrame_proj (i : ι) :
     (piFrame R V).map (Fn.eval (Grid.proj R i)) = 1 := V.proj ..
 

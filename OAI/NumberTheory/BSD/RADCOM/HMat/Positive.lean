@@ -150,14 +150,6 @@ theorem PosDef.exists_pos_lower (h : A.PosDef) :
     ∃ ε : ℝ, 0 < ε ∧ ε • (1 : HMat ι) ≤ A :=
   ⟨_, inv_pos.mpr (by positivity), h.inv_norm_lower⟩
 
-theorem PosDef.exists_rat_pos_lower (h : A.PosDef) :
-    ∃ ε : ℚ, 0 < ε ∧ ε • (1 : HMat ι) ≤ A := by
-  obtain ⟨r, hr, hle⟩ := h.exists_pos_lower
-  obtain ⟨q, hq, hqr⟩ := exists_rat_btwn hr
-  refine ⟨q, by exact_mod_cast hq, le_trans ?_ hle⟩
-  rw [← Rat.cast_smul_eq_qsmul ℝ]
-  exact smul_le_smul_of_nonneg_right hqr.le zero_le_one
-
 theorem isOpen_posDef : IsOpen {A : HMat ι | A.PosDef} := by
   apply Metric.isOpen_iff.mpr
   intro A h

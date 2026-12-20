@@ -74,20 +74,12 @@ theorem gap_symm :
 theorem dist_nonneg : 0 ≤ W.formDist A B :=
   add_nonneg h.gap_nonneg h.symm.gap_nonneg
 
-theorem dist_triangle (k : W.Comm B C) :
-    W.formDist A C ≤ W.formDist A B + W.formDist B C := by
-  unfold formDist
-  linarith [h.gap_triangle k, k.symm.gap_triangle h.symm]
-
 end Comm
 
 theorem Below.formGap (h : W.Below A B) : W.formGap A B = 0 := h.comm.gap_zero_iff.mpr h
 
 theorem Below.formGap_symm (h : W.Below A B) : W.formGap B A = W.d B - W.d A := by
   rw [h.comm.gap_symm,h.formGap,zero_add]
-
-theorem Below.formDist (h : W.Below A B) : W.formDist A B = W.d B - W.d A := by
-  rw [Coh.formDist,h.formGap,h.formGap_symm,zero_add]
 
 theorem Below.comm_left (h : W.Below A C) (k : W.Below B C) : W.Comm A B :=
   h.comm.trans k.comm.symm
@@ -201,11 +193,6 @@ theorem epi_join :
   rw [← h.codomain_eq]
   exact h.epi_lift_copair
 
-theorem im_meet :
-    ((W.incl (W.meet A B) A).pair (W.incl (W.meet A B) B)).im =
-      W.sat (A ⊞ B) (W.η.ob A).id.graph := by
-  rw [h.sat_graph, h.domain_eq, incl, incl, h.meet_left.eta]
-
 end Comm
 
 /-! ## Forms in a common ambient form -/
@@ -249,13 +236,8 @@ namespace FullCut
 variable {U V : W.C.Cut} (h : W.FullCut A U) (k : W.FullCut A V)
 include h k
 
-theorem comm : W.Comm (A.sub U) (A.sub V) := h.below.comm_left k.below
-
 theorem formGap : W.formGap (A.sub U) (A.sub V) = W.charge.gap U V := by
   rw [← h.below.gap_im k.below, h.im_incl, k.im_incl]
-
-theorem formDist : W.formDist (A.sub U) (A.sub V) = W.charge.d1 U V := by
-  rw [← h.below.d1_im k.below, h.im_incl, k.im_incl]
 
 end FullCut
 
@@ -267,14 +249,8 @@ include h
 theorem meet_left : W.meet A B = A :=
   h.comm.meet_left.antisymm (h.left.below.meet h)
 
-theorem meet_right : W.meet B A = A :=
-  h.comm.meet_comm.symm.trans h.meet_left
-
 theorem join_right : W.join A B = B :=
   (h.join h.right.below).antisymm h.comm.join_right
-
-theorem join_left : W.join B A = B :=
-  h.comm.join_comm.symm.trans h.join_right
 
 end Below
 
@@ -292,21 +268,6 @@ theorem change_left (h : W.Comm A C) : W.Rational C B f := by
 theorem change_right (h : W.Comm B C) : W.Rational A C f := by
   have k := h.toRational.comp r
   rwa [Arr.id_comp r.on.tgt] at k
-
-theorem change (h : W.Comm A C) (k : W.Comm B D) : W.Rational C D f :=
-  (r.change_left h).change_right k
-
-theorem pole_left (h : W.Comm A C) :
-    W.pole C B f ≤ W.pole A B f + W.formGap C A := by
-  have le := r.pole_comp h.symm.toRational
-  rw [Arr.comp_id (r.on.src.trans h.eta)] at le
-  exact le
-
-theorem pole_right (h : W.Comm B C) :
-    W.pole A C f ≤ W.pole A B f + W.formGap B C := by
-  have le := h.pole_comp r
-  rw [Arr.id_comp r.on.tgt, add_comm] at le
-  exact le
 
 end Rational
 

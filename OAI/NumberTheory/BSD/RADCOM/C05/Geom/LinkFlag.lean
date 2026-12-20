@@ -92,7 +92,5 @@ variable [M.LengthPreserving]
 
 theorem via_flag (d : M.Dom X) : ViaEmbed 1 M.cut (M.flag X) := M.scaleLen_one.via_flag d
 
-theorem Link.via_flag (l : M.Link) : ViaEmbed 1 l.cut l.flag := M.scaleLen_one.via_link l
-
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map

@@ -70,9 +70,6 @@ lemma Stable.sub (h : Stable a X) (k : Stable b X) : Stable (a-b) X := by
 lemma Stable.mul (h : Stable a X) (k : Stable b X) : Stable (a*b) X :=
   (act_mul a b X).le.trans ((act_mono a k).trans h)
 
-lemma Stable.sup (h : Stable a X) (k : Stable a Y) : Stable a (X ⊔ Y) :=
-  (act_sup a X Y).le.trans (sup_le_sup h k)
-
 lemma Stable.inf (h : Stable a X) (k : Stable a Y) : Stable a (X ⊓ Y) :=
   le_inf ((act_mono a inf_le_left).trans h) ((act_mono a inf_le_right).trans k)
 

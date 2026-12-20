@@ -32,8 +32,6 @@ theorem ell : v.ell = u.ell := by
   standardize with h
   exact congrArg Real.log h
 
-theorem mu : v.mu = P*u.mu := by rw [Slot.mu,d.ell,d.2.2,mul_assoc, Slot.mu]
-
 theorem nu : v.nu = u.nu := by
   rw [Slot.nu,d.1,d.2.1,d.2.2,Slot.nu]
   field_simp [d.pos.ne']
@@ -68,10 +66,6 @@ include b
 theorem ratio : Dilates u v (v.a/u.a) := by
   obtain ⟨k,-,d⟩ := b
   rw [d.scale]; exact d
-
-theorem le : u.a ≤ v.a := by
-  obtain ⟨k,o,d⟩ := b
-  rw [d.1]; exact le_mul_of_one_le_left u.a_pos.le o
 
 omit b in
 private theorem ofNat (p : HPrime) (k : ℤˢ) (e : 1 ≤ p.num ^ k) :

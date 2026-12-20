@@ -114,8 +114,6 @@ variable (h : t.Link x y) (k : t.Link x' y')
 include h
 
 theorem symm : t.symm.Link y x := h
-theorem shift (a) : t.Link (x.shift a) (y.shift a) := t.shift h a
-
 theorem smul (a : g.R) : t.Link (a • x) (a • y) := by
   rcases lt_or_ge 0 a with p|p
   · simpa using t.scale h p

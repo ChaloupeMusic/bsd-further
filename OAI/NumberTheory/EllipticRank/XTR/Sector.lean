@@ -155,8 +155,6 @@ instance : BoundedOrder (Sector V) where
 
 variable (a b : Sector V)
 
-theorem le_def : a ≤ b ↔ a.lo ≤ b.lo ∧ a.hi ≤ b.hi := .rfl
-
 @[simp] theorem lo_top : (⊤ : Sector V).lo = ⊤ := rfl
 @[simp] theorem lo_bot : (⊥ : Sector V).lo = ⊥ := rfl
 @[simp] theorem lo_inf : (a ⊓ b).lo = a.lo ⊓ b.lo := rfl

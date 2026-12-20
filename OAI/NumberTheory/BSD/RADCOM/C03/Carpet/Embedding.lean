@@ -34,9 +34,6 @@ lemma scales (A) : Scales (@e.cut A) 1 :=
 lemma inf (x y : P.Cut A) : e.cut (x ⊓ y) = e.cut x ⊓ e.cut y :=
   (e.scales A).inf x y
 
-lemma mono (A) : Monotone (@e.cut A) :=
-  (e.scales A).mono
-
 lemma dist_cut (x y : P.Cut A) : dist (e.cut x) (e.cut y) = dist x y := by
   rw [(e.scales A).dist_eq, mul_one]
 
@@ -56,10 +53,6 @@ lemma block (i : S.Hom A C) (j : S.Hom B C) (x y) :
   rw [Carpet.block, sup, map, map]
   rfl
 
-lemma plus (x : P.Cut A) (y : P.Cut B) :
-    e.cut (P.plus x y) = Q.plus (e.cut x) (e.cut y) :=
-  e.block ..
-
 lemma left (A) (y : P.Cut B) :
     e.cut (P.left A y) = Q.left A (e.cut y) := by
   rw [Carpet.left, map, right]
@@ -69,20 +62,6 @@ lemma box (x : P.Cut A) (y : P.Cut B) :
     e.cut (P.box x y) = Q.box (e.cut x) (e.cut y) := by
   rw [Carpet.box, inf, right, left]
   rfl
-
-lemma strip (x x' : P.Cut A) (y : P.Cut B) :
-    e.cut (P.strip x x' y) = Q.strip (e.cut x) (e.cut x') (e.cut y) := by
-  rw [Carpet.strip, sup, right, box]
-  rfl
-
-lemma elbow (x x' : P.Cut A) (y y' : P.Cut B) :
-    e.cut (P.elbow x x' y y') = Q.elbow (e.cut x) (e.cut x') (e.cut y) (e.cut y') := by
-  rw [Carpet.elbow, sup, box, box]
-  rfl
-
-lemma orth (x : P.Cut A) (y : P.Cut B) :
-    Q.Orth (e.cut x) (e.cut y) ↔ P.Orth x y := by
-  rw [Orth, Orth, ← box, len_cut, len_cut, len_cut]
 
 def refl (P : Carpet S) : P.Emb P where
   cut x := x

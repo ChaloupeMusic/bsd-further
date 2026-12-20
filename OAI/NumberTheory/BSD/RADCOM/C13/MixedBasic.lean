@@ -234,15 +234,5 @@ theorem eventually_mem (ha : A ∈ mixedDom m u T) :
     tendsto_id.sub tendsto_const_nhds
   exact (he.eventually ha.2.eventually).mono fun _ hp hw => ⟨hw,hp⟩
 
-theorem convex (m u) (T) : Convex ℚ (mixedDom m u T) := by
-  intro A ha B hb a b ha0 hb0 h
-  refine ⟨(ha.1.rat_smul a).add (hb.1.rat_smul b), ?_⟩
-  have he : a • A + b • B - T = a • (A-T) + b • (B-T) := by
-    rw [smul_sub, smul_sub, sub_add_sub_comm, ← add_smul, h, one_smul]
-  rw [he, ← Rat.cast_smul_eq_qsmul ℝ, ← Rat.cast_smul_eq_qsmul ℝ,
-    ← posDef_restr_iff, add_restr, smul_restr, smul_restr]
-  exact convex_posDef ha.2.restr hb.2.restr (by exact_mod_cast ha0)
-    (by exact_mod_cast hb0) (by exact_mod_cast h)
-
 end mixedDom
 end OAI.NumberTheory.BSD.RADCOM

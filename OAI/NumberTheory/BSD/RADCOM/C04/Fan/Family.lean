@@ -106,31 +106,12 @@ theorem sup (h : FamStable lo hi C w F u) (k : FamStable lo hi C w F v) :
   ⟨⟨h.mem.1.trans le_sup_left, sup_le h.mem.2 k.mem.2⟩,
     fun hi => (h.stable hi).sup (k.stable hi)⟩
 
-theorem lower_iff (h : FamStable lo hi C w F u) :
-    FamStable lo u C w (fun i g t => u ⊓ F i g t) v ↔ FamStable lo hi C w F v ∧ v ≤ u := by
-  constructor
-  · intro hv
-    exact ⟨⟨⟨hv.mem.1,hv.mem.2.trans h.mem.2⟩,
-      fun hi => ((h.stable hi).lower_iff.mp (hv.stable hi)).1⟩, hv.mem.2⟩
-  · rintro ⟨hv,hle⟩
-    exact ⟨⟨hv.mem.1,hle⟩, fun hi => (h.stable hi).lower_iff.mpr ⟨hv.stable hi,hle⟩⟩
-
-theorem fjoin {S : Finset κ} {f : κ → L}
-    (h : FamStable lo hi C w F u) (k : ∀ i ∈ S, FamStable lo hi C w F (f i)) :
-    FamStable lo hi C w F (fjoin u S f) :=
-  fjoin_mem (fun _ _ => sup) h k
-
 variable [IsModularLattice L]
 
 theorem inf (h : FamStable lo hi C w F u) (k : FamStable lo hi C w F v) :
     FamStable lo hi C w F (u ⊓ v) :=
   ⟨⟨le_inf h.mem.1 k.mem.1, inf_le_left.trans h.mem.2⟩,
     fun hi => (h.stable hi).inf (k.stable hi)⟩
-
-theorem fmeet {S : Finset κ} {f : κ → L}
-    (h : FamStable lo hi C w F u) (k : ∀ i ∈ S, FamStable lo hi C w F (f i)) :
-    FamStable lo hi C w F (fmeet u S f) :=
-  fmeet_mem (fun _ _ => inf) h k
 
 end FamStable
 
@@ -183,16 +164,6 @@ end
 
 variable [IsModularLattice L] (h : IsFanFam lo hi C w F)
 include h
-
-theorem stable_upper_iff (hu : FamStable lo hi C w F u) :
-    FamStable u hi C w (fun i g t => u ⊔ F i g t) v ↔ FamStable lo hi C w F v ∧ u ≤ v := by
-  constructor
-  · intro hv
-    exact ⟨⟨⟨hu.mem.1.trans hv.mem.1,hv.mem.2⟩,
-      fun hi => (((h.fan hi).stable_upper_iff (hu.stable hi)).mp (hv.stable hi)).1⟩, hv.mem.1⟩
-  · rintro ⟨hv,hle⟩
-    exact ⟨⟨hle,hv.mem.2⟩, fun hi =>
-      ((h.fan hi).stable_upper_iff (hu.stable hi)).mpr ⟨hv.stable hi,hle⟩⟩
 
 theorem lower (hu : FamStable lo hi C w F u) :
     IsFanFam lo u C w (fun i g t => u ⊓ F i g t) :=
@@ -274,13 +245,6 @@ theorem compl {X Y : ι → L} (hs : ↑S ⊆ C)
     (hp : ∀ i ∈ S, FanPair hi (w i) (F i) (X i) (Y i)) :
     IsComplOn lo hi (fjoin lo S X) (fmeet hi S Y) :=
   (h.fuse ⟨inf_eq_left.mpr h.le,sup_eq_right.mpr h.le⟩ h.stable_lo h.stable_hi hs hp).1
-
-theorem splits {X Y : ι → L} (hs : ↑S ⊆ C)
-    (hp : ∀ i ∈ S, FanPair hi (w i) (F i) (X i) (Y i))
-    (hu : FamStable lo hi C w F u) :
-    SplitsAt (fjoin lo S X) (fmeet hi S Y) u :=
-  (h.fuse ⟨inf_eq_left.mpr h.le,sup_eq_right.mpr h.le⟩ h.stable_lo h.stable_hi hs hp).2
-    hu (.of_le_right (inf_le_left.trans hu.mem.1) hu.mem.2)
 
 end IsFanFam
 end OAI.NumberTheory.BSD.RADCOM

@@ -43,10 +43,6 @@ variable {X : α} {f : ℝ → α} {a b t : ℝ}
 theorem Ceil.mono (h : Ceil f a) (hle : a ≤ b) : Ceil f b :=
   fun _ ht => h (hle.trans_lt ht)
 
-theorem Ceil.after (h : Ceil f a) (hf : Stepped f) : after f a = ⊥ := by
-  obtain ⟨_,h',e⟩ := hf.exists_after a
-  exact e.symm.trans (h h')
-
 theorem Ceil.comp (h : Ceil f a) {k r : ℝ → ℝ} (hk : GaloisConnection k r) :
     Ceil (fun t => f (k t)) (r a) :=
   fun _ ht => h (lt_of_not_ge fun h' => ht.not_ge ((hk _ _).mp h'))

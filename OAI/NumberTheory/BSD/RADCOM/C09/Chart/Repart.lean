@@ -87,23 +87,6 @@ variable {V : Type*} (c : Chart X.columnShell V)
 def repart (hf : f :ₒ X ⟶ Y) (fi : f.Iso) : Chart Y.columnShell V :=
   ⟨fun A => c.D (Ob.Col.repart A hf fi)⟩
 
-theorem repart_id :
-    c.repart (show X.id :ₒ X ⟶ X from ⟨rfl,rfl⟩) X.iso_id = c := by
-  change Chart.mk _ = Chart.mk c.D
-  congr 1
-  funext A; exact congrArg c.D (Ob.Col.repart_id A)
-
-theorem repart_repart (hf : f :ₒ X ⟶ Y) (fi : f.Iso) (hg : g :ₒ Y ⟶ Z) (gi : g.Iso) :
-    (c.repart hf fi).repart hg gi = c.repart (hg.comp hf) (gi.comp fi (by wt)) := by
-  unfold repart
-  congr 1
-  funext A; exact congrArg c.D (Ob.Col.repart_repart A ..)
-
-theorem Same.repart {c c' : Chart X.columnShell V} (h : c.Same c')
-    (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
-    (c.repart hf fi).Same (c'.repart hf fi) :=
-  fun A => h (Ob.Col.repart A hf fi)
-
 end
 
 theorem restriction_repart (c : Chart X.columnShell ℝ) (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
@@ -114,9 +97,6 @@ theorem restriction_repart (c : Chart X.columnShell ℝ) (hf : f :ₒ X ⟶ Y) (
   D _ := rfl
 
 variable {c : Chart X.columnShell ℝ}
-
-theorem Law.repart (h : c.Law) (hf : f :ₒ X ⟶ Y) (fi : f.Iso) : (c.repart hf fi).Law :=
-  (c.restriction_repart hf fi).law h
 
 theorem Columns.repart (h : c.Columns) (hl : c.Law)
     (hf : f :ₒ X ⟶ Y) (fi : f.Iso) : (c.repart hf fi).Columns where

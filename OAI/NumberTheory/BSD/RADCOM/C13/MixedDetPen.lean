@@ -36,10 +36,6 @@ theorem LexCut.sqConcave_corank [C.Reg] (hx : F.LexCut X)
 
 variable [C.Linear KB]
 
-theorem PD.sqConcave (hf : F.PD m) (hl : F.IsLocal ℓ) :
-    SqConcave m (pdDom m) (fun A => ℓ.obj (F.obj A)) := by
-  simpa only [hf.supp, hf.dom] using hf.ex.sqConcave hl
-
 namespace IsMixed
 
 variable (hf : F.IsMixed m u t) (hl : F.IsLocal ℓ)

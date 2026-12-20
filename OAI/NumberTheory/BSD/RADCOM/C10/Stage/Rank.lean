@@ -216,9 +216,6 @@ namespace Ext
 variable {S Z} {T : Stage s Ω a} (e : S.Ext T)
 include e
 
-theorem dom_subset : T.dom ⊆ S.dom :=
-  e.geo.dom_subset
-
 theorem total_eq : T.total = S.total :=
   e.amp.total_eq
 

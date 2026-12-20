@@ -99,8 +99,6 @@ namespace Lat
 variable {v} (b : v.Lat A B)
 include b
 
-theorem bound : ∃ l u, v.Bound l u A B := b
-
 @[wt_fwd] theorem left : W.Bundle A := by obtain ⟨_,_,h⟩ := b; exact h.left
 @[wt_fwd] theorem right : W.Bundle B := by obtain ⟨_,_,h⟩ := b; exact h.right
 
@@ -108,18 +106,10 @@ theorem eta : W.η.ob B = W.η.ob A := by obtain ⟨_,_,h⟩ := b; exact h.eta
 
 theorem r : W.r B = W.r A := congrArg Ob.rk b.eta
 
-theorem symm : v.Lat B A := by
-  obtain ⟨_,_,h⟩ := b
-  exact h.symm.lat
-
 theorem trans (c : v.Lat B C) : v.Lat A C := by
   obtain ⟨_,_,h⟩ := b
   obtain ⟨_,_,k⟩ := c
   exact (h.trans k).lat
-
-theorem shift (w : W.Place) (t) : v.Lat (w.shift t A) (w.shift t B) := by
-  obtain ⟨_,_,h⟩ := b
-  exact (h.shift w t).lat
 
 theorem common (d : v.Lat C D) :
     ∃ l u, v.Bound l u A B ∧ v.Bound l u C D := by
@@ -131,14 +121,6 @@ theorem common (d : v.Lat C D) :
 theorem mul (d : v.Lat C D) : v.Lat (A * C) (B * D) := by
   obtain ⟨_,_,h,k⟩ := b.common d
   exact (h.mul k).lat
-
-theorem plus (d : v.Lat C D) : v.Lat (A ⊞ C) (B ⊞ D) := by
-  obtain ⟨_,_,h,k⟩ := b.common d
-  exact (h.plus k).lat
-
-theorem tag (r) : v.Lat (A.tag r) (B.tag r) := by
-  obtain ⟨_,_,h⟩ := b
-  exact (h.tag r).lat
 
 end Lat
 

@@ -67,8 +67,6 @@ namespace IndexLegal
 
 variable {x : WI}
 
-lemma rat (hx : WI.Legal s x) (l) : RatReal (x l) := hx.mem l
-
 lemma wi_mono (hx : WI.Legal s x) (h : s ⊆ s') : WI.Legal s' x :=
   hx.mono fun _ h' => ⟨h'.1, h'.2.mono h⟩
 
@@ -136,9 +134,6 @@ lemma sub (hx : Legal G s x) (hy : Legal G s y) (h : y ≤ x) : Legal G s (x - y
 
 lemma sup (hx : Legal G s x) (hy : Legal G s y) : Legal G s (x ⊔ y) :=
   ⟨hx.wi.sup hy.wi, hx.di.sup hy.di⟩
-
-lemma inf (hx : Legal G s x) (hy : Legal G s y) : Legal G s (x ⊓ y) :=
-  ⟨hx.wi.inf hy.wi, hx.di.inf hy.di⟩
 
 lemma nsmul (hx : Legal G s x) (n : ℕ) : Legal G s (n • x) :=
   ⟨hx.wi.nsmul n, hx.di.nsmul n⟩

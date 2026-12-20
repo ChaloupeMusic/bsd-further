@@ -302,10 +302,6 @@ namespace IsFace
 
 theorem cap_nonneg (h : s.IsFace F) (A) : 0 ≤ s.cap F A := h.isCost.capacity_nonneg A
 
-theorem cap_pos (h : s.IsFace F) (ha : s.Valid rw A) :
-    0 < s.cap F A ↔ s.I.TStrict F.cost A :=
-  h.isCost.capacity_pos ha.rowLE
-
 theorem cap_self_pos (h : s.IsFace F) : 0 < s.cap F s.I := h.isCost.capacity_self_pos
 
 theorem continuous_cap (h : s.IsFace F) : Continuous (s.cap F) :=

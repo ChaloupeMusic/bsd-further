@@ -217,11 +217,6 @@ namespace Integral
 variable (hf : c.Integral A B f) (hc : c.Law)
 include hf hc
 
-theorem deg_le (hx : c.Reg A X) (hy : c.Reg B Y) :
-    c.deg A X + c.deg B Y ≤
-      c.deg A (X ⊓ f.comap Y) + c.deg B (f.map X ⊔ Y) := by
-  simpa only [hf.pole_eq, sub_zero] using hf.toRational.deg_le hc hx hy
-
 theorem deg_map (hx : c.Reg A X) :
     c.deg A X ≤ c.deg A (X ⊓ f.ker) + c.deg B (f.map X) := by
   simpa only [hf.pole_eq, sub_zero] using hf.toRational.deg_map hc hx

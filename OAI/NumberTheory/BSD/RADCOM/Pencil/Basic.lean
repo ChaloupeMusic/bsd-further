@@ -239,9 +239,6 @@ theorem RawEx.up_ex (h : F.RawEx) : F.up.Ex := h.rawLex.fills.ex h
 theorem RawLex.up_eqOn (h : F.RawLex) : F.up.EqOn F F.dom :=
   (F.fill.eqOn_over _).trans h.fill_eqOn
 
-theorem RawLex.lex (h : F.RawLex) (hd : Domain F.supp F.dom) : F.Lex :=
-  h.up_eqOn.symm.lex h.up_lex (Finset.Subset.refl _) h.subset_up hd
-
 theorem RawEx.ex (h : F.RawEx) (hd : Domain F.supp F.dom) : F.Ex :=
   h.rawLex.up_eqOn.symm.ex h.up_ex (Finset.Subset.refl _) h.subset_up hd
 

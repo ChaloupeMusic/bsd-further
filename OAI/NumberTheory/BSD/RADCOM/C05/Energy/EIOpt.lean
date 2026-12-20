@@ -120,12 +120,6 @@ lemma direction (ha : 0 ≤ a) (hb : 0 ≤ b) {t : ℝ} (ht : 0 ≤ t) :
   rw [obj, hx.fd_side_add, fd_side_smul, h.fd_opt hf ha, (h.side f ha).size_sq_opt] at hle
   linarith
 
-lemma direction_iff (ha : 0 ≤ a) (hb : 0 ≤ b) {r : ℝ} :
-    (∀ t : ℝ, 0 < t → (d.side f a).s + t*r ≤ (d.side f (a+t•b)).s) ↔
-      r ≤ (d.side f b).fd (d.side f a).opt :=
-  ⟨h.le_of_direction hf ha hb, fun hr _ ht =>
-    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hr ht.le)).trans (h.direction hf ha hb ht.le)⟩
-
 lemma fd_lower (ha : 0 ≤ a) (hY : 0 ≤ Y) :
     e a.1 Y + ∑ i, a.2 i * Y.dot (d.fd (f i)) ≤ Y.dot (d.fd (d.side f a).opt) := by
   have hr := h.cross_le hf ha (show 0 ≤ ((Y, 0) : Side v ι) from ⟨hY, le_rfl⟩)

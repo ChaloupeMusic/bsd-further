@@ -27,11 +27,6 @@ structure Crisp (s : Grain G) (g : Scale) : Prop where
   hi : g.Mod s.hi
   floor : ∃ d : G.R, 0 < d ∧ ¬g.Tiny d ∧ s.MassFloor d
 
-lemma HasMesh.crisp {a b d e} (h : s.HasMesh a b d e)
-    (le : g ≤ G) (l : g.Mod a) (r : g.Mod b)
-    (p : 0 < d) (q : g.Mod d) (w : ¬g.Tiny d) : s.Crisp g :=
-  ⟨le, h.lo.symm ▸ l, h.hi.symm ▸ r, G.res d, by rtrop, by rtrop, h.massFloor⟩
-
 end NSA.Grain
 
 /-- Fee profile controlled from above. -/

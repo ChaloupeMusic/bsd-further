@@ -79,10 +79,6 @@ lemma comp_smul (B : Y.Mat Z) (x : ℕ → KB) (A : X.Mat Y) :
     B ⊚ₘ (x • A) = x • (B ⊚ₘ A) :=
   funext fun D => Matrix.mul_smul (B D) (x D) (A D)
 
-lemma sum_comp {ι : Type*} (s : Finset ι) (B : ι → Y.Mat Z) (A : X.Mat Y) :
-    (∑ i ∈ s, B i) ⊚ₘ A = ∑ i ∈ s, B i ⊚ₘ A :=
-  map_sum (AddMonoidHom.mk' (· ⊚ₘ A) (fun _ _ => add_comp ..)) B s
-
 lemma ten_apply (A : X.Mat Y) (B : Z.Mat T) (D : ℕ) : A.ten B D = A D ⊗ₖ B D := rfl
 
 lemma smul_ten (x : ℕ → KB) (A : X.Mat Y) (B : Z.Mat T) :

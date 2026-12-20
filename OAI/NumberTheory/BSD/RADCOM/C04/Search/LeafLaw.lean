@@ -182,8 +182,5 @@ end Ready
 
 variable {r}
 
-lemma Good.earn_le (h : r.Good j S.f) : r.earn j S.rent ≤ S.b - S.a :=
-  h.choose_spec.earn_le (S := S)
-
 end Leaf
 end OAI.NumberTheory.BSD.RADCOM.Find.Search

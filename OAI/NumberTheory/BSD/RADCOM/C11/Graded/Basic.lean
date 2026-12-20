@@ -217,7 +217,4 @@ theorem sub (h : f.Over g x y) (h' : f.Over g x' y') :
 
 end Over
 
-theorem Span.comp (h' : g.Span g₂ x') (h : f.Span g x) :
-    f.Span g₂ (x' ⊚ x) := (h'.over.comp h.over).toSpan
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Fil

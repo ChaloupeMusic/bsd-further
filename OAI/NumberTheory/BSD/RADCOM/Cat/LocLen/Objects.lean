@@ -79,9 +79,6 @@ theorem arr_plus (hf : ℓ.Local f.im) (hg : ℓ.Local g.im) :
 theorem local_graph_iff : ℓ.Local f.graph ↔ ℓ.Local f.src.full :=
   ℓ.local_im_iff (f.src.mono_id.pair_left f)
 
-theorem graph (hs : ℓ.Local f.src.full) : ℓ f.graph = ℓ.obj f.src :=
-  ℓ.arr_of_mono (f.src.mono_id.pair_left f) hs
-
 section Sub
 
 variable [C.Reg]

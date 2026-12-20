@@ -114,10 +114,6 @@ lemma zero : XPush (0 : XCfg S K α) 0 0 := by
 lemma pull (h : XPush x y z) (f : β → α) : XPush (pull f x) (pull f y) (pull f z) :=
   fun r hr => by simpa only [pull_scale] using (h r hr).pull f
 
-lemma prod (h : XPush x y z) {x' y' z' : XCfg S K β} (g : XPush x' y' z') :
-    XPush (x.prod x') (y.prod y') (z.prod z') :=
-  (h.pull _).add (g.pull _)
-
 lemma shift (h : XPush x y z) (s t : ℝ) :
     XPush (shift s x) (shift t y) (shift (s+t) z) := by
   intro r hr
@@ -130,12 +126,6 @@ lemma core (f : α → β) (s t : ℝ) :
   rw [scale_record, scale_record, Scene.smul_core (inv_pos.mpr (sub_pos.mpr hr.2)).le,
     Scene.smul_core (inv_pos.mpr hr.1).le, ← mean hr s t]
   exact .record _ (.core ..)
-
-lemma mask (b : Band) (f : α → 𝓞 K) (s t u v : ℝ) :
-    XPush (mask (S := S) b f s t) (mask b f u v) (mask b f (s+u) (t+v)) := by
-  intro r hr
-  rw [scale_mask, scale_mask, ← mean hr s u, ← mean hr t v]
-  exact .mask
 
 end XPush
 
@@ -368,9 +358,6 @@ lemma add (h : Adv x y z) {a b c : XShot C Ω} (h' : Adv a b c) :
 lemma along (x : XShot C Ω) (hs : 0 ≤ s) (ht : 0 ≤ t) :
     Adv (scale s x) (scale t x) (scale (s+t) x) :=
   ⟨XPush.along _ hs ht,add_mul ..⟩
-
-lemma stationary (x : XShot C Ω) : Adv x (scale 0 x) x := by
-  simpa using along x zero_le_one le_rfl
 
 lemma zero : Adv (0 : XShot C Ω) 0 0 := ⟨XPush.zero, (add_zero _).symm⟩
 

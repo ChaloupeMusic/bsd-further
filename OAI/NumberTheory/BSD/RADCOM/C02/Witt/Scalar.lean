@@ -161,9 +161,6 @@ lemma scalar_regular (ha : Attain p a) :
     IsRegular (W.scalar B (theta p a)) :=
   W.scalar_regular_head _ ha.head_ne
 
-lemma regular (ha : Attain p a) : IsRegular (theta p a) := by
-  rw [← W.scalar_self (theta p a)]; exact ha.scalar_regular
-
 lemma deep_scalar_mul (ha : Attain p a) :
     W.Deep k b (W.scalar B (theta p a) * y) ↔ W.Deep k (b - a) y :=
   W.deep_scalar_mul ha.teich ha.norm

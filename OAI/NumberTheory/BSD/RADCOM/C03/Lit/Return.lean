@@ -59,14 +59,6 @@ end Strong.CompEq
 namespace Return
 variable [CoordTheory] {W V D : Coh} [D.Core] [D.Dense] [D.Trimmed] [D.TorComplete]
 
-lemma exists_here [W.Here] [W.Dense] [V.Here]
-    {F : W.Strong V} [F.Here] (r : Return F D) [r.roundtrip.Here] :
-    ∃ d : D.HereData, let := d.here; r.up.Here ∧ r.via.Here ∧ r.back.Here := by
-  obtain ⟨d,hd⟩ := CoordTheory.push_here r.up
-  let := d.here
-  have : r.up.Here := hd
-  exact ⟨d,hd,r.out.here,r.roundtrip_eq.here⟩
-
 lemma exists_coords [W.Coords] [W.Dense] [V.Coords]
     {F : W.Strong V} [F.Coords] (r : Return F D) [r.roundtrip.Coords] :
     ∃ d : D.CoordsData, let := d.coords; r.up.Coords ∧ r.via.Coords ∧ r.back.Coords := by

@@ -32,46 +32,12 @@ variable (F)
 
 end
 
-lemma Act.twist (hf : F.Act) : (F.twist v t).Act := hf.tensL _
-
-lemma Linear.twist [W.C.Linear KB] [W.C.Compatible KB] (hf : F.Linear) :
-    (F.twist v t).Linear := hf.tensL _
-
-lemma EqOn.twist (he : F.EqOn G D) : (F.twist v t).EqOn (G.twist v t) D :=
-  he.push (v.line t).tensorLeft
-
-lemma HomOn.twist (ha : F.HomOn G a D) :
-    (F.twist v t).HomOn (G.twist v t) (fun u => v.shiftArr t (a u)) D :=
-  ha.pushT (v.line t).tensorLeft
-
-lemma IsoOn.twist (ha : F.IsoOn G a D) :
-    (F.twist v t).IsoOn (G.twist v t) (fun u => v.shiftArr t (a u)) D :=
-  ha.pushT (v.line t).tensorLeft
-
-lemma Hom.twist (ha : F.Hom G a) :
-    (F.twist v t).Hom (G.twist v t) (fun u => v.shiftArr t (a u)) :=
-  ha.pushT (v.line t).tensorLeft
-
-lemma Iso.twist (ha : F.Iso G a) :
-    (F.twist v t).Iso (G.twist v t) (fun u => v.shiftArr t (a u)) :=
-  ha.pushT (v.line t).tensorLeft
-
-lemma Lex.twist (hf : F.Lex) : (F.twist v t).Lex := hf.tensL (v.bundle_line t).flat
-
-lemma Ex.twist (hf : F.Ex) : (F.twist v t).Ex := hf.tensL (v.bundle_line t).flat
-
-lemma Bun.twist (hb : F.Bun) : (F.twist v t).Bun :=
-  fun _ hu => (v.bundle_line t).mul (hb hu)
-
 @[simp] lemma gen_twist [W.Strict] (F : Pen T W.C) : (F.twist v t).gen = F.gen := by
   apply Pen.ext
   · rfl
   · rfl
   · intros; exact v.eta_shift ..
   · intros; exact v.eta_shiftArr ..
-
-lemma RegCut.twist [W.Strict] {X} (rx : F.RegCut X) : (F.twist v t).RegCut X :=
-  fun _ hu => (rx hu).shift v t
 
 /-! ## Reduction -/
 
@@ -179,10 +145,6 @@ lemma Joint.red_right (hj : H.Joint F G) :
   map hu hu' hw hw' hs ht := by
     rw [red_map, hj.map hu hu' hw hw' hs ht]
     exact v.mul_redArr ..
-
-lemma Product.red_right (hj : H.Product F G) :
-    (H.red v t).Product F (G.red v t) :=
-  ⟨hj.toJoint.red_right v t, hj.dom⟩
 
 lemma Joint.red (hj : H.Joint F G) :
     (H.red v t).Joint (F.red v t) (G.red v t) where

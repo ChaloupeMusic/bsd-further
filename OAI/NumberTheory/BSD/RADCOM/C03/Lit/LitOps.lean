@@ -64,9 +64,6 @@ lemma realizes_shift (hd : d.Over g) (he : e.Over g) (hx : Realizes g (e-d) x) :
   apply (L.num_shift hd he hx.based hx.pays).isom i
   rw [L.d_line hd, L.d_line he, ← sub_nonpos, ← Bill.deg_sub, hx.deg]
 
-lemma realizes (hx : Realizes g d x) : W.Isom 1 (L.line d) (L.map (num x)) := by
-  simpa using L.realizes_shift Bill.over_zero hx.over (by simpa)
-
 lemma all_integral (L : W.Lit ⊤) (ha : A.Global ⊤) (hp : Pays d (entries A)) :
     W.Integral (L.obj X) (L.line d * L.obj Y) (L.map A) :=
   L.integral ha.toGood (by simp) hp

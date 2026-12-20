@@ -126,9 +126,6 @@ theorem card (h : F.Doubles G) : G.card = F.card :=
 theorem refines (h : F.Doubles G) : F.Refines G :=
   h.induction (.refl _) fun _ hw ih => ih.trans hw.refines
 
-theorem cost_le (h : F.Doubles G) : F.cost ≤ G.cost :=
-  h.induction le_rfl fun _ hw ih => ih.trans hw.cost_le
-
 theorem face (h : F.Doubles G) (hf : s.IsFace F) : s.IsFace G :=
   h.induction hf fun _ hw => hw.face
 

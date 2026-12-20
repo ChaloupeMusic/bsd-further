@@ -14,10 +14,6 @@ namespace Env.Valid
 variable {e : Env} (v : e.Valid)
 include v
 
-theorem small :
-    1000 ≤ (e.d : ℝ) ∧ 0 < e.s ∧ (e.d : ℝ)^2 * e.s ≤ 1 :=
-  ⟨v.d_lo, v.s_pos, v.s_hi⟩
-
 theorem scales :
     1000 ≤ (e.d : ℝ) ∧ 0 < e.s ∧ (e.d : ℝ)^2 * e.s ≤ 1 ∧
     1 / e.s ^ 1000 ≤ e.zmin ∧ e.zmin ≤ e.M ∧

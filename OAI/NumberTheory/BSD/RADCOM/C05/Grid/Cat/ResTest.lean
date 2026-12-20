@@ -99,10 +99,6 @@ namespace ResTest
 
 variable {τ : ResTest}
 
-theorem Valid.mono {e : Face → Prop} (h : τ.Valid d) (g : ∀ ⦃F⦄, d F → e F) :
-    τ.Valid e :=
-  ⟨fun i => g (h.src i), fun j => g (h.tgt j), @h.refines⟩
-
 theorem Valid.freeze {e : Face → Prop} {F : Face} (h : τ.Valid d)
     (g : ∀ ⦃G⦄, d G → e (F ∪ G)) :
     (τ.freeze F).Valid e where
@@ -182,12 +178,6 @@ theorem naturalitySq (h : τ.Valid d) (hf : ResHom d W A V B f) :
   ⟨by wt, by wt, h.matrix_naturality hf⟩
 
 variable [C.Length]
-
-theorem len_le (h : τ.Valid d) (hf : ResHom d W A V B f)
-    (m : ∀ ⦃F⦄, d F → (f F).Mono) :
-    τ.len W A ≤ τ.len V B :=
-  (h.naturalitySq hf).len_le <|
-    Stack.mono_diag _ _ (fun i => hf.on (h.src i)) (fun i => m (h.src i))
 
 theorem len_eq (h : τ.Valid d) (hf : ResHom d W A V B f)
     (i : ∀ ⦃F⦄, d F → (f F).Iso) :

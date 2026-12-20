@@ -46,9 +46,6 @@ theorem splitMap (s) :
 theorem map (i) : f.map (x i) = f.im ⊓ y i :=
   (h.pair i).map
 
-theorem comap (i) : f.comap (y i) = f.ker ⊔ x i :=
-  (h.pair i).comap
-
 theorem map_kerSet (s) :
     f.map (kerSet X.full x s) = f.im ⊓ kerSet Y.full y s :=
   (h.splitMap s).map

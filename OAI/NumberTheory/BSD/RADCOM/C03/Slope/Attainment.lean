@@ -283,14 +283,6 @@ lemma antitone_lo : Antitone D.lo :=
 
 variable {ι : Type*} {l : Filter ι} {z : ι → ℝ} {p : ι → L}
 
-lemma opt_left (tz : Tendsto z l (𝓝[<] t)) (hp : ∀ᶠ i in l, D.Opt (z i) (p i)) :
-    Tendsto p l (𝓝 (D.hi t)) :=
-  h.closedLaw.opt_left tz hp
-
-lemma opt_right (tz : Tendsto z l (𝓝[>] t)) (hp : ∀ᶠ i in l, D.Opt (z i) (p i)) :
-    Tendsto p l (𝓝 (D.lo t)) :=
-  h.closedLaw.opt_right tz hp
-
 lemma hi_left (t : ℝ) : Tendsto D.hi (𝓝[<] t) (𝓝 (D.hi t)) :=
   h.closedLaw.hi_left t
 
@@ -303,10 +295,6 @@ lemma lo_left (t : ℝ) : Tendsto D.lo (𝓝[<] t) (𝓝 (D.hi t)) :=
 lemma lo_right (t : ℝ) : Tendsto D.lo (𝓝[>] t) (𝓝 (D.lo t)) :=
   h.closedLaw.lo_right t
 
-lemma secant_bounds (hst : s < t) :
-    len (D.hi t) ≤ (D.H s - D.H t)/(t-s) ∧ (D.H s - D.H t)/(t-s) ≤ len (D.lo s) :=
-  h.closedLaw.secant_bounds hst
-
 lemma H_secant_left (t : ℝ) :
     Tendsto (fun s ↦ (D.H s - D.H t)/(t-s)) (𝓝[<] t) (𝓝 (len (D.hi t))) :=
   h.closedLaw.H_secant_left t
@@ -314,17 +302,6 @@ lemma H_secant_left (t : ℝ) :
 lemma H_secant_right (t : ℝ) :
     Tendsto (fun s ↦ (D.H t - D.H s)/(s-t)) (𝓝[>] t) (𝓝 (len (D.lo t))) :=
   h.closedLaw.H_secant_right t
-
-lemma hasDerivWithinAt_H_left (t : ℝ) :
-    HasDerivWithinAt D.H (-len (D.hi t)) (Iio t) t :=
-  h.closedLaw.hasDerivWithinAt_H_left t
-
-lemma hasDerivWithinAt_H_right (t : ℝ) :
-    HasDerivWithinAt D.H (-len (D.lo t)) (Ioi t) t :=
-  h.closedLaw.hasDerivWithinAt_H_right t
-
-lemma differentiableAt_H_iff : DifferentiableAt ℝ D.H t ↔ D.hi t = D.lo t :=
-  h.closedLaw.differentiableAt_H_iff
 
 end Good
 end Deg

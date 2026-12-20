@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Backpost.Couples
 
@@ -88,10 +89,6 @@ omit inps
 theorem envelope_P {x y} (k : t.Link x y) :
     t.Link (L.envelope.P x) (M.envelope.P y) :=
   h.prox .unary (fun _ => k)
-
-theorem envelope {x y} (k : t.Link x y) : L.envelope.D x = M.envelope.D y := by
-  have p := h.envelope_P k
-  rw [L.envelope_eq,M.envelope_eq,h.equal p,p.d k]
 
 end Carries
 end OAI.NumberTheory.RankCircuits.Arena.Tube

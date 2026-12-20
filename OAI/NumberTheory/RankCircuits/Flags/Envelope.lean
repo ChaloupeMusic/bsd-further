@@ -68,8 +68,6 @@ theorem stable : Stable .unary (fun x => E.P (x .a)) where
 theorem box {X : V.Pt} {a : g.R} (h : X.box a) : (E.P X).box a :=
   E.stable.box _ (fun _ => h)
 
-theorem norm : (E.P X).norm ≤ X.norm := by simpa using E.d X 0
-
 theorem owe (a) : (E.P X).owe (E.P Y) a ≤ X.owe Y a := by
   simpa [Weights.E_const] using E.stable.owe (fun _ => X) (fun _ => Y) a
 

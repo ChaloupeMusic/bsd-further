@@ -47,12 +47,6 @@ lemma comp (q : Push d g) (p : Push c f) : Push (d * c) (g ∘ f) where
     rw [mul_assoc]
     exact (q.gap_le ..).trans (mul_le_mul_of_nonneg_left (p.gap_le ..) q.nonneg)
 
-lemma weaken (p : Push c f) (h : c ≤ d) : Push d f where
-  nonneg := p.nonneg.trans h
-  bot := p.bot
-  top := p.top
-  gap_le _ _ := (p.gap_le ..).trans (mul_le_mul_of_nonneg_right h (gap_nonneg ..))
-
 variable (p : Push c f)
 include p
 

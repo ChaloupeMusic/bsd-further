@@ -194,8 +194,6 @@ variable (P : Selector X.End α) (ι)
 
 theorem cols_event (e) : P.cols ι e = (P e).cols ι := rfl
 
-theorem arr_cols (e) : (P.cols ι e).arr = X.colsMap X ι (P e).arr := rfl
-
 theorem cut_cols (e) :
     (P.cols ι).cut e = (X.colsStack ι).box (fun _ => P.cut e) :=
   (X.colsStack ι).cut_diagSelector (fun _ => P) e
@@ -211,11 +209,6 @@ theorem Intertwines.colsMap {Q : Selector Y.End α} {f : C.Arr}
     (P.cols ι).Intertwines (Q.cols ι) (X.colsMap Y ι f) :=
   (X.colsStack ι).intertwines_diag (Y.colsStack ι) (P := fun _ => P) (Q := fun _ => Q)
     (fun _ => h)
-
-theorem Commutes.cols {a : X.End} (h : P.Commutes a) :
-    (P.cols ι).Commutes (a.cols ι) :=
-  ((P.cols ι).commutes_iff_intertwines _).mpr
-    (((P.commutes_iff_intertwines _).mp h).colsMap ι)
 
 end Selector
 end OAI.NumberTheory.BSD.RADCOM

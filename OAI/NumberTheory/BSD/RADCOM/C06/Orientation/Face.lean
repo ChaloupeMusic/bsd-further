@@ -123,24 +123,13 @@ lemma bijOn (h : e.Maps f σ) : Set.BijOn σ e.supp f.supp := by
     · exact ⟨e.a,e.a_mem,h.a⟩
     · exact ⟨e.b,e.b_mem,h.b⟩
 
-lemma shape (h : e.Maps f σ) (hc : ∀ i, color (σ i) = color i) :
-    e.shape = f.shape :=
-  Shape.ext ((hc _).symm.trans (congrArg color h.a)) ((hc _).symm.trans (congrArg color h.b))
-
 
 lemma eqOn {τ} (h : e.Maps f σ) (h' : e.Maps f τ) : Set.EqOn σ τ e.supp := by
   intro i hi
   rcases (e.mem_supp i).mp hi with rfl|rfl <;> simp [h.a,h.b,h'.a,h'.b]
 
-lemma self : e.Maps e id := ⟨rfl,rfl⟩
-
 lemma trans {g τ} (h : e.Maps f σ) (h' : f.Maps g τ) : e.Maps g (τ ∘ σ) :=
   ⟨(congrArg τ h.a).trans h'.a, (congrArg τ h.b).trans h'.b⟩
-
-lemma symm {σ : Perm ℕ} (h : e.Maps f σ) : f.Maps e σ.symm :=
-  ⟨by rw [← h.a, σ.symm_apply_apply], by rw [← h.b, σ.symm_apply_apply]⟩
-
-lemma rv (h : e.Maps f σ) : e.rv.Maps f.rv σ := ⟨h.b,h.a⟩
 
 end Maps
 

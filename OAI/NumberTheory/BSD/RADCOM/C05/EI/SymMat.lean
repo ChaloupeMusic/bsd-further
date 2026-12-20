@@ -246,8 +246,5 @@ theorem pull_mono (P : Matrix ι ι' ℝ) : Monotone (pull P) := by
   rw [ev_pull, ev_pull]
   exact le_iff.mp h _
 
-theorem pull_nonneg (P : Matrix ι ι' ℝ) {A : SymMat ι} (h : 0 ≤ A) :
-    0 ≤ pull P A := (map_zero (pull P)) ▸ pull_mono P h
-
 end SymMat
 end OAI.NumberTheory.BSD.RADCOM.Energy

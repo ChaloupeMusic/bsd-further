@@ -35,9 +35,6 @@ theorem formula (d : G.R) (U : X.Sub) :
 theorem mass_mono (d : G.R) (h : U ≤ V) :
     mass d U ≤ mass d V := Sub.leak_mono_left h _
 
-theorem mass_pos (d : G.R) (U : X.Sub) :
-    0 ≤ mass d U := Sub.leak_nonneg ..
-
 theorem approx (h : seen d U ⊆ₐ[g] seen d V) :
     (mass d U).val ≤ₐ[g.v] (mass d V).val := by
   rw [formula,formula]

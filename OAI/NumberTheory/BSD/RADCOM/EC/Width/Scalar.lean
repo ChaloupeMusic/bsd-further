@@ -179,10 +179,6 @@ theorem scalar_add (hr : r ∈ qIntI) :
   simp only [scalar, gaussRe_add hr, gaussIm_add hr, add_smul]
   exact add_add_add_comm ..
 
-theorem scalar_neg (hq : q ∈ qIntI) :
-    E.scalar I a b (-q) = - E.scalar I a b q := by
-  rw [eq_neg_iff_add_eq_zero, ← scalar_add _ _ _ _ hq, neg_add_cancel, scalar_zero]
-
 theorem scalar_sum {ι : Type*} (s : Finset ι) (f : ι → ℍ) (hf : ∀ i ∈ s, f i ∈ qIntI) :
     E.scalar I a b (∑ i ∈ s, f i) = ∑ i ∈ s, E.scalar I a b (f i) := by
   classical

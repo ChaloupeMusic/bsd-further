@@ -137,13 +137,6 @@ lemma Bound.lift {p : Y → X} {t : Set Y}
     eB _ (by fun_prop)]
   exact e f hf
 
-lemma Within.lift {p : Y → X} {t : Set Y}
-    (h : A.Within (p '' t)) (hp : Continuous p) (ht : IsCompact t) :
-    ∃ B : Amp Y, B.Within t ∧ B.push p = A := by
-  obtain ⟨_,_,_,b⟩ := A.bounded
-  obtain ⟨B,bB,e⟩ := (b.restrict h).lift hp ht
-  exact ⟨B,bB.within,e⟩
-
 lemma eq_of_test [NormalSpace X] [T2Space X] {x y : X}
     (h : ∀ f : X → ℂ, Continuous f → f x = f y) : x = y := by
   by_contra ne

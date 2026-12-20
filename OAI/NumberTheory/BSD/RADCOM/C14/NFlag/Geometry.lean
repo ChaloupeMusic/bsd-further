@@ -32,11 +32,6 @@ protected theorem add_le_add (hx : x ≤ z) (hy : y ≤ w) (h : x.host = y.host)
   flag_at x.host at hx hy ⊢
   exact cadd_mono hx hy
 
-protected theorem shift_mono (hx : x ≤ y) (a : ℝ) : x.shift a ≤ y.shift a := by
-  have := host_eq hx
-  flag_at x.host at hx ⊢
-  exact OAI.NumberTheory.HeckeWeil.AR.ShiftLat.shift_mono a hx
-
 protected theorem anchor_mono (X : C.Ob) (h : a ≤ b) : X.anchor a ≤ X.anchor b := by
   flag_at X; exact OAI.NumberTheory.HeckeWeil.AR.anchor_mono h
 
@@ -172,10 +167,6 @@ theorem Simple.mix (hx : x.Simple) (hy : y.Simple) (h : x.host = y.host) (t : I)
     (x.mix y t).Simple := by
   flag_at x.host at hx hy ⊢
   exact hx.chord hy t
-
-theorem Simple.clip (hx : x.Simple) (a b : ℝ) : (x.clip a b).Simple := by
-  rw [clip_eq rfl]
-  exact (hx.inf (NFlag.simple_anchor ..) rfl).sup (NFlag.simple_anchor ..) rfl
 
 end Simple
 

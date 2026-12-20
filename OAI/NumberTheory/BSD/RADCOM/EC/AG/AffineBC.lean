@@ -218,21 +218,6 @@ namespace Line
 
 variable (L : Line X)
 
-lemma finite_sects_reg (a : X.IsAffine) : Module.Finite X.Reg L.sects :=
-  let _ := L.bundle.finite_sects_reg a
-  Module.Finite.equiv L.sectsEquivReg.symm
-
-lemma finite_pt (L : Line (pt A)) : Module.Finite A L.sects :=
-  let _ := L.bundle.finite_pt
-  Module.Finite.equiv L.sectsEquiv.symm
-
-lemma projective_pt (L : Line (pt A)) : Module.Projective A L.sects :=
-  let _ := L.bundle.projective_pt
-  Module.Projective.of_equiv' L.sectsEquiv.symm
-
-lemma isBC_Γbase (a : X.IsAffine) (φ : A →+* B) : IsBC (L.Γbase φ) :=
-  (L.bundle.isBC_Γbase a φ).of_eqv L.sectsEquiv (L.base φ).sectsEquiv (fun _ => rfl)
-
 end Line
 
 end OAI.NumberTheory.BSD.RADCOM.AG

@@ -70,15 +70,6 @@ namespace ArcPair
 
 variable {z} {X X' : (z.X s).Flag} {Y Y' : (z.X t).Flag}
 
-theorem d₁ (p : z.ArcPair s t g X Y) (hs : z.Live s) (ht : t.RadSub s) :
-    g.Tiny ((z.arcFlags s t X).d₁ Y).val := by
-  apply SoftVia.tiny_d₁
-  · rw [SoftVia.id_iff, z.over_arcFlags_eq hs ht.le]; exact p.res
-  · rw [←z.res_widen hs ht]
-    apply p.widen.comp
-    apply SoftVia.of_via
-    intro i; rw [z.cut_arcFlags hs ht.le]
-
 theorem congr (p : z.ArcPair s t g X Y)
     (sx : g.Tiny (X.d₁ X').val) (sy : g.Tiny (Y.d₁ Y').val) :
     z.ArcPair s t g X' Y' :=
@@ -94,16 +85,10 @@ theorem const (a ma) :
 variable (p : z.ArcPair s t g X Y) (q : z.ArcPair s t g X' Y')
 include p
 
-theorem shift (a ma) : z.ArcPair s t g (X.shift a ma) (Y.shift a ma) :=
-  ⟨p.res.shift a ma,p.widen.shift a ma⟩
-
 theorem scale {a ma} (m : g.Mod a) : z.ArcPair s t g (X.scale a ma) (Y.scale a ma) :=
   ⟨p.res.scale m,p.widen.scale m⟩
 
 include q
-
-theorem sup : z.ArcPair s t g (X ⊔ X') (Y ⊔ Y') :=
-  ⟨p.res.sup q.res,p.widen.sup q.widen⟩
 
 theorem add : z.ArcPair s t g (X + X') (Y + Y') :=
   ⟨p.res.plus q.res,p.widen.plus q.widen⟩

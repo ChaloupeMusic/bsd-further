@@ -70,9 +70,6 @@ variable [StarMemClass S ℍ]
 theorem EntriesIn.pull (ha : A.EntriesIn R) {M : QMat ι κ} (hm : M.EntriesIn R) :
     (A.pull M).EntriesIn R := (hm.adj.mul ha.mat).mul hm
 
-theorem EntriesIn.push (ha : A.EntriesIn R) {M : QMat κ ι} (hm : M.EntriesIn R) :
-    (A.push M).EntriesIn R := (hm.mul ha.mat).mul hm.adj
-
 theorem _root_.OAI.NumberTheory.BSD.RADCOM.QMat.EntriesIn.sq {M : QMat ι κ} (hm : M.EntriesIn R) :
     M.sq.EntriesIn R := hm.adj.mul hm
 

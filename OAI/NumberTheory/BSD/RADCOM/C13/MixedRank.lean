@@ -145,11 +145,6 @@ lemma Ex.mixedEx_empty (hf : F.Ex) (hd : F.dom = Pen.all F.supp) :
 
 variable [T.Laws] [Steps]
 
-lemma Ex.rank_eq_all (hf : F.Ex) (hl : F.IsLocal ℓ) (hd : F.dom = Pen.all F.supp)
-    (ha : A ∈ F.dom) (hb : B ∈ F.dom) :
-    ℓ.obj (F.obj A) = ℓ.obj (F.obj B) :=
-  (hf.mixedEx_empty hd).rank_eq hl ha hb (by simp)
-
 lemma LexCut.rank_eq_all [C.Reg] (hx : F.LexCut X) (hf : F.Ex)
     (hl : F.IsLocal ℓ) (hd : F.dom = Pen.all F.supp)
     (ha : A ∈ F.dom) (hb : B ∈ F.dom) :

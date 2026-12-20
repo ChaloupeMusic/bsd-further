@@ -38,8 +38,6 @@ theorem move_z (a : QCol ℕ) (X : HMat ℕ) : (d.move a X).z = d.z + X.mat * a 
 
 theorem move_k (a : QCol ℕ) (X : HMat ℕ) : (d.move a X).k = d.k + X.quad a := rfl
 
-theorem axes (i : Stage) (e a) : (d.stage i e a).axes = insert e i.axes := rfl
-
 theorem stage_A (i : Stage) (e a) :
     (d.stage i e a).border.A = i.border.A +
       (d.K i.border)⁻¹ • (-(i.border.C * d.z) + QMat.unitCol e).cov := by

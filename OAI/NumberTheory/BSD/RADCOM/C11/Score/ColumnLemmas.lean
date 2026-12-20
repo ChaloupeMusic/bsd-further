@@ -175,14 +175,6 @@ lemma map_column {f : α → β} (hf : Measurable f) :
     (L.column A).map f = (L.map f).column A :=
   (column_eq _ _ fun i => (L.column_inc A i).map hf).symm
 
-lemma Commutes.column {L : Label X.End α} {M : Label X.End β} (h : L.Commutes M) (A : X.Col) :
-    (L.column A).Commutes (M.column A) := by
-  unfold Label.column
-  apply Stack.label_commutes
-  intro i
-  rw [A.part i, rehost_self, rehost_self]
-  exact h
-
 lemma column_oneCol : L.column X.oneCol = L :=
   column_eq _ _ (fun _ => L.intertwines_id)
 
@@ -204,12 +196,6 @@ lemma map_cols {f : α → β} (hf : Measurable f) : (L.cols ι).map f = (L.map 
 
 lemma cols_eq_label : L.cols ι = (X.colsStack ι).label (fun _ => L) :=
   L.column_eq _ (fun i => (X.colsStack ι).label_inc (fun _ => L) i)
-
-lemma Intertwines.cols {L : Label X.End α} {M : Label Y.End α} {f} (h : L.Intertwines M f)
-    (ι : Type) [Finite ι] :
-    (L.cols ι).Intertwines (M.cols ι) (f.cols ι) := by
-  rw [cols_eq_label, cols_eq_label, Arr.cols, h.on.src, h.on.tgt]
-  exact (X.colsStack ι).label_diag (t := Y.colsStack ι) (M := fun _ => M) (fun _ => L) (fun _ => h)
 
 end Label
 end OAI.NumberTheory.BSD.RADCOM

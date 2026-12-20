@@ -74,18 +74,5 @@ theorem Injective.crop {B m n} {f : X ⟶ₕ Y} (hf : f.Injective)
   apply hf
   simpa only [onCrop, inc_subMap] using congrArg (fun x => (Y.rollIm a).inc x) e
 
-theorem Surjective.crop {f : X ⟶ₕ Y} (hf : f.Surjective) : (f.crop a b).Surjective := by
-  intro s y
-  obtain ⟨y,rfl⟩ := ((Y.rollIm a).obj.rollIm b).proj_surjective y
-  have e : (Y.rollIm a).inc y ∈ₕ f.image (X.rollIm a) := by
-    rw [image_rollIm, hf.range]
-    exact (Y.rollIm a).inc_mem _
-  obtain ⟨x,hx,g⟩ := mem_image.mp e
-  refine ⟨X.cropProj a b ((X.rollIm a).inObj x hx), ?_⟩
-  rw [crop_proj]
-  apply congrArg
-  apply (Y.rollIm a).inc_injective
-  simpa [onCrop]
-
 end Hom
 end OAI.NumberTheory.RankCircuits.HX

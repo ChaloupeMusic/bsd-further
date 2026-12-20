@@ -106,10 +106,6 @@ theorem Below.hi (h : W.Below A B) (t) : W.hi A t ≤ W.hi B t := by
   have p := h.map_hi t
   rwa [Ob.map_id, inf_eq_left.mpr (h.left.hi_le_full t)] at p
 
-theorem Below.lo (h : W.Below A B) (t) : W.lo A t ≤ W.lo B t := by
-  have p := h.map_lo t
-  rwa [Ob.map_id, inf_eq_left.mpr (h.left.lo_le_full t)] at p
-
 theorem Below.tailLE (h : W.Below A B) : (W.slope A).TailLE (W.slope B) :=
   h.toIntegral.tailLE (by wt)
 
@@ -151,10 +147,6 @@ variable (W)
 theorem hi_plus (ha : W.Bundle A) (hb : W.Bundle B) (t) :
     W.hi (A ⊞ B) t = (W.η.ob A).box (W.η.ob B) (W.hi A t) (W.hi B t) :=
   plus_cut (fun A => W.hi A t) (fun h => h.hi_le_full t) (fun i => i.map_hi t) ha hb
-
-theorem lo_plus (ha : W.Bundle A) (hb : W.Bundle B) (t) :
-    W.lo (A ⊞ B) t = (W.η.ob A).box (W.η.ob B) (W.lo A t) (W.lo B t) :=
-  plus_cut (fun A => W.lo A t) (fun h => h.lo_le_full t) (fun i => i.map_lo t) ha hb
 
 theorem slope_plus (ha : W.Bundle A) (hb : W.Bundle B) :
     W.slope (A ⊞ B) = W.slope A + W.slope B := by

@@ -79,10 +79,6 @@ lemma rank_tensorial : Tensorial Y.J F.supp (F.extSys Y Ob.rk) :=
 lemma rank_positive (hw : W ∈ F.dom) : PositiveAt F.supp (F.extSys Y Ob.rk) W :=
   h.tuned.positive hf.sound_true (fun _ _ => Ob.rk_nonneg _) hw
 
-lemma gram_over {D} (hs : D ⊆ F.dom) (hd : Pen.Domain F.supp D) (hne : D.Nonempty) (W) :
-    (F.over D).gram Y Ob.rk W = F.gram Y Ob.rk W :=
-  h.tuned.gram_over hf.sound_true hs hd hne W
-
 variable [GramTheory]
 
 lemma gram_nonneg (hw : W ∈ F.dom) : 0 ≤ F.gram Y Ob.rk W :=
@@ -90,10 +86,6 @@ lemma gram_nonneg (hw : W ∈ F.dom) : 0 ≤ F.gram Y Ob.rk W :=
 
 open QMat
 variable {b : HMat ℕ} {Q : QMat ℕ ℕ}
-
-lemma gram_deriv (hw : W.On F.supp) (hu : U.On F.supp) (hc : U.Tint) (hr : U.EntriesIn qReal) :
-    (d U • F.ep Ob.rk) W = ⟪U, F.gram Y Ob.rk W⟫ :=
-  h.tuned.gram_deriv hf.sound_true hw hu hc hr
 
 lemma gram_slice (hs : s ⊆ F.supp) (hne : (F.slice s b).dom.Nonempty)
     (hw : W.On s) :

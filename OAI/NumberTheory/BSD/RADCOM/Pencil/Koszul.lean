@@ -111,11 +111,6 @@ theorem row_epi_iff :
     obtain ⟨x, _, y, _, rfl⟩ := h z hz
     exact ⟨_, Ob.zip_mem _ _ (-y) x, by rw [row_zip, map_neg, neg_neg, add_comm]⟩
 
-theorem ExAt.surj (h : F.ExAt u d s t) {z : C.El} (hz : z ∈ (F.obj (u+d+d)).full) :
-    ∃ x ∈ (F.obj (u+d)).full, ∃ y ∈ (F.obj (u+d)).full,
-      F.map (u+d) (u+d+d) s x + F.map (u+d) (u+d+d) t y = z :=
-  row_epi_iff.mp h.epi z hz
-
 theorem LexAt.inj (h : F.LexAt u d s t) {x x' : C.El}
     (hx : x ∈ (F.obj u).full) (hx' : x' ∈ (F.obj u).full)
     (hs : F.map u (u+d) s x = F.map u (u+d) s x')

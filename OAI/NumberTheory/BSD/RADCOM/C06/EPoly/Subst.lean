@@ -56,9 +56,6 @@ lemma On.push (ha : A.On s)
   rw [← push_comp]
   exact ha.push_eq fun W hw => hg _ (h _ hw)
 
-lemma On.via (ha : A.On s) (h : ∀ W : HMat ℕ, W.On s → (W.pull P).On t) :
-    (via P A).On t := ha.push h
-
 end DiffOp
 
 namespace Poly
@@ -70,10 +67,6 @@ def pull : Poly (HMat ℕ) →ₐ[ℝ] Poly (HMat ℕ) := comp (HMat.pullL P)
 
 @[simp] lemma pull_apply (p : Poly (HMat ℕ)) (W : HMat ℕ) :
     pull P p W = p (W.pull P) := comp_apply ..
-
-lemma pull_mul (p : Poly (HMat ℕ)) : pull (P*R) p = pull P (pull R p) := by
-  ext
-  simp [HMat.pull_mul]
 
 lemma smul_pull (p : Poly (HMat ℕ)) (A : DiffOp (HMat ℕ)) :
     A • pull P p = pull P (DiffOp.via P A • p) := smul_comp ..
@@ -175,12 +168,6 @@ lemma Sunny.pull (h : p.Sunny W) (hle : W ≤ U.pull P) :
   rw [pull_apply]
   exact h (hle.trans (HMat.pull_mono P hV))
 
-lemma Sunny.shift (h : p.Sunny W) (V : HMat ℕ) (hle : W ≤ U+V) :
-    (shift V p).Sunny U := by
-  intro X hX
-  rw [shift_apply]
-  exact h (hle.trans (by gcongr))
-
 variable {I : Finset ι} {f : ι → Poly (HMat ℕ)}
 
 lemma Pins.sum (h : ∀ i ∈ I, (f i).Pins s) : (∑ i ∈ I, f i).Pins s := by
@@ -209,12 +196,6 @@ lemma Pins.algebraMap (x : ℝ) : (algebraMap _ _ x : Poly (HMat ℕ)).Pins s :=
 
 lemma Shell.lin (L : HMat ℕ →L[ℝ] ℝ) (h : (lin L).Pins s) : (lin L).Shell s :=
   ⟨h, fun _ => by rw [Along, sq, mul_smul, d_lin, d_const]⟩
-
-lemma Shell.inner {X : HMat ℕ} (h : X.Tint) (hs : X.On s) :
-    (Poly.lin (innerSL ℝ X)).Shell s :=
-  .lin _ ⟨fun he => by
-    rw [lin_apply, lin_apply, innerSL_apply_apply, innerSL_apply_apply,
-      real_inner_comm, he X h hs, real_inner_comm]⟩
 
 end Poly
 end OAI.NumberTheory.BSD.RADCOM.Eul

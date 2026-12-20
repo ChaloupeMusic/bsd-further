@@ -95,11 +95,5 @@ lemma mapsLabel (hx : l.src = X) (L : Label X.End α) : l.MapsLabel L (l.label L
 
 include hx
 
-lemma proj_label (s) : (l.label L).proj s = l.arr l (L.proj s) :=
-  ((l.mapsLabel hx L).proj s).symm
-
-lemma cut_label (s) : (l.label L).cut s = l.cut (L.cut s) :=
-  ((l.mapsLabel hx L).cut s).symm
-
 end Link
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map

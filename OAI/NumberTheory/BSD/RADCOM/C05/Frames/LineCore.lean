@@ -92,9 +92,6 @@ theorem le (p : ∀ n, f n ≤ h n) : u.g f ≤ u.g h :=
 theorem lt (p : ∀ n, f n < h n) : u.g f < u.g h :=
   u.lt_iff.mpr (Eventually.of_forall p)
 
-theorem eq (p : ∀ n, f n = h n) : u.g f = u.g h :=
-  u.eq_iff.mpr (Eventually.of_forall p)
-
 /-- Standard value. -/
 def c (x : ℝ) : u.K := u.g (fun _ => x)
 

@@ -81,26 +81,6 @@ lemma Relax.restrict_Icc
     obtain ⟨xs, s, hw⟩ := h.recover_between hl hlaw ha hb hx he.1 he.2
     exact ⟨xs, s, le.mono hw⟩
 
-lemma Relax.interval
-    (h : Relax u rep d D) (hl : RepLat rep)
-    (hlaw : ∀ᶠ i in u, (d i).Law)
-    (ha : Recover u rep d D as' a) (hb : Recover u rep d D bs b)
-    (le : ∀ i, as' i ≤ bs i) :
-    Relax u (fun xs x => rep (fun i => Subtype.val (xs i)) x.val)
-      (fun i => (d i).interval (as' i) (bs i)) (D.interval a b) where
-  bdd := by
-    obtain ⟨c, hc⟩ := h.bdd
-    refine ⟨c - (D.deg a - 1), ?_⟩
-    filter_upwards [hc, ha.lim.eventually_const_lt (sub_one_lt _)] with i hi hl'
-    exact fun _ hx => sub_le_sub (hi hx) hl'.le
-  lower r ev lim := by
-    have H := h.lower r ev <| (lim.add ha.lim).congr' <|
-      .of_forall fun _ => sub_add_cancel _ _
-    exact ⟨H.1, le_sub_iff_add_le.mpr H.2⟩
-  upper {x} hx := by
-    obtain ⟨xs, s, hw⟩ := h.recover_between hl hlaw ha hb hx x.2.1 x.2.2
-    exact ⟨fun i => ⟨_, hw i (le i)⟩, s.rep, hx, s.ev, s.lim.sub ha.lim⟩
-
 end
 
 section Closed

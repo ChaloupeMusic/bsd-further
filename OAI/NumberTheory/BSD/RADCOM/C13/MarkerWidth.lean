@@ -104,11 +104,6 @@ theorem diag_sub :
   simp only [diag, diagWidth_sub]
   exact sub_add_sub_comm ..
 
-theorem center_sub :
-    M.center (a-a') (w-w') t = M.center a w t - M.center a' w' t := by
-  simp only [center, centerWidth_sub]
-  exact sub_add_sub_comm ..
-
 theorem diag_update_y (i : Fin d) (c : ℚ) :
     M.diag (update a i c) w = M.diag a w +
       (c - a i) • (unitRow (M.Y i)).sq := by

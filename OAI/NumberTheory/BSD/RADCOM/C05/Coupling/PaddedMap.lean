@@ -149,11 +149,6 @@ theorem map_mark (s) : (W.map F).mark s = (W.mark s).map F := rfl
 theorem map_map {C'' : Sheet} (G : C'.Map C'') :
     (W.map F).map G = W.map (G.comp F) := rfl
 
-theorem map_congr {F G : C.Map C'}
-    (ho : ∀ X, F.ob X = G.ob X) (ha : ∀ f, F.arr f = G.arr f) :
-    W.map F = W.map G := by
-  simp [map, W.toTensorWalls.map_congr ho ha, ha]
-
 variable {W} {pool : Set ℕ} {D E : Finset ℕ → WallDom}
 variable {P : Finset ℕ → HMat ℕ → Prop} {Y : TensorWalls C}
 variable [C.Tensor] [C'.Tensor] [F.Sym] [F.StrictMul] [F.Total]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Active
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Mul
@@ -76,14 +77,6 @@ theorem comm_right (he : W.TestEdge s t e) (hg : W.At u G B) (hd : Disjoint t u)
   have b := W.action.on (hl.eval he.tgt) hg hd
   rwₒ [mul_eq, arrow_eq, arrow_eq, mul_eq, Grid.Edge.freeze_comm _ G, mul_assoc,
     ← Arr.id_mul_comp, ← Arr.id_mul_comp, k]
-
-theorem action : W.Action (W.over s) (l.pad W) where
-  left := World.Action.mkLeft (fun _ _ _ _ _ _ => hl.mul_on)
-    (fun _ _ _ _ _ _ => hl.mul_iso) (fun _ _ _ _ _ => hl.comm_left)
-  right := World.Action.mkRight (fun _ _ _ _ _ _ => hl.mul_on)
-    (fun _ _ _ _ _ _ => hl.mul_iso) (fun _ _ _ _ _ => hl.comm_right)
-  mul_unit := hl.mul_unit
-  assoc := hl.assoc
 
 
 end Lane.Valid

@@ -260,10 +260,5 @@ lemma Closed.sup {U V : X.Sub} (hu : K.Closed U) (hv : K.Closed V) :
   rw [Hom.image_sup]
   exact sup_le_sup (hu ha) (hv ha)
 
-lemma Closed.inf {U V : X.Sub} (hu : K.Closed U) (hv : K.Closed V) :
-    K.Closed (U ⊓ V) :=
-  fun _ ha => le_inf ((Hom.image_mono _ inf_le_left).trans (hu ha))
-    ((Hom.image_mono _ inf_le_right).trans (hv ha))
-
 end Deck
 end OAI.NumberTheory.RankCircuits.Pas

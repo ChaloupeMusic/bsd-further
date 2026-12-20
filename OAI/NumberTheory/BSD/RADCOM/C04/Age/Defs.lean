@@ -76,9 +76,6 @@ lemma eq (h : C.Has e x) (g : C.Has f y)
     (hef : ∀ᵐ r ∂μ, r ∈ e ↔ r ∈ f) : x = y :=
   le_antisymm (h.le g (hef.mono fun _ hh => hh.mp)) (g.le h (hef.mono fun _ hh => hh.mpr))
 
-lemma unique (h : C.Has e x) (g : C.Has e y) : x = y :=
-  h.eq g (Eventually.of_forall fun _ => Iff.rfl)
-
 lemma lo_le (h : C.Has e x) : C.lo ≤ x :=
   C.empty.le h (Eventually.of_forall fun _ => False.elim)
 

@@ -64,12 +64,4 @@ theorem Colors.apart (p : X.Colors s) (q : Y.Colors t) (h : Disjoint s t) :
   | of_zero e => exact (e X).symm
   | mul _ _ ihx ihy => exact (ihx h).mul_right (ihy h)
 
-theorem Colors.central (p : X.Colors ∅) : X.Central := by
-  generalize hs : (∅ : Set ℝ) = s at p
-  induction p with
-  | tag X hr => rw [←hs] at hr; cases hr
-  | one => exact central_one
-  | of_zero e => exact e
-  | mul _ _ ihx ihy => exact (ihx hs).mul (ihy hs)
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Ob

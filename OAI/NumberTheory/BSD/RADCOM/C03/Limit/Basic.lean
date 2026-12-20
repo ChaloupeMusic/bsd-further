@@ -184,30 +184,15 @@ theorem cut_restrict (A : ∀ i, (W i).C.Cut) :
     x.Cut (fun i => A i ⊓ (x.src i).full) (x.cut A) :=
   Classical.epsilon_spec (CutLaws.total x (.of_forall fun _ => inf_le_right))
 
-theorem cut_le_full (A : ∀ i, (W i).C.Cut) : x.cut A ≤ x.tgt.full := (x.cut_restrict A).le
-
 theorem cut_self (h : ∀ᶠ i in U, A i ≤ (x.src i).full) : x.Cut A (x.cut A) :=
   (x.cut_restrict A).congr (h.mono fun _ hi => inf_eq_left.mpr hi)
 
 variable {x} in
 theorem Cut.eq (h : x.Cut A B) : x.cut A = B := (x.cut_self h.host).unique h
 
-theorem cut_mono (h : ∀ᶠ i in U, A i ≤ A' i) : x.cut A ≤ x.cut A' :=
-  (x.cut_restrict A).mono (x.cut_restrict A') (h.mono fun _ hi => inf_le_inf hi le_rfl)
-
 @[simp] theorem cut_bot : x.cut (fun _ => ⊥) = ⊥ := (Cut.bot x).eq
 
 @[simp] theorem cut_full : x.cut (fun i => (x.src i).full) = x.tgt.full := (Cut.full x).eq
-
-theorem cut_inf (A A' : ∀ i, (W i).C.Cut) :
-    x.cut (fun i => A i ⊓ A' i) = x.cut A ⊓ x.cut A' :=
-  (x.cut_restrict _).eq_of ((x.cut_restrict A).inf (x.cut_restrict A'))
-    (.of_forall fun _ => by rw [inf_inf_inf_comm, inf_idem])
-
-theorem cut_sup (A A' : ∀ i, (W i).C.Cut) :
-    x.cut (fun i => A i ⊔ A' i) = x.cut A ⊔ x.cut A' :=
-  (x.cut_restrict _).eq_of ((x.cut_restrict A).sup (x.cut_restrict A'))
-    (.of_forall fun _ => Sheet.Cut.sup_inf_full_distrib ..)
 
 end TLink
 
@@ -215,14 +200,6 @@ namespace Lines
 variable [L.FractionLaws] [L.PlaceLaws]
 variable {v v' : ∀ i, (W i).Place} {w w' : V.Place} (p : L.Lines v w)
 include p
-
-theorem coprime (p' : L.Lines v' w') (h : ∀ᶠ i in U, (v i).Coprime (v' i)) :
-    w.Coprime w' :=
-  PlaceLaws.coprime p p' h
-
-theorem red_surj {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {B}
-    (le : B ≤ (w.red h a.tgt).full) : ∃ A, (p.red hh a).Cut A B :=
-  PlaceLaws.red_surj p hh a le
 
 theorem spec_reg {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {X Y} (hX : a.g.Cut X Y)
     (dom : ∀ᶠ i in U, (v i).Dom (a.src i) (X i)) (reg : V.Reg a.tgt Y) :
@@ -232,13 +209,5 @@ theorem spec_reg {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {X Y} (hX : a.g.Cut X Y)
 end Lines
 
 variable (L) [L.FractionLaws] [L.PlaceLaws]
-
-theorem exists_lines (v : ∀ i, (W i).Place) (r : ℝ) (h : ∀ᶠ i in U, (v i).weight = r) :
-    ∃ w, L.Lines v w :=
-  PlaceLaws.exists_lines v r h
-
-theorem exists_specializes (v : ∀ i, (W i).Place) (r : ℝ) (h : ∀ᶠ i in U, (v i).weight = r)
-    (ext : ∀ᶠ i in U, (v i).Extended) : ∃ w, L.Specializes v w :=
-  PlaceLaws.exists_specializes v r h ext
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

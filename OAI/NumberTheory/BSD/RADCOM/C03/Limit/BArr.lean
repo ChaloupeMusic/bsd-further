@@ -156,9 +156,6 @@ theorem zero (a b : L.BLink) :
     filter_upwards [a.eta_src,b.eta_src] with i ha hb
     rw [ha,hb]
 
-theorem mono (h : a.Arr b f f') (e : ∀ᶠ i in U, (f i).Mono) : f'.Mono :=
-  a.bundle_tgt.mono h.src (h.eta.mono (e.mono fun i hi => (W i).η.mono_arrT hi))
-
 theorem iso [L.BundleLaws] (h : a.Arr b f f') (e : ∀ᶠ i in U, (f i).Iso) : f'.Iso := by
   refine a.bundle_tgt.iso h.on (h.eta.iso (e.mono fun i hi => (W i).η.iso_arrT hi)) ?_
   exact le_of_tendsto_of_tendsto b.d a.d ((h.host.and e).mono fun i ⟨hi,ki⟩ =>
@@ -285,10 +282,6 @@ theorem symm (h : a.Same b) : b.Same a :=
 theorem trans (h : a.Same b) (k : b.Same c) : a.Same c :=
   ⟨(h.src.and k.src).mono fun _ ⟨hi,ki⟩ => hi.trans ki, h.tgt.trans k.tgt, h.g.trans k.g⟩
 
-theorem plus (h : a.Same c) (k : b.Same d) : (a.plus b).Same (c.plus d) :=
-  ⟨(h.src.and k.src).mono fun _ ⟨hi,ki⟩ => congrArg₂ _ hi ki,
-   congrArg₂ _ h.tgt k.tgt, h.g.plus k.g⟩
-
 theorem mul (h : a.Same c) (k : b.Same d) : (a * b).Same (c * d) :=
   ⟨(h.src.and k.src).mono fun _ ⟨hi,ki⟩ => congrArg₂ _ hi ki,
    congrArg₂ _ h.tgt k.tgt, h.g.mul k.g⟩
@@ -296,10 +289,6 @@ theorem mul (h : a.Same c) (k : b.Same d) : (a * b).Same (c * d) :=
 theorem arr (h : a.Same c) (k : b.Same d) : a.arr b = c.arr d := by
   unfold BLink.arr
   rw [h.tgt,k.tgt,h.g.arr k.g]
-
-theorem cmp (h : a.Same b) : a.cmp b = a.tgt.id := by
-  rw [BLink.cmp, (refl a).arr h.symm]
-  exact cmp_self a
 
 end Same
 

@@ -55,30 +55,6 @@ theorem telesc [inst : Fintype γ] {A : Type*} [AddCommGroup A] (p : C.Cut → A
   rw [Subsingleton.elim inst hf.fchain.finite]
   exact hf.fchain.telesc_add (p ∘ Subtype.val)
 
-theorem push_lo (i j : γ) :
-    (f.cell i).push (f.lo j) = if i < j then (f.stack.part i).full else ⊥ := by
-  split
-  next h =>
-    apply le_antisymm (hf.push_le _ _)
-    rw [← hf.obj, ← (hf.cell i).push_hi]
-    exact (f.cell i).push_mono (hf.disjoint h)
-  next h =>
-    apply bot_unique
-    rw [← (hf.cell i).push_lo]
-    exact (f.cell i).push_mono (hf.mono_lo (le_of_not_gt h))
-
-theorem push_hi (i j : γ) :
-    (f.cell i).push (f.hi j) = if i ≤ j then (f.stack.part i).full else ⊥ := by
-  split
-  next h =>
-    apply le_antisymm (hf.push_le _ _)
-    rw [← hf.obj, ← (hf.cell i).push_hi]
-    exact (f.cell i).push_mono (hf.mono_hi h)
-  next h =>
-    apply bot_unique
-    rw [← (hf.cell i).push_lo]
-    exact (f.cell i).push_mono (hf.disjoint (lt_of_not_ge h))
-
 end Sheet.Fil.Chain
 
 namespace FChain

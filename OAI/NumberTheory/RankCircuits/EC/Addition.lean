@@ -158,11 +158,5 @@ lemma sec_Y : T.Sec 3 0 T.Y := by
   · apply mul_left_cancel₀ (show T.sigma u ≠ 0 by simpa)
     rw [←mul_div_assoc,←e,two_smul,sigma_double,T.Y_of_ne h]; ring
 
-lemma homogeneous (u) :
-    T.Y u ^ 2 = T.X u ^ 3 + T.A * T.X u * T.sigma u ^ 4 + T.B * T.sigma u ^ 6 := by
-  rcases eq_or_ne (pr u) 0 with h|h
-  · simp [T.Y_period h,T.X_period h,(T.sigma_eq_zero _).mpr h,eps_sq h]
-  · rw [T.Y_of_ne h,T.X_of_ne h,mul_pow,T.y_sq h]; ring
-
 end Theta
 end OAI.NumberTheory.RankCircuits.EC

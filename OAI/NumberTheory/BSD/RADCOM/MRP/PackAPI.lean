@@ -25,10 +25,6 @@ variable {C : Sheet} {I J : Type u} {K L : Type v}
 @[simp, wt] theorem r_reindex (P : Pack C I J) (s : K → I) (t : L → J) (l : L) :
     (P.reindex s t).r l = P.r (t l) := rfl
 
-theorem Live.reindex [C.Length] {P : Pack C I J} (h : P.Live) (s : K → I) (t : L → J) :
-    (P.reindex s t).Live :=
-  ⟨fun _ => h.l _, fun _ => h.r _⟩
-
 variable [C.Tensor]
 variable (P Q R : Pack C I J) (i : I) (j : J)
 
@@ -252,11 +248,6 @@ theorem Approx.mono (h : P.Approx m δ U) (hm : m ≤ n) (hδ : δ ≤ ε) :
   exact ⟨_, h.mono hm, k, fun i j => (e i j).trans
     (add_le_add le_rfl (mul_le_mul_of_nonneg_right hδ (rk_nonneg _)))⟩
 
-theorem Approx.reindex (h : P.Approx m δ U) (s : K → I) (t : L → J) :
-    (P.reindex s t).Approx m δ (fun k l => U (s k) (t l)) := by
-  obtain ⟨_, h, k, e⟩ := h
-  exact ⟨_, h.reindex s t, fun _ _ => k .., fun _ _ => e ..⟩
-
 theorem Approx.amp [C.ProductLength] [C.FlatRects] (h : P.Approx m δ U) (Q : Pack C I J) :
     (P*Q).Approx m δ (P.amp Q U) := by
   obtain ⟨_, h, k, e⟩ := h
@@ -264,14 +255,5 @@ theorem Approx.amp [C.ProductLength] [C.FlatRects] (h : P.Approx m δ U) (Q : Pa
   rw [len_amp P Q h.le_full, len_amp P Q (k.trans h.le_full), rk_obj_mul,
     ← mul_assoc, ← add_mul]
   exact mul_le_mul_of_nonneg_right (e i j) (rk_nonneg _)
-
-theorem Approx.inf (h : P.Approx m δ U) (k : P.Approx n ε V) :
-    P.Approx (m+n) (δ+ε) (U ⊓ V) := by
-  obtain ⟨A, hA, hU, h⟩ := h
-  obtain ⟨B, hB, hV, k⟩ := k
-  refine ⟨_, hA.inf hB, inf_le_inf hU hV, fun i j => ?_⟩
-  change len (A i j ⊓ B i j) ≤ len (U i j ⊓ V i j) + _
-  linarith only [len_mono (sup_le_sup (hU i j) (hV i j)), h i j, k i j,
-    len_val (A i j) (B i j), len_val (U i j) (V i j)]
 
 end OAI.NumberTheory.BSD.RADCOM.MRP.Pack

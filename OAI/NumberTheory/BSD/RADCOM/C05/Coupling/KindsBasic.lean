@@ -318,9 +318,6 @@ end Allows
 theorem Valid.add_mark (h : k.Valid s rw A) (g : k.Allows s H) :
     k.Valid s rw (A + H) := h.add (g.valid rw)
 
-theorem Valid.sub_mark (h : k.Valid s rw A) (g : k.Allows s H) :
-    k.Valid s rw (A - H) := h.sub (g.valid rw)
-
 theorem Mono.allows (hs : k.Mono true s) (h : (WallDom.rat s).Valid H) : k.Allows s H :=
   ⟨h.1, h.2, fun _ _ nz => hs (h.1.cols nz)⟩
 

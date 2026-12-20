@@ -115,11 +115,6 @@ lemma len_eq (hx : b.Split X) : len X = ∑ i, len (b.block i ⊓ X) :=
 lemma inf (hx : b.Split X) (hy : b.Split Y) : b.Split (X ⊓ Y) := by
   rw [← hx, ← hy, glue_inf]; apply split_glue
 
-lemma sup (hx : b.Split X) (hy : b.Split Y) : b.Split (X ⊔ Y) :=
-  le_antisymm (b.glue_le fun _ => inf_le_right)
-    (sup_le (hx.le_iff.mpr fun i => by rw [block_inf_glue]; gcongr; exact le_sup_left)
-      (hy.le_iff.mpr fun i => by rw [block_inf_glue]; gcongr; exact le_sup_right))
-
 lemma block_inf_iSup {α : Sort*} {f : α → L} (h : ∀ j, b.Split (f j)) (i : ι) :
     b.block i ⊓ (⨆ j, f j) = ⨆ j, b.block i ⊓ f j := by
   have hle : (⨆ j, f j) ≤ b.glue fun i => ⨆ j, b.block i ⊓ f j :=

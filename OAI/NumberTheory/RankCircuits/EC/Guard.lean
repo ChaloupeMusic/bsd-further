@@ -120,10 +120,6 @@ lemma sub (h : J.Buoy P) (m : Q ∈ J.main) : J.Buoy (P-Q) := by
   rw [sub_eq_add_neg]
   exact h.add (J.main.neg_mem m)
 
-lemma sub_left (h : J.Buoy P) (m : Q ∈ J.main) : J.Buoy (Q-P) := by
-  rw [sub_eq_add_neg]
-  exact h.neg.add_left m
-
 lemma rho (h : J.Buoy P) (hp : J.Test p) (e : ℂ ≃+* Cp p) :
     E.rho (.fin e) P = 1 := by
   rw [←hp.good.reduce_ne]

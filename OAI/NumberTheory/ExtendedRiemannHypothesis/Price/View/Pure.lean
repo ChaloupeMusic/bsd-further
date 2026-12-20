@@ -114,12 +114,6 @@ theorem Pure.tmul (h : V.Pure T) {U : Y → K} (k : W.Pure U) :
     (V.prod W).Pure (tmul T U) :=
   ((h.comap Prod.fst).mono le_sup_left).mul ((k.comap Prod.snd).mono le_sup_right)
 
-theorem Pure.hom {K' : Type} [CommMonoid K'] {F : Type*} [FunLike F K K'] [MonoidHomClass F K K']
-    (h : V.Pure T) (f : F) : V.Pure (fun x => f (T x)) := by
-  obtain ⟨s, c, g, hg, e⟩ := h
-  exact ⟨s, f c, fun i x => f (g i x), fun i => (hg i).comp f,
-    fun x => by simp only [e, map_mul, _root_.map_prod]⟩
-
 end Monoid
 
 /-- Equality between quantities computable locally in each component. -/

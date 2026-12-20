@@ -32,10 +32,6 @@ def Split.triv (T : X → K) : Split T where
 variable {T : X → K} {Δ Δ' : (X → K) → ℝ} {τ c : ℝ}
   {σ₀ : Arch K} {v : Flavor K}
 
-lemma Offer.triv {z : ℝ} (h : Δ T + τ * v.mass (v.emb σ₀ ∘ T) < c) :
-    Offer T Δ τ z σ₀ v c := by
-  exact ⟨.triv T, fun _ _ => by simpa [Split.triv]⟩
-
 lemma Balance.mono {z z' : ℝ → ℝ} (h : Balance T Δ z)
     (hΔ : ∀ U, U ≠ 0 → Δ U ≤ Δ' U)
     (hz : ∀ t, 0 ≤ t → z t ≤ z' t) :

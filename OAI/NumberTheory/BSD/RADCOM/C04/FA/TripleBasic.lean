@@ -72,9 +72,6 @@ lemma live_iff (hx : p.Index E x) :
 
 lemma Live.ρ_pos {p} (h : Live p E x) : 0 < p.ρ x := p.ρ_pos_iff.mpr h.pd
 
-lemma Live.mono {p} (hy : Live p E y) (hx : p.Index E x) (h : x ≤ y) : p.Live E x :=
-  ⟨hx, hy.pd.of_le (p.A_anti h), hy.pos.trans_le (p.w_anti h)⟩
-
 variable (x) (l : Nat.Primes) (v : QRow ℕ) (j : ℤ) (t : ℝ)
 
 @[simp] lemma w_wall : p.w (x + TI.wall v j t) = p.w x :=

@@ -116,9 +116,6 @@ namespace HMeasure
 
 theorem mass_nonneg (μ : HMeasure I) : 0 ≤ mass μ := by standardize; exact μ.mass_nonneg
 
-theorem weight_nonneg (μ : HMeasure I) (i : I) : 0 ≤ weight μ i := by
-  standardize; exact μ.weight_nonneg i
-
 theorem mem_supp {μ : HMeasure I} {i : I} : i ∈ supp μ ↔ 0 < weight μ i := by
   standardize; exact μ.mem_supp_iff_pos
 

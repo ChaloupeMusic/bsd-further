@@ -284,10 +284,6 @@ include h
 
 lemma orth (x : P.Cut A) (y : P.Cut B) : P.Orth x y := h.len_box ..
 
-lemma map_whisker_box (g : S.Hom B D) (x : P.Cut A) (y) :
-    P.map (S.whisker A g) (P.box x y) = P.box x (P.map g y) :=
-  P.map_whisker_box_of_orth _ (h.orth ..) (h.orth ..) (h.orth ..)
-
 end Pure
 
 end OAI.NumberTheory.BSD.RADCOM.Carpet

@@ -174,9 +174,6 @@ def UpL : Module.End R X := (Hecke.upBatch q).actL R
 
 variable {q} {p : Primes} {U : Subgroup (Kq p)} {L : Level} {x : X} {m : ℕ}
 
-lemma Centered.Up (h : Centered x) :
-    Centered (Up q x) := h.batch (Hecke.upBatch q)
-
 end
 
 section
@@ -217,12 +214,6 @@ variable {q} {p : Primes} {U : Subgroup (Kq p)} {L : Level} {x : X} {m : ℕ}
 lemma Stable.Lower_away (h : Stable p U x) (ne : p ≠ q) :
     Stable p U (Lower q n x) := h.batch ne (Hecke.lowerBatch q n)
 
-lemma New.Lower_away (h : New p m x) (ne : p ≠ q) :
-    New p m (Lower q n x) := h.batch ne (Hecke.lowerBatch q n)
-
-lemma Centered.Lower (h : Centered x) :
-    Centered (Lower q n x) := h.batch (Hecke.lowerBatch q n)
-
 end
 
 section
@@ -254,11 +245,6 @@ lemma New.sum {ι : Type*} {s : Finset ι} {f : ι → X}
     (h : ∀ i ∈ s, New q n (f i)) :
     New q n (∑ i ∈ s, f i) :=
   (newGroup X q n).sum_mem h
-
-lemma New.fintype_sum {ι : Type*} [Fintype ι] {f : ι → X}
-    (h : ∀ i, New q n (f i)) :
-    New q n (∑ i, f i) :=
-  New.sum (fun i _ => h i)
 
 lemma New.smul {R : Type*} [DistribSMul R X] [SMulCommClass GA R X]
     (h : New q n x) (r : R) : New q n (r • x) :=

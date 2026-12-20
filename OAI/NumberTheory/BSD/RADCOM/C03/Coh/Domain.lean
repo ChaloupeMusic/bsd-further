@@ -176,9 +176,6 @@ end Rational
 theorem Integral.pole_zero (i : W.Integral A B p) : W.pole A B p = 0 :=
   i.rational.pole_zero_iff.mpr i
 
-theorem Integral.domain_eq (i : W.Integral A B p) : W.domain A B p = A :=
-  i.rational.below.antisymm ((i.rational.integral_iff i.left.below).mp i)
-
 namespace Below
 variable (b : W.Below C A) (i : W.Integral C B p)
 include b i
@@ -197,10 +194,6 @@ theorem domain_eq (s : W.Saturated (A ⊞ B) ((W.incl C A).pair (W.lift C B p)).
     W.d_im (show _ = C by wt) (b.mono_incl.pair_left _)]
 
 end Below
-
-theorem rational_iff :
-    W.Rational A B p ↔ ∃ C, W.Below C A ∧ W.Integral C B p :=
-  ⟨fun h => ⟨_, h.below, h.integral⟩, fun ⟨_, b, i⟩ => b.rational i⟩
 
 /-! ## Precomposition, composition, and pole bound -/
 

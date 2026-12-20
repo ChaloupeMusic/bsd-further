@@ -120,9 +120,6 @@ namespace Line
 
 variable (L : Line X)
 
-lemma H_subsingleton {T : ι → X.Sub} (h : Atlas T) (hn : Nat.card ι ≤ n) :
-    Subsingleton (L.H n) := L.bundle.H_subsingleton h hn
-
 lemma acyclic_of_affine (h : X.IsAffine) : L.Acyclic := L.bundle.acyclic_of_affine h
 
 lemma H_bounded [X.Admissible] : ∃ N, ∀ n, N ≤ n → Subsingleton (L.H n) := L.bundle.H_bounded
@@ -132,9 +129,6 @@ variable {M : Line X} {s : X.Fn}
 section
 
 variable [X.Admissible] [Y.Admissible] [Z.Admissible]
-
-lemma Hpull_id (x : L.H n) : L.Hpull (𝟙 X) n x = x :=
-  L.bundle.Hpull_id x
 
 lemma Hpull_Hpull (u : Y ⟶ X) (v : Z ⟶ Y) (x : L.H n) :
     (L.pull u).Hpull v n (L.Hpull u n x) = L.Hpull (v ≫ u) n x :=

@@ -273,10 +273,6 @@ namespace Good
 variable [IicComplete L] (h : D.Good)
 include h
 
-lemma tendsto_P_push (hp : p.Nonneg) (a : L) (t : ℝ) :
-    Tendsto (fun w => D.P (p.push w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).P p t)) :=
-  h.closedLaw.tendsto_P_push hp ⟨_,h.bot,bot_le⟩ t
-
 lemma tendsto_P_single (a : L) (t : ℝ) :
     Tendsto (fun w => D.P (.single w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).H (-t))) :=
   h.closedLaw.tendsto_P_single ⟨_,h.bot,bot_le⟩ t

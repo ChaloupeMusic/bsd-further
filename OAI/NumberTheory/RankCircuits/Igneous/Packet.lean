@@ -249,10 +249,6 @@ variable {E}
 @[internal] def packCell (ρ : Registry E) (ω : Pod E) : Cell E :=
   ★(Rack.packCell ρ ω)
 
-theorem observe_cellShift (ρ : Registry E) (a : Cell E) :
-    observe (cellShift ρ a) = hearPod (advance ρ) (observe a) := by
-  standardize; exact Rack.observe_cellShift ..
-
 @[simp] theorem fst_packCell (ρ : Registry E) (ω : Pod E) :
     ifst (packCell ρ ω) = ρ := by standardize; rfl
 

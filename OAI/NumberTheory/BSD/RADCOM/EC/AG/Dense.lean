@@ -63,18 +63,6 @@ theorem nonempty (h : X.Dense T) (x : X R) : T.Nonempty := by
   have := congrArg (fun f : X.Fn => f x) (h.eq_zero h1 fun p hp => (hn ⟨p, hp⟩).elim)
   exact one_ne_zero this
 
-theorem prod (h : X.Dense T) (h' : Y.Dense U) :
-    (X.prod Y).Dense (Set.image2 (fun x y => x.pair y) T U) := by
-  intro C _ _ φ Z hZ hh z
-  rcases z with ⟨x,y⟩
-  let p := Hom.pair (𝟙 (X.base φ)) ((X.base φ).toPt ≫ ofValue (X := Y.base φ) y)
-  suffices hp : Z (p x) by
-    change Z (x, value (ofValue (X := Y.base φ) y)) at hp
-    rwa [value_ofValue] at hp
-  refine h φ _ (hZ.pull p) (fun t ht => ?_) x
-  exact h' φ _ (hZ.pull (Hom.pair ((Y.base φ).toPt ≫ t.base φ) (𝟙 _)))
-    (fun u hu => hh _ ⟨t,ht,u,hu,rfl⟩) (value (ofValue (X := Y.base φ) y))
-
 variable {ι : Type} {F : ι → Space A} {T : ∀ i, Set (pt A ⟶ F i)}
 
 private theorem pi_aux [IsLocalRing A] (h : ∀ i, (F i).Dense (T i))

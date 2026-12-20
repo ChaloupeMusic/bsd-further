@@ -122,23 +122,6 @@ theorem CanCat.dist_cat {c : FChain L} {U V : c.Gr} (h : c.CanCat U) (k : c.CanC
     dist (c.cat U) (c.cat V) = dist U V := by
   rw [← (c.aligned_cat U).dist_grade, h.grade_cat, k.grade_cat]
 
-theorem CanCat.telesc {A : Type*} [AddCommGroup A] {c : FChain L}
-    {U : c.Gr} (h : c.CanCat U) (f : L → A) :
-    ∑ i, (f (U i) - f (c.lo i)) = f (c.cat U) - f ⊥ := by
-  rcases c.cat_cases U with rfl|⟨i,ne,e,k⟩
-  · simp [cat_bot]
-  rw [e]
-  calc
-    _ = ∑ j, ((if j = i then f (U j) - f (c.lo j) else 0) +
-        if j < i then f (c.hi j) - f (c.lo j) else 0) := by
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rcases lt_trichotomy j i with l|rfl|g
-      · simp [l.ne, l, (h j i l).resolve_right ne]
-      · simp
-      · simp [g.ne', g.not_gt, k j g]
-    _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_ite_eq', ← Finset.sum_filter,
-      c.telesc_lo]; simp
-
 theorem CanCat.len_cat {c : FChain L} {U : c.Gr} (h : c.CanCat U) :
     len (c.cat U) = len U := by rw [← c.len_grade, h.grade_cat]
 
@@ -161,15 +144,6 @@ theorem lives (h : c.AlignedF x) : Lives c.alignedLattice x := h
 
 theorem shift (h : c.AlignedF x) (s : ℝ) : c.AlignedF (shift x s) :=
   h.lives.shift _
-
-theorem dil (h : c.AlignedF x) (s : ℝ) : c.AlignedF (dil s x) :=
-  h.lives.dil _
-
-theorem inf (h : c.AlignedF x) (k : c.AlignedF y) : c.AlignedF (x ⊓ y) :=
-  h.lives.inf k.lives
-
-theorem sup (h : c.AlignedF x) (k : c.AlignedF y) : c.AlignedF (x ⊔ y) :=
-  h.lives.sup k.lives
 
 theorem gradeF_inf (h : c.AlignedF x) (y : F L) :
     c.gradeF (x ⊓ y) = c.gradeF x ⊓ c.gradeF y := by
@@ -199,9 +173,6 @@ theorem pair_gradeF (h : c.AlignedF x) (y : F L) :
 
 theorem unique (h : c.AlignedF x) (e : c.gradeF x = c.gradeF y) : x = y :=
   dist_eq_zero.mp (by rw [← h.dist_gradeF, e, dist_self])
-
-theorem cadd (h : c.AlignedF x) (k : c.AlignedF y) : c.AlignedF (cadd x y) :=
-  h.lives.cadd k.lives
 
 end AlignedF
 
@@ -267,8 +238,5 @@ theorem cat_mem {D : Set L} (bot : ⊥ ∈ D) {U} (h : U ∈ c.grOn D) : c.cat U
 
 theorem Aligned.of_refine {d : FChain L} {U} (h : d.Aligned U) (r : c.Refine d) :
     c.Aligned U := fun _ e => h (r.edge e)
-
-theorem AlignedF.of_refine {d : FChain L} {x} (h : d.AlignedF x) (r : c.Refine d) :
-    c.AlignedF x := fun t => (h t).of_refine r
 
 end OAI.NumberTheory.BSD.RADCOM.FChain

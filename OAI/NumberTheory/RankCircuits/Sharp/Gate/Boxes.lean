@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Form
@@ -112,9 +113,6 @@ lemma box_flip (R : Stage K) (l a b x) :
 lemma Port.ok.box (h : P x) (hs : P.Safe l) (a b) : P (R.box l a b x) :=
   (h.high hs a).sub (h.high hs b)
 
-lemma Rate.box (h : R.Rate r x) (l a b) : R.Rate r (R.box l a b x) :=
-  ⟨h.ge.box (ge_all l) _ _,h.le.box (le_all l) _ _⟩
-
 lemma Rate.box_lo (h : R.Rate r x) (hr : 0 ≤ r) (e : a ≤ b) (l) :
     R.Mark l (a*r) (R.box l a b x) :=
   (h.mark_high l a).sub ((h.mark_high l b).lower (by cash))
@@ -135,9 +133,6 @@ variable {f g : R.A → R.A} {z : R.A}
 lemma trans (h : R.Matches f x y) (g' : R.Matches g y z) :
     R.Matches (fun x => g (f x)) x z :=
   fun p => (g' p).trans (congrArg _ (h p))
-
-lemma slope (h : R.Matches (R.high l a) x y) : R.Slope l a y :=
-  fun p => (h p).symm ▸ (p.loc x).mark_high _ _
 
 lemma low (h : R.Matches (R.box l a b) x y) (e : a ≤ b) : R.Slope l a y :=
   fun p => (h p).symm ▸ (p.loc x).box_lo p.pos.le e l

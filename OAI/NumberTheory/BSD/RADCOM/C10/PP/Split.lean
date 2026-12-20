@@ -173,12 +173,6 @@ namespace PinSplit.Square
 variable {t : PinSplit P R Q} {t' : PinSplit P' R' Q'}
   {e : PinEmb P P'} {f : PinEmb Q Q'}
 
-theorem left_anc (p : t.Square t' e f) : e.anc = f.anc := by
-  simpa using congrArg PinEmb.anc p.left_full.symm
-
-theorem right_anc (p : t.Square t' e f) : p.right.anc = f.anc := by
-  simpa using congrArg PinEmb.anc p.right_full.symm
-
 theorem full_pin_right (p : t.Square t' e f) (j) :
     f.pin (t.right.pin j) = t'.right.pin (p.right.pin j) :=
   congrArg (fun k => k.pin j) p.right_full

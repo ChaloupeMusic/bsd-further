@@ -16,11 +16,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Cones
 variable {Λ : Type*} {s s' : Finset ℕ} {p : Pairing Λ}
   {B B' b : Box} {r : Grant Λ} {t : Test} {a : Atom} {e f : Event}
 
-theorem Pairing.Valid.mono {Y Z Y' Z' : Finset ℕ}
-    (h : p.Valid Y Z) (l : Y ⊆ Y') (r : Z ⊆ Z') :
-    p.Valid Y' Z' :=
-  ⟨h.left.trans l, fun i hi => r (h.right i hi), h.inj⟩
-
 namespace Test
 
 theorem Valid.mono (h : t.Valid B s) (hs : s ⊆ s') : t.Valid B s' :=
@@ -118,9 +113,6 @@ namespace Event
 theorem Valid.mono (h : e.Valid B s) (hs : s ⊆ s') : e.Valid B s' :=
   fun _ ha => (h _ ha).mono hs
 
-theorem Valid.subset (h : e.Valid B s) (hf : f.vars ⊆ e.vars) : f.Valid B s :=
-  fun _ ha => h _ (hf ha)
-
 @[simp] theorem valid_var : Valid (.var a) B s ↔ a.Valid B s := by simp [Valid]
 @[simp] theorem valid_top : Valid .top B s := by simp [Valid]
 @[simp] theorem valid_bot : Valid .bot B s := by simp [Valid]
@@ -130,8 +122,6 @@ theorem Valid.subset (h : e.Valid B s) (hf : f.vars ⊆ e.vars) : f.Valid B s :=
 @[simp] theorem valid_inf : Valid (.inf e f) B s ↔ e.Valid B s ∧ f.Valid B s := by
   simp [Valid, or_imp, forall_and]
 
-theorem Valid.sup (he : e.Valid B s) (hf : f.Valid B s) : Valid (.sup e f) B s :=
-  valid_sup.mpr ⟨he,hf⟩
 theorem Valid.inf (he : e.Valid B s) (hf : f.Valid B s) : Valid (.inf e f) B s :=
   valid_inf.mpr ⟨he,hf⟩
 

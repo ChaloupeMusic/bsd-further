@@ -200,8 +200,6 @@ def hom : E.X A ⟶ E.X A where
 
 @[simp] theorem hom_apply {R} (x : E.X A R) : u.hom x = (u.over R).proj x := rfl
 
-theorem base_hom (f : A →+* B) : u.hom.base f = (u.map f).hom := rfl
-
 theorem neg_one_hom_apply {R} (x : E.X A R) :
     (-1 : Rot E A).hom x = -x := by
   rw [hom_apply, over, neg_map, one_map, neg_one_proj]
@@ -250,10 +248,6 @@ theorem on {x y : A} (h : aux.On x y) : aux.On (-x) (i.val * y) := by
   ext <;> simp [i.sq, mul_comm]
 
 variable (P : aux.Proj A)
-
-theorem proj_near (h : ¬ IsUnit P.z) :
-    (i.proj P).toRaw = ⟨P.x, P.y, P.z * i.val⟩ :=
-  Rot.proj_near (Rot.gauss i) P h
 
 @[simp] theorem proj_proj : i.proj (i.proj P) = -P := by
   unfold proj

@@ -59,9 +59,6 @@ def fragment (a : (Πₕ i, A i).Sector) (i : I) : (A i).Sector :=
 @[simp] theorem hi_pow (a : X.Sector) :
     (a.pow I).hi = a.hi.pow I := rfl
 
-theorem image_mono (f : X ⟶ₕ Y) : Monotone (image f) :=
-  fun _ _ h => ⟨f.image_mono h.1,f.image_mono h.2⟩
-
 theorem pi_mono {u v : ∀ i, (A i).Sector} (h : ∀ i, u i ≤ v i)
     (hA : Legal A := by legal) (hu : Legal u := by legal) (hv : Legal v := by legal) :
     pi u hA hu ≤ pi v hA hv :=

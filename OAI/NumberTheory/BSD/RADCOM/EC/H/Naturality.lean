@@ -209,18 +209,5 @@ lemma Hbase_boundaryFamily
 
 end Family
 
-lemma boundary_natural {Z' : Space A} [Y.Admissible]
-    (hs : s ∈ (M-L).sects) {u : Z ⟶ X} (h : Divisor s u)
-    (hs' : s' ∈ (M'-L').sects) {u' : Z' ⟶ Y} (h' : Divisor s' u')
-    (v : Y ⟶ X) (ha : a ∈ (L' - L.pull v).sects) (hb : b ∈ (M' - M.pull v).sects)
-    (left : s' * a = b * v.comap s)
-    (r : Z' ⟶ Z) (sq : r ≫ u = u' ≫ v)
-    (x : (M.pull u).H n) :
-    boundary hs' u' n (Hmap (comap_mem_sq hb sq) n ((M.pull u).Hpull r n x)) =
-      Hmap ha _ (L.Hpull v _ (boundary hs u n x)) :=
-  boundaryFamily_natural hs h.family hs' h'.family v ha hb left
-    (x := fun _ => x) (x' := fun _ => Hmap (comap_mem_sq hb sq) n ((M.pull u).Hpull r n x))
-    (fun _ => .inr ⟨(),r,sq,rfl⟩)
-
 end Line
 end OAI.NumberTheory.BSD.RADCOM.AG

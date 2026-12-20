@@ -45,9 +45,6 @@ theorem pi_zone {I : NSA.Obj.{0}} [G.Small I] {W : I → K.Wire}
     H.model.piZone (fun i => H.zone (E i)) = H.zone (H.stack E hw he) :=
   Band.pi_band ..
 
-theorem dim_zone (E : H.Ticket A) :
-    (H.zone E).dim = H.dim E := rfl
-
 theorem zone_leAt (E F : H.Ticket A) :
     H.zone E ⊆[o] H.zone F ↔ o.Vanish (H.toll (H.eye A) E F) :=
   H.pts_le E F

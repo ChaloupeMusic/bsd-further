@@ -52,8 +52,6 @@ theorem exists_weight_eq (h : x ∈ s) : ∃ i, s.weight i = x :=
 
 @[internal] def card (s : Grain G) := hcard s.index
 
-theorem card_mod (s : Grain G) : G.Mod s.card := G.small_mod _
-
 def low (s : Finset ℝ) : ℝ := if h : s.Nonempty then s.min' h else 0
 def high (s : Finset ℝ) : ℝ := if h : s.Nonempty then s.max' h else 0
 

@@ -130,16 +130,6 @@ theorem width_nsmul (h : W.Standard g c) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [succ_nsmul, succ_nsmul, E.width_add I h, ih]
 
-theorem width_sum {α : Type*} {s : Finset α} {U : α → HMat ι}
-    (h : ∀ i ∈ s, (U i).Standard g c) :
-    E.width I c (∑ i ∈ s, U i) = ∑ i ∈ s, E.width I c (U i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    have hs : ∀ j ∈ s, (U j).Standard g c := fun j hj => h j (Finset.mem_insert_of_mem hj)
-    rw [Finset.sum_insert hi, Finset.sum_insert hi, E.width_add I (.sum hs), ih hs]
-
 end
 
 /-! ## Origin -/

@@ -160,30 +160,9 @@ theorem disj : Pairwise fun i j ↦ (X i).band.Disj (X j).band := h.part.disj
 
 theorem nonempty : Nonempty ι := h.part.nonempty_index
 
-theorem translate (t : ℝ) : (B.translate t).Split (fun i ↦ (X i).translate t) :=
-  ⟨h.part.translated t, h.thick⟩
-
-theorem resize (t : ℝ) : (B.band.box t).Split (fun i ↦ (X i).band.box t) :=
-  ⟨h.part, fun _ ↦ rfl⟩
-
-theorem reindex (e : κ ≃ ι) : B.Split (fun i ↦ X (e i)) :=
-  ⟨h.part.reindex e, fun _ ↦ h.thick _⟩
-
-theorem sigma {κ : ι → Type*} {Y : ∀ i, κ i → Box}
-    (g : ∀ i, (X i).Split (Y i)) :
-    B.Split (fun i : Sigma κ ↦ Y i.1 i.2) where
-  part := h.part.sigma (fun i ↦ (g i).part)
-  thick i := ((g i.1).thick i.2).trans (h.thick i.1)
-
-theorem fiber (g : B.Split Y) {π : ι → κ} (hle : ∀ i, X i ≤ Y (π i)) (j : κ) :
-    (Y j).Split (fun i : {i // π i = j} ↦ X i) :=
-  ⟨h.part.fiber g.part (fun i ↦ (hle i).1) j, fun _ ↦ (h.thick _).trans (g.thick j).symm⟩
-
 variable [Fintype ι]
 
 theorem sum_ell : ∑ i, (X i).ell = B.ell := h.part.sum_ell
-
-theorem sum_dNu : ∑ i, (X i).dNu = B.dNu := h.part.sum_dNu
 
 theorem sum_mass : ∑ i, (X i).mass = B.mass := by
   simp only [mass, h.thick, ← Finset.mul_sum, h.sum_ell]
@@ -223,23 +202,8 @@ theorem nonneg : 0 ≤ t :=
   let ⟨i⟩ := h.nonempty
   (X i).h_nonneg.trans (h.thick i).le
 
-theorem translate (z : ℝ) : Period p t (fun i ↦ (X i).translate z) := by
-  obtain ⟨x,q⟩ := h.exists_part
-  refine ⟨⟨x+z,?_⟩, h.thick⟩
-  rw [add_right_comm]
-  exact q.translate z
-
 theorem resize {z : ℝ} (hz : 0 ≤ z) : Period p z (fun i ↦ (X i).band.box z) :=
   ⟨h.exists_part, fun _ ↦ max_eq_left hz⟩
-
-theorem reindex (e : κ ≃ ι) : Period p t (fun i ↦ X (e i)) :=
-  let ⟨_,q⟩ := h.exists_part
-  ⟨⟨_,q.reindex e⟩, fun _ ↦ h.thick _⟩
-
-theorem sigma {κ : ι → Type*} {Y : ∀ i, κ i → Box} (g : ∀ i, (X i).Split (Y i)) :
-    Period p t (fun i : Sigma κ ↦ Y i.1 i.2) :=
-  let ⟨_,q⟩ := h.exists_part
-  ⟨⟨_,q.sigma fun i ↦ (g i).part⟩, fun _ ↦ ((g _).thick _).trans (h.thick _)⟩
 
 variable [Fintype ι]
 

@@ -27,9 +27,6 @@ variable {k} {P Q : Profile G}
 
 namespace Regular
 
-lemma sup (h : k.Regular P) (h' : k.Regular Q) : k.Regular (P ⊔ Q) := Basic.regular_sup h h'
-lemma inf (h : k.Regular P) (h' : k.Regular Q) : k.Regular (P ⊓ Q) := Basic.regular_inf h h'
-
 omit [k.Basic] in
 private lemma ne_top_mul (h : k.Regular P) (w : ℝ) {a : ℝ} (ha : 0 ≤ a) :
     ↑a * k.cost w P ≠ ⊤ := by

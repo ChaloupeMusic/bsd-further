@@ -168,12 +168,6 @@ lemma grade_eq (hb : d.deg ⊥ = 0) (a : ∀ i, c.lo i ≤ x ∨ x ≤ c.lo i) :
   rw [deg_grade, ← ht]
   exact Finset.sum_congr rfl fun i _ => grade_gain_eq i (a i)
 
-lemma tr_eq (f : b.Refine c) (U : b.Gr)
-    (a : ∀ i, c.lo i ≤ U (f.parent i) ∨ (U (f.parent i) : L) ≤ c.lo i) :
-    (d.grade c).deg (f.tr U) = (d.grade b).deg U := by
-  rw [deg_grade, deg_grade, ← tr_sum f U]
-  exact Finset.sum_congr rfl fun i _ => grade_gain_eq i (a i)
-
 end Comparable
 end
 
@@ -183,16 +177,6 @@ variable {d : Deg L ℝ} {c : FChain L}
 
 lemma Good.grade (h : d.Good) (r : d.ChainReg c) : (d.grade c).Full :=
   full_wprod _ fun i => h.full_interval (r.lo i) (r.hi i)
-
-lemma grade_shift (d : Deg L ℝ) (t : ℝ) (c : FChain L) :
-    (d.shift t).grade c = (d.grade c).shift t := by
-  ext x
-  · rfl
-  · rw [deg_grade, deg_shift, deg_grade, WProd.len_eq, Finset.mul_sum,
-      ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    simp [len_Icc]
-    ring
 
 end Scalar
 

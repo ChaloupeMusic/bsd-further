@@ -109,9 +109,6 @@ lemma Fits.ext {b : Blocks L ι} {x y} (hx : b.Fits x) (hy : b.Fits y)
     (h : ∀ i t, b.block i ⊓ cut x t = b.block i ⊓ cut y t) : x = y :=
   cut_ext fun t => (hx t).ext (hy t) fun i => h i t
 
-lemma Fits.shift {b : Blocks L ι} {x} (hx : b.Fits x) (s : ℝ) : b.Fits (shift x s) := by
-  intro t; rw [cut_shift]; apply hx
-
 lemma Fits.add_zero {b : Blocks L ι} {x} (hx : b.Fits x) : b.add x 0 = x := by
   simp [add, hx.mix_const]
 

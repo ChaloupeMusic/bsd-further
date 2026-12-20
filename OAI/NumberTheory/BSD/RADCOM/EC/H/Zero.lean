@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Map
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Products
@@ -175,13 +176,6 @@ variable {L}
 
 lemma GoodBaseChange.finite_sects (h : L.GoodBaseChange) : Module.Finite A L.sects :=
   (Module.Finite.equiv_iff L.equivH0).mpr (h.finite _)
-
-lemma GoodBaseChange.projective_sects (h : L.GoodBaseChange) : Module.Projective A L.sects :=
-  have := h.projective 0
-  Module.Projective.of_equiv L.equivH0.symm
-
-lemma GoodBaseChange.bc_sects (h : L.GoodBaseChange) (φ : A →+* B) : IsBC (L.Γbase φ) :=
-  (L.isBC_Hbase_zero_iff φ).mp (h.bc φ _)
 
 end Line
 end OAI.NumberTheory.BSD.RADCOM.AG

@@ -78,10 +78,6 @@ theorem matrixLaw_free_iff :
     c.free.MatrixLaw ↔ ∀ p, (c.probe p).free.Law :=
   forall_congr' fun p => by rw [c.free_probe]
 
-theorem MatrixLaw.free [FreeTheory] [C.Ab] {c : Chart S (Form v)} (h : c.MatrixLaw) :
-    c.free.MatrixLaw :=
-  c.matrixLaw_free_iff.mpr fun p => FreeTheory.law (h p)
-
 end Chart
 
 namespace C11

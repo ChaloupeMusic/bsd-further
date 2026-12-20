@@ -182,9 +182,6 @@ def Like (D : TPM.Deck E) (x y : Vox p A) : Prop :=
 
 variable {D} {x y z : Vox p A}
 
-lemma Like.symm (h : x.Like D y) : y.Like D x :=
-  h.mono fun _ h ι a => (h ι a).symm
-
 lemma Like.refl : x.Like D x :=
   .of_forall fun _ _ _ => rfl
 

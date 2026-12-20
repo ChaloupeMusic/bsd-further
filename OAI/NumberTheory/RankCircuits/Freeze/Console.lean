@@ -81,11 +81,6 @@ variable {L : Obj} {C : Obj} (A : Console E L)
     (field E).mat (C ×ᵢ L) (C ×ᵢ L) :=
   ★(Pas.bundle (fun c => Keys.mat A (u c)))
 
-theorem mat_one : A.mat 1 = 1 := by
-  standardize
-  classical
-  exact Keys.mat_one _
-
 theorem cast_one : A.cast (1 : C ⟶ᵢ Wave E) = 1 := by
   standardize
   classical
@@ -94,11 +89,6 @@ theorem cast_one : A.cast (1 : C ⟶ᵢ Wave E) = 1 := by
   exact Subsingleton.elim ..
 
 variable [fin : HFinite L]
-
-theorem mat_mul (u v : Wave E) : A.mat (u*v) = A.mat u * A.mat v := by
-  standardize with fin
-  let := Fintype.ofFinite L
-  exact Keys.mat_mul ..
 
 variable [few : HFinite C]
 

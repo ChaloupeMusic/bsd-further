@@ -35,11 +35,6 @@ section
 variable (k : W.Comm C D)
 include k
 
-theorem plus : W.Comm (A ⊞ C) (B ⊞ D) := by
-  constructor
-  rw [W.η.ob_plusT, ← Arr.id_plus_id]
-  exact h.toRational.plus k.toRational
-
 /-! ## Products -/
 
 theorem mul : W.Comm (A * C) (B * D) := by
@@ -119,12 +114,6 @@ theorem gap_congr :
     W.formGap A C = W.formGap B D := by
   rw [← j.pole_left h, i.pole_right ((i.comm_congr j).mp h)]
 
-theorem meet : W.Isom (W.meet A C) (W.meet B D) f := by
-  have k := (i.comm_congr j).mp h
-  refine Integral.isom (k.integral_meet.mpr ⟨i.shrink h.meet_left, j.shrink h.meet_right⟩)
-    i.iso ?_
-  rw [h.d_meet, k.d_meet, i.d, i.gap_congr j h]
-
 theorem join : W.Isom (W.join A C) (W.join B D) f := by
   have k := (i.comm_congr j).mp h
   refine Integral.isom (h.integral_join.mpr ⟨i.grow k.join_left, j.grow k.join_right⟩)
@@ -190,10 +179,6 @@ open Sheet
 
 variable {W V : Coh} [W.Strict] [V.Strict] (F : W.Map V)
   {A B C : W.C.Ob} {f : W.G.Arr} {U : W.C.Cut}
-
-theorem formDist (h : W.Comm A B) :
-    V.formDist (F.c.ob A) (F.c.ob B) = W.formDist A B := by
-  rw [Coh.formDist, Coh.formDist, F.formGap h, F.formGap h.symm]
 
 theorem cut_im_incl (h : W.Below A B) :
     F.c.cut (W.incl A B).im = (V.incl (F.c.ob A) (F.c.ob B)).im := by

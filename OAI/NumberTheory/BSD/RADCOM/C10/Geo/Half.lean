@@ -265,17 +265,11 @@ namespace Ext
 
 variable (e : Ext G H)
 
-theorem pos_pin (j : G.P.J) : H.pos (e.pe.pin j) = e.pe.anc (G.pos j) :=
-  G.half.pos_pin H.half e.pe j
-
 theorem marked (i : G.I) : e.pe.anc i ∈ Set.range H.pos ↔ i ∈ Set.range G.pos :=
   (G.half.free_iff H.half e.pe).mp e.free i
 
 theorem ext_anc (e' : Ext G H) (h : e.pe.anc = e'.pe.anc) : e = e' :=
   Ext.ext (G.half.ext H.half _ _ h)
-
-theorem floor_eq : H.floor.select e.pe.anc = G.floor :=
-  floor_select e.pe.anc e.marked
 
 theorem margin_eq : H.margin.select e.pe.anc = G.margin :=
   (margin_select_iff _ e.marked).mpr e.X_eq

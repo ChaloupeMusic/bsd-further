@@ -116,9 +116,6 @@ lemma along (x : Shot C Ω) (hs : 0 ≤ s) (ht : 0 ≤ t) :
     Adv (scale s x) (scale t x) (scale (s+t) x) :=
   ⟨Push.along _ hs ht,add_mul ..⟩
 
-lemma stationary (x : Shot C Ω) : Adv x (scale 0 x) x := by
-  simpa using along x zero_le_one le_rfl
-
 lemma zero : Adv (0 : Shot C Ω) 0 0 := ⟨Push.zero, (add_zero _).symm⟩
 
 lemma shift (h : Adv x y z) (s t : ℝ) : Adv (shift s x) (shift t y) (shift (s+t) z) :=

@@ -35,11 +35,6 @@ def linearOfUnit (s : K →+* W.C.UnitEnd) : W.Linear K :=
   let := W.C.compatible_linearOfUnit s
   W.linearOfC K
 
-theorem sca_linearOfUnit_one (s : K →+* W.C.UnitEnd) (a : K) :
-    letI := W.linearOfUnit s
-    (1 : W.C.Ob).sca a = (s a).arr :=
-  W.C.sca_linearOfUnit_one s a
-
 variable [W.Strict]
 
 theorem eta_mapUnit_injective : Function.Injective W.η.mapUnit := by

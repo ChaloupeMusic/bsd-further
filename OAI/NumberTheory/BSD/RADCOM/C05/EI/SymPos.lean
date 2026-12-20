@@ -51,9 +51,6 @@ theorem dot_nonneg {A B : SymMat ι} (h : 0 ≤ A) (h' : 0 ≤ B) : 0 ≤ A.dot 
   rw [map_sum]
   exact Finset.sum_nonneg fun _ _ => by rw [dot_sq]; exact nonneg_iff.mp h _
 
-theorem monotone_dot {A : SymMat ι} (h : 0 ≤ A) : Monotone (A.dot) :=
-  fun _ _ h' => sub_nonneg.mp (by rw [← map_sub]; exact dot_nonneg h (sub_nonneg.mpr h'))
-
 end OAI.NumberTheory.BSD.RADCOM.Energy.SymMat
 
 namespace OAI.NumberTheory.BSD.RADCOM.Energy
@@ -110,13 +107,6 @@ theorem le_norm_one [DecidableEq ι] (A : SymMat ι) :
   intro x
   rw [map_smul, LinearMap.smul_apply, LinearMap.smul_apply, ev_one, ← dot_sq, ← norm_sq]
   exact (le_abs_self _).trans (abs_dot_le _ _)
-
-theorem norm_le_dot_one [DecidableEq ι] {A : SymMat ι} (h : 0 ≤ A) :
-    ‖A‖ ≤ A.dot 1 := by
-  obtain ⟨x, rfl⟩ := exists_sum_sq h
-  rw [dot_comm, map_sum]
-  simpa only [norm_sq, dot_sq, ev_one] using
-    norm_sum_le Finset.univ (fun i => sq (x i))
 
 theorem norm_le_of_sandwich {A B : SymMat ι} (l : -B ≤ A) (u : A ≤ B) :
     ‖A‖ ≤ ‖B‖ := by

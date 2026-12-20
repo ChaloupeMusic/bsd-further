@@ -71,10 +71,6 @@ theorem arr_add_le (hf : ℓ.Local f.im) (hg : ℓ.Local g.im) :
     ℓ.arr (f + g) ≤ ℓ.arr f + ℓ.arr g :=
   (ℓ.mono (hf.sup hg) (f.im_add_le g)).trans (ℓ.sup_le_sum hf hg)
 
-theorem arr_sub_le (hf : ℓ.Local f.im) (hg : ℓ.Local g.im) :
-    ℓ.arr (f - g) ≤ ℓ.arr f + ℓ.arr g :=
-  (ℓ.mono (hf.sup hg) (f.im_sub_le g)).trans (ℓ.sup_le_sum hf hg)
-
 theorem arr_neg (f : C.Arr) : ℓ.arr (-f) = ℓ.arr f := by rw [arr, Arr.im_neg, arr]
 
 namespace Local
@@ -171,9 +167,6 @@ theorem comp_left (h : ℓ.Congr f g) (k) : ℓ.Congr (k ⊚ f) (k ⊚ g) :=
 
 theorem comp_right (h : ℓ.Congr f g) (k) : ℓ.Congr (f ⊚ k) (g ⊚ k) :=
   ⟨⟨rfl,h.par.2⟩, by rw [← Arr.sub_comp h.par]; exact h.null.comp_right k⟩
-
-theorem comp (a : ℓ.Congr f g) (b : ℓ.Congr h k) : ℓ.Congr (f ⊚ h) (g ⊚ k) :=
-  (a.comp_right h).trans (b.comp_left g)
 
 theorem of_comp_epi (h : ℓ.Congr (f ⊚ k) (g ⊚ k)) (p : f.Par g)
     (hm : k.tgt = f.src) (hk : k.Epi) : ℓ.Congr f g :=

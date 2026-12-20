@@ -127,9 +127,6 @@ theorem tuned_mute (S) : b.Tuned (b.mute S) := by
   · exact sound_bot (b.good i)
   · exact sound_top (b.good i)
 
-theorem Tuned.quiet {b : Bank k I} {L} (h : b.Tuned L) : b.Quiet (b.mask L) :=
-  fun i => (h i).quiet
-
 def put (i : I) (g : b.Gate i) (L : b.State) : b.State :=
   Function.update L i g
 

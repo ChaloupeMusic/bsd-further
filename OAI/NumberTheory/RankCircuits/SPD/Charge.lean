@@ -68,8 +68,5 @@ namespace NSA
 theorem Near.pan_charge {p : HPanel n} {p₀ : Panel n} (h : Near p p₀) :
     Near p.charge p₀.charge := h.map Panel.continuous_charge.continuousAt
 
-theorem NS.pan_charge {p : HPanel n} (h : NS p) : NS p.charge :=
-  h.map Panel.continuous_charge
-
 end NSA
 end OAI.NumberTheory.RankCircuits

@@ -57,8 +57,6 @@ lemma val_powPt {F : Frame} {A : F} {W : Web F} (x : W.rev A) (n : ℕ) :
 
 variable (S : Stage ν) (w : S.Windows) {A : S.F}
 
-lemma height (x : (S.rev w).X A) : (S.rev w).h x = S.h x.val := rfl
-
 end Reversed
 
 variable {S : Stage ν}

@@ -59,7 +59,4 @@ lemma mono : Monotone (p.flow (W := W)) := by
   intro x y h
   rw [← inf_eq_left, ← flow_inf, inf_eq_left.mpr h]
 
-lemma capped {x : W A} (hx : Capped x) : Capped (p.flow x) :=
-  (hx.gten capped_zero).gact _
-
 end OAI.NumberTheory.HeckeWeil.G.Dup.Pad

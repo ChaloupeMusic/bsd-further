@@ -79,12 +79,6 @@ lemma Mesh.mul (h : Mesh r X Y) (k : Mesh r Z V) :
   rw [e, e]
   exact ((h _ _).mul (k _ _)).add ((h _ _).mul (k _ _))
 
-lemma Mesh.smul (h : Mesh r X Y) (k : NearSide r x y) :
-    Mesh r (x • X) (y • Y) := by
-  intro i j
-  rw [HMatrix.smul_apply, HMatrix.smul_apply]
-  exact k.mul (h ..)
-
 lemma Mesh.descend {s} (h : Mesh r X Y) (d : Mesh s Y Y)
     (h' : s ≼ₐ[r] 1) : Mesh s X Y := by
   intro i j
