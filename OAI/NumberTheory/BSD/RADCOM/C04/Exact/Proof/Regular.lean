@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Theory
@@ -63,6 +64,6 @@ public lemma regular_of_ops
         plus := @plus
         kernel := fun f g h => (f.split (h.kernel_balanced f.toWeakRF g.toWeakRF)).1
         cokernel := fun f g h => (g.split (image_balanced f g h)).2 }
-    ⟨RRack.pack wide.rack sd_of_kd fun f h => (f.split h).1⟩
+    ⟨RRack.pack wide.rack⟩
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

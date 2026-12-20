@@ -135,35 +135,6 @@ lemma hren_mark (T : OAI.NumberTheory.BSD.RADCOM.Tower) [T.Laws] [T.Levels] [T.B
   · rw [← ha.on.ren_eq]; exact hf.pd ha
   · rw [← hb.on.ren_eq]; exact hf.pd hb
 
-open CategoryTheory AG.Space
-
-lemma deck_hren (ha : A.PD s) (hf : CanRen s f)
-    {x : pt KB ⟶ E.world} (hx : IsOfFinAddOrder x) :
-    W.deck E (A.ren f) x ⊚ W.hren E A f =
-      W.hren E A f ⊚ W.deck E A (x ≫ E.lin kbI color color (.selectOn s f)) := by
-  rw [W.hren_eq E ha hf, ha.on.ren_eq]
-  exact W.deck_hpull E (hf.pull ha) hx
-
-lemma deck_cut (ha : A.PD s)
-    {x : pt KB ⟶ E.world} (hx : IsOfFinAddOrder x) :
-    W.deck E A x = W.deck E A (x ≫ E.lin kbI color color (.diagId s)) := by
-  have h := W.deck_hpull E (CanPull.diagId ha) hx
-  rwa [W.hpull_diagId E ha, ha.on.pull_diagId, Arr.comp_id (W.deck_on ..).src,
-    Arr.id_comp (W.deck_on ..).tgt] at h
-
-lemma deck_congr (ha : A.PD s)
-    {x y : pt KB ⟶ E.world} (hx : IsOfFinAddOrder x) (hy : IsOfFinAddOrder y)
-    (he : ∀ i ∈ s, x ≫ E.axis KB color i = y ≫ E.axis KB color i) :
-    W.deck E A x = W.deck E A y := by
-  rw [W.deck_cut E ha hx, W.deck_cut E ha hy]
-  apply congrArg (W.deck E A)
-  apply Curve.axes_ext
-  intro i
-  rw [Category.assoc, Category.assoc, E.lin_axis_diagId]
-  split
-  · exact he i (by assumption)
-  · rw [Hom.comp_zero, Hom.comp_zero]
-
 end OAI.NumberTheory.BSD.RADCOM.Coh
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh

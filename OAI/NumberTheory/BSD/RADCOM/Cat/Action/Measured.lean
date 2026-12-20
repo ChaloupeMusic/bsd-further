@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Map
 
@@ -47,10 +48,6 @@ theorem cut {X U} (d : F.Dom X) (u : U ≤ X.full) :
 theorem gap {X U V} (d : F.Dom X) (u : U ≤ X.full) (v : V ≤ X.full) :
     q.gap (F.cut U) (F.cut V) = OAI.NumberTheory.HeckeWeil.AR.gap U V * c :=
   (Preserves.gap h d u v).trans (sub_mul _ _ _).symm
-
-theorem d1 {X U V} (d : F.Dom X) (u : U ≤ X.full) (v : V ≤ X.full) :
-    q.d1 (F.cut U) (F.cut V) = dist U V * c := by
-  rw [Charge.d1, h.gap d u v, h.gap d v u, ← add_mul, Cut.dist_eq, d1_eq]
 
 theorem reflects [C.Ranked] (hc : c ≠ 0) : F.Reflects where
   le_of d U V u v e := by

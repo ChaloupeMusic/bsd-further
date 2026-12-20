@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Diagonal.Wing
@@ -60,9 +61,6 @@ theorem flag_anti : AntitoneOn D.flag D.region := by
   rw [flag_eq, flag_eq]
   exact D.cross_mono (D.v.anti_age hu hv huv) le_rfl
 
-theorem reg_dual (hp : P ∈ E.labels) (y z) : W.Reg D.amb (D.dual P y z) :=
-  D.reg_cross (D.v.reg hp _) (D.h.reg ..)
-
 theorem reg_rect (hu : u ∈ D.region) (hp : P ∈ E.labels) (y z) :
     W.Reg D.amb (D.rect u P y z) :=
   D.reg_cross ((D.v.reg_age hu).sup (D.v.reg hp _)) (D.h.reg ..)
@@ -100,10 +98,7 @@ private theorem geometry (hu : D.V.Uniform D.B) (hb : 0 < D.B.h) :
   have hr := hage (u := D.B.h) ⟨hb.le, le_rfl⟩
   rw [D.v.age_end, D.V.cod_bot] at hr
   refine ⟨ρ, ⟨ha, D.h.pos, hρ, len_val, len_mono, D.flag_anti, D.flag_end,
-    ?_, ?_, ?_, ?_⟩⟩
-  · intro i y z
-    rw [D.flag_zero]
-    exact (D.reg_dual (E.dyadic_labels i.property) y z).le
+    ?_, ?_, ?_⟩⟩
   · intro i y y' z z' hy hz
     exact D.cross_mono (D.v.anti (E.dyadic_labels i.property) hy) (D.h.anti _ hz)
   · intro u h
