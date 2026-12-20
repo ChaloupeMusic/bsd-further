@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Defs
@@ -24,7 +25,6 @@ structure EvalPack {W : Coh} (v : W.Place) where
   Ω : Type 1
   [top : TopologicalSpace Ω]
   [compact : CompactSpace Ω]
-  [haus : T2Space Ω]
   [meas : MeasurableSpace Ω]
   [borel : BorelSpace Ω]
   law : Measure Ω
@@ -34,8 +34,6 @@ structure EvalPack {W : Coh} (v : W.Place) where
   L : Ω → W.C.LocLen
   local_full (ω) (X : W.C.Ob) : (L ω).Local X.full ↔ v.Local X
   cont (U) : Continuous fun ω => L ω U
-  sep {ω₁ ω₂} :
-    (∀ X, v.Local X → (L ω₁).obj X = (L ω₂).obj X) → ω₁ = ω₂
   average {X : W.C.Ob} {U} :
     v.Local X → U ≤ X.full → (∫ ω, L ω U ∂law) = W.charge U / v.weight
   tape (ω) {h} : 0 ≤ h → (L ω).obj (v.tape h) = h
@@ -52,7 +50,7 @@ structure EvalPack {W : Coh} (v : W.Place) where
     L ω (v.spec h A X * U) = len X * L ω U
 
 namespace EvalPack
-attribute [instance] top compact haus meas borel prob regular pos
+attribute [instance] top compact meas borel prob regular pos
 
 /-- Compatibility along a place-preserving map. -/
 def Match {W V : Coh} [W.Strict] [V.Strict] {v : W.Place} {w : V.Place}
@@ -79,7 +77,6 @@ def Ev : Type 1 := v.evalPack.Ω
 
 instance : TopologicalSpace v.Ev := v.evalPack.top
 instance : CompactSpace v.Ev := v.evalPack.compact
-instance : T2Space v.Ev := v.evalPack.haus
 instance : MeasurableSpace v.Ev := v.evalPack.meas
 instance : BorelSpace v.Ev := v.evalPack.borel
 
@@ -110,10 +107,6 @@ theorem integral_len_obj {X} (hx : v.Local X) :
 
 namespace Ev
 variable {v} (ω : v.Ev)
-
-theorem ext_obj {ω₁ ω₂ : v.Ev}
-    (h : ∀ X, v.Local X → ω₁.len.obj X = ω₂.len.obj X) : ω₁ = ω₂ :=
-  v.evalPack.sep h
 
 @[simp] theorem local_full_iff {X : W.C.Ob} : ω.len.Local X.full ↔ v.Local X :=
   v.evalPack.local_full ω X

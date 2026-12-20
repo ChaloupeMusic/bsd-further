@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Ren
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.MarkBasic
@@ -161,7 +162,6 @@ theorem Freeze.preRen (h : W.Freeze D' (p.ren r) W' f) (s : D.Ren D' r) :
 theorem Stabilize.preRen (h : W.Stabilize D' (p.ren r) W' f) (s : D.Ren D' r) :
     (W.preRen r).Stabilize D p (W'.preRen r) (fun A => f (A.ren r)) where
   toHom := h.toHom.preRen s
-  inverts := h.inverts.preRen s
   iso hA := by simpa only [HMat.ren_add, Wall.wt_ren, renN] using h.iso (s.valid hA)
 
 theorem Regular.preRen {ℓ : C.LocLen} (h : W.Regular D' ℓ) (s : D.Ren D' r) :

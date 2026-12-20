@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.MapDefs
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Standard
@@ -114,7 +115,6 @@ theorem Stabilize.map {r : Wall J} (h : W.Stabilize D r W' f) (dc : D.Closed)
     (hw : W.Typed D) (hw' : W'.Typed D) :
     (W.map F).Stabilize D r (W'.map F) (fun A => F.arr (f A)) where
   toHom := h.toHom.map F dc hw hw'
-  inverts := h.inverts.map F
   iso ha := (h.iso ha).mono fun _ hn => F.iso_arrT hn
 
 end WallRep

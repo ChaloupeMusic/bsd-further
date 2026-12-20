@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Typed
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Domain
@@ -136,7 +137,6 @@ theorem Freeze.restrict (L : W.Freeze E p W' f) (h : D ≤ E) :
 theorem Stabilize.restrict (L : W.Stabilize E p W' f) (h : D ≤ E) :
     W.Stabilize D p W' f where
   toHom := L.toHom.restrict h
-  inverts := L.inverts.restrict h
   iso hv := L.iso (h.valid hv)
 
 end WallRep
