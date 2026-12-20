@@ -75,18 +75,18 @@ run_cmd liftCoreM <| show CoreM Unit from do
   let markName := `OAI.NumberTheory.HeckeWeil.Money.mark
   let names := env.header.moduleNames
   let data := env.header.moduleData
-  let mut cone : Std.HashSet Name := {}
-  cone := cone.insert `OAI.NumberTheory.HeckeWeil.Money
+  let mut want : Std.HashSet Name := {}
+  for imp in env.imports do
+    want := want.insert imp.module
   let mut sites : Array (String × String) := #[]
   for i in [:names.size] do
-    let md := data[i]!
-    unless md.imports.any (fun imp => cone.contains imp.module) do continue
-    cone := cone.insert names[i]!
+    unless want.contains names[i]! do continue
     let modStr := match names[i]! with
       | .str (.str _ a) b => a ++ "." ++ b
       | n => n.toString
-    for ci in md.constants do
+    for ci in data[i]!.constants do
       let some v := ci.value? (allowOpaque := true) | continue
+      unless v.getUsedConstants.contains markName do continue
       let mut stack : Array Expr := #[v]
       let mut seen : Std.HashSet Expr := {}
       while !stack.isEmpty do
@@ -99,10 +99,10 @@ run_cmd liftCoreM <| show CoreM Unit from do
           if e.isAppOfArity markName 3 then
             if let .lit (.strVal s) := e.appFn!.appFn!.appArg! then
               sites := sites.push (modStr, s)
-          stack := (stack.push f).push a
-        | .lam _ d b _ => stack := (stack.push d).push b
-        | .forallE _ d b _ => stack := (stack.push d).push b
-        | .letE _ t x b _ => stack := ((stack.push t).push x).push b
+          else
+            stack := (stack.push f).push a
+        | .lam _ _ b _ => stack := stack.push b
+        | .letE _ _ x b _ => stack := (stack.push x).push b
         | .mdata _ b => stack := stack.push b
         | .proj _ _ b => stack := stack.push b
         | _ => pure ()
