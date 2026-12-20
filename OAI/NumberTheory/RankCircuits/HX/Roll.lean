@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.External
@@ -157,14 +158,6 @@ variable (t)
   simpa using add_roll (x := (0 : X.El s)) (y := 0) t
 @[simp] theorem neg_roll : (-x).roll t = -(x.roll t) := by induction x using El.ind; simp
 @[simp] theorem sub_roll : (x-y).roll t = x.roll t - y.roll t := by simp [sub_eq_add_neg]
-
-theorem roll_comm (u : G.R) : (x.roll t).roll u = (x.roll u).roll t := by
-  rcases le_total t 0 with h|h
-  · simp [roll_nonpos _ h]
-  rcases le_total u 0 with k|k
-  · simp [roll_nonpos _ k]
-  rw [roll_roll _ h k,roll_roll _ k h,add_comm]
-
 
 end Obj.El
 

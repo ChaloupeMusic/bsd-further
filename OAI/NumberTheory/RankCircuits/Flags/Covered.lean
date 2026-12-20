@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: bounded-history NSA model. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
@@ -26,10 +27,6 @@ variable [∀ i, Law (α i) S] [∀ i, Law (β i) T]
 theorem nonempty (ha : Covered α) (i : I) : Nonempty (α i) :=
   let ⟨_,ne,e,_,_⟩ := ha
   ne.map (e i)
-
-theorem section_exists (ha : Covered α) : ∃ x : ∀ i, α i, Legal x :=
-  let ⟨_,ne,e,_,_⟩ := ha
-  ⟨fun i => e i ne.some, by legal⟩
 
 theorem legal_all (ha : Covered α) (i : I) (x : α i) : Legal x := by
   obtain ⟨D,_,e,_,s⟩ := ha

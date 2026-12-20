@@ -254,15 +254,6 @@ theorem ext (hs : F.supp = G.supp) (hd : F.dom = G.dom)
 
 variable {U V : Finset ℕ} {Q : QMat ℕ ℕ} {c : HMat ℕ}
 
-theorem slice_slice (F : Pen T C) (b) (hs : S ⊆ U) (hc : c.Width U) :
-    (F.slice U b).slice S c = F.slice S (c+b) := by
-  refine ext rfl ?_ ?_ ?_
-  · ext u
-    simp only [mem_slice, add_assoc]
-    exact and_congr_right (fun hu => and_iff_right ((hu.mono hs).add hc))
-  · intros; simp only [slice_obj, add_assoc]
-  · intros; simp only [slice_map, add_assoc]
-
 theorem pull_pull [T.BasicLaws] (F : Pen T C) (b)
     (hp : FitsPull S U P) (hq : Q.Allowed) (hc : c.Width U) :
     (F.pull U Q b).pull S P c = F.pull S (P*Q) (c.pull Q+b) := by
@@ -312,10 +303,6 @@ theorem Widths.shift_zero (h : Widths F.supp F.dom) :
   · ext; rw [h.mem_shift .zero, add_zero]
   · intro u; simp only [shift, slice_obj, add_zero]
   · intro u v s; simp only [shift, slice_map, add_zero]
-
-theorem shift_shift (F : Pen T C) (b) (hc : c.Width F.supp) :
-    (F.shift b).shift c = F.shift (c+b) :=
-  F.slice_slice _ (Finset.Subset.refl _) hc
 
 theorem Act.shift (h : F.Act) (b) : (F.shift b).Act := h.slice _ _
 

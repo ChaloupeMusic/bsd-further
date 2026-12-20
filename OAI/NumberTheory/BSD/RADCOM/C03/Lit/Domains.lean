@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Move
 
@@ -60,9 +61,6 @@ variable {X Y Z T : Mold} {A A' : X.Mat Y}
 
 include ob
 lemma grade (h : adm A) : X.grade = Y.grade := (good h).grade
-
-lemma good_ob (adm : {X Y : Mold} → X.Mat Y → Prop) [Domains ob @adm] (hx : ob X) :
-    X.Good ⊤ := (good (id (adm := @adm) hx)).src
 
 lemma sub (ha : adm A) (ha' : adm A') : adm (A-A') := by
   rw [sub_eq_add_neg]; exact add ha (neg ha')

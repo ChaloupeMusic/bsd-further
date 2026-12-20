@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Push
@@ -122,9 +123,6 @@ lemma zero : Adv (0 : Shot C Ω) 0 0 := ⟨Push.zero, (add_zero _).symm⟩
 
 lemma shift (h : Adv x y z) (s t : ℝ) : Adv (shift s x) (shift t y) (shift (s+t) z) :=
   ⟨h.push.shift s t,h.q⟩
-
-lemma shift_left (h : Adv x y z) (s : ℝ) : Adv (Shot.shift s x) y (Shot.shift s z) :=
-  ⟨h.push.shift_left _,h.q⟩
 
 lemma pull (h : Adv x y z) (f : Ω' → Ω) : Adv (pull f x) (pull f y) (pull f z) :=
   ⟨h.push.pull _,h.q⟩

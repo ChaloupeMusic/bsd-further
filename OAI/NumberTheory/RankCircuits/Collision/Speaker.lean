@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -25,13 +26,6 @@ lemma moment_kernel {f : V ⟶ₕ W} (p : f.Surjective) (X : V.Flag) :
   rw [inf_comm f.ker, inf_comm f.ker]
   linarith [f.dim_inf_ker_add_image (X.cut t),
     f.dim_inf_ker_add_image ((0 : V.Flag).cut t)]
-
-lemma push_move {f : V ⟶ₕ W} (p : f.Surjective) (X : V.Flag)
-    {a : V.Aut} {b : W.Aut} (e : f.comp a.hom = b.hom.comp f) :
-    p.push (a • X) = b • p.push X := by
-  ext1; rw [Flag.smul_eq, Flag.smul_eq, p.cut_push, Iso.cut_move, Iso.cut_move, p.cut_push,
-    ← Hom.image_comp, e, Hom.image_comp]
-
 
 lemma Hears.push {T : C.Obj} {f : V ⟶ₕ W} {X : V.Flag} {Y : W.Flag}
     (h : Hears g X f Y)

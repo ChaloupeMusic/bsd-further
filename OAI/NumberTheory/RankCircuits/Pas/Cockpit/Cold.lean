@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Trio
@@ -38,9 +39,6 @@ abbrev swing (w) := (z.helm s).glide (T.gun s) x w
 
 @[legal] theorem legal_roll : Legal (@roll z T) := by unfold roll; legal
 @[legal] theorem legal_swing : Legal (@swing z T) := by unfold swing; legal
-
-lemma roll_eq (k) : T.roll s x k = T.gun s (drive • k) *
-    ((T.gun s (drive • hpNode x))⁻¹ * (z.helm s).shift x (-k) * T.gun s (drive • hpNode x)) := rfl
 
 lemma swing_eq (w) : T.swing s x w = T.roll s x (tickMany w) := rfl
 

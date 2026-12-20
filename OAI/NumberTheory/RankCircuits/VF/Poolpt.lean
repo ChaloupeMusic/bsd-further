@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Agreement
@@ -22,8 +23,6 @@ For a dawn and low s this is also the projection from high. -/
 def Output.Poolpt (o : Output z) (s : Slot) : (z.Pool s).Pt :=
   (z.Pool s).project ((z.main.poolLow s hiSlot).map ((o.Y s).clip amplitude))
     ((Flag.fits_clip (by trop) (by trop)).map _)
-
-@[legal] theorem Output.legal_Poolpt : Legal (@Output.Poolpt z) := by unfold Poolpt; legal
 
 variable [PlaceAPI] {o : Output z} {s : Slot} {a : Flank}
 

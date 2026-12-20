@@ -122,12 +122,6 @@ end Relation
 
 variable (D)
 
-@[legal] theorem legal_map : Legal D.map := by
-  legal_intro J p l
-  obtain ⟨q,k,h⟩ := D.select p l
-  rw [funext fun j => (h j).eq]
-  exact k
-
 theorem embeds : Embeds D.map where
   d p q := by
     rw [Pt.d,Pt.d,(D.spec p).pair (D.spec p),(D.spec p).pair (D.spec q),

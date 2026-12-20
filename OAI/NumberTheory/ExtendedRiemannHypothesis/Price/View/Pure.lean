@@ -84,11 +84,6 @@ theorem pure_prod {I : Type*} {s : Finset I} {T : I → X → K}
     simp only [Finset.prod_insert his]
     exact (h i (by simp)).mul (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
-theorem Pure.pow (h : V.Pure T) (n : ℕ) : V.Pure (fun x => T x ^ n) := by
-  induction n with
-  | zero => simpa using V.pure_const (1 : K)
-  | succ n ih => simpa only [pow_succ] using ih.mul h
-
 theorem Pure.mono (h : V.Pure T) {V' : View S X} (he : V ≤ V') : V'.Pure T := by
   obtain ⟨s, c, f, hf, e⟩ := h
   exact ⟨s, c, f, fun i => (hf i).mono he, e⟩
@@ -153,7 +148,3 @@ theorem pure_eq [CommMonoidWithZero K] [DecidableEq Y] (hs : W.Separates)
     simp only [one_mul, Finset.prod_boole, he]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.View
-
-namespace OAI.NumberTheory.Transcendence.Tensor.Layout
-
-end OAI.NumberTheory.Transcendence.Tensor.Layout

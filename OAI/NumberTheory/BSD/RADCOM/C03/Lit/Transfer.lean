@@ -140,35 +140,4 @@ lemma im_le_sup (s : Finset ι) (A : (i : ι) → (M i).Mat Y)
   apply R.im_le b c
   simpa only [r]
 
-lemma exists_ker_inf (x : ob X)
-    (s : Finset ι) (A : (i : ι) → X.Mat (M i)) (a : ∀ i ∈ s, adm (A i)) :
-    ∃ Z : Mold, ∃ B : X.Mat Z, adm B ∧
-      (∀ D v, (B D).mulVec v = 0 ↔ ∀ i ∈ s, (A i D).mulVec v = 0) ∧
-      ∀ U, U ≤ (W.η.ob (R.obj X)).full →
-        (U ≤ (R.map B).ker ↔ ∀ i ∈ s, U ≤ (R.map (A i)).ker) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    refine ⟨X, 0, Domains.zero x x rfl, ?_, ?_⟩
-    · simp
-    · simp +contextual [R.map_zero x x rfl]
-
-  | insert i s hi ih =>
-    obtain ⟨Z,B,b,h,k⟩ := ih (fun j hj => a j (Finset.mem_insert_of_mem hj))
-    have ai := a i (Finset.mem_insert_self ..)
-    refine ⟨_, (A i).pair B, Domains.pair ai b, ?_, ?_⟩
-    · intro D v
-      rw [Finset.forall_mem_insert, Mat.mulVec_pair_eq_zero, h]
-    · intro U u
-      rwₒ [Finset.forall_mem_insert, R.map_pair ai b, ker_pair, le_inf_iff, k _ u]
-
-lemma le_ker (s : Finset ι) (A : (i : ι) → X.Mat (M i))
-    (a : ∀ i ∈ s, adm (A i)) {B : X.Mat Y} (b : adm B)
-    (h : ∀ᶠ D in divFilter, ∀ v, (∀ i ∈ s, (A i D).mulVec v = 0) → (B D).mulVec v = 0)
-    {U} (u : U ≤ (W.η.ob (R.obj X)).full) (l : ∀ i ∈ s, U ≤ (R.map (A i)).ker) :
-    U ≤ (R.map B).ker := by
-  obtain ⟨Z,C,c,r,k⟩ := R.exists_ker_inf (Domains.src b) s A a
-  refine ((k U u).mpr l).trans (R.ker_le c b ?_)
-  simpa only [r]
-
 end OAI.NumberTheory.BSD.RADCOM.Coh.Reading

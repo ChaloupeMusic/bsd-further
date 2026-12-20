@@ -84,9 +84,6 @@ namespace Chart
 lemma emb_at (m : p ∈ c) (x) : p.sym (c.emb x) = x ⟨p,m⟩ :=
   dite_eq_left m
 
-@[simp] lemma read_emb (c : E.Chart) (x) : c.read (c.emb x) = x :=
-  funext fun p => emb_at p.2 _
-
 lemma sound_empty : Sound (∅ : E.Chart) := by simp [Sound]
 lemma within_empty : Within ∅ s := by simp [Within]
 

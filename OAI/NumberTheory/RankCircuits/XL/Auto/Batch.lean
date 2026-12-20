@@ -120,8 +120,6 @@ variable (q : Primes)
 @[simp] lemma Hec_sub (x y : X) :
     Hec q (x-y) = Hec q x - Hec q y := (Hecke.batch q).act_sub x y
 
-@[simp] lemma Hec_neg (x : X) : Hec q (-x) = - Hec q x := (Hecke.batch q).act_neg x
-
 @[simp] lemma Hec_smul {R : Type*} [DistribSMul R X] [SMulCommClass GA R X]
     (r : R) (x : X) :
     Hec q (r • x) = r • Hec q x := (Hecke.batch q).act_smul r x
@@ -158,16 +156,6 @@ end
 section
 variable (q : Primes)
 
-@[simp] lemma Up_zero : Up q (0 : X) = 0 := (Hecke.upBatch q).act_zero
-
-@[simp] lemma Up_add (x y : X) :
-    Up q (x+y) = Up q x + Up q y := (Hecke.upBatch q).act_add x y
-
-@[simp] lemma Up_sub (x y : X) :
-    Up q (x-y) = Up q x - Up q y := (Hecke.upBatch q).act_sub x y
-
-@[simp] lemma Up_neg (x : X) : Up q (-x) = - Up q x := (Hecke.upBatch q).act_neg x
-
 @[simp] lemma Up_smul {R : Type*} [DistribSMul R X] [SMulCommClass GA R X]
     (r : R) (x : X) :
     Up q (r • x) = r • Up q x := (Hecke.upBatch q).act_smul r x
@@ -185,12 +173,6 @@ def UpL : Module.End R X := (Hecke.upBatch q).actL R
     UpL q R x = Up q x := rfl
 
 variable {q} {p : Primes} {U : Subgroup (Kq p)} {L : Level} {x : X} {m : ℕ}
-
-lemma Stable.Up_away (h : Stable p U x) (ne : p ≠ q) :
-    Stable p U (Up q x) := h.batch ne (Hecke.upBatch q)
-
-lemma New.Up_away (h : New p m x) (ne : p ≠ q) :
-    New p m (Up q x) := h.batch ne (Hecke.upBatch q)
 
 lemma Centered.Up (h : Centered x) :
     Centered (Up q x) := h.batch (Hecke.upBatch q)

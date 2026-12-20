@@ -249,15 +249,6 @@ lemma mul (hf : UI2 f l) (hg : UI2 g l) : UI2 (fun i => f i * g i) l := by
     ((hta.slMoment.const_mul 2).mul htb.slMoment)).congr'
   exact hs.mono fun i hi => (ms_mul hi.1 hi.2).symm
 
-lemma sum {κ : Type*} {F : κ → ι → SLaw} {s : Finset κ} (h : ∀ j ∈ s, UI2 (F j) l) :
-    UI2 (fun i => ∑ j ∈ s, F j i) l := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using const (l := l) square_zero
-  | @insert a s ha ih =>
-    simp only [Finset.sum_insert ha]
-    exact (h _ (by simp)).add (ih (fun j hj => h j (by simp [hj])))
-
 variable {x : ι → ℝ} {C : ℝ}
 
 lemma scale (hf : UI2 f l) (h : ∀ᶠ i in l, x i ≤ C) :
@@ -299,9 +290,6 @@ lemma dirac (h : ∀ᶠ i in l, |x i| ≤ C) : UI2 (fun i => SLaw.dirac (x i)) l
     (.of_forall fun _ => square_dirac _) ?_
   simp_rw [ms_dirac]
   exact ht.pow 2
-
-lemma shift (hf : UI2 f l) (h : ∀ᶠ i in l, |x i| ≤ C) :
-    UI2 (fun i => (f i).shift (x i)) l := hf.mul (dirac h)
 
 end UI2
 end SLaw

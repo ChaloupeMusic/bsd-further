@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Piece
 
@@ -55,8 +56,6 @@ instance : Zero (Tile W A ι) := ⟨⟨fun _ => 0, fun _ => capped_zero⟩⟩
     (x ⊓ y).row h = x.row h ⊓ y.row h := rfl
 @[simp] lemma row_sup (x y : Tile W A ι) (h) :
     (x ⊔ y).row h = x.row h ⊔ y.row h := rfl
-
-lemma le_def (x y : Tile W A ι) : x ≤ y ↔ ∀ h, x.row h ≤ y.row h := Iff.rfl
 
 def flat (r : ℝ) : Tile W A ι := ⟨fun _ => anchor r, fun _ => ⟨_,_,le_rfl,le_rfl⟩⟩
 

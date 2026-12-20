@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.MRP.Amp
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Product
@@ -100,11 +101,8 @@ theorem unlink_on : P.unlink Q i j :ₒ (P*Q).obj i j ⟶ P.obj i j * Q.obj i j 
   interchange_interchange ..
 
 @[simp] theorem inv_link : (P.link Q i j).inv = P.unlink Q i j := inv_interchange ..
-@[simp] theorem inv_unlink : (P.unlink Q i j).inv = P.link Q i j := inv_interchange ..
 
 @[simp] theorem link_one : P.link 1 i j = (P.obj i j).id := by simp [link, obj]
-
-@[simp] theorem unlink_one : P.unlink 1 i j = (P.obj i j).id := by simp [unlink, obj]
 
 theorem link_assoc :
     (P*Q).link R i j ⊚ P.link Q i j * (R.obj i j).id =
@@ -141,11 +139,6 @@ theorem amp_one (h : U ≤ P.full) : P.amp 1 U = U := by
   funext i j
   rw [amp, link_one, obj_one, full_one, mul_one, map_id]
   exact inf_of_le_left (h i j)
-
-@[simp] theorem amp_bot : P.amp Q ⊥ = ⊥ := by
-  funext i j
-  change (P.link Q i j).map (⊥ * _) = ⊥
-  rw [bot_mul_cut, map_bot]
 
 @[simp] theorem amp_full : P.amp Q P.full = (P*Q).full := by
   funext i j
@@ -232,15 +225,6 @@ theorem Simple.bot : P.Simple 1 ⊥ := by
   have h := Simple.left (P := P) (X := fun _ => ⊥) (fun _ => bot_le)
   simp only [bot_mul_cut] at h
   exact h
-
-theorem Simple.rect [C.PureRects] (hx : ∀ i, X i ≤ (P.l i).full) (hy : ∀ j, Y j ≤ (P.r j).full) :
-    P.Simple 2 (fun i j => X i * Y j) := by
-  have e : (fun i j => X i * (P.r j).full) ⊓ (fun i j => (P.l i).full * Y j) =
-      (fun i j => X i * Y j) := by
-    funext i j
-    exact exchange (hx i) (hy j)
-  rw [← e]
-  exact (Simple.left hx).inf (.right hy)
 
 theorem Simple.reindex (h : P.Simple m U) (s : K → I) (t : L → J) :
     (P.reindex s t).Simple m (fun k l => U (s k) (t l)) := by

@@ -115,9 +115,6 @@ variable [Stable P]
 lemma bcongr (hs : P s) (e : s =ᶠ[divFilter] t) : P t :=
   bsubset hs e.ge
 
-lemma bempty : P (fun _ => ∅) :=
-  bsubset bzero (Eventually.of_forall fun _ => Set.empty_subset _)
-
 lemma binsert (hs : P s) : P (fun D => insert 0 (s D)) :=
   bunion bzero hs
 
@@ -132,18 +129,6 @@ lemma bsub (hs : P s) (ht : P t) : P (s-t) := by
   filter_upwards with D
   rintro _ ⟨x,hx,y,hy,rfl⟩
   exact ⟨x,hx,-y,Set.neg_mem_neg.mpr hy,(sub_eq_add_neg x y).symm⟩
-
-lemma bbiUnion {ι : Type*} {I : Set ι} {f : ι → ℕ → Set KB} (hI : I.Finite)
-    (h : ∀ i ∈ I, P (f i)) : P (fun D => ⋃ i ∈ I, f i D) := by
-  induction I, hI using Set.Finite.induction_on with
-  | empty => simpa using (bempty (P := P))
-  | insert ha hs ih =>
-    simp only [Set.forall_mem_insert] at h
-    simpa only [Set.biUnion_insert] using bunion h.1 (ih h.2)
-
-lemma biUnion {ι : Type*} [Finite ι] {f : ι → ℕ → Set KB} (h : ∀ i, P (f i)) :
-    P (fun D => ⋃ i, f i D) := by
-  simpa only [Set.biUnion_univ] using bbiUnion (f := f) Set.finite_univ (fun i _ => h i)
 
 end
 
@@ -315,10 +300,6 @@ lemma val_of [Stable P] (hs : P s) (h : ∀ᶠ D in divFilter, ∀ i, f D i ∈ 
     P (values f) :=
   bsubset hs (by simpa)
 
-lemma val_comp [Stable P] (h : P (values f)) (r : ∀ D, κ D → ι D) :
-    P (values (fun D j => f D (r D j))) :=
-  val_of h (Eventually.of_forall fun _ _ => value_mem _ _)
-
 lemma val_zero [Stable P] : P (values (fun D (_ : ι D) => 0)) :=
   val_of bzero (by simp)
 
@@ -348,17 +329,7 @@ section Scalar
 
 variable {x y : ℕ → KB}
 
-lemma sc_of [Stable P] (hs : P s) (h : ∀ᶠ D in divFilter, x D ∈ s D) :
-    P (scalar x) :=
-  bsubset hs (by simpa)
-
-lemma scalar_neg (x : ℕ → KB) : scalar (-x) = -scalar x := by
-  funext; simp [scalar]
-
 lemma scalar_inv (x : ℕ → KB) : scalar (x⁻¹) = (scalar x)⁻¹ := by
-  funext; simp [scalar]
-
-lemma scalar_add (x y : ℕ → KB) : scalar (x+y) = scalar x + scalar y := by
   funext; simp [scalar]
 
 lemma scalar_sub (x y : ℕ → KB) : scalar (x-y) = scalar x - scalar y := by
@@ -367,13 +338,8 @@ lemma scalar_sub (x y : ℕ → KB) : scalar (x-y) = scalar x - scalar y := by
 lemma scalar_mul (x y : ℕ → KB) : scalar (x*y) = scalar x * scalar y := by
   funext; simp [scalar]
 
-lemma sc_zero [Stable P] : P (scalar 0) := bzero
 lemma sc_one [HasOne P] : P (scalar 1) := bone
 
-lemma sc_neg [Stable P] (h : P (scalar x)) : P (scalar (-x)) :=
-  scalar_neg x ▸ bneg h
-lemma sc_add [Stable P] (h : P (scalar x)) (k : P (scalar y)) : P (scalar (x+y)) :=
-  scalar_add x y ▸ badd h k
 lemma sc_sub [Stable P] (h : P (scalar x)) (k : P (scalar y)) : P (scalar (x-y)) :=
   scalar_sub x y ▸ bsub h k
 

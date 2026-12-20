@@ -69,7 +69,6 @@ theorem Mono.part_eq_empty (hs : k.Mono c s) (h : d ≠ c) : k.part d s = ∅ :=
   simp only [mem_part, Finset.notMem_empty, iff_false, not_and]
   exact fun hi hj => h (hj.symm.trans (hs hi))
 
-@[simp] theorem mono_empty : k.Mono c ∅ := by simp [Mono]
 @[simp] theorem mono_singleton : k.Mono c {i} ↔ k i = c := by simp [Mono]
 
 theorem Mono.insert (hs : k.Mono c s) (hi : k i = c) : k.Mono c (insert i s) := by
@@ -226,12 +225,6 @@ theorem dom_le_axes (k : Kinds) (s : Finset ℕ) (rw : Bool) :
   ray h := h.axes rw
   scalar := id
 
-theorem dom_rat_le (k : Kinds) (s : Finset ℕ) (rw : Bool) :
-    k.dom s false ≤ k.dom s rw where
-  valid h := h.ofRat rw
-  ray := id
-  scalar h := (dom_closed ..).rat h
-
 theorem dom_le_real (k : Kinds) (s : Finset ℕ) (rw : Bool) :
     k.dom s rw ≤ k.dom s true where
   valid h := h.real
@@ -330,18 +323,6 @@ theorem Valid.sub_mark (h : k.Valid s rw A) (g : k.Allows s H) :
 
 theorem Mono.allows (hs : k.Mono true s) (h : (WallDom.rat s).Valid H) : k.Allows s H :=
   ⟨h.1, h.2, fun _ _ nz => hs (h.1.cols nz)⟩
-
-theorem Mono.allows_eq (hs : k.Mono true s) : k.Allows s = (WallDom.rat s).Valid :=
-  funext fun _ => propext ⟨Allows.axes, hs.allows⟩
-
-theorem allows_eq (k : Kinds) (s : Finset ℕ) :
-    k.Allows s = (WallDom.rat (k.part true s)).Valid := by
-  rw [← (mono_part ..).allows_eq]
-  exact funext fun _ => propext ⟨Allows.part, fun h => h.mono (part_subset ..)⟩
-
-theorem allows_congr (h : k.part true s = k.part true t) :
-    k.Allows s = k.Allows t := by
-  rw [allows_eq, allows_eq, h]
 
 @[simp]
 theorem valid_empty : k.Valid ∅ rw A ↔ A = 0 := by

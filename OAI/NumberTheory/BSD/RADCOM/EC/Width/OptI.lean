@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.Ring.Commute
 public import Mathlib.Algebra.Ring.Hom.Defs
@@ -108,9 +109,6 @@ theorem eq_none (h : ¬ I.isSome) : I = none :=
   ⟨fun h => by simpa only [some, OptI.mk.injEq, heq_eq_eq, true_and, funext_iff, forall_true_left] using h,
    congrArg some⟩
 
-@[simp] theorem some_ne_none (i : RootI A) : some i ≠ none :=
-  fun h => isSome_none (A := A) (h ▸ isSome_some i)
-
 @[elab_as_elim, cases_eliminator]
 noncomputable def cases {motive : OptI A → Sort*} (none : motive none) (some : ∀ i, motive (some i))
     (I : OptI A) : motive I := by
@@ -127,8 +125,6 @@ variable (I)
 @[simp] theorem get_neg (h : I.isSome) : (-I).get h = -(I.get h) := rfl
 
 @[simp] theorem neg_some (i : RootI A) : -(some i) = some (-i) := rfl
-
-@[simp] theorem neg_none : -(none : OptI A) = none := eq_none (isSome_none (A := A))
 
 instance : InvolutiveNeg (OptI A) where
   neg_neg _ := ext Iff.rfl (fun _ _ => neg_neg _)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Data.Fintype.BigOperators
@@ -71,10 +72,6 @@ theorem Pure.pull {f : Y → X} (h : L.Pure T) (hf : M.Local L f) :
 theorem Pure.tmul (h : L.Pure T) (k : M.Pure U) :
     (L.prod M).Pure (tmul T U) :=
   (h.pull (L.local_fst M)).mul (k.pull (L.local_snd M))
-
-theorem pure_tpi {A : I → Type} [Fintype I] {D : ∀ i, Layout S (A i)}
-    {T : ∀ i, A i → K} (h : ∀ i, (D i).Pure (T i)) : (pi D).Pure (tpi T) :=
-  pure_prod (fun i _ => (h i).pull (local_eval D i))
 
 theorem Pure.map (h : L.Pure T) (f : S → S') : (L.map f).Pure T := by
   obtain ⟨s,c,g,hg,e⟩ := h

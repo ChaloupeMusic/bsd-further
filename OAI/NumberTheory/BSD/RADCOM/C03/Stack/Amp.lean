@@ -60,24 +60,6 @@ theorem amp_tensorLeft (h : W.Form A X) (k : W.Form B Y) (p : X.Col) :
     W.amp (p.tensorLeft Y) (B * A) = B * W.amp p A :=
   ((h.stable_amp p).tensorLeft k).total_eq
 
-theorem r_amp (h : W.Form A X) (p : X.Col) :
-    W.r (W.amp p A) = Nat.card p.I * W.r A := by
-  let := Fintype.ofFinite p.I
-  rw [(h.stable_amp p).r_eq]
-  simp [Nat.card_eq_fintype_card]
-
-theorem d_amp (h : W.Form A X) (p : X.Col) :
-    W.d (W.amp p A) = Nat.card p.I * W.d A := by
-  let := Fintype.ofFinite p.I
-  rw [(h.stable_amp p).d_eq]
-  simp [Nat.card_eq_fintype_card]
-
-theorem amp_integral_iff (h : W.Form A X) (k : W.Form B Y)
-    {p : X.Col} {q : Y.Col} {f} (hf : f :ₒ p.total ⟶ q.total) :
-    W.Integral (W.amp p A) (W.amp q B) f ↔
-      ∀ i j, W.Integral A B (q.pr j ⊚ f ⊚ p.inc i) :=
-  (h.stable_amp p).integral_iff (k.stable_amp q) hf
-
 end Form
 
 variable {f : W.G.Arr}
@@ -112,13 +94,6 @@ namespace Stable
 
 variable {ι κ : Type*} [Finite ι] [Finite κ]
 variable {s t : W.G.Stack ι} {a b : ι → W.C.Ob}
-
-theorem pointPlus (h : W.Stable s a A) (k : W.Stable t b B) :
-    W.Stable (s.pointPlus t) (fun i => a i ⊞ b i) (A ⊞ B) where
-  toForm := h.toForm.plus k.toForm
-  part i := (h.part i).plus (k.part i)
-  inc i := (h.inc i).plus (k.inc i)
-  pr i := (h.pr i).plus (k.pr i)
 
 /-- Exchange two levels of stable decompositions. -/
 theorem transp {r : ι → W.G.Stack κ} {c : κ → W.G.Stack ι}

@@ -1,5 +1,6 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
-public import OAI.NumberTheory.RankCircuits.Weave.Intervals
+public import OAI.NumberTheory.RankCircuits.NSA.RSum
 public import OAI.NumberTheory.RankCircuits.Lens.Tiles
 
 @[expose] public section
@@ -51,8 +52,6 @@ def radCDF (s : Slot) (F : Slot → G.R) (x : ℝˢ) :=
 @[legal] theorem legal_radCDF : Legal (@radCDF G) := by unfold radCDF; legal
 
 theorem radCDF_a (s : Slot) (F : Slot → G.R) : s.radCDF F s.a = 0 := by simp [radCDF]
-theorem radCDF_b (s : Slot) (F : Slot → G.R) : s.radCDF F s.b = F s := by
-  rw [radCDF, ite_eq_left s.lt, (RadSub.refl s).trim_eq_self]
 
 namespace RadMass
 variable {g : Scale} {F E : Slot → G.R}
@@ -94,39 +93,6 @@ theorem increment (h : s.RadMass g F) (t : m.RadSub s) :
   trop only [h.sisters (RadSub.trim ..) p]
 
 variable {I : NSA.Obj} [Testable I]
-
-theorem sumOn_le (h : s.RadMass g F) (n : ∀ t, t.RadSub s → (0 : ℝˢ) ≤ₐ[g.v] (F t).val)
-    (A : HFinset I) [G.Light A] (v : I → Slot)
-    (small : g.Mod (HFinset.card A))
-    (sub : ∀ i ∈ A, (v i).RadSub s)
-    (disj : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → (v i).Apart (v j))
-    (lv : Legal v := by legal) :
-    (Scale.sumOn A (fun i => F (v i))).val ≤ₐ[g.v] (F s).val := by
-  have lf : Legal F := h.legal
-  have mono x y (a : s.a ≤ x) (b : x ≤ y) (c : y ≤ s.b) :
-      (s.radCDF F x).val ≤ₐ[g.v] (s.radCDF F y).val := by
-    rcases b.eq_or_lt with rfl|d
-    · trop
-    obtain ⟨i,j⟩ := Cell.trim (s:=s) ⟨a,b,c⟩ d
-    have e := h.increment (RadSub.trim s x y)
-    rw [i,j] at e
-    trop only [e,n _ (RadSub.trim s x y)]
-  have q := IntervalBudget.residue A (fun i => (v i).a) (fun i => (v i).b)
-    (fun i => F (v i)) (s.radCDF F) s.lt.le small mono
-    (fun i m => ⟨(sub i m).1,(v i).lt,(sub i m).2.1⟩)
-    (fun i m => by trop only [h.increment (sub i m)]) disj
-  simpa [radCDF_a, radCDF_b] using q
-
-theorem sum_le (h : s.RadMass g F) (n : ∀ t, t.RadSub s → (0 : ℝˢ) ≤ₐ[g.v] (F t).val)
-    [G.Small I] (v : I → Slot)
-    (small : g.Mod (hcard I))
-    (sub : ∀ i, (v i).RadSub s)
-    (disj : ∀ i j, i ≠ j → (v i).Apart (v j))
-    (lv : Legal v := by legal) :
-    (Scale.sum (fun i => F (v i))).val ≤ₐ[g.v] (F s).val :=
-  let _ := G.small_hFinite I
-  h.sumOn_le n (HFinset.univ I) v (by simpa using small)
-    (fun i _ => sub i) (fun i _ j _ => disj i j)
 
 end RadMass
 end Slot

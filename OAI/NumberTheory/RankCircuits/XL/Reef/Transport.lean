@@ -34,9 +34,6 @@ lemma map_injective : Function.Injective (map f h) := by
 lemma map_ne_zero {P : Pt E} (hp : P ≠ 0) : map f h P ≠ 0 :=
   (map_eq_zero ..).not.mpr hp
 
-@[simp] lemma map_inj {P Q : Pt E} : map f h P = map f h Q ↔ P = Q :=
-  (map_injective f h).eq_iff
-
 @[simp] lemma x_map (P : Pt E) : (map f h P).x = f P.x := by
   subst B; cases P
   · exact (map_zero f).symm
@@ -153,9 +150,6 @@ lemma act_act (g : K →+* L) : act g (act f P) = act (g.comp f) P := by apply e
 
 lemma act_injective : Function.Injective (act (A := A) f) :=
   map_injective ..
-
-@[simp] lemma act_inj {P Q : Pt (spread A F)} : act f P = act f Q ↔ P = Q :=
-  (act_injective f).eq_iff
 
 section
 variable [A.IsElliptic] {A' : WeierstrassCurve ℚ}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -23,14 +24,6 @@ variable {E : EC.Env}
   ∀ p q, c p = c q → u p = u q
 
 theorem tileColor_apply (p : ToneSpace E) : tileColor E p = ifst p := by standardize; rfl
-
-theorem dyed_const (c : ToneSpace E ⟶ᵢ I) (a) : Dyed c (iconst _ a) := by
-  standardize; intros; rfl
-
-theorem dyed_patch (c : ToneSpace E ⟶ᵢ I) (x) : Dyed c (patchBook c x) := by
-  classical
-  intro p q h
-  simp only [patchBook_apply,h]
 
 theorem dyed_shade (v) : Dyed (tileColor E) (shade v) := by
   intro p q h
@@ -82,12 +75,6 @@ theorem const (s) : z.Mellow c (z.Z.const s) := fun _ _ _ => (z.sound _).map_con
 
 theorem shift (h : z.Mellow c X) (s) : z.Mellow c (X.shift s) := by
   intro u a k; rw [(z.sound u).map_shift,h u a k]
-
-theorem sup (h : z.Mellow c X) (g : z.Mellow c Y) : z.Mellow c (X ⊔ Y) := by
-  intro u a k; rw [(z.sound u).map_sup,h u a k,g u a k]
-
-theorem inf (h : z.Mellow c X) (g : z.Mellow c Y) : z.Mellow c (X ⊓ Y) := by
-  intro u a k; rw [(z.sound u).map_inf,h u a k,g u a k]
 
 theorem play (h : z.Mellow c X) {f} (hf : f ∈ z.sounds) : z.Mellow c (f X) := by
   intro u a k

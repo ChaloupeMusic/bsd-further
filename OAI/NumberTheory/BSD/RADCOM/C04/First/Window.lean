@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.AR.WBT
 
@@ -98,8 +99,6 @@ end
 @[simp] lemma val_inf (x y : Win Y t) : (x ⊓ y).val = x.val ⊓ y.val := rfl
 
 @[simp] lemma len_val (x : Win Y t) : len x.val = len x := rfl
-
-lemma uniformContinuous_val : UniformContinuous (val : Win Y t → Y) := aux
 
 variable {s : ℝ}
 

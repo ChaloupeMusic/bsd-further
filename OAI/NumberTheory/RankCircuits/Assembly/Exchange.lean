@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -42,11 +43,6 @@ def snd (k : ℝˢ) (mk : G.Mod k := by score_mod) :=
   (pair X Y Z k mk).right
 
 end
-
-@[legal] theorem legal_base : Legal (@base G _ C) := by unfold base; legal
-@[legal] theorem legal_pair : Legal (@pair G _ C) := by unfold pair; legal
-@[legal] theorem legal_fst : Legal (@fst G _ C) := by unfold fst; legal
-@[legal] theorem legal_snd : Legal (@snd G _ C) := by unfold snd; legal
 
 variable {X X' : V.Flag} {Y Y' : W.Flag} {Z Z' : (V ×ₕ W).Flag}
 variable {k : ℝˢ} {mk : G.Mod k}

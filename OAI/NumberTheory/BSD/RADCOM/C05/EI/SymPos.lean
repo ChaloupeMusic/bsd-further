@@ -176,9 +176,5 @@ theorem PD.boundary [DecidableEq ι] {A : SymMat ι} (h : A.PD) :
     , smul_nonneg (inv_nonneg.mpr hp.le) (sq_nonneg x)⟩
   rwa [map_smul, smul_eq_mul, inv_mul_eq_div, le_div_iff₀ hp] at t
 
-@[fun_prop]
-theorem continuous_mat : Continuous (mat (ι := ι)) :=
-  matL.continuous_of_finiteDimensional
-
 end SymMat
 end OAI.NumberTheory.BSD.RADCOM.Energy

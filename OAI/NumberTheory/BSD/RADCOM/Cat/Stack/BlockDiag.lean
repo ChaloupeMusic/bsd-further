@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Tensor
 import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Mat
@@ -27,9 +28,6 @@ structure BlockDiag (s t : C.Stack ι) (f : ι → C.Arr) (a : C.Arr) : Prop whe
   part (i) : f i :ₒ s.part i ⟶ t.part i
   diag : a = s.diag t f
 
-theorem blockDiag (s t : C.Stack ι) (hf : ∀ i, f i :ₒ s.part i ⟶ t.part i) :
-    s.BlockDiag t f (s.diag t f) := ⟨hf, rfl⟩
-
 namespace BlockDiag
 
 @[wt_fwd] theorem on (ha : s.BlockDiag t f a) :
@@ -43,16 +41,6 @@ theorem inc (ha : s.BlockDiag t f a) (i : ι) : a ⊚ s.inc i = t.inc i ⊚ f i 
 
 theorem pr (ha : s.BlockDiag t f a) (i : ι) : t.pr i ⊚ a = f i ⊚ s.pr i := by
   rw [ha.diag, pr_diag s t ha.part]
-
-theorem of_inc (hf : ∀ i, f i :ₒ s.part i ⟶ t.part i)
-    (ha : a :ₒ s.total ⟶ t.total) (e : ∀ i, a ⊚ s.inc i = t.inc i ⊚ f i) :
-    s.BlockDiag t f a :=
-  ⟨hf, s.inc_ext ha (by wt) (fun i => by rw [e, diag_inc s t hf])⟩
-
-theorem of_pr (hf : ∀ i, f i :ₒ s.part i ⟶ t.part i)
-    (ha : a :ₒ s.total ⟶ t.total) (e : ∀ i, t.pr i ⊚ a = f i ⊚ s.pr i) :
-    s.BlockDiag t f a :=
-  ⟨hf, t.pr_ext ha (by wt) (fun i => by rw [e, pr_diag s t hf])⟩
 
 theorem eq (ha : s.BlockDiag t f a) (hb : s.BlockDiag t g b)
     (e : ∀ i, f i = g i) : a = b := by
@@ -70,11 +58,6 @@ theorem id (s : C.Stack ι) :
 theorem comp (hb : t.BlockDiag u g b) (ha : s.BlockDiag t f a) :
     s.BlockDiag u (fun i => g i ⊚ f i) (b ⊚ a) :=
   ⟨by wt, by rw [ha.diag, hb.diag, diag_comp_diag s t u ha.part]⟩
-
-theorem comp_of_eq (hb : v.BlockDiag u g b) (ha : s.BlockDiag t f a)
-    (e : v = t) : s.BlockDiag u (fun i => g i ⊚ f i) (b ⊚ a) := by
-  subst v
-  exact hb.comp ha
 
 theorem zero (s t : C.Stack ι) :
     s.BlockDiag t (fun i => (s.part i).zero (t.part i)) (s.total.zero t.total) :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: rich plots. -/
 module
 
@@ -200,10 +201,6 @@ def Obj.pack (V : A.Obj) (Y : I → V.Pt) (h : Legal Y) : (V.batch I).Pt := ⟨Y
     Legal (fun (V : A.Obj) (Y : I → V.Pt) h => V.pack Y h) :=
   Batch.legal_mk
 
-@[legal] theorem Obj.legal_batch : Legal (fun (V : A.Obj) => V.batch I) := by
-  legal_intro p v hv
-  exact hv
-
 namespace Pt
 
 @[legal] theorem legal_atIdx :
@@ -241,8 +238,6 @@ theorem batch_ext (h : ∀ i, X.atIdx i = Y.atIdx i) : X = Y :=
 @[simp] theorem atIdx_shift : (X.shift a).atIdx i = (X.atIdx i).shift a := rfl
 @[simp] theorem atIdx_clip : (X.clip a).atIdx i = (X.atIdx i).clip a := rfl
 @[simp] theorem atIdx_seg : (X.seg Y a).atIdx i = (X.atIdx i).seg (Y.atIdx i) a := rfl
-
-theorem batch_le_iff : X ≤ Y ↔ ∀ i, X.atIdx i ≤ Y.atIdx i := Iff.rfl
 
 theorem batch_box_iff : X.box a ↔ ∀ i, (X.atIdx i).box a :=
   forall_and.symm

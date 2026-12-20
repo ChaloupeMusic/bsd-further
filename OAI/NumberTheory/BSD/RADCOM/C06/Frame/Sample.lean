@@ -50,14 +50,6 @@ lemma continuous_iff {X : Type*} [TopologicalSpace X] {f : X → Sample} :
   refine ⟨fun h W => (continuous_v _).comp h, fun h => continuous_pi fun w => ?_⟩
   simpa only [v_val] using h w
 
-@[simp] lemma v_zero (W) : v 0 W = 0 := by simp [v]
-
-@[simp] lemma v_add (s t : Sample) (W) : v (s+t) W = s.v W + t.v W := by
-  unfold v; split <;> simp
-
-@[simp] lemma v_smul (s : Sample) (r : ℝ) (W) : v (r • s) W = r * s.v W := by
-  unfold v; split <;> simp
-
 /-- Zero at perturbations not available. -/
 def Supported (s : Sample) (Ω : Set Pos) : Prop := ∀ ⦃W⦄, ¬ Good Ω W → s.v W = 0
 

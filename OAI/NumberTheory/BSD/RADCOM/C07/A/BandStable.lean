@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.Net
 public import OAI.NumberTheory.BSD.RADCOM.C04.Fan.Sups
@@ -79,10 +80,6 @@ theorem fjoin {ι : Type*} {s : Finset ι} {f : ι → L}
 variable [SupSet L] [InfSet L] {s : Set L}
   (h : HasBoundsOn g.lo g.hi) (hn : s.Nonempty) (hs : ∀ x ∈ s, g.BandStable B x)
 include h hn hs
-
-theorem sSup : g.BandStable B (sSup s) :=
-  have m : s ⊆ Icc g.lo g.hi := fun _ hx => (hs _ hx).mem
-  ⟨h.sSup_mem hn m, fun _ _ d => .of_lub hn (fun _ hx => (hs _ hx).splits d) (h.lub hn m)⟩
 
 theorem sInf [IsModularLattice L] : g.BandStable B (sInf s) :=
   have m : s ⊆ Icc g.lo g.hi := fun _ hx => (hs _ hx).mem

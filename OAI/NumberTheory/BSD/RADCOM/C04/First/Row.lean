@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Block
 
@@ -54,19 +55,12 @@ lemma ratio_sup_add_inf (S R : Row d) :
   rw [← add_div, ← add_div, ← Nat.cast_add, ← Nat.cast_add,
     Pi.sup_apply, Pi.inf_apply, Submodule.finrank_sup_add_finrank_inf_eq]
 
-lemma image_bot (A : IMat d e) : image ⊥ A = ⊥ :=
-  funext fun _ => Submodule.map_bot _
-
 lemma image_top (A : IMat d e) : image ⊤ A = A.row :=
   funext fun _ => (Submodule.map_top _).trans (range_vecMulLinear _)
 
 lemma image_mono (h : ∀ᶠ i in limFilter, S i ≤ R i) (A : IMat d e) :
     ∀ᶠ i in limFilter, S.image A i ≤ R.image A i :=
   h.mono fun _ h => Submodule.map_mono h
-
-lemma image_sup (S R : Row d) (A : IMat d e) :
-    image (S ⊔ R) A = S.image A ⊔ R.image A :=
-  funext fun _ => Submodule.map_sup ..
 
 lemma image_zero (S : Row d) : S.image (0 : IMat d e) = ⊥ := by
   funext i
@@ -233,10 +227,6 @@ lemma image (hP : Portrait K h P) (hA : A.Small K a) :
 /-- Extend the dimension function to the left end. -/
 @[expose] def graph (P : ℝ → Row d) (u : ℝ) : ℝ :=
   if 0 < u then (P u).ratio else d.ratio
-
-lemma antitoneOn (hP : Portrait K h P) :
-    AntitoneOn (fun u => (P u).ratio) (Set.Ioc 0 h) :=
-  fun _ hu _ hv huv => Row.ratio_mono (hP.anti hu.1 huv hv.2)
 
 lemma antitoneOn_graph (hP : Portrait K h P) : AntitoneOn (graph P) (Set.Icc 0 h) := by
   intro u hu v hv huv

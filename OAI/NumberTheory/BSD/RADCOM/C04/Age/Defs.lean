@@ -82,9 +82,6 @@ lemma unique (h : C.Has e x) (g : C.Has e y) : x = y :=
 lemma lo_le (h : C.Has e x) : C.lo ≤ x :=
   C.empty.le h (Eventually.of_forall fun _ => False.elim)
 
-lemma le_hi (h : C.Has e x) : x ≤ C.hi :=
-  h.le C.univ (Eventually.of_forall fun _ _ => trivial)
-
 lemma congr {D : EventChart L μ} (h : D.Has e x)
     (hef : ∀ᵐ r ∂μ, r ∈ e ↔ r ∈ f) : D.Has f x :=
   D.closed (fun _ => h) (hef.mono fun _ h => Eventually.of_forall fun _ => h) tendsto_const_nhds

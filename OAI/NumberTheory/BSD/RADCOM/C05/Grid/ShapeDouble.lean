@@ -38,10 +38,6 @@ variable {F G H : Face} {w : Wall ℤ} {k : Kinds} {s : Shape k}
 
 namespace Double
 
-theorem mem' (h : F.Double w G) : w + w ∈ G := by
-  rw [h.eq]
-  exact Finset.mem_insert_self ..
-
 theorem card (h : F.Double w G) : G.card = F.card := by
   rw [h.eq, Finset.card_insert_of_notMem h.fresh, Finset.card_erase_add_one h.mem]
 

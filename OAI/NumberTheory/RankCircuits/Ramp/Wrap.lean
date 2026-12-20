@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Marker.Packet
@@ -66,9 +67,6 @@ variable {n : ℕˢ}
 
 @[internal] def Wrap (z : HZMod n) (x : ℝˢ) : Prop := ★(Covers z x)
 @[internal] def center (z : HZMod n) : ℝˢ := ★(torLift z)
-
-theorem wrap_center (z : HZMod n) : Wrap z (center z) := by
-  standardize; exact covers_lift z
 
 theorem Wrap.small {z : HZMod n} {x : ℝˢ} (h : Wrap z x)
     (b : |x| < n / 2) : center z = x := by

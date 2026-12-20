@@ -35,9 +35,6 @@ lemma rational (ha : A.Global g) : W.Rational (L.obj X) (L.obj Y) (L.map A) := b
   obtain ⟨d,hd,-,hp⟩ := ha.bounded.exists_over g
   exact (L.integral ha.toGood hd hp).rational.change_right (L.comm_mul hd (L.bundle ha.tgt))
 
-lemma reg_ker (ha : A.Global g) : W.Reg (L.obj X) (L.map A).ker :=
-  (L.rational ha).reg_ker
-
 lemma reg_im (ha : A.Global g) : W.Reg (L.obj Y) (L.map A).im :=
   (L.rational ha).reg_im
 
@@ -48,23 +45,6 @@ lemma cost (ha : A.Good g) (hd : d.Over g) (hp : Pays d (entries A)) :
   rw [L.d_obj ha.src, (L.isLine hd).deg_mul (L.reg_im (ha.global hp)),
     L.d_line hd, i.pole_zero, Arr.len_im] at h
   linarith only [h]
-
-lemma cost_im (ha : A.Good g) (hd : d.Over g) (hp : Pays d (entries A)) :
-    -W.deg (L.obj Y) (L.map A).im ≤ d.deg * len (L.map A) := by
-  linarith only [L.cost ha hd hp,(L.neutral ha.src).le (L.reg_ker (ha.global hp))]
-
-include L in
-lemma unit_neutral : W.Neutral 1 := by simpa using L.neutral good_one
-
-lemma semi_mul {N : W.C.Ob} {t : ℝ} (hd : d.Over g) (h : W.Semi N t) :
-    W.Semi (L.line d * N) (t+d.deg) where
-  bundle := (L.isLine hd).bundle_mul.mpr h.bundle
-  eq := by rw [(L.isLine hd).d_mul, (L.isLine hd).r_mul, L.d_line hd, add_mul, h.eq]
-  le x := by
-    have y := (L.comm_mul hd h.bundle).reg_iff.mp x
-    rw [(L.isLine hd).deg_mul y, L.d_line hd, add_mul]
-    gcongr
-    exact h.le y
 
 variable {x : ℕ → KB}
 

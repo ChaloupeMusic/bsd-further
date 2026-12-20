@@ -52,9 +52,6 @@ variable (r x y)
 
 @[simp] theorem rankGap_self : rankGap r x x = 0 := rankGap_of_le _ le_rfl
 
-theorem rankGap_sub_rev : rankGap r x y - rankGap r y x = r x - r y := by
-  rw [rankGap, rankGap, inf_comm, sub_sub_sub_cancel_right]
-
 @[simp] theorem rankDist_self : rankDist r x x = 0 :=
   (rankDist_of_le _ le_rfl).trans (sub_self _)
 
@@ -137,10 +134,6 @@ theorem gap_inf_right (hz : z ∈ Icc a b) :
     rankGap r x (y ⊓ z) ≤ rankGap r x y + rankGap r x z := by
   simpa only [inf_idem] using h.gap_inf_le hx hx hy hz
 
-theorem gap_sup_left (hz : z ∈ Icc a b) :
-    rankGap r (x ⊔ y) z ≤ rankGap r x z + rankGap r y z := by
-  simpa only [sup_idem] using h.gap_sup_le hx hy hz hz
-
 theorem dist_eq_gap : rankDist r x y = rankGap r x y + rankGap r y x :=
   (h.toVal.d1_eq_sub ⟨_,hx⟩ ⟨_,hy⟩).symm
 
@@ -203,9 +196,6 @@ theorem eq_of_le (hxy : x ≤ y) (h' : r y ≤ r x) : x = y :=
 theorem le_of_gap (h' : rankGap r x y ≤ 0) : x ≤ y :=
   (h.eq_of_le (inf_mem_Icc hx hy) hx inf_le_left
     (sub_nonpos.mp h')).ge.trans inf_le_right
-
-theorem gap_eq_zero : rankGap r x y = 0 ↔ x ≤ y :=
-  ⟨fun he => h.le_of_gap hx hy he.le, rankGap_of_le _⟩
 
 theorem eq_of_dist (h' : rankDist r x y ≤ 0) : x = y :=
   le_antisymm (h.le_of_gap hx hy ((h.gap_le_dist hx hy).trans h'))

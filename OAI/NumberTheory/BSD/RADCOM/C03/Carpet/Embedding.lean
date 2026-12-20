@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Grid
 
@@ -36,17 +37,11 @@ lemma inf (x y : P.Cut A) : e.cut (x ⊓ y) = e.cut x ⊓ e.cut y :=
 lemma mono (A) : Monotone (@e.cut A) :=
   (e.scales A).mono
 
-lemma le_iff (x y : P.Cut A) : e.cut x ≤ e.cut y ↔ x ≤ y :=
-  (e.scales A).le_iff one_ne_zero x y
-
 lemma dist_cut (x y : P.Cut A) : dist (e.cut x) (e.cut y) = dist x y := by
   rw [(e.scales A).dist_eq, mul_one]
 
 lemma isometry (A) : Isometry (@e.cut A) :=
   Isometry.of_dist_eq e.dist_cut
-
-lemma injective (A) : Function.Injective (@e.cut A) :=
-  (e.isometry A).injective
 
 lemma comap (f : S.Hom A B) (y) :
     e.cut (P.comap f y) = Q.comap f (e.cut y) :=

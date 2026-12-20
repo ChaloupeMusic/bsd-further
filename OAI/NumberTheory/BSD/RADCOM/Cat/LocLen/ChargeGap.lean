@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Charge
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Basic
@@ -70,10 +71,6 @@ theorem gap_triangle (hu : U ≤ X) (hv : V ≤ X) (W : C.Cut) :
     q.gap U W ≤ q.gap U V + q.gap V W :=
   q.loc.gap_triangle (h.of_le hu) (h.of_le hv) W
 
-theorem gap_sort (hu : U ≤ X) (hv : V ≤ X) (U' V' : C.Cut) :
-    q.gap (U ⊓ V) (U' ⊓ V') + q.gap (U ⊔ V) (U' ⊔ V') ≤ q.gap U U' + q.gap V V' :=
-  q.loc.gap_sort (h.of_le hu) (h.of_le hv) U' V'
-
 theorem gap_inf_le (hu : U ≤ X) (hv : V ≤ X) (U' V' : C.Cut) :
     q.gap (U ⊓ V) (U' ⊓ V') ≤ q.gap U U' + q.gap V V' :=
   q.loc.gap_inf_le (h.of_le hu) (h.of_le hv) U' V'
@@ -84,13 +81,6 @@ theorem gap_sup_le (hu : U ≤ X) (hv : V ≤ X) (U' V' : C.Cut) :
 
 theorem gap_inf_right_le (hu : U ≤ X) (V W : C.Cut) : q.gap (U ⊓ W) (V ⊓ W) ≤ q.gap U V :=
   q.loc.gap_inf_right_le (h.of_le hu) V W
-
-theorem gap_inf_left_le (hu : U ≤ X) (V W : C.Cut) : q.gap (V ⊓ U) (V ⊓ W) ≤ q.gap U W :=
-  q.loc.gap_inf_left_le (h.of_le hu) V W
-
-theorem gap_sup_right_le (hu : U ≤ X) (hw : W ≤ X) (V : C.Cut) :
-    q.gap (U ⊔ W) (V ⊔ W) ≤ q.gap U V :=
-  q.loc.gap_sup_right_le (h.of_le hu) (h.of_le hw) V
 
 theorem gap_sup_left_le (hu : U ≤ X) (hv : V ≤ X) (W : C.Cut) :
     q.gap (U ⊔ V) (U ⊔ W) ≤ q.gap V W :=
@@ -114,26 +104,10 @@ theorem d1_inf_le {U' V' : C.Cut} (hu : U ≤ X) (hv : V ≤ X)
     q.d1 (U ⊓ V) (U' ⊓ V') ≤ q.d1 U U' + q.d1 V V' :=
   q.loc.d1_inf_le (h.of_le hu) (h.of_le hv) (h.of_le hu') (h.of_le hv')
 
-theorem d1_inf_right_le (hu : U ≤ X) (hv : V ≤ X) (W : C.Cut) :
-    q.d1 (U ⊓ W) (V ⊓ W) ≤ q.d1 U V :=
-  q.loc.d1_inf_right_le (h.of_le hu) (h.of_le hv) W
-
-theorem d1_inf_left_le (U : C.Cut) (hv : V ≤ X) (hw : W ≤ X) :
-    q.d1 (U ⊓ V) (U ⊓ W) ≤ q.d1 V W :=
-  q.loc.d1_inf_left_le U (h.of_le hv) (h.of_le hw)
-
 theorem d1_sup_le {U' V' : C.Cut} (hu : U ≤ X) (hv : V ≤ X)
     (hu' : U' ≤ X) (hv' : V' ≤ X) :
     q.d1 (U ⊔ V) (U' ⊔ V') ≤ q.d1 U U' + q.d1 V V' :=
   q.loc.d1_sup_le (h.of_le hu) (h.of_le hv) (h.of_le hu') (h.of_le hv')
-
-theorem d1_sup_right_le (hu : U ≤ X) (hv : V ≤ X) (hw : W ≤ X) :
-    q.d1 (U ⊔ W) (V ⊔ W) ≤ q.d1 U V :=
-  q.loc.d1_sup_right_le (h.of_le hu) (h.of_le hv) (h.of_le hw)
-
-theorem d1_sup_left_le (hu : U ≤ X) (hv : V ≤ X) (hw : W ≤ X) :
-    q.d1 (U ⊔ V) (U ⊔ W) ≤ q.d1 V W :=
-  q.loc.d1_sup_left_le (h.of_le hu) (h.of_le hv) (h.of_le hw)
 
 theorem gap_eq_zero (hu : U ≤ X) : q.gap U V = 0 ↔ U ≤ V :=
   q.loc.gap_eq_zero (h.of_le hu)

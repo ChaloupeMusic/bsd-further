@@ -77,8 +77,6 @@ namespace Pins
 @[instance_reducible]
 def cat (P R : Pins I) : Pins I := ⟨P.J ⊕ R.J, P.mat.hcat R.mat⟩
 
-theorem cat_mat (P R : Pins I) : (P.cat R).mat = P.mat.hcat R.mat := rfl
-
 @[simp] theorem cat_mat_inl (P R : Pins I) (i j) :
     (P.cat R).mat i (.inl j) = P.mat i j := rfl
 
@@ -181,16 +179,6 @@ def cat (A B : Atom I) : Atom I where
 def withPins (A : Atom I) (P : Pins I) (t : P.J ↪ Shade) : Atom I :=
   { A with spr := P.cat A.spr, tint := stitch' t A.tint }
 
-/-- Append individual to atom. Keeps tags if separate (atom priority). -/
-@[instance_reducible]
-def withInd (A : Atom I) (v : Ind I) (k : ℕ) : Atom I :=
-  { A with
-    K := A.K ⊕ Unit
-    fin := inferInstance
-    ind := Sum.elim A.ind (fun _ => v)
-    ink := stitch' A.ink (v.atom k).ink
-    bg := A.bg.block 0 0 }
-
 end Atom
 
 
@@ -269,22 +257,6 @@ theorem preserving_inclPins (A : Atom I) (P : Pins I) (t : P.J ↪ Shade) :
 theorem preserving_toWithPins {A : Atom I} {P : Pins I} {t : P.J ↪ Shade} (h : Sep t A.tint) :
     (A.toWithPins P t).Preserving :=
   ⟨stitch'_inr h, fun _ => rfl⟩
-
-def toWithInd (A : Atom I) (v : Ind I) (k : ℕ) :
-    AtomEmb (.refl _) A (A.withInd v k) where
-  spr := .refl _
-  ind := .inl
-  cols := (PinEmb.refl A.spr).compat
-  verts _ := (Ind.map_refl _).symm
-  edges _ _ := rfl
-
-def inclInd (A : Atom I) (v : Ind I) (k : ℕ) :
-    AtomEmb (.refl _) (v.atom k) (A.withInd v k) where
-  spr := show Empty ↪ _ from Function.Embedding.ofIsEmpty
-  ind := .inr
-  cols := QMat.ext fun _ j => Empty.elim j
-  verts _ := (Ind.map_refl _).symm
-  edges _ _ := rfl
 
 /-- Lift with no other changes. -/
 def mapEmb (A : Atom I) (f : I ↪ I') : AtomEmb f A (A.map f) where

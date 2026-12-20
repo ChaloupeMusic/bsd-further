@@ -18,14 +18,7 @@ namespace Shape
 
 variable {k : Kinds} {s t u : Shape k} {rw : Bool} {A B : HMat ℕ}
 
-@[simp] theorem I_inj : s.I = t.I ↔ s = t := I_injective.eq_iff
-
-@[simp] theorem I_eq_zero : s.I = 0 ↔ s = 0 := I_inj (t := 0)
-
 @[simp] theorem dim_zero : (0 : Shape k).dim = 0 := QMat.rank_zero
-
-theorem dim_eq_zero : s.dim = 0 ↔ s = 0 :=
-  QMat.rank_eq_zero.trans <| HMat.mat_inj.trans (I_inj (t := 0))
 
 @[refl] theorem Fits.refl (s : Shape k) : s.Fits s := QMat.RowLE.refl _
 
@@ -35,11 +28,6 @@ theorem Fits.dim_le (h : s.Fits t) : s.dim ≤ t.dim := h.rank_le
 
 theorem Fits.symm_of_dim_le (h : s.Fits t) (g : t.dim ≤ s.dim) : t.Fits s :=
   h.symm_of_rank_le g
-
-@[simp] theorem zero_fits (s : Shape k) : (0 : Shape k).Fits s := QMat.zero_rowLE _
-
-@[simp] theorem fits_zero : s.Fits 0 ↔ s = 0 :=
-  QMat.rowLE_zero.trans <| HMat.mat_inj.trans (I_inj (t := 0))
 
 theorem valid_self (s : Shape k) (rw : Bool) : s.Valid rw s.I :=
   ⟨.refl _, s.width.ofRat _⟩
@@ -268,16 +256,6 @@ theorem Allows.coord (h : (k.coord p).Allows A) : k.Allows p A := Kinds.allows_c
 
 theorem Ray.unitRow {i : ℕ} (hi : i ∈ p) : (k.coord p).Ray (QMat.unitRow i) :=
   (Kinds.RayOn.unitRow hi).coord
-
-theorem allows_zero_iff : (0 : Shape k).Allows A ↔ A = 0 := by
-  rw [← k.coord_empty, Kinds.allows_coord, Kinds.allows_empty]
-
-theorem face_zero_iff {F : Face} : (0 : Shape k).IsFace F ↔ F = ∅ := by
-  constructor
-  · intro h
-    simpa using h.card_le
-  · rintro rfl
-    exact face_empty _
 
 /-! ## Countability -/
 

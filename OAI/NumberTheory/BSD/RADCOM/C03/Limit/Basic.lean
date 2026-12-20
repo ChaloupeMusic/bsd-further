@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkCut
@@ -99,12 +100,6 @@ theorem tgt_eq (hs : ∀ᶠ i in U, a.src i = b.src i) (hg : a.g = b.g) :
     a.tgt = b.tgt :=
   a.pass.eq_of (hg.symm ▸ b.pass) hs
 
-theorem ext_g (hs : a.src = b.src) (hg : a.g = b.g) : a = b :=
-  ext hs (tgt_eq (.of_forall fun i => congrFun hs i) hg) hg
-
-def changeSrc (a : L.BLink) (e : ∀ᶠ i in U, a.src i = A i) : L.BLink :=
-  ⟨_,_,_,a.pass.congr e⟩
-
 theorem recover_of_adm (cut : a.g.Cut X Y) (reg : ∀ᶠ i in U, (W i).Reg (a.src i) (X i))
     (pre : Adm U W (fun i => (W i).pre (a.src i) (X i)))
     (post : Adm U W (fun i => (W i).post (a.src i) (X i))) : a.Recover X Y :=
@@ -199,9 +194,6 @@ theorem Cut.eq (h : x.Cut A B) : x.cut A = B := (x.cut_self h.host).unique h
 
 theorem cut_mono (h : ∀ᶠ i in U, A i ≤ A' i) : x.cut A ≤ x.cut A' :=
   (x.cut_restrict A).mono (x.cut_restrict A') (h.mono fun _ hi => inf_le_inf hi le_rfl)
-
-theorem cut_congr (h : ∀ᶠ i in U, A i = A' i) : x.cut A = x.cut A' :=
-  (x.cut_restrict A).eq_of (x.cut_restrict A') (h.mono fun _ hi => by rw [hi])
 
 @[simp] theorem cut_bot : x.cut (fun _ => ⊥) = ⊥ := (Cut.bot x).eq
 

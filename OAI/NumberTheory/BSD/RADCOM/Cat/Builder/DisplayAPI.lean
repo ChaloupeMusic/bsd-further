@@ -143,8 +143,6 @@ def cutIso (h : F.ExactCopy) (A) : Cut A ≃o Set.Iic (F.obj A).full where
 
 @[simp] theorem cutIso_apply (u : Cut A) : (h.cutIso A u).val = F.cut u := rfl
 
-theorem cutIso_symm_apply (U) : (h.cutIso A).symm U = h.back A U.val := rfl
-
 end ExactCopy
 
 namespace Simulation

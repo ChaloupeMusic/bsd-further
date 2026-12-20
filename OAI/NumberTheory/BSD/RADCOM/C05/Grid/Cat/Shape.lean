@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Cat.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Restrict
@@ -69,14 +70,6 @@ theorem all_closed (s : Shape k) (rw : Bool) : (s.all rw).Closed where
   zero := Allows.zero
   add a b := Allows.add a b
   valid_add a b := Valid.add_mark a b
-
-theorem markClosed (s : Shape k) (rw : Bool) : (s.wall rw).MarkClosed s.Allows :=
-  (s.dom_closed rw).mark
-
-theorem markSteps (s : Shape k) (rw : Bool) : (s.wall rw).MarkSteps s.Allows := by
-  intro H h st ne
-  obtain ⟨i, t, r, e, p, k⟩ := h.mark.width.exists_ray_row st ne
-  exact ⟨_, t, ⟨h.rowLE.mul_left _, r⟩, (s.wall_closed rw).rat e, p, k⟩
 
 variable {s t : Shape k} {rw : Bool}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -30,8 +31,6 @@ lemma bulge_nonneg (F : V.Flag) {d} (hd : 0 ≤ d) (x) : 0 ≤ F.bulge d x :=
 def stress (F : V.Flag) (f : V.Sub → G.R) (d : ℝˢ) (w : G.R) (x : ℝˢ) :=
   w * F.bulge d x - f (F.cut x)
 
-@[legal] lemma legal_stress : Legal (@stress G _ C) := by unfold stress; legal
-
 /-- A pick maximizing fee minus weighted cut congestion at scale d.
 Even very large weight (for narrower d) can cost little in the integrated fee.
 Immediate existence (legal families) by `Grain.choose_pick`. -/
@@ -44,24 +43,6 @@ structure Buffered (F : V.Flag) (f : V.Sub → G.R) (d : ℝˢ) (w : G.R) (p : s
   opt : p.Minimizes (F.stress f d w)
 
 variable {F : V.Flag} {f : V.Sub → G.R} {d : ℝˢ} {w : G.R} {p : s.Pick}
-
-lemma Within.exists_buffered (h : F.Within s.lo s.hi)
-    (f : V.Sub → G.R) (hd : 0 ≤ d) (hw : 0 ≤ w)
-    (md : G.Mod d := by score_mod) (l : Legal f := by legal) :
-    ∃ p : s.Pick, F.Buffered f d w p := by
-  obtain ⟨r,g⟩ := F.grain
-  obtain ⟨u,n⟩ := (F.shift d md).grain
-  have g' := (g.mono (show _ ⊆ r ∪ u from Grain.subset_union_left)).mono
-    (show _ ⊆ s ∪ (r ∪ u) from Grain.subset_union_right)
-  have n' := (n.mono (show _ ⊆ r ∪ u from Grain.subset_union_right)).mono
-    (show _ ⊆ s ∪ (r ∪ u) from Grain.subset_union_right)
-  obtain ⟨p,hp⟩ := s.exists_pick (F.stress f d w) (s ∪ (r ∪ u)) Grain.subset_union_left
-    (fun x _ hx => by
-      have v := n'.ceil hx
-      rw [cut_shift,cut_shift] at v
-      unfold stress bulge
-      rw [g'.ceil hx,v])
-  exact ⟨p,h,l,hd,md,hw,hp⟩
 
 namespace Buffered
 

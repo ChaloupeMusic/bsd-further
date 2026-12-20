@@ -88,22 +88,6 @@ abbrev through {T' : Stage ν} (e : Step T T') : Hosting S T' where
 
 variable (U)
 
-/-- A hosting gives input to the landing construction. -/
-abbrev landing : Landing s U where
-  r := h.r
-  gen := h.gen.anchors
-  loc v := (h.loc v).anchors
-  agree v A t := (h.solar v (anchor t : S.G A)).symm.trans
-    (congrArg _ ((S.solar v).anchor t))
-  free A t := le_antisymm
-    ((h.height (anchor t : S.G A)).trans ((S.good A).anchor t).le) (T.arith.nonneg _)
-
-/-- Hosted generic states inside landing system. -/
-def rise : Mor S.G (h.landing U).X := h.gen.read (h.landing U).decodeX
-
-lemma h_rise (x : S.G A) : (h.landing U).h (h.rise U x) ≤ S.h x :=
-  ((h.landing U).decode_height (h.gen.fits x)).trans (h.height x)
-
 end Hosting
 
 end OAI.NumberTheory.HeckeWeil.Ent

@@ -24,17 +24,10 @@ structure IsBasisLattice (D : Set L) : Prop extends IsSublattice D where
 theorem isBasisLattice_univ : IsBasisLattice (univ : Set L) :=
   ⟨isSublattice_univ, trivial, trivial⟩
 
-theorem _root_.CompleteSublattice.isBasisLattice (S : CompleteSublattice L) :
-    IsBasisLattice (S : Set L) :=
-  ⟨S.toSublattice.isSublattice, S.bot_mem, S.top_mem⟩
-
 namespace IsBasisLattice
 
 variable {D E : Set L} (h : IsBasisLattice D)
 include h
-
-theorem inter (k : IsBasisLattice E) : IsBasisLattice (D ∩ E) :=
-  ⟨h.1.inter k.1, ⟨h.bot_mem, k.bot_mem⟩, ⟨h.top_mem, k.top_mem⟩⟩
 
 theorem sup_mem ⦃a b : L⦄ (ha : a ∈ D) (hb : b ∈ D) : a ⊔ b ∈ D :=
   h.supClosed ha hb

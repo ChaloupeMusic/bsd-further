@@ -230,9 +230,5 @@ theorem Stepped.pay_shift (hf : Stepped f)
     pay_eq (b := y) hf.ii hx (fun _ h => hy _ h.le)]
   ring
 
-theorem Stepped.dilate {α : Type*} {f : ℝ → α} (hf : Stepped f) (hc : 0 < c) :
-    Stepped (fun t => f (t/c)) :=
-  hf.comp_adj (· * c) (fun _ _ => div_le_iff₀ hc)
-
 end
 end OAI.NumberTheory.BSD.RADCOM.C14

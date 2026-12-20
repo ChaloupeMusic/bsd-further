@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Chain
@@ -49,9 +50,6 @@ lemma CompactlyBelow.eventually {s : ℕ → Profile G} (h : Q ≪ₚ P) (hl : �
     (fun n => (hl n).isOpen_under) hc hm'.directed_le
   filter_upwards [eventually_ge_atTop n] with m hnm p hp
   exact ⟨(h hp).1, hm' hnm (hn hp)⟩
-
-lemma Exhausts.cofinal {s : ℕ → Profile G} (h : Exhausts s P) (hq : Q ≪ₚ P) :
-    ∀ᶠ n in atTop, Q ≪ₚ s n := hq.eventually h.lsc h.mono h.pointwise
 
 namespace Layerable
 variable {test : Profile G → Prop}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Ops
 
@@ -271,9 +272,6 @@ namespace Feasible
 variable (h : D.Feasible)
 include h
 
-lemma score_le_of_opt (hx : D.Opt t x) (hy : D.Reg y) :
-    D.score t y ≤ D.score t x := hx.2 ▸ h.score_le_H t hy
-
 lemma tangent_at (hx : D.Reg x) (t s : ℝ) :
     D.score t x + (t-s) * len x ≤ D.H s := by
   simpa [score, sub_mul] using h.score_le_H s hx
@@ -309,24 +307,6 @@ lemma d1_le (hx : D.Reg x) (hy : D.Reg y) (t a : ℝ) :
   rw [d1_eq_sub]
   linear_combination h.score_supermod hx hy t + h.tangent_at (h.sup hx hy) t (t-a)
     + h.tangent_at (h.inf hx hy) t (t+a)
-
-lemma opt_sup_inf (hx : D.Opt t x) (hy : D.Opt t y) :
-    D.Opt t (x ⊔ y) ∧ D.Opt t (x ⊓ y) := by
-  have hs := h.sup hx.1 hy.1
-  have hi := h.inf hx.1 hy.1
-  have s := h.score_le_H t hs
-  have i := h.score_le_H t hi
-  have k := h.score_supermod hx.1 hy.1 t
-  rw [hx.2, hy.2] at k
-  refine ⟨⟨hs, s.antisymm ?_⟩, ⟨hi, i.antisymm ?_⟩⟩
-  · linear_combination k + i
-  · linear_combination k + s
-
-lemma opt_sup (hx : D.Opt t x) (hy : D.Opt t y) : D.Opt t (x ⊔ y) :=
-  (h.opt_sup_inf hx hy).1
-
-lemma opt_inf (hx : D.Opt t x) (hy : D.Opt t y) : D.Opt t (x ⊓ y) :=
-  (h.opt_sup_inf hx hy).2
 
 lemma opt_le [Strict L] (hx : D.Opt s x) (hy : D.Opt t y) (hst : s < t) : y ≤ x := by
   have g := h.gap_le hx.1 hy.1 s t

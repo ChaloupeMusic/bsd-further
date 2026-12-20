@@ -103,7 +103,6 @@ def loc (q : C.Charge) : C.LocLen where
   map f _ _ := q.map f
 
 theorem loc_local : q.loc.Local U ↔ q.Strict U := Iff.rfl
-theorem loc_apply : q.loc U = q U := rfl
 theorem loc_gap : q.loc.gap U V = q.gap U V := rfl
 theorem loc_d1 : q.loc.d1 U V = q.d1 U V := rfl
 
@@ -131,12 +130,5 @@ theorem loc_completeOn : q.loc.CompleteOn U ↔ q.CompleteOn U := by
 
 theorem CompleteOn.of_le (h : q.CompleteOn V) (le : U ≤ V) : q.CompleteOn U :=
   loc_completeOn.mp (h.loc.of_le le)
-
-theorem strict_full_iff (f : C.Arr) :
-    q.Strict f.src.full ↔ q.Strict f.ker ∧ q.Strict f.im := by
-  refine ⟨fun h => ⟨h.of_le f.ker_le_full, h.map f⟩, ?_⟩
-  rintro ⟨hk,hi⟩
-  rw [← f.comap_im]
-  exact hi.comap_of_ker hk
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Charge

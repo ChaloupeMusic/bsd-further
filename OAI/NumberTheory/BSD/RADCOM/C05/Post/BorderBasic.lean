@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Border
 import OAI.NumberTheory.BSD.RADCOM.HMat.Basic
@@ -41,9 +42,6 @@ theorem mul (h : k.Cross s t M) (g : k.Cross r u N) : k.Cross s u (M*N) :=
 theorem mul_pin (h : k.Cross s t M) (g : k.Pin r b x) : k.Pin s b (M*x) :=
   ⟨h.rows.mul _, h.graded.mul g.graded⟩
 
-theorem entries (h : k.Cross s t M) : M.EntriesIn qReal :=
-  h.graded.mem
-
 @[simp] theorem diagId : k.Cross s s (.diagId s) :=
   ⟨by simp, by simp, .diagId _⟩
 
@@ -71,9 +69,6 @@ theorem smul (h : k.Pin s b x) (c : ℝ) : k.Pin s b (c • x) :=
 
 theorem mul_adj (h : k.Pin s b x) (g : k.Pin t b y) : k.Cross s t (x*y.adj) :=
   ⟨h.rows.mul _, g.rows.adj.mul _, h.graded.mul g.graded.adj⟩
-
-theorem entries (h : k.Pin s b x) : x.EntriesIn qReal :=
-  h.graded.mem
 
 theorem unitCol {e} (he : e ∈ s) : k.Pin s (k e) (QMat.unitCol e) :=
   ⟨QMat.rows_unitCol he, .unitCol _⟩
@@ -164,9 +159,6 @@ namespace Border
 variable (B x y Z w) (t : ℝ)
 
 @[simp] theorem plusCov_μ : (B.plusCov x y t).μ = B.μ := rfl
-
-@[simp] theorem plusCov_zero : B.plusCov x y 0 = B := by
-  simp [plusCov]
 
 @[simp] theorem extend_μ (e) : (B.extend e x y t).μ = B.μ / t := rfl
 

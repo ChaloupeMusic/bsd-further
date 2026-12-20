@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Align
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Slice
@@ -236,29 +237,6 @@ theorem flatten {s' t' : ∀ i, (C i).Slice} {z : D.Slice}
     apply d.congr
     filter_upwards [hs,ht] with i f g
     rw [(f.plus g).push, f.host]
-
-theorem of_slices {z : D.Slice} (a : l.Slices m s z) (b : l.Slices n t z) :
-    Align m s n t := by
-  have cl : Compat l (fun i => (l.src i).whole) :=
-    ⟨.of_forall fun _ => by wt, .of_forall fun _ => rfl⟩
-  refine (refl cl).flatten ?_ ?_ a b
-  · filter_upwards [a.src_host, a.src] with i e v
-    rw [e]
-    exact v.whole_flatten
-  · filter_upwards [b.src_host, b.src] with i e v
-    rw [e]
-    exact v.whole_flatten
-
-theorem slices [F.Total] {z : D.Slice}
-    (h : Align m s n t) (a : l.Slices m s z) :
-    l.Slices n t z := by
-  have src := (a.src_host.and h.near.host).mono fun _ e => e.1.trans e.2
-  obtain ⟨z', g⟩ := l.exists_slices n h.tgt.valid src h.tgt.eq
-  have lo : z.lo = z'.lo := dist_eq_zero.mp (tendsto_nhds_unique (a.lo.dist g.lo) h.near.lo)
-  have hi : z.hi = z'.hi := dist_eq_zero.mp (tendsto_nhds_unique (a.hi.dist g.hi) h.near.hi)
-  obtain ⟨p, _, b⟩ := l.exists_slices_of h.tgt.valid a.tgt src a.tgt_host
-    (by rw [lo]; exact g.lo) (by rw [hi]; exact g.hi)
-  exact b.links (.refl l) ((of_slices a b).unique h)
 
 end Align
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Endpt

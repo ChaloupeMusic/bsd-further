@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TensorComp
 
@@ -43,9 +44,6 @@ theorem natural_on (h : f :ₒ X ⟶ Y) (d : F.Dom X) (e : F.Dom Y) :
     G.arr f ⊚ η.app X = η.app Y ⊚ F.arr f := by
   rwₒ [← h.src, ← h.tgt, natural]
 
-theorem natural_src (h : f.src = X) (d : F.Dom X) (e : F.Dom f.tgt) :
-    G.arr f ⊚ η.app X = η.app f.tgt ⊚ F.arr f := by subst X; rwₒ [natural]
-
 theorem natural_tgt (h : f.tgt = Y) (d : F.Dom f.src) (e : F.Dom Y) :
     G.arr f ⊚ η.app f.src = η.app Y ⊚ F.arr f := by subst Y; rwₒ [natural]
 
@@ -70,8 +68,6 @@ end
 section
 variable [F.PP] [G.PP]
 
-theorem Pres.map_cut_le (h : η.Pres) (d : F.Dom X) (u : U ≤ X.full) :
-    (η.app X).map (F.cut U) ≤ G.cut U := h X d U u
 theorem Respects.map_cut (h : η.Respects) (d : F.Dom X) (u : U ≤ X.full) :
     (η.app X).map (F.cut U) = G.cut U := h X d U u
 theorem Respects.pres (h : η.Respects) : η.Pres := fun X d U u => (h X d U u).le
@@ -184,8 +180,6 @@ variable (F : C.Map D)
 
 @[simp] theorem refl_app (X) : (refl F).app X = (F.ob X).id := rfl
 theorem isId_refl : (refl F).IsId := fun _ _ => rfl
-theorem respects_refl [F.PP] : (refl F).Respects :=
-  (isId_refl F).respects (by intros; rfl)
 theorem monoidal_refl [C.Tensor] [D.Tensor] [F.Sym] : (refl F).Monoidal :=
   (isId_refl F).monoidal rfl (by intros; rfl)
 end

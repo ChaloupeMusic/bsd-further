@@ -146,32 +146,6 @@ theorem dist_rectF_sq (x x' : F L) (y y' : F M) :
   ring
 
 section
-variable {L' M' N' : Type*} [RankLat L'] [RankLat M'] [RankLat N']
-  {r' : L' → M' → N'} (h' : IsRect r')
-include h'
-
-/-- Naturality of external sum under grading. -/
-theorem pushF_rectF {f : L → L'} {g : M → M'} {k : N → N'} {a b : ℝ}
-    (hf : Grade a f) (hg : Grade b g) (hk : Grade (a*b) k)
-    (sq : ∀ A B, k (r A B) = r' (f A) (g B)) (x : F L) (y : F M) :
-    pushF k (rectF r x y) = rectF r' (pushF f x) (pushF g y) := by
-  have hx : pushF k (ℒ x) = pushF (r' · ⊤) (pushF f x) := by
-    refine cut_ext fun t => ?_
-    rw [hk.toPush.cut_pushF, h.embed_left.toPush.cut_pushF, sq,
-      h'.embed_left.toPush.cut_pushF, hf.toPush.cut_pushF, hg.top]
-  have hy : pushF k (ℛ y) = pushF (r' ⊤) (pushF g y) := by
-    refine cut_ext fun t => ?_
-    rw [hk.toPush.cut_pushF, h.embed_right.toPush.cut_pushF, sq,
-      h'.embed_right.toPush.cut_pushF, hg.toPush.cut_pushF, hf.top]
-  rw [rectF, rectF, ← hx, ← hy]
-  apply hk.toPush.pushF_cadd
-  rw [dist_sq_eq, dist_sq_eq, hk.size_pushF_sq, hk.size_pushF_sq, hx, hy,
-    h'.pair_push_push, h.pair_push_push, hf.len_pushF, hg.len_pushF]
-  ring
-
-end
-
-section
 
 variable {K R S : Type*} [RankLat K] [RankLat R] [RankLat S]
   {s : N → K → R} {r' : M → K → S} {s' : L → S → R}
@@ -335,10 +309,6 @@ theorem displ_rectF (x x' : F L) (y y' : F M) :
   change ω _ - ω _ = (ω (ℒ x') - ω (ℒ x)) + (ω (ℛ y') - ω (ℛ y))
   rw [rectF, rectF, e, e']
   ring
-
-theorem marginal_rectF (x : F L) (y : F M) :
-    displ 0 (rectF r x y) = (displ 0 x).conv (displ 0 y) := by
-  rw [← h.rectF_zero, h.displ_rectF]
 
 end IsRect
 end OAI.NumberTheory.BSD.RADCOM

@@ -24,10 +24,6 @@ private theorem matOn (i j) : (M i j).arr :ₒ s.part j ⟶ t.part i := by
   rw [hs, ht]; exact (M i j).on
 
 include hs in
-private theorem rowOn (i) : (r i).arr :ₒ s.part i ⟶ W := by
-  rw [hs]; exact (r i).on
-
-include hs in
 private theorem colOn (i) : (r i).arr :ₒ W ⟶ s.part i := by
   rw [hs]; exact (r i).on
 
@@ -53,16 +49,6 @@ include hs ht in
 theorem opMat_injective :
     Function.Injective (s.opMat (W := W) t) :=
   Function.LeftInverse.injective (s.toOpMat_opMat t hs ht)
-
-include hs in
-theorem opRow_inc (i) :
-    s.opRow r ⊚ s.inc i = (r i).arr :=
-  s.desc_inc (s.rowOn hs r) i
-
-include hs in
-theorem pr_opCol (i) :
-    s.pr i ⊚ s.opCol r = (r i).arr :=
-  s.pr_lift (s.colOn hs r) i
 
 include ht in
 theorem pr_opMat (i) :
@@ -141,15 +127,6 @@ theorem opMat_mul (N : Matrix η κ W.End) (M : Matrix κ ι W.End) :
   rw [s.mat_comp_mat t v _ (matOn s t hs ht M)]
   refine congrArg (s.mat v) (funext fun i => funext fun j => ?_)
   rw [Matrix.mul_apply, Ob.Hom.arr_sumAll, hs, hv]
-  rfl
-
-include hs ht in
-theorem opRow_vecMul (r : κ → W.End) (M : Matrix κ ι W.End) :
-    s.opRow (Matrix.vecMul r M) = t.opRow r ⊚ s.opMat t M := by
-  unfold opRow opMat
-  rw [s.desc_mat t _ _ (matOn s t hs ht M)]
-  refine congrArg (s.desc W) (funext fun i => ?_)
-  rw [Matrix.vecMul, dotProduct, Ob.Hom.arr_sumAll, hs]
   rfl
 
 include hs ht in
@@ -264,12 +241,6 @@ theorem opMat_inc (j) :
     W.opMat M ⊚ (W.colsStack ι).inc j = W.opCol (fun i => M i j) :=
   (W.colsStack ι).opMat_inc _ (fun _ => rfl) M j
 
-theorem opRow_inc (i) : W.opRow p ⊚ (W.colsStack ι).inc i = (p i).arr :=
-  (W.colsStack ι).opRow_inc (fun _ => rfl) p i
-
-theorem pr_opCol (i) : (W.colsStack ι).pr i ⊚ W.opCol p = (p i).arr :=
-  (W.colsStack ι).pr_opCol (fun _ => rfl) p i
-
 theorem opMat_natural {V : C.Ob} (N : Matrix κ ι V.End) (f : W.Hom V)
     (h : ∀ i j, f.arr ⊚ (M i j).arr = (N i j).arr ⊚ f.arr) :
     (f.cols κ).arr ⊚ W.opMat M = V.opMat N ⊚ (f.cols ι).arr :=
@@ -300,10 +271,6 @@ theorem opMat_mul (N : Matrix η κ W.End) (M : Matrix κ ι W.End) :
     W.opMat (N * M) = W.opMat N ⊚ W.opMat M :=
   (W.colsStack ι).opMat_mul _ _ (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) N M
 
-theorem opRow_vecMul (p : κ → W.End) (M : Matrix κ ι W.End) :
-    W.opRow (Matrix.vecMul p M) = W.opRow p ⊚ W.opMat M :=
-  (W.colsStack ι).opRow_vecMul _ (fun _ => rfl) (fun _ => rfl) p M
-
 theorem opCol_mulVec (M : Matrix ι κ W.End) (p : κ → W.End) :
     W.opCol (Matrix.mulVec M p) = W.opMat M ⊚ W.opCol p :=
   (W.colsStack ι).opCol_mulVec _ (fun _ => rfl) (fun _ => rfl) M p
@@ -312,9 +279,6 @@ theorem pr_opMat_apply (M : Matrix ι κ W.End) (i : ι) (x : C.El) :
     (W.colsStack ι).pr i (W.opMat M x) = ∑ j, (M i j).arr ((W.colsStack κ).pr j x) :=
   (W.colsStack κ).pr_opMat_apply _ (fun _ => rfl) (fun _ => rfl) M i x
 
-theorem opRow_apply (p : κ → W.End) (x : C.El) :
-    W.opRow p x = ∑ j, (p j).arr ((W.colsStack κ).pr j x) :=
-  (W.colsStack κ).opRow_apply (fun _ => rfl) p x
 end
 
 section

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Planes
@@ -209,8 +210,6 @@ instance : Preorder R.Port where
   le_refl _ := fun _ => id
   le_trans _ _ _ h g := fun _ hx => g (h hx)
 
-lemma le_def : P ≤ Q ↔ ∀ ⦃x⦄, P x → Q x := Iff.rfl
-
 instance : OrderTop R.Port where
   top :=
     ⟨fun _ => True, trivial, by intros; trivial, by intros; trivial,
@@ -218,8 +217,6 @@ instance : OrderTop R.Port where
   le_top _ := fun _ _ => trivial
 
 lemma top_all : (⊤ : R.Port).All := fun _ _ _ _ => trivial
-
-lemma top_ideal : (⊤ : R.Port).Ideal := fun _ _ _ => trivial
 
 lemma Ideal.product_top (h : P.Ideal) : P.Product ⊤ P := fun _ y hx _ => h hx y
 
@@ -283,10 +280,6 @@ lemma under_prod (hc : c ≠ 0) (hd : d ≠ 0) :
     (R.under n c).Product (R.under n d) (R.under n (c+d)) :=
   fun _ _ h g h0 =>
     (((under_iff hc).mp h).mul ((under_iff hd).mp g) le_rfl h0).eq
-
-lemma under_scalar : (R.under n c).Scalar := by
-  intro x h t hc
-  rw [map_smul,h hc]
 
 lemma under_safe (hm : ∀ t, (m.tilt R.T t).Compatible n) : (R.under n c).Safe m := by
   intro x h t hc

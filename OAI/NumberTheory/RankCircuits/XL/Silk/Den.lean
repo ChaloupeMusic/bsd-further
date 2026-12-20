@@ -135,10 +135,6 @@ lemma mem_loc : x ∈ loc R P ↔ ∃ a ∈ R, a ∉ P ∧ a*x ∈ R :=
 lemma loc_mul_eq_den (m : Over R M) : loc R P * M = den M (Silk.surround R P) :=
   (p.surround.den_eq_mul m).symm
 
-lemma mem_loc_mul (m : Over R M) : x ∈ loc R P * M ↔ ∃ a ∈ R, a ∉ P ∧ a*x ∈ M := by
-  rw [p.loc_mul_eq_den m, p.surround.den_mem_iff m]
-  exact exists_congr fun _ => and_assoc
-
 lemma loc_contract : R ⊓ (loc R P * P) = P := by
   rw [p.loc_mul_eq_den p.pocket.over]
   exact (p.surround.prime p (fun _ h => h.2)).2
@@ -167,17 +163,6 @@ lemma loc_le_local (l : Local S m) : loc R P ≤ S ↔ R ≤ S ∧ R ⊓ m ≤ P
     exact (p.loc_le l.box).mpr ⟨h, fun _ _ _ => by silk⟩
 
 end PrimeAt
-
-lemma Box.mem_of_local (r : Box R) (m : Over R M)
-    (h : ∀ Q, MaxAt R Q → x ∈ loc R Q * M) : x ∈ M := by
-  by_contra g
-  have pk : Pocket R (R ⊓ (M / ⌜x⌝)) := by silk
-  obtain ⟨Q,q,le⟩ := r.maxAt pk (by silk)
-  obtain ⟨a,ha,ga,w⟩ := (q.prime.mem_loc_mul m).mp (h Q q)
-  silk
-
-lemma Box.mem_of_loc (r : Box R) (h : ∀ Q, MaxAt R Q → x ∈ loc R Q) : x ∈ R :=
-  r.mem_of_local r.over fun Q q => by silk [h Q q]
 
 lemma Box.le_frac (r : Box R) : R ≤ frac R := r.zero_prime.le_loc
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Injective
@@ -121,18 +122,6 @@ lemma Light.hom_finite (hm : Light p M) (hn : Light p N) :
   intro f hf
   ext x
   exact hb (f x) fun i => DFunLike.congr_fun (congrFun hf i) x
-
-lemma Light.finite_torsion (hm : Light p M) (n : ℕ) :
-    {x : M | (p.val ^ n : ℕ) • x = 0}.Finite := by
-  obtain ⟨ι, _, b, hb⟩ := hm.separates
-  let f := LinearMap.pi b
-  have hinj : Function.Injective f :=
-    (injective_iff_map_eq_zero f).mpr fun x hx => hb _ (congrFun hx)
-  refine ((Set.Finite.pi (fun _ : ι => Divs.finite_torsion p n)).preimage hinj.injOn).subset ?_
-  intro x hx i _
-  change (p.val ^ n : ℕ) • b i x = 0
-  change (p.val ^ n : ℕ) • x = 0 at hx
-  rw [← map_nsmul, hx, map_zero]
 
 lemma Light.of_injective (hn : Light p N) (f : M →ₗ[ℤ_[p]] N)
     (hf : Function.Injective f) : Light p M where

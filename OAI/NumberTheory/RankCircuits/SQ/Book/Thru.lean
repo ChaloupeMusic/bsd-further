@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -74,9 +75,6 @@ theorem le_run {U} {L} {Z} :
   simp only [run, le_inf_iff, Finset.le_inf_iff, Finset.mem_univ,true_implies,Hom.image_le]
 
 theorem sub (L Z) : b.run L Z ≤ k.source k.W.v Z := inf_le_left
-
-theorem reach (L Z) : (z.ev k.B k.W.v).image (b.run L Z) ≤ Z :=
-  Hom.image_le.mpr (b.sub L Z)
 
 theorem meet (L Z i) : b.see L Z i ≤ (L i).1 := (b.le_run.mp le_rfl).2 i
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Cols
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Hom
@@ -39,7 +40,6 @@ variable (s : C.Stack ι) (t : C.Stack κ) (M : Matrix κ ι W.End) (r : ι → 
 
 theorem opMat_on : s.opMat t M :ₒ s.total ⟶ t.total := ⟨rfl, rfl⟩
 theorem opRow_on : s.opRow r :ₒ s.total ⟶ W := ⟨rfl, rfl⟩
-theorem opCol_on : s.opCol r :ₒ W ⟶ s.total := ⟨rfl, rfl⟩
 
 @[simp] theorem src_opMat : (s.opMat t M).src = s.total := rfl
 @[simp] theorem tgt_opMat : (s.opMat t M).tgt = t.total := rfl
@@ -73,8 +73,6 @@ theorem opMat_on (W : C.Ob) (M : Matrix κ ι W.End) :
     W.opMat M :ₒ W.cols ι ⟶ W.cols κ := ⟨rfl, rfl⟩
 theorem opRow_on (W : C.Ob) (r : ι → W.End) :
     W.opRow r :ₒ W.cols ι ⟶ W := ⟨rfl, rfl⟩
-theorem opCol_on (W : C.Ob) (r : ι → W.End) :
-    W.opCol r :ₒ W ⟶ W.cols ι := ⟨rfl, rfl⟩
 
 /-- Partition by projectors. -/
 structure Part (W : C.Ob) (ι : Type*) [Finite ι] where

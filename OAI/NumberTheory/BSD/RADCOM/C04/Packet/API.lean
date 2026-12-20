@@ -20,9 +20,6 @@ lemma Core.typed [W.Zonal] [W.RRegular P] {q : PacketRF W P E} (h : q.Core s c) 
 section Agreement
 variable [W.Here] [W.RRegular P] {q q' q'' : PacketRF W P E} {f k : HMat ℕ → (W.R P).Arr}
 
-lemma Agree.refl (q : PacketRF W P E) (s) : q.Agree s q :=
-  ⟨.refl .., by intros; rfl⟩
-
 lemma Agree.symm (h : q.Agree s q') : q'.Agree s q :=
   ⟨h.wall.symm, fun a v _ _ _ _ => (h.cut a v ..).symm⟩
 
@@ -43,9 +40,6 @@ lemma Agree.iso (h : q.Agree s q') (t : q.Typed s) :
   cut_eq a v B w g b := by
     rw [Map.arr_idT, Ob.map_id, ← h.cut a v]
     exact inf_eq_left.mpr (t.le a v ..)
-
-lemma Iso.refl (t : q.Typed s) : q.Iso s q (fun A => (q.X A).id) :=
-  (Agree.refl ..).iso t
 
 lemma Iso.congr (i : q.Iso s q' f)
     (e : ∀ ⦃A⦄, (WallDom.rat s).Valid A → f A = k A) : q.Iso s q' k where

@@ -107,13 +107,6 @@ lemma flat_of_slice_zero (h : (F.slice m 0).FlatCut X) :
     F.FlatCut X :=
   hf.flat_of_slice hl hx .zero (by simpa using h)
 
-lemma le_iff (hy : F.LexCut Y) (ha : A ∈ F.dom) (hb : B ∈ F.dom)
-    (hab : A.onSet m = B.onSet m) :
-    X A ≤ Y A ↔ X B ≤ Y B := by
-  rw [← ℓ.gap_eq_zero (hl.cut hx.toStable ha), ← ℓ.gap_eq_zero (hl.cut hx.toStable hb),
-    LocLen.gap_eq, LocLen.gap_eq, hf.cut_eq hl hx ha hb hab]
-  rw [show ℓ (X A ⊓ Y A) = ℓ (X B ⊓ Y B) from hf.cut_eq hl (hx.inf hy) ha hb hab]
-
 end
 
 end MixedEx

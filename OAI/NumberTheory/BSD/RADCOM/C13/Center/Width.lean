@@ -68,9 +68,6 @@ def sqd (a t u : Fin d → ℚ) : ℚ := ∑ i, a i * (u i - t i)^2
 
 @[simp] lemma sqd_self (a t : Fin d → ℚ) : sqd a t t = 0 := by simp [sqd]
 
-lemma sqd_comm (a t u : Fin d → ℚ) : sqd a t u = sqd a u t :=
-  sum_congr rfl (fun i _ => by ring)
-
 lemma sqd_next (a : Fin d → ℚ) {s : Fin d → ℚ} (h : Neighbor s u i) (he : s i = t i) :
     sqd a t u = sqd a t s + a i * (u i - s i)^2 := by
   rw [← sub_eq_iff_eq_add', sqd, sqd, ← sum_sub_distrib, sum_eq_single_of_mem i (mem_univ _)]

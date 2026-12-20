@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Matrix
 import OAI.NumberTheory.BSD.RADCOM.C02.Tape.Bounds
@@ -40,10 +41,6 @@ lemma mul_add (A : IMat d e) (B C : IMat e f) :
 lemma add_mul (A B : IMat d e) (C : IMat e f) :
     mul (A + B) C = A.mul C + B.mul C :=
   funext fun _ => Matrix.add_mul _ _ _
-
-@[simp] lemma mul_neg (A : IMat d e) (B : IMat e f) :
-    A.mul (-B) = -(A.mul B) :=
-  funext fun _ => Matrix.mul_neg _ _
 
 @[simp] lemma neg_mul (A : IMat d e) (B : IMat e f) :
     mul (-A) B = -(A.mul B) :=

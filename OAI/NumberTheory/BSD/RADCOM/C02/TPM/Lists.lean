@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.TPM.Geometry
@@ -27,10 +28,6 @@ def Split.triv (T : X → K) : Split T where
   I := Unit
   piece _ := T
   total := by simp
-
-lemma Split.exists_ne {T : X → K} (h : Split T) (hT : T ≠ 0) : ∃ i, h.piece i ≠ 0 := by
-  by_contra! hz
-  exact hT (h.total.symm.trans (Finset.sum_eq_zero fun i _ => hz i))
 
 variable {T : X → K} {Δ Δ' : (X → K) → ℝ} {τ c : ℝ}
   {σ₀ : Arch K} {v : Flavor K}

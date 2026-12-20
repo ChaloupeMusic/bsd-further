@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Box
@@ -198,9 +199,6 @@ variable {A B : Box} {w : ℝ}
 lemma width_pos (hw : Precise p w B t) (ht : 0 ≤ t) : 0 < w :=
   lt_of_le_of_lt
     (add_nonneg (mul_nonneg B.h_nonneg (lg_pos p).le) (div_nonneg ht B.nuLo_pos.le)) hw
-
-lemma of_le (hw : Precise p w B t) (hst : s ≤ t) : Precise p w B s :=
-  lt_of_le_of_lt (by gcongr) hw
 
 lemma mono (hw : Precise p w B t) {w' : ℝ} (hle : w ≤ w') : Precise p w' B t :=
   lt_of_lt_of_le hw hle

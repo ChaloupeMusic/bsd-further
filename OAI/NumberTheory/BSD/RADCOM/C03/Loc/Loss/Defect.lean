@@ -156,18 +156,6 @@ theorem defect_le (p : 0 ≤ h) (f : W.C.Arr) :
   rw [defect, sub_le_self_iff, ← W.charge.zero]
   exact (v.tor_red p f.tgt).strict.mono_le (by wt) bot_le
 
-theorem down_im_red (p : 0 ≤ h) (le : h ≤ k) (t : f.tgt = B) :
-    (v.down k h B).map (v.redArr k f).im = (v.redArr h f).im := by
-  rw [v.im_redArr k t, v.im_redArr h t, down, ← map_comp, v.reduce_reduce_of_le p le]
-
-theorem defect_mono (p : 0 ≤ h) (le : h ≤ k) (t : f.tgt = B) (b : W.Bundle B) :
-    v.defect h f ≤ v.defect k f := by
-  have q := p.trans le
-  have c := (b.reg_im t).dom v
-  rw [v.defect_eq_im p t b, v.defect_eq_im q t b, ← c.down_spec p le, ← v.down_im_red p le t]
-  exact charge_map_bound (v.tor_red q B) (src_reduce ..)
-    (c.spec_le q) (v.im_red_le q t b)
-
 section
 variable (p : 0 ≤ h) (hf : f :ₒ A ⟶ B) (a : W.Bundle A) (b : W.Bundle B)
 include p hf a b

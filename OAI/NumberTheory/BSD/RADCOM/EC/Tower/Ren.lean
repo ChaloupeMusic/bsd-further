@@ -38,11 +38,6 @@ lemma ren_pull_on {P : QMat ℕ ℕ} (hp : P.Allowed) (hI : P.Cols I)
     hI.renR_congr (fun i hi => by simp [fixColor, hf i hi])
   rw [T.ren_pull_fix hp, he]
 
-lemma ren_pull {P : QMat ℕ ℕ} (hp : P.Allowed)
-    (hf : ∀ i, color (f i) = color i) (s : T.A) :
-    T.ren f (T.pull P s) = T.pull (P.renR f) s :=
-  let ⟨_,hI⟩ := P.exists_cols; T.ren_pull_on hp hI (fun i _ => hf i) s
-
 lemma ren_eq_fix (hs : s ∈ T.H W) (hI : W.On I) (f : ℕ → ℕ) :
     T.ren f s = T.pull (.selectOn I (fixColor f)) s := by
   have hren := T.ren_pull_fix (.diagId I) f s

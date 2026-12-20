@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.NFlag.Action
@@ -130,19 +131,9 @@ instance : Monoid C.NFlag where
   one_mul y := (ll_eq 1 y).symm.trans (ll_one y)
   mul_one x := (rr_eq x 1).symm.trans (rr_one x)
 
-def hostHom : C.NFlag →* C.Ob where
-  toFun := host
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
 theorem anchor_mul_anchor (X Y : C.Ob) (a b : ℝ) :
     X.anchor a * Y.anchor b = (X*Y).anchor (a+b) := by
   rw [mul_anchor, (push_rr _ _).anchor rfl, NFlag.shift_anchor]
-
-def zeroHom : C.Ob →* C.NFlag where
-  toFun X := X.anchor 0
-  map_one' := rfl
-  map_mul' X Y := by rw [anchor_mul_anchor, add_zero]
 
 theorem mul_add_mul (hx : x.host = z.host) (hy : y.host = w.host) :
     x*y + z*w = (x+z)*(y+w) := by
@@ -184,10 +175,6 @@ theorem InCap.mul {a b c d : ℝ} (hx : x.InCap a b) (hy : y.InCap c d) :
 theorem rr_add_mul (h : x.host = y.host) (z : C.NFlag) :
     x.rr z.host + y*z = (x+y)*z := by
   rwₒ [rr_eq, mul_add_mul, anchor_add, NFlag.shift_zero]
-
-theorem ll_add_mul (x : C.NFlag) (h : y.host = z.host) :
-    y.ll x.host + x*z = x*(y+z) := by
-  rwₒ [ll_eq, mul_add_mul, anchor_add, NFlag.shift_zero]
 
 section Cuts
 variable {a b c : ℝ}
@@ -290,12 +277,6 @@ theorem displ_mul (hx : x.host = z.host) (hy : y.host = w.host) :
   rwₒ [displ_at (x.host*y.host), valAt_mul h, valAt_mul h,
     displ_at x.host, displ_at y.host, (NC.isRect h).displ_rectF]
 
-theorem law_mul (x y : C.NFlag) :
-    (x*y).law = x.law.conv y.law := by
-  have h := Eq.refl (x.host*y.host)
-  rwₒ [law_at (x.host*y.host), valAt_mul h, law_at x.host, law_at y.host,
-    (NC.isRect h).marginal_rectF]
-
 theorem displ_mul_right (hx : x.host = z.host) (hy : 0 < y.host.rk) :
     (x*y).displ (z*y) = x.displ z := by
   rw [displ_mul hx rfl, NFlag.displ_self hy, Measure.conv_dirac_zero]
@@ -337,14 +318,6 @@ theorem size_mul_sq :
   rwₒ [size_at (x.host*y.host), valAt_mul h, size_at x.host, size_at y.host,
     mean_at x.host, mean_at y.host, (NC.isRect h).size_rectF_sq,
     NC.total_one rx, NC.total_one ry, one_mul, one_mul]
-
-theorem pair_mul (hx : x.host = z.host) (hy : y.host = w.host) :
-    (x*y).pair (z*w) = x.pair z + y.pair w + x.mean * w.mean + z.mean * y.mean := by
-  have h := Eq.refl (x.host*y.host)
-  rwₒ [pair_at (x.host*y.host), valAt_mul h, valAt_mul h, (NC.isRect h).pair_rectF,
-    NC.total_one rx, NC.total_one ry, one_mul, one_mul,
-    pair_at x.host, pair_at y.host,
-    mean_at x.host, mean_at y.host, mean_at x.host, mean_at y.host]
 
 theorem d₂_mul_sq (hx : x.host = z.host) (hy : y.host = w.host) :
     (x*y).d₂ (z*w) ^ 2 = x.d₂ z ^ 2 + y.d₂ w ^ 2 +

@@ -75,11 +75,6 @@ lemma Separated.r_mono [Steps] [T.Laws] (h : F.Separated) :
     MonotoneOn (fun u => W.r (F.obj u)) F.dom :=
   h.gen.rank_mono F.gen.isLocal_loc
 
-lemma Lex.r_convex [T.Laws] (h : F.Lex)
-    (hu : u ∈ F.dom) (hon : d.On F.supp) (hd : d.Step) :
-    2 * W.r (F.obj (u+d)) ≤ W.r (F.obj u) + W.r (F.obj (u+d+d)) :=
-  h.gen.rank_convex F.gen.isLocal_loc hu hon hd
-
 /-! ## Bundle-valuedness -/
 
 lemma bundle_kClosed (W : Coh) : KClosed W.Bundle where
@@ -241,10 +236,6 @@ namespace RegCut
 
 variable (hx : F.RegCut X)
 include hx
-
-lemma eta_sat :
-    Set.EqOn (fun u => W.η.cut (F.sat X u)) X F.dom :=
-  fun _ hu => (hx hu).eta_sat
 
 lemma pre : (F.pre X).Bun := hx.bun.sub _
 

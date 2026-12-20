@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Exact
@@ -106,16 +107,6 @@ lemma ker (h : PB f g i j) {k : Matrix q d R} (e : Split (i*k) f) (z : j*k=0) :
     Split k j := by
   refine split_iff.mpr ⟨z,e.mono.of_mul,h.epi e.epi,fun _ => ?_⟩
   have := h.card; have := e.card; omega
-
-lemma coker (h : PB f g i j) {k : Matrix d p R} (e : Split g k) :
-    Split i (k*f) := by
-  refine split_iff.mpr ⟨?_,h.mono e.mono,?_,fun _ => ?_⟩
-  · rw [Matrix.mul_assoc, h.comm, ← Matrix.mul_assoc, e.zero, Matrix.zero_mul]
-  · obtain ⟨s,u⟩ := e.epi.mul h.split.epi
-    rw [Matrix.mul_fromCols, Matrix.mul_neg, e.zero, neg_zero, ← Matrix.fromRows_toRows s,
-      Matrix.fromCols_mul_fromRows, Matrix.zero_mul, add_zero] at u
-    exact ⟨_,u⟩
-  · have := h.card; have := e.card; omega
 
 end PB
 

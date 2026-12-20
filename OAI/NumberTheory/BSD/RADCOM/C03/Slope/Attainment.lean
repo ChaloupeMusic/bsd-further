@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Sorted
 public import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -244,14 +245,6 @@ lemma differentiableAt_H_iff : DifferentiableAt ℝ D.H t ↔ D.hi t = D.lo t :=
   rw [he] at hl
   exact (hasDerivAt_of_sides hl (h.hasDerivWithinAt_H_right t)).differentiableAt
 
-lemma hasDerivAt_H (hd : DifferentiableAt ℝ D.H t) (hx : D.Opt t x) :
-    HasDerivAt D.H (-len x) t := by
-  have hl := h.hasDerivWithinAt_H_left t
-  have hr := h.hasDerivWithinAt_H_right t
-  rw [h.opt_unique hd (h.hi_opt t) hx] at hl
-  rw [h.opt_unique hd (h.lo_opt t) hx] at hr
-  exact hasDerivAt_of_sides hl hr
-
 end ClosedLaw
 
 namespace Good
@@ -332,10 +325,6 @@ lemma hasDerivWithinAt_H_right (t : ℝ) :
 
 lemma differentiableAt_H_iff : DifferentiableAt ℝ D.H t ↔ D.hi t = D.lo t :=
   h.closedLaw.differentiableAt_H_iff
-
-lemma hasDerivAt_H (hd : DifferentiableAt ℝ D.H t) (hx : D.Opt t x) :
-    HasDerivAt D.H (-len x) t :=
-  h.closedLaw.hasDerivAt_H hd hx
 
 end Good
 end Deg

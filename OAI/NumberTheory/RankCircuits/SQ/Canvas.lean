@@ -61,11 +61,6 @@ def energy (U : (z.X s).Flag) := -(k.body s 0).dg U / z.G.res s.mu
 /-- Slot energy in horizontal units. -/
 def hEnergy (U : (z.X s).Flag) := -(k.body s 0).dg U / z.G.res s.nu
 
-@[legal] theorem legal_height : Legal k.height := by unfold height; legal
-@[legal] theorem legal_deficit : Legal k.deficit := by unfold deficit; legal
-@[legal] theorem legal_energy : Legal (k.energy s) := by unfold energy; legal
-@[legal] theorem legal_hEnergy : Legal (k.hEnergy s) := by unfold hEnergy; legal
-
 /-- Bounded global flag with fixed cuts. -/
 structure FixedFlag (X : k.space.Flag) : Prop where
   fits : X.Fits k.f
@@ -107,13 +102,6 @@ theorem Portrait.shift (h : k.Portrait s X U) (m : k.f.Mod r) :
   rw [Flag.cut_shift, Flag.cut_shift]; exact h.cut _
 
 variable (k)
-
-theorem portrait_zero [Soundness] (hs : s.Good k.f) : k.Portrait s 0 0 := by
-  refine ⟨Flag.fits_zero, Flag.fits_zero, fun t => ?_⟩
-  simp only [Flag.cut_zero]
-  split
-  · exact k.depict_top hs
-  · exact k.depict_bot (by trop only [hs])
 
 theorem height_shift (X) (m : z.G.Mod r) : k.height (X.shift r m) = k.height X := by
   unfold height

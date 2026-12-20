@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.Fil
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Slice.Basic
@@ -18,9 +19,6 @@ section Cuts
 variable (f)
 
 theorem lo_le_hi (i : γ) : f.lo i ≤ f.hi i := (f.cell i).lo_le_hi
-
-theorem cut_mono (hu : U ≤ V) : f.cut U ≤ f.cut V :=
-  f.stack.box_mono fun i => (f.cell i).push_mono hu
 
 theorem cut_le (U : C.Cut) : f.cut U ≤ f.gr.full := f.stack.box_le_full _
 
@@ -64,10 +62,6 @@ theorem push_le (U : C.Cut) (i : γ) :
 theorem proj_le (V : C.Cut) (i : γ) :
     (f.stack.pr i).map V ≤ (f.cell i).obj.full :=
   hf.obj i ▸ f.proj_le V i
-
-theorem cut_bot : f.cut ⊥ = ⊥ := by
-  unfold cut
-  simp only [(hf.cell _).push_bot, Stack.box_bot]
 
 theorem cut_full : f.cut f.base.full = f.gr.full := by
   rw [cut, gr, ← f.stack.box_full]
@@ -193,12 +187,6 @@ theorem over_id : f.Over f f.base.id f.gr.id := by
   rw [← hf.host i, ← hf.obj]
   exact (hf.cell i).over_id
 
-theorem over_zero : f.Over g (f.base.zero g.base) (f.gr.zero g.gr) := by
-  rw [gr, gr, ← f.stack.diag_zero g.stack]
-  refine hf.over_diag hg (by simp) (fun i => ?_)
-  rw [← hf.host i, ← hg.host i, ← hf.obj, ← hg.obj]
-  exact (hf.cell i).over_zero (hg.cell i)
-
 end Valid
 
 namespace Over
@@ -231,8 +219,5 @@ end Over
 
 theorem Span.comp (h' : g.Span g₂ x') (h : f.Span g x) :
     f.Span g₂ (x' ⊚ x) := (h'.over.comp h.over).toSpan
-
-theorem Span.act_comp (h' : g.Span g₂ x') (h : f.Span g x) :
-    f.act g₂ (x' ⊚ x) = g.act g₂ x' ⊚ f.act g x := (h'.over.comp h.over).act
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Fil

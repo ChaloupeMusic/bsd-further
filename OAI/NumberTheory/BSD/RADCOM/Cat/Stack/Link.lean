@@ -150,21 +150,6 @@ theorem linkedStack_send (F : C.Map D) (s : C.Stack ι) (d : ∀ i, F.Dom (s.par
   tgt := F.tgt_link (F.dom_total s d)
   arr_inc i := F.link_arr (s.inc_on i) (d i) (F.dom_total s d)
 
-theorem LinkedStack.of_pr {s : C.Stack ι} {t : D.Stack ι} {p : ι → F.Link} {w : F.Link}
-    (ps : ∀ i, (p i).src = s.part i) (pt : ∀ i, (p i).tgt = t.part i)
-    (ws : w.src = s.total) (wt' : w.tgt = t.total)
-    (h : ∀ i, w.arr (p i) (s.pr i) = t.pr i) :
-    LinkedStack s t p w := by
-  refine ⟨ps, pt, ws, wt', fun i => t.pr_ext ?_ (t.inc_on i) (fun j => ?_)⟩
-  · simp [pt,wt']
-  · have hi : s.inc i :ₒ (p i).src ⟶ w.src := by simp [ps,ws]
-    have hj : s.pr j :ₒ w.src ⟶ (p j).src := by simp [ps,ws]
-    conv_lhs => rw [← h, ← Link.arr_comp _ _ _ hi hj]
-    by_cases e : j = i
-    · subst j
-      rw [s.pr_inc, t.pr_inc, ← ps, Link.arr_id, pt]
-    · rw [s.pr_inc_ne e, t.pr_inc_ne e, ← ps, ← ps, Link.arr_zero, pt, pt]
-
 end Map
 
 variable [Finite ι]
@@ -230,9 +215,6 @@ variable {s : C.Stack ι} {t : D.Stack ι} {p : ι → F.Link} {w : F.Link}
   (h : LinkedStack s t p w)
 include h
 
-theorem eq_link : w = s.link t p :=
-  h.unique (s.linkedStack t p h.part_src h.part_tgt)
-
 theorem dom (i) : F.Dom (s.part i) :=
   (h.part_src i) ▸ (p i).dom
 
@@ -258,22 +240,6 @@ theorem linkedStack_sum_of {X : ι → C.Ob} {Y : ι → D.Ob}
     LinkedStack (stack X) (stack Y) p (sum p) := by
   rw [← funext a, ← funext b]
   exact linkedStack_sum p
-
-@[simp] theorem arr_stack_inc (i) :
-    (p i).arr (sum p) ((stack fun j => (p j).src).inc i) =
-      (stack fun j => (p j).tgt).inc i :=
-  (linkedStack_sum p).arr_inc i
-
-@[simp] theorem arr_stack_pr (i) :
-    (sum p).arr (p i) ((stack fun j => (p j).src).pr i) =
-      (stack fun j => (p j).tgt).pr i :=
-  (linkedStack_sum p).arr_pr i
-
-theorem cut_stack_box [F.PP] {X : ι → C.Ob}
-    (a : ∀ i, (p i).src = X i) (U : ι → C.Cut) :
-    (sum p).cut ((stack X).box U) =
-      (stack fun i => (p i).tgt).box (fun i => (p i).cut (U i)) :=
-  (linkedStack_sum_of p a (fun _ => rfl)).cut_box U
 
 end Link
 

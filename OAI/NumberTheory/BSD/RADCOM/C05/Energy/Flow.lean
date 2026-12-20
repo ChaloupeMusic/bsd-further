@@ -94,10 +94,6 @@ theorem tendsto_H {ts : ι → ℝ} {t} (ht : Tendsto ts l (𝓝 t)) :
   rw [← h.fin.slope_call]
   exact (h.tendsto_slope.slCall₂ ht).congr' (h.net.fin.mono fun _ hi => hi.slope_call _)
 
-theorem tendsto_total : Tendsto (fun i => total (L i)) l (𝓝 (total M)) := by
-  rw [← h.fin.slope_mass]
-  exact h.tendsto_slope.slMass.congr' (h.net.fin.mono fun _ hi => hi.slope_mass)
-
 theorem tendsto_top : Tendsto (fun i => (d i).deg ⊤) l (𝓝 (D.deg ⊤)) := by
   rw [← h.fin.slope_moment]
   exact h.tendsto_slope.slMoment.congr' (h.net.fin.mono fun _ hi => hi.slope_moment)

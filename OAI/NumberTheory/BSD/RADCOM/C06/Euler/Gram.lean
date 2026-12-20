@@ -93,10 +93,6 @@ lemma gram_deriv (hw : W.On F.supp) (hu : U.On F.supp) (hc : U.Tint) (hr : U.Ent
 lemma gram_nonneg (hn : ∀ X, P X → 0 ≤ ν X) (hw : W ∈ F.dom) : 0 ≤ F.gram Y ν W :=
   (h.tensorial hf).gram_nonneg h.test (h.positive hf hn hw)
 
-lemma gram_mono (hn : ∀ X, P X → 0 ≤ ν X) (hw : W ∈ F.dom) (hu : U.On F.supp) (hle : W ≤ U) :
-    F.gram Y ν W ≤ F.gram Y ν U :=
-  (h.tensorial hf).gram_mono h.test (h.positive hf hn hw) hu hle
-
 end
 
 open QMat
@@ -170,19 +166,6 @@ lemma gram_renAdd [GramTheory] {f : ℕ → ℕ}
   intro i j
   rw [selectOn_apply]
   split <;> simp
-
-lemma gram_ren [GramTheory] {f : ℕ → ℕ}
-    (hc : ∀ i ∈ s, color (f i) = color i) (hm : Set.MapsTo f s F.supp)
-    (hne : (F.ren s f).dom.Nonempty) (hw : W.On s) :
-    (F.ren s f).gram Y ν W = (F.gram Y ν (W.ren f)).push (selectOn s f) := by
-  simpa using h.gram_renAdd hf hc hm (b := 0) (by simpa) hw
-
-lemma gram_ren_entry [GramTheory] {f : ℕ → ℕ}
-    (hc : ∀ i ∈ s, color (f i) = color i) (hm : Set.MapsTo f s F.supp)
-    (hne : (F.ren s f).dom.Nonempty) (hw : W.On s) {i j} (hi : i ∈ s) (hj : j ∈ s) :
-    (F.ren s f).gram Y ν W i j = F.gram Y ν (W.ren f) (f i) (f j) := by
-  rw [h.gram_ren hf hc hm hne hw, ← HMat.rowPair_unitRow, HMat.push_rowPair,
-    unitRow_mul_selectOn hi, unitRow_mul_selectOn hj, HMat.rowPair_unitRow]
 
 end Tests.Tuned
 end OAI.NumberTheory.BSD.RADCOM

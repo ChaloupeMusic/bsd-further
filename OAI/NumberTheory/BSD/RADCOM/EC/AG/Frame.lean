@@ -44,11 +44,6 @@ lemma cancel_right (u : IsUnit f) {g h : Matrix n m R} (e : g*f = h*f) : g = h :
 lemma map_unit (φ : F) (u : IsUnit f) : IsUnit (f.map φ) :=
   u.map ((φ : R →+* S).mapMatrix)
 
-lemma map_inv (φ : F) (u : IsUnit f) : f⁻¹.map φ = (f.map φ)⁻¹ := by
-  symm
-  apply Matrix.inv_eq_left_inv
-  rw [← Matrix.map_mul, inv_mul u, map_one]
-
 end
 
 lemma isUnit_fn {f : Matrix m m X.Fn} :
@@ -190,12 +185,6 @@ lemma frame_piFrame : V.Frame (piFrame R V) where
   unit := Mat.isUnit_fn.mpr fun _ _ => V.unit _
 
 end product
-
-section helpers
-
-variable {V : Bundle X m} {s : Matrix m Unit X.Fn}
-
-end helpers
 
 end Bundle
 

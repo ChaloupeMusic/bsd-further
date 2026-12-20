@@ -48,8 +48,6 @@ def den (A : s.Basket) (x : Z) : ℂ := (A.map fun a => s.T.psi a.u x).prod
 @[simp] theorem den_cons (a : s.Pole) (A) (x) :
     den (a ::ₘ A) x = s.T.psi a.u x * den A x := by simp [den]
 @[simp] theorem den_single (a : s.Pole) (x) : den ({a} : s.Basket) x = s.T.psi a.u x := by simp [den]
-@[simp] theorem den_repl (a : s.Pole) (n) (x) :
-    den (replicate n a) x = s.T.psi a.u x ^ n := by simp [den]
 
 @[simp] theorem label_zero : label (s:=s) 0 = 0 := by simp [label]
 @[simp] theorem label_add (A B : s.Basket) : label (A+B) = label A + label B := by simp [label]

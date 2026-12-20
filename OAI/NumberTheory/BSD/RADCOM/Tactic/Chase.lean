@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Box
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Sub
@@ -110,12 +111,6 @@ attribute [chase_on Ob.fst] Ob.src_fst Ob.tgt_fst
 attribute [chase_on Ob.snd] Ob.src_snd Ob.tgt_snd
 attribute [chase_on Ob.inl] Ob.src_inl Ob.tgt_inl
 attribute [chase_on Ob.inr] Ob.src_inr Ob.tgt_inr
-
-@[chase_iff]
-theorem isGraph (X Y : C.Ob) (U : C.Cut) :
-    X.IsGraph Y U ↔
-    U ≤ (X ⊞ Y).full ∧ (X.fst Y).map U = X.full ∧ (X.inr Y).comap U = ⊥ :=
-  ⟨fun h => ⟨h.le_full,h.total,h.single⟩, fun h => ⟨h.1,h.2.1,h.2.2⟩⟩
 
 /-! ## Subquotients -/
 

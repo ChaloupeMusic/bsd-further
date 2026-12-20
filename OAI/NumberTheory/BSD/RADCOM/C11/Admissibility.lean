@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.WordOps
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.SheetDefs
@@ -25,10 +26,6 @@ def evalL : (W.word I).columnShell.Free :=
 
 def evalD : Deg C.Cut ℝ :=
   (w.chart p).free.D (P.evalL w p L)
-
-@[simp]
-theorem obj_evalL : (P.evalL w p L).obj = W.word I :=
-  Op.eta_objL ((W.word I).columnShell.freeStrict _)
 
 theorem Valid.ok_evalL {P : WordOps W} {w : Words W U} (h : P.Valid w) :
     ((W.word I).columnShell.free (w.chart p).Reg).Ok (P.evalL w p L) :=

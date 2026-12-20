@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.BarModel
@@ -19,7 +20,6 @@ abbrev seen (d : G.R) (U : X.Sub) := U ⊔ X.rollIm d
 /-- Length visible on a hot prefix. -/
 abbrev mass (d : G.R) (U : X.Sub) := U.leak (X.rollIm d)
 
-@[legal] theorem legal_seen : Legal (@seen G _ C _) := by unfold seen; legal
 @[legal] theorem legal_mass : Legal (@mass G _ C _) := by unfold mass; legal
 
 namespace Seen

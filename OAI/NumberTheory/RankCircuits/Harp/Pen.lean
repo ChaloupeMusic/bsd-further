@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -15,8 +16,6 @@ variable (z : Archive) [z.Ukulele]
 
 /-- Dense loss at the pen. -/
 abbrev penLoss (r : Row) := z.harp.dense (pen z.E r)
-
-@[legal] theorem legal_penLoss : Legal z.penLoss := by unfold penLoss; legal
 
 theorem mute_pen (r) : Loss.Mute z.sounds (z.penLoss r) := z.mute_dense _
 

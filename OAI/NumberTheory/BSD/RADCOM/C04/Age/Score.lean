@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Age.Closure
@@ -51,12 +52,6 @@ lemma eq (h : C.Score z f) (i : C.Score w g) (hz : z =ᵐ[μ] w) : f = g :=
 
 lemma unique (h : C.Score z f) (i : C.Score z g) : f = g :=
   h.eq i .rfl
-
-lemma inCap (h : C.Score z f) (ha : 0 ≤ a) (hz : ∀ᵐ r ∂μ, z r ≤ a) : InCap 0 a f := by
-  refine ⟨by rw [anchor_zero]; exact h.nonneg, le_anchor_iff.mpr fun t ht => ?_⟩
-  rw [← h.lo_bot]
-  exact (h.has_cut (ha.trans_lt ht)).eq C.empty (hz.mono fun _ hz =>
-    iff_of_false (not_le.mpr (hz.trans_lt ht)) id)
 
 lemma hasEvent (h : C.Score z f) (t : ℝ) : C.HasEvent {r | t ≤ z r} := by
   rcases le_or_gt t 0 with ht | ht
@@ -223,19 +218,6 @@ lemma le_of_lt (hz : ∀ t : ℝ, 0 < t → D.HasEvent {r | t < z r}) (a : ℝ) 
   rw [eq]
   exact .iInter fun _ => .iInter fun h => hz _ h.1
 
-lemma lt_of_le (hz : ∀ t : ℝ, 0 < t → D.HasEvent {r | t ≤ z r}) (a : ℝ) (ha : 0 ≤ a) :
-    D.HasEvent {r | a < z r} := by
-  have eq : {r | a < z r} = ⋃ q : ℚ, ⋃ (_ : a < (q : ℝ)), {r | (q : ℝ) ≤ z r} := by
-    ext r
-    simp only [mem_iUnion, mem_ofPred, exists_prop]
-    constructor
-    · intro h
-      obtain ⟨q, hq, hq'⟩ := exists_rat_btwn h
-      exact ⟨q, hq, hq'.le⟩
-    · exact fun ⟨q, hq, hq'⟩ => hq.trans_le hq'
-  rw [eq]
-  exact .iUnion fun q => .iUnion fun h => hz q (ha.trans_lt h)
-
 lemma lt_add (hz : ∀ t : ℝ, D.HasEvent {r | t ≤ z r})
     (hw : ∀ t : ℝ, D.HasEvent {r | t ≤ w r}) (a : ℝ) :
     D.HasEvent {r | a < z r + w r} := by
@@ -351,18 +333,6 @@ lemma pair_eq (h : C.Score z f) (i : C.Score w g) :
 
 lemma size_sq (h : C.Score z f) : size f ^ 2 = C.scale * ∫ r, (z r)^2 ∂μ := by
   simpa only [sq, pair_self] using h.pair_eq h
-
-lemma dist_sq (h : C.Score z f) (i : C.Score w g) :
-    dist f g ^ 2 = C.scale * ∫ r, (z r - w r)^2 ∂μ := by
-  rw [dist_sq_eq, h.size_sq, i.size_sq, h.pair_eq i]
-  have alg (x y : ℝ) : (x - y)^2 = x*x + y*y - 2 * (x*y) := by ring
-  simp_rw [alg, sq]
-  rw [integral_sub (f := fun r => z r * z r + w r * w r)
-    ((h.integrable_mul h).add (i.integrable_mul i))
-    ((h.integrable_mul i).const_mul 2),
-    integral_add (h.integrable_mul h) (i.integrable_mul i),
-    integral_const_mul]
-  ring
 
 lemma add (h : C.Score z f) (i : C.Score w g) :
     C.Score (fun r => z r + w r) (cadd f g) := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.DFan.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C04.Fan.Map
@@ -27,8 +28,6 @@ include h
 
 theorem stable_hi : DFanStable hi a P hi := h.dual.stable_lo
 
-theorem stable_bot : DFanStable hi a P ⊥ := h.dual.stable_hi
-
 theorem comp (f : Λ' → Λ) (hf : Function.Injective f) : IsDFan hi a (P ∘ f) :=
   h.dual.comp f hf
 
@@ -37,9 +36,6 @@ theorem pair_one (hg : g ∉ s) (hc : 0 ≤ c) (hd : ∀ i ∈ s, 0 ≤ d i) (he
   have t := h.dual.pair_one hg hc hd he
   rw [packetMeet_dual] at t
   exact t
-
-theorem exists_pair [Nontrivial Λ] (g c) :
-    ∃ y, DFanPair a P (P g c) y := h.dual.exists_pair g c
 
 theorem cover (hd : ∀ i ∈ s, 0 ≤ d i) (he : a ≤ s.sum d) :
     s.sup (fun i => P i (d i)) = hi := by
@@ -97,10 +93,6 @@ theorem IsDFan.map (h : IsDFan hi a P) (hf : LatMapOn ⊥ hi ⊥ hi' f)
     (hp : ∀ g t, f (P g t) = P' g t) :
     IsDFan hi' a P' := h.dual.map hf.dual hp
 
-theorem IsDFan.map_stable (h : IsDFan hi a P) (hf : LatMapOn ⊥ hi ⊥ hi' f)
-    (hp : ∀ g t, f (P g t) = P' g t) (hu : DFanStable hi a P u) :
-    DFanStable hi' a P' (f u) := h.dual.map_stable hf.dual hp hu
-
 theorem CompatibleDFans.map (h : CompatibleDFans hi a b P Q)
     (hf : LatMapOn ⊥ hi ⊥ hi' f)
     (hp : ∀ g t, f (P g t) = P' g t) (hq : ∀ g t, f (Q g t) = Q' g t) :
@@ -125,8 +117,6 @@ theorem comp (f : ι → Λ' → Λ) (hf : ∀ i ∈ C, Function.Injective (f i)
     IsDFanFam hi C w (fun i => F i ∘ f i) := h.dual.comp f hf
 
 theorem stable_hi : DFamStable hi C w F hi := h.dual.stable_lo
-
-theorem stable_bot : DFamStable hi C w F ⊥ := h.dual.stable_hi
 
 theorem rect_stable (hi' : i ∈ C) (hu : DFanStable hi (w i) (F i) u)
     (hs : ↑S ⊆ C) (he : i ∉ S) (g : ι → Λ) (d : ι → ℝ) :

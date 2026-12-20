@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Transform
 
@@ -117,13 +118,6 @@ lemma plus [Add V] (h : d.Same e) (f : L → V) : (d.plus f).Same (e.plus f) := 
 lemma interval [Preorder L] [Sub V] (h : d.Same e) {x} (hx : d.Reg x) (y) :
     (d.interval x y).Same (e.interval x y) :=
   ⟨fun _ => h.iff _, fun hz => congrArg₂ (· - ·) (h.eq hz) (h.eq hx)⟩
-
-lemma edeg (h : d.Same e) : d.edeg = e.edeg := by
-  funext x
-  unfold Deg.edeg
-  by_cases hx : d.Reg x
-  · rw [ite_eq_left hx, ite_eq_left ((h.iff _).mp hx), h.eq hx]
-  · rw [ite_eq_right hx, ite_eq_right ((h.iff _).not.mp hx)]
 
 lemma law [Max L] [Min L] [Bot L] [Add V] [Zero V] [LE V]
     (h : d.Same e) (hd : d.Law) : e.Law where

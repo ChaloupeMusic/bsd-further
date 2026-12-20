@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Cast
@@ -23,9 +24,6 @@ variable {α β : Type}
 /-- Signal rate inside a station. -/
 def value (E : Env) (x : Station E.C α) (g : α → β) :=
   x.reel.H g * (E.D / E.Z)
-
-lemma value_nn (E : Env) (x : Station E.C α) (g : α → β) : 0 ≤ E.value x g :=
-  mul_nonneg (x.ready.roll.H_nonneg _) (div_nonneg E.D_pos.le E.Z_pos.le)
 
 attribute [local instance] Kit.flow_laws
 

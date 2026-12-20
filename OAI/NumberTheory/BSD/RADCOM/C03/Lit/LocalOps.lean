@@ -78,12 +78,6 @@ lemma copair {B : Z.Mat Y} (ha : A.Local S c) (hb : B.Local S c) :
     (A.copair B).Local S c :=
   ⟨ha.toGood.copair hb.toGood, fun v hv => ent_copair (ha.low v hv) (hb.low v hv)⟩
 
-lemma both {B : Z.Mat T} (ha : A.Local S c) (hb : B.Local S c)
-    (hd : X.grade = Z.grade) :
-    (A.both B).Local S c :=
-  ⟨Domains.both (adm := fun C => C.Good ⊤) ha.toGood hb.toGood hd,
-    fun v hv => ent_both (ha.low v hv) (hb.low v hv)⟩
-
 lemma smul {x : ℕ → KB} (ha : A.Local S c) (hx : (num x).Local S d) :
     (x • A).Local S (d+c) :=
   let h := local_num.mp hx
@@ -125,14 +119,6 @@ instance : Domains (Mold.Good ⊤) (fun A => A.Local S 0) where
   pair := Local.pair
   copair := Local.copair
   move := local_move
-
-lemma local_fst (hx : X.Good ⊤) (hy : Y.Good ⊤) (hd : X.grade = Y.grade) :
-    (fst X Y).Local S 0 :=
-  Domains.fst (adm := fun A => A.Local S 0) hx hy hd
-
-lemma local_snd (hx : X.Good ⊤) (hy : Y.Good ⊤) (hd : X.grade = Y.grade) :
-    (snd X Y).Local S 0 :=
-  Domains.snd (adm := fun A => A.Local S 0) hx hy hd
 
 end Mat
 end OAI.NumberTheory.BSD.RADCOM.Mold

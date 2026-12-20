@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Basic
 import OAI.NumberTheory.BSD.RADCOM.Cat.ImageAdd
@@ -141,13 +142,6 @@ theorem of_comp_epi (h : ℓ.ArrNull (f ⊚ g)) (hm : g.tgt = f.src) (hg : g.Epi
   rw [Arr.im_comp, hg, hm] at a
   exact ⟨a,b⟩
 
-theorem of_mono_comp (h : ℓ.ArrNull (f ⊚ g)) (hm : g.tgt = f.src) (hf : f.Mono) :
-    ℓ.ArrNull g := by
-  obtain ⟨a,b⟩ := h
-  rw [Arr.im_comp, ℓ.local_map_iff hf (by rw [← hm]; exact g.im_le_full)] at a
-  rw [ℓ.arr_mono_comp hm hf a] at b
-  exact ⟨a,b⟩
-
 end ArrNull
 
 namespace Congr
@@ -184,10 +178,6 @@ theorem comp (a : ℓ.Congr f g) (b : ℓ.Congr h k) : ℓ.Congr (f ⊚ h) (g �
 theorem of_comp_epi (h : ℓ.Congr (f ⊚ k) (g ⊚ k)) (p : f.Par g)
     (hm : k.tgt = f.src) (hk : k.Epi) : ℓ.Congr f g :=
   ⟨p, ArrNull.of_comp_epi (by rw [Arr.sub_comp p]; exact h.null) hm hk⟩
-
-theorem of_mono_comp (h : ℓ.Congr (k ⊚ f) (k ⊚ g)) (p : f.Par g)
-    (hm : f.tgt = k.src) (hk : k.Mono) : ℓ.Congr f g :=
-  ⟨p, ArrNull.of_mono_comp (by rw [Arr.comp_sub k p]; exact h.null) hm hk⟩
 
 theorem add (a : ℓ.Congr f g) (b : ℓ.Congr h k) (p : f.Par h) : ℓ.Congr (f+h) (g+k) :=
   ⟨⟨a.par.1,a.par.2⟩, by rw [Arr.sub_sum_par a.par b.par p]; exact a.null.add b.null⟩

@@ -323,21 +323,6 @@ theorem eval_atom_eq (hb : B.Clean) (c : Ctx P) :
     (atom s P B).eval c = c.sectionCut s c.incl.anc B :=
   eval_atom s hb (c.joint _ _ (hb.sep _))
 
-theorem lift_atom [s.AtomLaw] (hb : B.Clean) (e : PinEmb P Q) :
-    (atom s P B).lift e = (atom s Q (B.map e.anc)).cast (s.panel_map B e.anc) := by
-  apply Term.ext; intro c
-  rw [eval_lift, eval_cast, eval_atom_eq s hb, eval_atom_eq s (hb.map _),
-    c.sectionCut_map s _ _ (hb.sep _)]
-  rfl
-
-theorem rk_atom [s.PPRank] [s.RankLaw] (hb : B.Clean)
-    {X : HMat I} (h : P.Legal X) :
-    (atom s P B).rk X = s.vol B.bg (B.res s.a X) := by
-  obtain ⟨c,w⟩ := h.exists_ctx s
-  let j := c.joint c.incl.anc B (hb.sep _)
-  apply mul_left_cancel₀ (w.pos_core s).ne'
-  rw [← w.len_eval h, eval_atom s hb j, s.len_joint j w.pos, w.seen]
-
 end Term
 
 /-! ## Restricting the atom -/

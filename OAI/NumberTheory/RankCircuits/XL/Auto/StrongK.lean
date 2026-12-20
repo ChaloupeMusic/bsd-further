@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Congruence
@@ -48,12 +49,6 @@ def lower (a : ZHat) : KA := fun q => GL2.lower (a q)
     lower a q = GL2.lower (a q) := rfl
 
 @[simp] lemma det_lower (a : ZHat) : det (lower a) = 1 := funext fun _ => GL2.det_lower _
-
-lemma lower_add (a b : ZHat) : lower (a+b) = lower a * lower b :=
-  funext fun _ => GL2.lower_add ..
-
-lemma lower_neg (a : ZHat) : lower (-a) = (lower a)⁻¹ :=
-  funext fun _ => GL2.lower_neg _
 
 lemma continuous_lower : Continuous lower :=
   continuous_pi fun q => GL2.continuous_lower.comp (continuous_apply q)

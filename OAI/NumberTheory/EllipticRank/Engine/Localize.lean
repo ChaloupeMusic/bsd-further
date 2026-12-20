@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Claim
 
@@ -45,9 +46,6 @@ theorem On.cut_eq (hx : x.On U) : cut U ⋆ₑ x = x := by
   · rfl
   · exact (hx _ _ _ ‹_›).symm
 
-theorem on_cut : (cut U ⋆ₑ x).On U := by
-  intro k t i hi; simp [row_cut,hi]
-
 theorem On.cut_zero (hx : x.On Uᶜ) : cut U ⋆ₑ x = 0 := by
   ext k t i; rw [row_cut,row_zero]
   split
@@ -89,8 +87,6 @@ theorem On.post_congr (hx : x.On U) (f i : Socket s) (d : ℝˢ)
 
 end Expr
 namespace Guard
-
-@[simp] theorem on_bot : (⊥ : Guard s).On U := by simp [On]
 
 @[simp] theorem on_only (c : Claim s) : ({c} : Guard s).On U ↔ c.expr.On U := by simp [On]
 

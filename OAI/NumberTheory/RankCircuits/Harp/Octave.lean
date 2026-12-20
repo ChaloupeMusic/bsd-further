@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -51,10 +52,6 @@ fully dense probes in this sparse-proof setting. -/
   i = 0 ∨ octaveRate E q i ≤ min (max b gravel) 1
 
 @[simp] theorem emit_zero (q b) : EmitAt E q b 0 := .inl rfl
-
-theorem emit_mono {q b b' : ℝˢ} (h : b ≤ b') {i} :
-    EmitAt E q b i → EmitAt E q b' i :=
-  Or.imp_right (fun h' => h'.trans (min_le_min_right _ (max_le_max_right _ h)))
 
 section
 variable {E} {q b : ℝˢ}

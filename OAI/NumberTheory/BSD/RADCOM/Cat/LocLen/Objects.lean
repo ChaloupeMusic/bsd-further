@@ -116,10 +116,6 @@ theorem obj_quot (hx : ℓ.Local X.full) (hu : U ≤ X.full) :
   simpa [ℓ.arr_of_epi (X.epi_proj U), Ob.ker_proj hu] using
     eq_sub_of_add_eq (ℓ.arr_add_ker (X.proj U) (by simpa using hx))
 
-theorem map_proj (hu : U ≤ X.full) (hv : ℓ.Local V) (hv' : V ≤ X.full) :
-    ℓ ((X.proj U).map V) = ℓ.gap V U := by
-  rw [ℓ.map_eq_gap _ hv (by simpa using hv'), Ob.ker_proj hu]
-
 end Quot
 
 section Cell
@@ -133,10 +129,6 @@ theorem cell_gap (U) (hv : ℓ.Local V) (hv' : V ≤ X.full) :
     ℓ.obj (X.cell U V) = ℓ.gap V U := by
   rw [Ob.cell, ℓ.obj_quot ((ℓ.local_sub_iff hv').mpr hv)
     ((X.incl V).comap_le_full U), ℓ.obj_sub hv hv', ℓ.comap_incl hv hv', gap]
-
-theorem obj_cell (h : U ≤ V) (hv : ℓ.Local V) (hv' : V ≤ X.full) :
-    ℓ.obj (X.cell U V) = ℓ V - ℓ U := by
-  rw [ℓ.cell_gap U hv hv', gap, inf_eq_right.mpr h]
 
 end Cell
 

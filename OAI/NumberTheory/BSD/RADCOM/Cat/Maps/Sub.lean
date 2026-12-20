@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.PP
 public import OAI.NumberTheory.BSD.RADCOM.Cat.FactorIso
@@ -31,8 +32,6 @@ theorem dom_epi [F.ClosedQuot] (e : f.Epi) (d : F.Dom f.src) :
     F.Dom (X.sub U) := F.dom_mono (mono_incl X U) (by wt)
 @[wt] theorem dom_quot [C.Coker] [F.ClosedQuot] (d : F.Dom X) (U) :
     F.Dom (X.quot U) := F.dom_epi (epi_proj X U) (by wt)
-@[wt] theorem dom_cell [C.Ab] [F.ClosedSub] [F.ClosedQuot] (d : F.Dom X) (L H) :
-    F.Dom (X.cell L H) := by unfold cell; wt
 
 instance (priority := 100) [F.Total] : F.ClosedSub where
   sub_closed _ _ := F.dom_all _
@@ -60,36 +59,8 @@ instance (G : D.Map E) [F.MidExact] [F.ClosedQuot] [G.ClosedQuot] :
 
 /-! ## Factorization transport -/
 
-theorem arr_into [F.MidExact] (m : i.Mono) (t : f.tgt = i.tgt) (h : f.im ≤ i.im)
-    (d : F.Dom f.src) (e : F.Dom i.src) (k : F.Dom i.tgt) :
-    F.arr (f.into i) = (F.arr f).into (F.arr i) := by
-  symm
-  apply into_eq (by wt) (by wt)
-  rwₒ [← arr_comp, comp_into]
-
-theorem arr_outOf [F.MidExact] (m : i.Epi) (s : f.src = i.src) (h : i.ker ≤ f.ker)
-    (d : F.Dom i.src) (e : F.Dom i.tgt) (k : F.Dom f.tgt) :
-    F.arr (f.outOf i) = (F.arr f).outOf (F.arr i) := by
-  symm
-  apply outOf_eq (by wt) (by wt)
-  rwₒ [← arr_comp, outOf_comp]
-
 namespace Link
 variable {F}
-
-theorem arr_into [F.MidExact] (l m n : F.Link) (hf : f :ₒ l.src ⟶ n.src)
-    (hi : i :ₒ m.src ⟶ n.src) (a : i.Mono) (h : f.im ≤ i.im) :
-    l.arr m (f.into i) = (l.arr n f).into (m.arr n i) := by
-  symm
-  apply into_eq (by wt) (by wt)
-  rwₒ [← arr_comp, comp_into]
-
-theorem arr_outOf [F.MidExact] (l m n : F.Link) (hf : f :ₒ n.src ⟶ m.src)
-    (hi : i :ₒ n.src ⟶ l.src) (a : i.Epi) (h : i.ker ≤ f.ker) :
-    l.arr m (f.outOf i) = (n.arr m f).outOf (n.arr l i) := by
-  symm
-  apply outOf_eq (by wt) (by wt)
-  rwₒ [← arr_comp, outOf_comp]
 
 /-! ## Linking presentations of subobjects and quotients -/
 
@@ -359,12 +330,6 @@ theorem arr_cls (d : F.Dom X) (e : F.Dom (X.sub V)) (k : F.Dom (X.cell U V))
     (u : U ≤ X.full) (v : V ≤ X.full) :
     F.ob (X.cell U V) = (F.ob X).cell (F.cut U) (F.cut V) := by
   simpa using congrArg Arr.tgt (F.arr_cls d e k u v)
-
-theorem link_cell (d : F.Dom X) (e : F.Dom (X.sub V)) (k : F.Dom (X.cell U V))
-    (v : V ≤ X.full) :
-    F.link (X.cell U V) = (F.link X).cell U V := by
-  unfold Ob.cell at k
-  rwₒ [Ob.cell, link_quot, link_sub, Link.cell, src_link]
 
 end
 

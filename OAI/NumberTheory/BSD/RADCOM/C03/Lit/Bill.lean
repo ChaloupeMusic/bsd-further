@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Sector
 import OAI.NumberTheory.ShaFiniteness.Green.Embeddings
@@ -284,10 +285,6 @@ lemma summable (a : Bill) : Summable a.localDeg :=
   summable_of_hasFiniteSupport (eventually_cofinite.mp a.localDeg_cofinite)
 
 def deg (a : Bill) : ℝ := ∑' r, a.localDeg r
-
-lemma Over.deg_eq (ha : a.Over F) :
-    a.deg = ∑' r, ∑ s : Sector F r, s.weight * a s.lift :=
-  tsum_congr ha.localDeg_eq
 
 @[simp] lemma deg_atRP (r : RP) : (atRP r).deg = 1 := by simp [deg]
 

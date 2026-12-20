@@ -199,9 +199,6 @@ theorem onSet_not (h : s.Mono c) (ha : s.Valid rw A) : A.onSet (k ⁻¹' {!c}) =
   have := ha.add_onSet c
   rwa [h.onSet ha, add_eq_left] at this
 
-theorem pairing_zero (h : s.Mono c) (ha : s.Pairing A) : A = 0 :=
-  (HMat.onSet_eq_of_rowLE h.onSet_I ha.rowLE).symm.trans (ha.onSet_eq_zero _)
-
 theorem rayKind (h : s.Mono c) (hx : s.Ray x) : k.rayKind x = c :=
   Kinds.rayKind_eq hx.ne (HMat.colsOn_eq_of_rowLE h.onSet_I hx.rowLE)
 
@@ -254,9 +251,6 @@ namespace Shape
 
 theorem Allows.part (h : s.Allows A) : (s.part true).Allows A :=
   ⟨by simpa only [h.mark.onSet, I_part] using s.width.rowLE_onSet h.rowLE {true}, h.mark⟩
-
-theorem Mono.allows_zero (hm : s.Mono false) (h : s.Allows A) : A = 0 :=
-  h.mark.onSet.symm.trans (hm.onSet_not (h.valid false))
 
 /-! ## Parts of faces -/
 

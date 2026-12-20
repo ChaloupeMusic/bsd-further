@@ -22,17 +22,10 @@ variable {I : Type 1} [Nonempty I] {K τ : Type} [Field K] [CharZero K]
     {S : Setup K I} {D : Decor τ} (F : Printer S D) [F.Ink]
     {A B C C' : Rows I}
 
-theorem le_of_before {x y : Slip K A} (h : Before S x y) : F.deck A x ≤ F.deck A y :=
-  F.table.le_of_before h
-
 theorem deck_iso {x y : Slip K A} (hx : Near S.u x)
     (h : ∀ᶠ i in S.u, ∃ e, (x i).Iso (y i) e) :
     F.deck A x = F.deck A y :=
   F.table.deck_iso hx h
-
-theorem deck_eq_of_eventually {x y : Slip K A} (hx : Near S.u x)
-    (h : ∀ᶠ i in S.u, x i = y i) : F.deck A x = F.deck A y :=
-  F.table.deck_eq_of_eventually hx h
 
 theorem perm_refl (x : F.X A) : F.perm (.refl A) x = x :=
   F.table.perm_refl x
@@ -133,11 +126,6 @@ section
 
 variable {x y : Slip K A} {r : ℝ}
 
-theorem le_lift_of_gets (h : ∀ c : ℝ, r < c →
-    ∀ᶠ a in pouch S.u, Gen.Gets (S.C a.1) 1 a.2 c (x a.1) (y a.1)) :
-    F.deck A x ≤ (F.X A).lift (F.deck A y) r :=
-  F.table.le_lift_of_gets h
-
 theorem le_lift_of_pushes
     (h : ∀ c : ℝ, r < c → ∀ᶠ i in S.u, Gen.Pushes (S.C i) (y i) (x i) c) :
     F.deck A x ≤ (F.X A).lift (F.deck A y) r :=
@@ -146,12 +134,6 @@ theorem le_lift_of_pushes
 theorem close_deck (h : SeqClose S x y r) :
     F.deck A x ≤ (F.X A).lift (F.deck A y) r ∧ F.deck A y ≤ (F.X A).lift (F.deck A x) r :=
   F.table.close_deck h
-
-theorem deck_scale (hx : Near S.u x) {a : I → K}
-    (h : ∀ c : ℝ, r < c → ∀ᶠ i in S.u, (S.C i).scalar (a i) ≤ ↑c) :
-    F.deck A (fun i => (x i).set (a i • (x i).T)) ≤
-      (F.X A).lift (F.deck A x) r :=
-  F.table.deck_scale hx h
 
 theorem deck_copy (hx : Near S.u x) (hy : Near S.u y)
     (h : ∀ᶠ i in S.u, Copy (x i) (y i)) : F.deck A x = F.deck A y :=

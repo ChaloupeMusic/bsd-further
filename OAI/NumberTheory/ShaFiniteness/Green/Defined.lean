@@ -30,9 +30,6 @@ lemma mem_defined :
 lemma Defined.mono (h : K ≤ L) : Defined E K ≤ Defined E L :=
   fun _ hP g hg => hP g (hg.mono h)
 
-lemma Defined.algebraic (K : Amb) [NumberField K] : Defined E K ≤ Algebraic E :=
-  Defined.mono (le_alg K)
-
 lemma exists_defined (hP : P ∈ Algebraic E) :
     ∃ K : Amb, NumberField K ∧ P ∈ Defined E K := by
   obtain ⟨hx,hy⟩ := mem_defined.mp hP

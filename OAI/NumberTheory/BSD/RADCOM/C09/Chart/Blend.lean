@@ -141,20 +141,6 @@ theorem tight (hf : ∀ i, (cs i).Tight A B f) : c.Tight A B f := by
 theorem isom (hf : ∀ i, (cs i).Isom A B f) : c.Isom A B f :=
   ⟨h.tight (fun i => (hf i).toTight), (hf i₀).iso⟩
 
-omit h [Nonempty ι] in
-private theorem eq_zero (g : ι → ℝ) {i : ι} (hi : 0 < w i)
-    (hs : ∑ j, w j * g j = 0) (hn : ∀ j, 0 ≤ w j * g j) :
-    g i = 0 :=
-  (mul_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg (fun j _ => hn j)).mp hs i
-    (Finset.mem_univ _))).resolve_left hi.ne'
-
-theorem integral_of_pos (r : c.Integral A B f) {i} (hi : 0 < w i) :
-    (cs i).Integral A B f := by
-  have rat (j) := (h.rational_iff j).mp r.toRational
-  refine ⟨rat i, eq_zero (fun i => (cs i).pole A B f)
-    hi ((h.pole r.toRational).symm.trans r.pole_eq) ?_⟩
-  exact fun j => mul_nonneg (h.nonneg j) ((rat j).pole_nonneg (h.lawful j))
-
 theorem full [G.Ab] {q} (hs : ∀ i, (cs i).Full q) : c.Full q where
   incl hx := h.tight fun i => (hs i).incl ((h.reg i).mp hx)
   proj hx := h.tight fun i => (hs i).proj ((h.reg i).mp hx)
@@ -187,16 +173,6 @@ theorem boxed {T R : Shell G} {P : S.Box T R}
     exact Finset.sum_congr rfl fun i _ => by
       rw [← mul_add, ← mul_add, (hs i).strips ((h.reg i).mp hx') ((h.reg i).mp hx) x
         ((k.reg i).mp hy') ((k.reg i).mp hy) y]
-
-theorem monoidal {P : S.Box S S} {I} (hs : ∀ i, (cs i).Monoidal P I) :
-    c.Monoidal P I where
-  toBoxed := h.boxed h h fun i => (hs i).toBoxed
-  ok := (hs i₀).ok
-  eta := (hs i₀).eta
-  left a := h.isom fun i => (hs i).left a
-  right a := h.isom fun i => (hs i).right a
-  swap a b := h.isom fun i => (hs i).swap a b
-  assoc a b c := h.isom fun i => (hs i).assoc a b c
 
 end Blend
 end OAI.NumberTheory.BSD.RADCOM.Chart

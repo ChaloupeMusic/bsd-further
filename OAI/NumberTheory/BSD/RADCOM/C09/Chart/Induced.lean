@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.PressureDefs
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Shapes
@@ -69,11 +70,6 @@ theorem rational (ha : R A A') (hb : R B B') :
     (h.reg (h.plus ha hb)).mp hf.reg⟩,
     fun hf => ⟨h.src ha, h.src hb, by rw [h.eta ha, h.eta hb]; exact hf.on,
       (h.reg (h.plus ha hb)).mpr hf.reg⟩⟩
-
-theorem closed [G.Length] (he : e.Closed) : c.Closed := by
-  intro A oa
-  obtain ⟨_,ha⟩ := h.total oa
-  exact (h.same ha).symm.good (he (h.tgt ha))
 
 theorem weak [G.Length] (he : e.Weak) : c.Weak := by
   intro A oa
@@ -236,17 +232,6 @@ theorem boxed : cm.Boxed cn c P where
     rw [hm.eta ha,hn.eta hq,hn.eta hc]
     exact h.of_match he (box ha (hn.plus hq hc)) (h.plus (box ha hq) (box ha hc))
       (hb.mulPlus (hm.tgt ha) (hn.tgt hq) (hn.tgt hc))
-
-theorem cyl (hc : em.Cyl en e Q) : cm.Cyl cn c P := by
-  intro A B a a' b b' ha ha' la hb₁ hb' lb t
-  obtain ⟨_,hmA⟩ := hm.total (hm.ok ha)
-  obtain ⟨_,hnB⟩ := hn.total (hn.ok hb₁)
-  rw [((hm.same hmA).interval ha a').H]
-  rw [hm.reg hmA] at ha ha'
-  rw [hn.reg hnB] at hb₁ hb'
-  rw [← ((h.same (box hmA hnB)).symm.interval
-    (he.sup (hb.reg_mul ha hb') (hb.reg_mul ha' hb₁)) (a'*b')).H]
-  exact hc ha ha' la hb₁ hb' lb t
 
 end
 end Induced

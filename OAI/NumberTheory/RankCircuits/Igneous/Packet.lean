@@ -233,7 +233,6 @@ variable {E}
 @[internal] def marks (x : Packet E) : Marks E := ★(x.1)
 @[internal] def bits (x : Packet E) : Bits E := ★(x.2.1)
 @[internal] def letters (x : Packet E) : Letters E := ★(x.2.2.1)
-@[internal] def dummy (x : Packet E) : Dummy E := ★(x.2.2.2.1)
 @[internal] def spare (x : Packet E) : Marks E := ★(x.2.2.2.2.1)
 
 @[internal] def chop (i : Level) (z : GridM E) : Letter E i :=

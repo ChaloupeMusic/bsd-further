@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.Data
@@ -51,18 +52,12 @@ theorem Cuts.le_iff (ha : p.Cuts a a') (hb : p.Cuts b b') : a ≤ b ↔ a' ≤ b
 theorem Cuts.eq_iff (ha : p.Cuts a a') (hb : p.Cuts b b') : a = b ↔ a' = b' := by
   rw [← dist_eq_zero, ha.dist_eq hb, dist_eq_zero]
 
-theorem Cuts.unique (ha : p.Cuts a a') (hb : p.Cuts a b') : a' = b' :=
-  (ha.eq_iff hb).mp rfl
-
 theorem Rel.le_iff (hx : p.Rel x x') (hy : p.Rel y y') : x ≤ y ↔ x' ≤ y' := by
   rw [le_iff_strictCut, le_iff_strictCut]
   exact forall_congr' fun t => (hx.cuts t).le_iff (hy.cuts t)
 
 theorem Rel.eq_iff (hx : p.Rel x x') (hy : p.Rel y y') : x = y ↔ x' = y' := by
   rw [le_antisymm_iff, hx.le_iff hy, hy.le_iff hx, ← le_antisymm_iff]
-
-theorem Rel.unique (hx : p.Rel x x') (hy : p.Rel x y') : x' = y' :=
-  (hx.eq_iff hy).mp rfl
 
 theorem zero_rel (p : Pairing L M) : p.Rel 0 0 := by
   simpa only [anchor_zero] using p.const 0
@@ -72,9 +67,6 @@ theorem Cuts.bot (p : Pairing L M) : p.Cuts ⊥ ⊥ := by
 
 theorem Cuts.top (p : Pairing L M) : p.Cuts ⊤ ⊤ := by
   simpa [strictCut_anchor] using (p.const 1).cuts 0
-
-theorem total_eq (p : Pairing L M) : total L = total M :=
-  (Cuts.top p).len_eq
 
 theorem Cuts.finset_sup {ι : Type*} (s : Finset ι) {f : ι → L} {g : ι → M}
     (h : ∀ i ∈ s, p.Cuts (f i) (g i)) : p.Cuts (s.sup f) (s.sup g) := by

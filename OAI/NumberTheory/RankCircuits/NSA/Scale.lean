@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Saturation
@@ -126,11 +127,6 @@ instance : OrderBot Scale where
 
 instance : Inhabited Scale := ⟨⊥⟩
 
-theorem v_strictMono : StrictMono v := by
-  intro G H
-  rw [lt_def]
-  trop
-
 @[trop_unfold] def Mod (G : Scale) (x : ℝˢ) : Prop := x ≼ₐ[G.v] 1
 @[trop_unfold] def Tiny (G : Scale) (x : ℝˢ) : Prop := x ≺ₐ[G.v] 1
 
@@ -169,7 +165,6 @@ theorem Mod.sub (h : G.Mod x) (j : G.Mod y) : G.Mod (x-y) := by trop
 theorem Mod.max (h : G.Mod x) (j : G.Mod y) : G.Mod (max x y) := by trop
 theorem Mod.min (h : G.Mod x) (j : G.Mod y) : G.Mod (min x y) := by trop
 
-theorem tiny_zero (G : Scale) : G.Tiny 0 := by trop
 theorem Tiny.neg (h : G.Tiny x) : G.Tiny (-x) := by trop
 theorem Tiny.abs (h : G.Tiny x) : G.Tiny |x| := by trop
 theorem Tiny.add (h : G.Tiny x) (j : G.Tiny y) : G.Tiny (x+y) := by trop

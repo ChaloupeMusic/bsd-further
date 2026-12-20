@@ -60,10 +60,6 @@ variable [SupSet L] [InfSet L]
   (hs : ∀ x ∈ S, n.Sideline B sh A x)
 include hb hn hs
 
-theorem sSup : n.Sideline B sh A (sSup S) :=
-  ⟨.sSup hb hn (fun _ hx => (hs _ hx).band),
-   fun _ hk => hb.fanStable_sSup hn (fun _ hx => (hs _ hx).stable hk)⟩
-
 theorem sInf [IsModularLattice L] : n.Sideline B sh A (sInf S) :=
   ⟨.sInf hb hn (fun _ hx => (hs _ hx).band),
    fun _ hk => hb.fanStable_sInf hn (fun _ hx => (hs _ hx).stable hk)⟩

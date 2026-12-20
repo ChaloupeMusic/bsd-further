@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.DegDefs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length
@@ -161,25 +162,10 @@ lemma gap_le (hx : D.Reg x) (hy : D.Reg y) (s t : ℝ) :
     (t-s) * gap y x ≤ (D.H s - D.score s x) + (D.H t - D.score t y) := by
   linarith [h.sort hx hy s t, h.score_le_H s (h.sup hx hy), h.score_le_H t (h.inf hx hy)]
 
-lemma opt_sup (hx : D.Opt t x) (hy : D.Opt t y) : D.Opt t (x ⊔ y) := by
-  refine ⟨h.sup hx.1 hy.1, (h.score_le_H t (h.sup hx.1 hy.1)).antisymm ?_⟩
-  linarith [hx.2, hy.2, h.score_supermod hx.1 hy.1 t, h.score_le_H t (h.inf hx.1 hy.1)]
-
-lemma opt_inf (hx : D.Opt t x) (hy : D.Opt t y) : D.Opt t (x ⊓ y) := by
-  refine ⟨h.inf hx.1 hy.1, (h.score_le_H t (h.inf hx.1 hy.1)).antisymm ?_⟩
-  linarith [hx.2, hy.2, h.score_supermod hx.1 hy.1 t, h.score_le_H t (h.sup hx.1 hy.1)]
-
 lemma opt_le [Strict L] (hx : D.Opt s x) (hy : D.Opt t y) (hst : s < t) : y ≤ x := by
   by_contra hn
   have := mul_pos (sub_pos.mpr hst) ((gap_nonneg y x).lt_of_ne (Ne.symm (mt gap_eq_zero.mp hn)))
   linarith [hx.2, hy.2, h.gap_le hx.1 hy.1 s t]
-
-lemma tangent_H (hx : D.Opt s x) (t : ℝ) :
-    D.H s + (s-t) * len x ≤ D.H t := by
-  rw [← hx.2]
-  convert h.score_le_H t hx.1 using 1
-  unfold score
-  ring
 
 /-- A horizontal bound for a regular comparison point via the transform. -/
 lemma score_le (hx : D.Opt t x) (hy : D.Reg y) :
@@ -243,9 +229,6 @@ lemma score_shift (D : Deg L ℝ) (c t : ℝ) (x : L) :
 
 @[simp] lemma hi_shift [Nonempty L] (D : Deg L ℝ) (c t : ℝ) :
     (D.shift c).hi t = D.hi (t-c) := by simp only [hi, opt_shift]
-
-@[simp] lemma lo_shift [Nonempty L] (D : Deg L ℝ) (c t : ℝ) :
-    (D.shift c).lo t = D.lo (t-c) := by simp only [lo, opt_shift]
 
 theorem H_eq_of_scores {M : Type*} [Len M] {E : Deg M ℝ} {s t : ℝ}
     (f : ∀ x, D.Reg x → ∃ y, E.Reg y ∧ D.score s x = E.score t y)

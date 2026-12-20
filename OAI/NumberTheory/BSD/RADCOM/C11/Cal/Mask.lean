@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Hom
@@ -241,9 +242,6 @@ lemma grade_of_stable (h : Stable m.p X) : m.grade X = X := by
 
 @[simp] lemma grade_top : m.grade ⊤ = ⊤ :=
   m.grade_of_stable le_top
-
-@[simp] lemma grade_bot : m.grade ⊥ = ⊥ :=
-  m.grade_of_stable (act_bot _).le
 
 @[simp] lemma len_grade [C.Length] [C.Complete] (X : Lat V) :
     len (m.grade X) = len X := by

@@ -75,8 +75,6 @@ end Pick
 def ends (s : Grain G) : s.Pick :=
   ⟨s.right,by legal,s.has_right⟩
 
-@[legal] theorem legal_ends : Legal (@ends G) := by unfold ends; legal
-
 instance {s : Grain G} : Inhabited s.Pick := ⟨s.ends⟩
 
 universe u

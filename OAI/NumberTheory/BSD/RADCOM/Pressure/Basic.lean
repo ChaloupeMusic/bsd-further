@@ -136,10 +136,6 @@ lemma P_change (hp : p.Nonneg) (hw : p.w = q.w) (t : ℝ) :
     D.P q t - D.P p t ≤ ∑ i, p.w i * gap (q.tgt i) (p.tgt i) :=
   h.sub_P_le_of_loss (fun _ _ ↦ hp.loss_change hw _) t
 
-lemma P_mono (hp : p.Nonneg) (hw : p.w = q.w) (ht : p.tgt ≤ q.tgt) (t : ℝ) :
-    D.P p t ≤ D.P q t :=
-  h.P_le_of_loss (fun _ _ ↦ hp.loss_ge hw ht _) t
-
 lemma P_append_le (p : Pens ι L) (hq : q'.Nonneg) (t : ℝ) :
     D.P (p.append q') t ≤ D.P p t :=
   h.P_le_of_loss (fun x _ ↦ by simp [hq.loss_nonneg]) t
@@ -256,25 +252,6 @@ lemma tendsto_P {l : Filter α} {f : α → Pens ι L} {g : α → ℝ}
 lemma continuous_P' [TopologicalSpace α] {f : α → Pens ι L} {g : α → ℝ}
     (hf : Continuous f) (hg : Continuous g) :
     Continuous (fun i ↦ D.P (f i) (g i)) := h.feasible.continuous_P' hf hg
-
-omit [LenZero L] in
-lemma closed_pObj :
-    IsClosed {z : Pens ι L × ℝ × L × ℝ |
-      D.Reg z.2.2.1 ∧ z.2.2.2 ≤ D.pObj z.1 z.2.1 z.2.2.1} := by
-  have c : Continuous (fun z : Pens ι L × ℝ × L × ℝ ↦
-      (z.2.2.1, z.2.2.2 + z.1.loss z.2.2.1 - z.2.1 * len z.2.2.1)) := by fun_prop
-  simp only [pObj, le_sub_iff_add_le, ← sub_le_iff_le_add]
-  exact h.closed.preimage c
-
-omit [LenZero L] in
-lemma usc_pObj {l : Filter α} [l.NeBot] {f : α → Pens ι L} {g : α → ℝ}
-    {z : α → L} {v : α → ℝ}
-    (tf : Tendsto f l (𝓝 p)) (tg : Tendsto g l (𝓝 t)) (tz : Tendsto z l (𝓝 x))
-    (tv : Tendsto v l (𝓝 c))
-    (hz : ∀ᶠ i in l, D.Reg (z i) ∧ v i ≤ D.pObj (f i) (g i) (z i)) :
-    D.Reg x ∧ c ≤ D.pObj p t x :=
-  h.closed_pObj.mem_of_tendsto
-    (tf.prodMk_nhds (tg.prodMk_nhds (tz.prodMk_nhds tv))) hz
 
 end Good
 

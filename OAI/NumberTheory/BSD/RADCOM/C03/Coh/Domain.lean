@@ -60,10 +60,6 @@ theorem rational : W.Rational A B p :=
   ⟨b.right, i.right, b.on_extension i,
     (b.right.plus i.right).reg_of_eq (by wt) (b.eta_im_pair i)⟩
 
-theorem im_pair_le :
-    ((W.incl C A).pair (W.lift C B p)).im ≤ W.sat (A ⊞ B) p.graph :=
-  (b.rational i).graph.le_sat (by wt) (b.eta_im_pair i).le
-
 theorem pole_le : W.pole A B p ≤ W.d A - W.d C := by
   rw [pole]
   apply sub_le_sub_left

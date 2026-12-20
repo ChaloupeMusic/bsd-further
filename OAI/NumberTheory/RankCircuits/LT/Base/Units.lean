@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.IntU
 public import OAI.NumberTheory.RankCircuits.LT.Base.Approx
@@ -9,9 +10,6 @@ open XL Seed North Filter Topology
 open scoped Classical
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : Row}
-
-@[fun_prop] lemma Ade.continuous_getU (r : Row) : Continuous (getU r (K:=K)) :=
-  Units.continuous_map (continuous_get _)
 
 @[fun_prop] lemma Ade.continuous_postU (r : Row) : Continuous (postU r (K:=K)) :=
   Units.continuous_map (continuous_post _)

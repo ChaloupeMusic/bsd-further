@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Market.Fork.Arsenal
@@ -122,9 +123,6 @@ lemma shift (h : XPush x y z) (s t : ℝ) :
   intro r hr
   rw [scale_shift, scale_shift, ← mean hr s t]
   exact mix_shiftX (h r hr) ..
-
-lemma shift_left (h : XPush x y z) (s : ℝ) : XPush (XCfg.shift s x) y (XCfg.shift s z) := by
-  simpa using h.shift s 0
 
 lemma core (f : α → β) (s t : ℝ) :
     XPush (record (K := K) (S.core s) f) (record (S.core t) f) (record (S.core (s+t)) f) := by
@@ -378,9 +376,6 @@ lemma zero : Adv (0 : XShot C Ω) 0 0 := ⟨XPush.zero, (add_zero _).symm⟩
 
 lemma shift (h : Adv x y z) (s t : ℝ) : Adv (shift s x) (shift t y) (shift (s+t) z) :=
   ⟨h.push.shift s t,h.q⟩
-
-lemma shift_left (h : Adv x y z) (s : ℝ) : Adv (XShot.shift s x) y (XShot.shift s z) :=
-  ⟨h.push.shift_left _,h.q⟩
 
 lemma pull (h : Adv x y z) (f : Ω' → Ω) : Adv (pull f x) (pull f y) (pull f z) :=
   ⟨h.push.pull _,h.q⟩

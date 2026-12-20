@@ -53,13 +53,6 @@ theorem all_dom [L.Total] : F.All L.Dom :=
 @[simp, wt] theorem push_obj (u) : (F.push L).obj u = L.ob (F.obj u) := rfl
 @[simp] theorem push_map (u v : HMat ℕ) (s : T.A) : (F.push L).map u v s = L.arr (F.map u v s) := rfl
 
-theorem push_over (R) : (F.push L).over R = (F.over R).push L := rfl
-
-theorem push_pull (S P b) : (F.push L).pull S P b = (F.pull S P b).push L := rfl
-
-theorem push_push {E : Sheet} (K : D.Map E) :
-    (F.push L).push K = F.push (K.comp L) := rfl
-
 end
 
 theorem EqOn.push (h : F.EqOn G R) : (F.push L).EqOn (G.push L) R where
@@ -237,20 +230,6 @@ theorem Iso.pushT (h : F.Iso G a) : (F.push L).Iso (G.push L) (fun u => L.arr (a
 end
 
 /-! ## Transformations of functors -/
-
-section
-variable {L} {K : C.Map D}
-
-theorem push_homOn (η : L.Trans K) (hf : F.All L.Dom) :
-    (F.push L).HomOn (F.push K) (fun u => η.app (F.obj u)) F.dom where
-  on _ := η.on _
-  natural {u v s} hu hv _ := by
-    unfold All at hf
-    have e := η.natural' (F.map u v s) (by wt) (by wt)
-    rw [src_map, tgt_map] at e
-    exact e
-
-end
 
 /-! ## Reflection -/
 

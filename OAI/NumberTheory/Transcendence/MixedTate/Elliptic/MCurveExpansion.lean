@@ -157,11 +157,6 @@ lemma div (hs : HasExpansion N f s) (ht : HasExpansion N g t) :
   rw [div_eq_mul_inv, div_eq_mul_inv]
   exact hs.mul ht.inv
 
-lemma zpow (hs : HasExpansion N f s) (n : ℤ) : HasExpansion N (f ^ n) (s ^ n) := by
-  cases n with
-  | ofNat n => simpa using hs.pow n
-  | negSucc n => simpa using (hs.pow (n+1)).inv
-
 lemma tendsto_iff (hs : HasExpansion N f s) {L : Filter ℂ} :
     Tendsto f atImInfty L ↔ Tendsto (cuspFunction N f) (𝓝[≠] 0) L :=
   ⟨fun h S hS => transfer_disk (P := fun _ y => y ∈ S) (h hS),

@@ -38,9 +38,6 @@ lemma push_mul (s) : (π * ρ).push s = π.push (ρ.push s) := by
   ext r; obtain ⟨r,rfl⟩ := (π * ρ).root.surjective r
   rw [mem_push,root_mul,mem_push,mem_push]
 
-@[simp] lemma inv_push (s) : π⁻¹.push (π.push s) = s := by rw [← push_mul]; simp
-@[simp] lemma push_inv (s) : π.push (π⁻¹.push s) = s := by rw [← push_mul]; simp
-
 lemma push_congr {s : Finset E.Root} (h : Set.EqOn π.root ρ.root s) :
     π.push s = ρ.push s := by
   rw [← Finset.coe_inj, coe_push, coe_push, Set.EqOn.image_eq h]
@@ -48,7 +45,6 @@ lemma push_congr {s : Finset E.Root} (h : Set.EqOn π.root ρ.root s) :
 lemma push_fixed {s : Finset E.Root} (h : Set.EqOn π.root id s) : π.push s = s :=
   (π.push_congr 1 h).trans (push_one _)
 
-@[simp] lemma push_empty : π.push ∅ = ∅ := by simp [push]
 @[simp] lemma push_singleton (r) : π.push {r} = {π.root r} := by simp [push]
 @[simp] lemma push_union [DecidableEq E.Root] (s t) :
     π.push (s ∪ t) = π.push s ∪ π.push t := Finset.map_union ..
@@ -110,9 +106,6 @@ lemma perm_mul : τ.perm (π * ρ) = (τ.perm ρ).perm π := by
   congr 1
   funext r
   simp [Perm.row,Perm.act_mul]
-
-@[simp] lemma inv_perm : (τ.perm π).perm π⁻¹ = τ := by rw [← perm_mul]; simp
-@[simp] lemma perm_inv : (τ.perm π⁻¹).perm π = τ := by rw [← perm_mul]; simp
 
 @[simp] lemma w_perm : (τ.perm π).w = τ.w := by funext; simp [perm, w]
 @[simp] lemma z_perm : (τ.perm π).z = τ.z := by funext; simp [perm, z]

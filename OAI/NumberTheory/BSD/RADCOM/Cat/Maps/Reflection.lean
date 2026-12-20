@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.PP
 
@@ -228,10 +229,6 @@ theorem arr_liftArr [F.Full] (d : F.Dom X) (e : F.Dom Y) {g}
     (t : g :ₒ F.ob X ⟶ F.ob Y) : F.arr (F.liftArr X Y g) = g :=
   F.arr_liftArr_of_exists (F.arr_surj d e t)
 
-theorem liftArr_arr [F.Faithful] (d : F.Dom X) (e : F.Dom Y) (s : f :ₒ X ⟶ Y) :
-    F.liftArr X Y (F.arr f) = f :=
-  (F.arr_inj (by wt) (by wt) (by wt)).mp (F.arr_liftArr_of_exists ⟨f, s, rfl⟩)
-
 section
 variable [F.PP]
 
@@ -267,10 +264,6 @@ theorem arr_liftArr_of_exists (l m : F.Link) {g}
 theorem arr_liftArr [F.Full] (l m : F.Link) {g} (t : g :ₒ l.tgt ⟶ m.tgt) :
     l.arr m (l.liftArr m g) = g := l.arr_liftArr_of_exists m (l.arr_surj m t)
 
-theorem liftArr_arr [F.Faithful] (l m : F.Link) (s : f :ₒ l.src ⟶ m.src) :
-    l.liftArr m (l.arr m f) = f :=
-  (l.arr_inj m (by wt) s).mp (l.arr_liftArr_of_exists m ⟨f, s, rfl⟩)
-
 variable [F.PP]
 
 @[no_expose] def liftCut (l : F.Link) : D.Cut → C.Cut := pickCut l.src l.cut
@@ -292,9 +285,6 @@ def liftLink (Z : D.Ob) : F.Link := Classical.epsilon fun l => l.tgt = Z
 
 theorem tgt_liftLink_of_exists {Z : D.Ob} (h : ∃ l : F.Link, l.tgt = Z) :
     (F.liftLink Z).tgt = Z := Classical.epsilon_spec h
-
-@[simp, wt] theorem tgt_liftLink [F.EssSurj] (Z : D.Ob) : (F.liftLink Z).tgt = Z :=
-  F.tgt_liftLink_of_exists (EssSurj.ess_surj Z)
 
 /-! ## Instances -/
 

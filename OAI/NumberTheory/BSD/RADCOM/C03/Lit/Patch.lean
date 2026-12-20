@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.PatchDefs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Glue
@@ -45,12 +46,6 @@ lemma Masked.comp {C D : Z.Mat X} (m : Masked S h c A B) (n : Masked S h d C D) 
   refine ⟨m.toModels.comp n.toModels p, fun v hv => ?_⟩
   rw [add_sub_assoc]
   exact ent_comp (m.loc.low_all v) (n.away v hv) m.gl.src
-
-lemma Masked.ten {C D : Z.Mat T} (m : Masked S h c A B) (n : Masked S h d C D) (p : 0 ≤ h) :
-    Masked S h (c+d) (A.ten C) (B.ten D) := by
-  refine ⟨m.toModels.ten n.toModels p, fun v hv => ?_⟩
-  rw [add_sub_assoc]
-  exact ent_ten (m.loc.low_all v) (n.away v hv)
 
 end Mold.Mat
 

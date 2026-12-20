@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Univ
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkTensor
@@ -30,14 +31,6 @@ variable {ι κ ν : Type*}
 @[simp, wt] theorem tgt_ten (s : Finset ι) (x : ι → F.UPLink) :
     (s.ten x).tgt = s.ten fun j => (x j).tgt :=
   tgt_list_ten ..
-
-@[simp] theorem toLink_list_ten (l : List ι) (x : ι → F.UPLink) :
-    (l.ten x).toLink = l.ten fun j => (x j).toLink := by
-  induction l <;> simp [*]
-
-@[simp] theorem toLink_ten (s : Finset ι) (x : ι → F.UPLink) :
-    (s.ten x).toLink = s.ten fun j => (x j).toLink :=
-  toLink_list_ten ..
 
 variable {l k : List ι} {s : Finset ι} {x y : ι → F.UPLink}
 variable {f : ∀ i, ι → (C i).Arr} {a : ι → D.Arr}
@@ -144,17 +137,5 @@ theorem Arr.splitTen (e : κ ⊕ ν ≃ ι) :
       (fun i => splitTen (fun j => (x j).src i) e)
       (splitTen (fun j => (x j).tgt) e) := by
   simpa [Ob.splitTen] using Arr.weave x (perm_splitTen e) (nodup_toList _)
-
-theorem Arr.groupTen (e : κ × ν ≃ ι) :
-    (univ.ten x).Arr (univ.ten fun k => univ.ten fun i => x (e (k,i)))
-      (fun i => groupTen (fun j => (x j).src i) e)
-      (groupTen (fun j => (x j).tgt) e) := by
-  simpa [Ob.groupTen] using Arr.weave x (perm_groupTen e) (nodup_toList _)
-
-theorem Arr.groupTen' (e : (Σ k : κ, τ k) ≃ ι) :
-    (univ.ten x).Arr (univ.ten fun k => univ.ten fun i => x (e ⟨k,i⟩))
-      (fun i => groupTen' (fun j => (x j).src i) e)
-      (groupTen' (fun j => (x j).tgt) e) := by
-  simpa [Ob.groupTen'] using Arr.weave x (perm_groupTen' e) (nodup_toList _)
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink

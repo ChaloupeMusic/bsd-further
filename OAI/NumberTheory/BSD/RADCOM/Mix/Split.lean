@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Width
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Scale
@@ -15,9 +16,6 @@ abbrev rear (b : Frame a) : Frame a := ⟨∅,b.slots⟩
 
 lemma front_rear (b : Frame a) : b.front ⊔ b.rear = b := b.split
 lemma Valid.apart (h : b.Valid) : b.front.Apart b.rear := h.split
-
-@[simp] lemma axes_front (b : Frame a) : b.front.axes = b.mark := by simp [front]
-@[simp] lemma axes_rear (b : Frame a) : b.rear.axes = b.aux := by simp [rear, aux]
 
 /-- The width is the sum of its diagonal blocks. -/
 def Split (b : Frame a) (Q : HMat ℕ) : Prop :=

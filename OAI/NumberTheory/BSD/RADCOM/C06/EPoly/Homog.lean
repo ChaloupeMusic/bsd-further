@@ -97,15 +97,6 @@ lemma comp (hp : p.Homog k) (L : F →L[ℝ] E) : (Poly.comp L p).Homog k :=
 
 lemma lin (L : E →L[ℝ] ℝ) : (Poly.lin L).Homog 1 := fun _ _ => by simp
 
-lemma eq_tangent (hp : p.Homog 1) (x : E) : p x = p.tangent 0 x := by
-  rw [tangent_apply, ← coeff_one_line, hp.line_zero, coeff_mul_C]
-  simp
-
-lemma eq_lin (hp : p.Homog 1) : p = Poly.lin (p.tangent 0) := by
-  ext x
-  rw [lin_apply]
-  exact hp.eq_tangent x
-
 lemma d_eq_zero (hp : p.Homog 0) (v : E) : d v • p = 0 := by
   rw [hp.eq_algebraMap, d_const]
 
@@ -132,15 +123,6 @@ lemma d_self (hp : p.Homog k) (x : E) : (Eul.d x • p) x = k * p x := by
   rw [this, ← derivative_line, hp.line_zero, derivative_mul, derivative_X_pow]
   simp
 
-lemma prod_d {ι : Type*} (s : Finset ι) (v : ι → E) (hp : p.Homog k) :
-    ((∏ i ∈ s, Eul.d (v i)) • p).Homog (k - s.card) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa
-  | @insert i s hi ih =>
-    rw [Finset.prod_insert hi, mul_smul, Finset.card_insert_of_notMem hi, ← Nat.sub_sub]
-    exact ih.d' _
-
 end Homog
 
 lemma d_pow_apply (p : Poly E) (v x : E) (n : ℕ) :
@@ -151,11 +133,6 @@ lemma d_pow_apply (p : Poly E) (v x : E) (n : ℕ) :
     rw [pow_succ, mul_smul, ih, ← derivative_line, coeff_derivative, Nat.factorial_succ]
     push_cast
     ring
-
-lemma Homog.d_pow (hp : p.Homog k) (x y : E) : (Eul.d x ^ k • p) y = k.factorial * p x := by
-  have h : (Eul.d x ^ k • p).Homog 0 := by simpa using hp.prod_d (Finset.range k) (fun _ => x)
-  rw [h.const, d_pow_apply, hp.line_zero, coeff_mul_C]
-  simp
 
 end Poly
 

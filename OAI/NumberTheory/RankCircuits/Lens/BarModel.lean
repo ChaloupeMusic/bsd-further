@@ -81,10 +81,5 @@ theorem image_mono (h : BarModel B R) (q : Y.rollIm t ≤ f.ker)
   have q' : Y.rollIm (max t 0) ≤ f.ker := (Y.rollIm_anti (le_max_left ..)).trans q
   rtrop [h.leak_image q' (le_max_right ..) U V,e.tiny,(f.image (R U)).leak_nonneg (f.image (R V))]
 
-theorem image_congr (h : BarModel B R) (q : Y.rollIm t ≤ f.ker)
-    (tm : g.Mod t.val) {U V : X.Sub} (e : U ≡ₐ[g] V) :
-    f.image (R U) ≡ₐ[g] f.image (R V) :=
-  ⟨h.image_mono q tm e.1,h.image_mono q tm e.2⟩
-
 end BarModel
 end OAI.NumberTheory.RankCircuits.Square

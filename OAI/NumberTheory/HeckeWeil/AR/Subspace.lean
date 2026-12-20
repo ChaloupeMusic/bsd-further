@@ -172,10 +172,6 @@ instance : Cat (Region S) where
     (chord x y t).val = chord x.val y.val t :=
   isometry_val.map_chord x y t
 
-@[simp] lemma val_halfChord (x y : Region S) :
-    (halfChord x y).val = halfChord x.val y.val :=
-  val_chord x y halfTime
-
 end
 
 instance [Axial X] [Pointed S] [Geo S] [ShiftClosed S] : Axial (Region S) where
@@ -194,10 +190,6 @@ instance : Cone (Region S) where
 
 @[simp] lemma val_dil (t : ℝ) (x : Region S) :
     (dil t x).val = dil t x.val := rfl
-
-@[simp] lemma val_cadd (x y : Region S) :
-    (cadd x y).val = cadd x.val y.val := by
-  simp [cadd]
 
 end
 

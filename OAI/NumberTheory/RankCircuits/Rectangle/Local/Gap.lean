@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Rix
 public import OAI.NumberTheory.RankCircuits.Prism
@@ -88,9 +89,6 @@ lemma gap_eq (h : X ≤ Y) : P.gap X Y = P.len X Y := by
 lemma gap_symm (X Y : Submodule R M) : P.gap X Y = -P.gap Y X := by simp [gap]
 
 lemma gap_self (X : Submodule R M) : P.gap X X = 0 := sub_self _
-
-lemma gap_map (f : M →ₗ[R] N) (hf : Function.Injective f) (X Y : Submodule R M) :
-    P.gap (X.map f) (Y.map f) = P.gap X Y := by simp [gap, len, rix_map f hf]
 
 lemma gap_common (h : rix X Z ≠ 0) (k : rix Y Z ≠ 0) (xz : X ≤ Z) (yz : Y ≤ Z) :
     P.gap X Y = P.len X Z - P.len Y Z := by

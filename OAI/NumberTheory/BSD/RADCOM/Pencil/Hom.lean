@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Basic
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Submodule
@@ -42,9 +43,6 @@ theorem of_eqOn (h : F.HomOn G a D) (hf : F'.EqOn F D) (hg : G'.EqOn G D) :
   natural hu hv hs := by rw [hf.map hu hv hs, hg.map hu hv hs]; exact h.natural hu hv hs
 
 theorem over (h : F.HomOn G a D) (E E') : (F.over E).HomOn (G.over E') a D :=
-  ⟨h.on, h.natural⟩
-
-theorem of_over {E E'} (h : (F.over E).HomOn (G.over E') a D) : F.HomOn G a D :=
   ⟨h.on, h.natural⟩
 
 theorem refl (F : Pen T C) (D) : F.HomOn F F.id D where
@@ -101,9 +99,6 @@ theorem of_eqOn (h : F.IsoOn G a D) (hf : F'.EqOn F D) (hg : G'.EqOn G D) :
 
 theorem over (h : F.IsoOn G a D) (E E') : (F.over E).IsoOn (G.over E') a D :=
   ⟨h.toHomOn.over E E', h.isIso⟩
-
-theorem of_over {E E'} (h : (F.over E).IsoOn (G.over E') a D) : F.IsoOn G a D :=
-  ⟨h.toHomOn.of_over, h.isIso⟩
 
 theorem refl (F : Pen T C) (D) : F.IsoOn F F.id D :=
   ⟨HomOn.refl .., fun _ => Ob.iso_id _⟩

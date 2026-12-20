@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Integral
@@ -265,8 +266,6 @@ def cmp (a b : L.BLink) : V.C.Arr :=
 
 theorem cmp_on (a b : L.BLink) : a.cmp b :ₒ a.tgt ⟶ b.tgt := a.arr_on b _
 
-@[simp] theorem src_cmp (a b : L.BLink) : (a.cmp b).src = a.tgt := (a.cmp_on b).src
-@[simp] theorem tgt_cmp (a b : L.BLink) : (a.cmp b).tgt = b.tgt := (a.cmp_on b).tgt
 @[simp] theorem cmp_self (a : L.BLink) : a.cmp a = a.tgt.id := (Arr.id a).eq
 
 /-- Same bundle link up to ae changes. -/
@@ -346,17 +345,6 @@ theorem Same.of_g [V.Strict] (k : a.g.Same b.g) : a.Same b :=
 theorem transport_cmp [V.Strict] :
     V.transport a.tgt (a.g.cmp b.g) = b.tgt :=
   (isom_cmp h).transport_eq
-
-theorem cmp_cmp (k : ∀ᶠ i in U, b.src i = c.src i) :
-    b.cmp c ⊚ a.cmp b = a.cmp c := by
-  refine ((arr_cmp k).comp (arr_cmp h)).eq_of
-    (arr_cmp ((h.and k).mono fun _ ⟨hi,ki⟩ => hi.trans ki)) ?_
-  filter_upwards [h] with i hi
-  simp [hi]
-
-theorem inv_cmp : (a.cmp b).inv = b.cmp a := by
-  apply (iso_cmp h).epi.cancel (by simp) (by simp)
-  rw [(iso_cmp h).inv_comp, cmp_cmp h (h.mono fun _ hi => hi.symm), cmp_self, src_cmp]
 
 end
 

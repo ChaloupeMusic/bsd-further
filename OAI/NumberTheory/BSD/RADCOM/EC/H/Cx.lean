@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.Prod
@@ -142,13 +143,6 @@ lemma h_cl {n} (x : A.Z n) :
   rfl
 
 variable {a} {b c : A.Map φ B}
-
-lemma h_add {n}
-    (he : ∀ x, a.f n x = b.f n x + c.f n x) (x : A.H n) :
-    a.h n x = b.h n x + c.h n x := by
-  obtain ⟨y,rfl⟩ := A.cl_surj _ x
-  rw [h_cl,h_cl,h_cl,←map_add]
-  exact congrArg _ (Subtype.ext (he y))
 
 lemma h_smul {n} {r : S}
     (he : ∀ x, a.f n x = r • b.f n x) (x : A.H n) :

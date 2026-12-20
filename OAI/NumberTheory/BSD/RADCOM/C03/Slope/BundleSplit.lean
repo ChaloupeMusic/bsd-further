@@ -85,10 +85,6 @@ lemma le_hi (h : (W.slope (W.pre A X)).Lower t) : X ≤ W.hi A t := by
   rw [hx.slope_pre, hx.leftSeg.lower_iff] at h
   exact hx.bundle.good.le_hi_of_score hx (fun y hy le => h y hy ⟨bot_le,le⟩)
 
-lemma lo_le (h : (W.slope (W.post A X)).Upper t) : W.lo A t ≤ X := by
-  rw [hx.slope_post, hx.rightSeg.upper_iff] at h
-  exact hx.bundle.good.lo_le_of_score hx (fun y hy le => h y hy ⟨le,hx.bundle.fullOn.le hy⟩)
-
 end Reg
 
 lemma split (o : (W.D A).Opt t X) :

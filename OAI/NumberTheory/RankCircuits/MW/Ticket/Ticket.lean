@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Ticket.Book
@@ -224,10 +225,6 @@ theorem lub (p : P ≤ R) (q : Q ≤ S) : P ⊔ Q ≤ R ⊔ S :=
 
 theorem diff (h : Q ≤ P) : P.m Q =ₐ[B.r] P.H - Q.H := by
   trop [entropy (supLE le_rfl h), entropy (sub₁ (P := P) (Q := Q))]
-
-theorem reverse (h : P ≤ Q) (k : Q.H ≤ₐ[B.r] P.H) : Q ≤ P := by
-  rw [le_iff]
-  trop [diff h]
 
 theorem charge (p : P ≤ R ⊔ Q) (s : S ≤ Q) : P.m Q ≤ₐ[B.r] R.m S := by
   trop [entropy (supLE p sub₂), diminish R s]

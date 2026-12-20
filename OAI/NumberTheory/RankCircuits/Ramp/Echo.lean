@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Ramp.Parallel
@@ -53,14 +54,6 @@ theorem near (x : X.Near g X') (y : Y.Near g Y') (m : g.Mod (X.d Y).val) :
 theorem iso (w : V.Iso V) (X Y : V.Pt) :
     Echo g (w X) (w Y) X Y :=
   ⟨by rw [w.d]; trop, fun z => by rw [w.tail]; trop, fun z => by rw [w.tail]; trop⟩
-
-theorem offset (Z : V.Pt)
-    (x : X'.Near g (X + Z)) (y : Y'.Near g (Y + Z))
-    (m : g.Mod (X.d Y).val)
-    (d : (X'.d Y').val ^ 2 =ₐ[g.v] (X.d Y).val ^ 2) :
-    Echo g X' Y' X Y :=
-  ⟨d,parallel Z x y m d,
-    parallel Z y x (by rwa [d_comm]) (by rwa [d_comm,d_comm Y])⟩
 
 end Echo
 

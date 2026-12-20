@@ -102,9 +102,6 @@ lemma block_map [CommRing S] {F : Type*} [FunLike F R S] [RingHomClass F R S]
     (block a b).map φ = block (a.map φ) (b.map φ) := by
   simp only [block, Matrix.fromBlocks_map, map_zero]
 
-lemma block_smul (r : R) (a : Matrix n m R) (b : Matrix q p R) :
-    r • block a b = block (r • a) (r • b) := by simp [block, Matrix.fromBlocks_smul]
-
 lemma SplitMono.block [Fintype n] [DecidableEq m] [Fintype q] [DecidableEq p]
     {a : Matrix n m R} {b : Matrix q p R} (ha : SplitMono a) (hb : SplitMono b) :
     SplitMono (block a b) := by
@@ -207,9 +204,6 @@ lemma mem_to_free_iff_row :
   simp only [mem_hom, free_act, Matrix.one_mul]
   exact ⟨fun h i _ t => congrArg (Mat.row · i) (h t), fun h _ t => Mat.row_ext (fun i => h i t)⟩
 
-lemma cols_mem {a : m → Matrix n Unit X.Fn} (h : ∀ j, a j ∈ W.sects) :
-    Mat.cols a ∈ (free X m).hom W := mem_from_free_iff_col.mpr h
-
 lemma rows_mem {a : n → Matrix Unit m X.Fn} (h : ∀ i, a i ∈ V.hom (free X Unit)) :
     Mat.rows a ∈ V.hom (free X n) := mem_to_free_iff_row.mpr h
 
@@ -229,15 +223,6 @@ lemma mem_twist_free (L : Line X) :
 
 variable (V W)
 
-def colEquiv (m : Type) [Fintype m] [DecidableEq m] :
-    (free X m).hom W ≃ₗ[X.Reg] (m → W.sects) where
-  toFun a j := ⟨_,mem_from_free_iff_col.mp a.property j⟩
-  invFun b := ⟨_,cols_mem (fun j => (b j).property)⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
 def biprod : Bundle X (m ⊕ n) :=
   mkFast (fun t => Mat.block (V.act t) (W.act t))
     (fun t => Mat.block_unit (V.unit t) (W.unit t))
@@ -249,10 +234,6 @@ lemma biprod_act {S} (t : X.Test S) :
 
 lemma biprod_free : (free X m).biprod (free X n) = free X (m ⊕ n) :=
   ext fun _ => Mat.block_one
-
-lemma twist_biprod (L : Line X) :
-    (V.biprod W).twist L = (V.twist L).biprod (W.twist L) :=
-  ext fun _ => Mat.block_smul ..
 
 variable {V W} {P : Bundle X p} {Q : Bundle X q}
 

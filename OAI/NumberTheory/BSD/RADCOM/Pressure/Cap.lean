@@ -69,12 +69,6 @@ lemma cap_le_iff :
   rw [cap_eq_H, (h.cap_feasible x).H_le_iff]
   simp [score]
 
-lemma lt_cap_iff :
-    c < D.cap x t ↔ ∃ y, D.Reg y ∧ y ≤ x ∧ c < D.deg y + t * len y := by
-  rw [← not_le, h.cap_le_iff]
-  push Not
-  rfl
-
 lemma le_cap (hy : D.Reg y) (l : y ≤ x) (t : ℝ) :
     D.deg y + t * len y ≤ D.cap x t :=
   h.cap_le_iff.mp le_rfl y hy l
@@ -198,18 +192,6 @@ lemma tendsto_cap_sub_iff :
   · rintro ⟨hx,rfl⟩
     exact h.tendsto_cap_sub hx
 
-lemma le_cap_sub_iff :
-    (∀ t, 0 ≤ t → c ≤ D.cap x t - t * len x) ↔ D.Reg x ∧ c ≤ D.deg x := by
-  constructor
-  · intro k
-    have k' := (eventually_ge_atTop (0 : ℝ)).mono k
-    by_cases hx : D.Reg x
-    · exact ⟨hx,ge_of_tendsto (h.tendsto_cap_sub hx) k'⟩
-    · obtain ⟨_,hg,hl⟩ := (k'.and
-        ((h.tendsto_cap_sub_atBot hx).eventually (eventually_lt_atBot c))).exists
-      exact (hl.not_ge hg).elim
-  · exact fun ⟨hx,le⟩ t _ => le.trans (h.deg_le_cap hx t)
-
 end Recovery
 
 open scoped DistRank
@@ -235,10 +217,6 @@ include h
 lemma cap_le_iff :
     W.cap A x t ≤ c ↔ ∀ y, W.Reg A y → y ≤ x → W.deg A y + t * len y ≤ c :=
   h.good.cap_le_iff
-
-lemma lt_cap_iff :
-    c < W.cap A x t ↔ ∃ y, W.Reg A y ∧ y ≤ x ∧ c < W.deg A y + t * len y :=
-  h.good.lt_cap_iff
 
 lemma le_cap (hy : W.Reg A y) (l : y ≤ x) (t : ℝ) :
     W.deg A y + t * len y ≤ W.cap A x t :=
@@ -304,10 +282,6 @@ lemma tendsto_cap_sub_atBot (hx : ¬ W.Reg A x) :
 lemma tendsto_cap_sub_iff :
     Tendsto (fun t => W.cap A x t - t * len x) atTop (𝓝 c) ↔ W.Reg A x ∧ W.deg A x = c :=
   h.good.tendsto_cap_sub_iff
-
-lemma le_cap_sub_iff :
-    (∀ t, 0 ≤ t → c ≤ W.cap A x t - t * len x) ↔ W.Reg A x ∧ c ≤ W.deg A x :=
-  h.good.le_cap_sub_iff
 
 lemma exists_cap (x : W.G.Cut) (t : ℝ) :
     ∃ y, W.Reg A y ∧ y ≤ x ∧ W.deg A y + t * len y = W.cap A x t :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Branch
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Shell
@@ -105,10 +106,6 @@ lemma OK.comp {l : Folio p D E} (i : OK l) (g : D' →+ D) :
   exact i _ hk
 
 @[simp] lemma On_nil : On Ω ([] : Folio p D E) := by simp [On]
-
-@[simp] lemma On_cons (r) :
-    On Ω (r :: l) ↔ Within Ω r.2 ∧ On Ω l :=
-  List.forall_mem_cons
 
 @[simp] lemma On_append :
     On Ω (l ++ k) ↔ On Ω l ∧ On Ω k := by

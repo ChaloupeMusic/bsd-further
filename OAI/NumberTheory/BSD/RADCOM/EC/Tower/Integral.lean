@@ -195,10 +195,6 @@ lemma graded_qRat (h : A.Graded Color.coeff c d) (hr : A.EntriesIn qReal) :
   rw [eq_qRatH_inf]
   exact ⟨qRatI_le_qRatH (Color.coeff_le_qRatI _ (h.mem i j)), hr i j⟩
 
-lemma eventually_integral_real (h : A.Graded Color.coeff c d) (hr : A.EntriesIn qReal) :
-    ∀ᶠ n in divFilter, (n • A).Integral False c d :=
-  eventually_clear ((h.graded_qRat hr).mono fun _ => QSubring.qRat_subset_denom _)
-
 end QMat.Graded
 
 namespace HMat.Graded
@@ -210,9 +206,6 @@ lemma graded_qRat (h : A.Graded Color.coeff c) (hr : A.EntriesIn qReal) :
 
 lemma eventually_integral (h : A.Graded Color.coeff c) :
     ∀ᶠ n in divFilter, (n • A).Integral True c := h.mat.eventually_integral
-
-lemma eventually_integral_real (h : A.Graded Color.coeff c) (hr : A.EntriesIn qReal) :
-    ∀ᶠ n in divFilter, (n • A).Integral False c := h.mat.eventually_integral_real hr
 
 end HMat.Graded
 end OAI.NumberTheory.BSD.RADCOM

@@ -150,8 +150,6 @@ namespace Curve
 
 variable (E : Curve) {A B : HMat ℕ}
 
-@[simp] lemma wLine_zero : E.wLine 0 = 0 := width_zero ..
-
 lemma wLine_add (h : B.Standard True color) :
     E.wLine (A+B) = E.wLine A + E.wLine B := width_add _ _ h
 

@@ -156,12 +156,6 @@ theorem deg_box (hx : c.Reg A x) (hy : c.Reg B y) :
   rw [map_add]
   exact (h.test_sq p).deg_box hx hy
 
-theorem d_plus (a : S.Ok A) (b : S.Ok B) :
-    c.d (S.plus A B) = c.d A + c.d B := by
-  refine Form.ext_probe fun p => ?_
-  rw [map_add]
-  exact (h.test_sq p).d_plus a b
-
 end
 
 theorem columns {c : Chart W.columnShell (Form v)} (h : c.MatrixLaw) {X} (hx : 0 ≤ X)

@@ -18,10 +18,6 @@ theorem fits_add_left (s t : Shape k) : s.Fits (s + t) :=
 theorem fits_add_right (s t : Shape k) : t.Fits (s + t) :=
   HMat.rowLE_add_right s.nonneg t.nonneg
 
-theorem rowSpace_add (s t : Shape k) :
-    (s + t).I.mat.rowSpace = s.I.mat.rowSpace ⊔ t.I.mat.rowSpace :=
-  HMat.rowSpace_add s.nonneg t.nonneg
-
 theorem add_fits_iff : (s + t).Fits u ↔ s.Fits u ∧ t.Fits u :=
   HMat.add_rowLE_iff s.nonneg t.nonneg
 
@@ -42,8 +38,6 @@ theorem apart_assoc : s.Apart t ∧ (s + t).Apart u ↔ s.Apart (t + u) ∧ t.Ap
   omega
 
 @[simp] theorem zero_apart (s : Shape k) : (0 : Shape k).Apart s := apart_iff.mpr (by simp)
-
-@[simp] theorem apart_zero (s : Shape k) : s.Apart 0 := (zero_apart _).symm
 
 namespace Apart
 

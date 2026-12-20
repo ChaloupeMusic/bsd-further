@@ -63,14 +63,6 @@ theorem cellKer_congr {y : ι → G → L} (h : ∀ i ∈ I, ∀ g, x i g = y i 
     cellKer lo x I g = cellKer lo y I g :=
   fjoin_congr fun i _ => h i i.property _
 
-omit [Finite G] in
-theorem cellKer_upper (hu : lo ≤ u) :
-    cellKer u (fun i g => u ⊔ x i g) I g = u ⊔ cellKer lo x I g :=
-  eq_of_forall_ge_iff fun v => by
-    rw [sup_le_iff, cellKer_le_iff, cellKer_le_iff]
-    exact ⟨fun ⟨huv,h⟩ => ⟨huv,hu.trans huv,fun i => le_sup_right.trans (h i)⟩,
-      fun ⟨huv,_,h⟩ => ⟨huv,fun i => sup_le huv (h i)⟩⟩
-
 theorem cellAtom_le_of_ne (i : I) {a} (hne : g i ≠ a) :
     cellAtom hi x I g ≤ x i a :=
   (cellAtom_le _ _ _ _ i).trans (kerSet_le _ _ hne.symm)
@@ -294,22 +286,6 @@ theorem kerSet_eval_singleton (i : I) (a) :
     (le_kerSet hm.2 (fun g hg => ?_))
   rw [← show g i = a from hg]
   exact le_cellKer ..
-
-theorem kerSet_eval (i : I) (t) :
-    kerSet hi (cellKer lo x I) {g | g i ∈ t} = kerSet hi (x i) t :=
-  kerSet_preimage (fun g : I → G => g i) (h.kerSet_eval_singleton hI i) t
-
-theorem kerSet_lower (hu : FamKerStable lo hi s x u) (c) :
-    kerSet u (cellKer lo (fun i a => u ⊓ x i a) I) c =
-      u ⊓ kerSet hi (cellKer lo x I) c := by
-  rw [← (h.kerStable_cell hI hu).lower_kerSet]
-  exact kerSet_congr fun _ _ => h.cellKer_lower hu hI _
-
-theorem kerSet_upper (hu : FamKerStable lo hi s x u) (c) :
-    kerSet hi (cellKer u (fun i a => u ⊔ x i a) I) c =
-      u ⊔ kerSet hi (cellKer lo x I) c := by
-  rw [← (h.cell hI).upper_kerSet (h.kerStable_cell hI hu)]
-  exact kerSet_congr fun _ _ => cellKer_upper _ _ _ _ hu.mem.1
 
 end KernelPartFam
 

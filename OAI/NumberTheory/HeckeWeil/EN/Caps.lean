@@ -88,9 +88,6 @@ lemma chord {x' : G A} (h' : Lower x' t) (r : I) :
     Lower (chord x x' r) t := by
   simpa only [show (1 - (r : ℝ)) * t + r * t = t from by ring] using h.interpolate h' r
 
-lemma halfChord {x' : G A} (h' : Lower x' t) : Lower (halfChord x x') t :=
-  h.chord h' _
-
 lemma dil [Conical G] {r : ℝ} (hr : 0 ≤ r) : Lower (dil r x) (r * t) := by
   rw [Lower, ← dil_anchor hr]; exact h.arrow.dil r
 
@@ -128,9 +125,6 @@ lemma interpolate {x' : G A} (h' : Upper x' u) (r : I) :
 lemma chord {x' : G A} (h' : Upper x' t) (r : I) :
     Upper (chord x x' r) t := by
   simpa only [show (1 - (r : ℝ)) * t + r * t = t from by ring] using h.interpolate h' r
-
-lemma halfChord {x' : G A} (h' : Upper x' t) : Upper (halfChord x x') t :=
-  h.chord h' _
 
 lemma dil [Conical G] {r : ℝ} (hr : 0 ≤ r) : Upper (dil r x) (r * t) := by
   rw [Upper, ← dil_anchor hr]; exact h.arrow.dil r
@@ -213,8 +207,5 @@ lemma pad (p : Gate (A ×ₑ B) (A ×ₑ C)) (hp : ∀ i a, (p i a).1 = a.1) :
   rw [h.pad_act (.refl _) p hp, Gate.act_refl]
 
 end Lower
-
-@[simp] lemma lower_act_iff (p : Gate A B) : Lower (p.act x) t ↔ Lower x t :=
-  ⟨fun h => p.symm_act_act x ▸ h.act p.symm, fun h => h.act _⟩
 
 end OAI.NumberTheory.HeckeWeil.Ent

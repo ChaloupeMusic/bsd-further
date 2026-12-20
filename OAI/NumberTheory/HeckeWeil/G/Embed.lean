@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Subweb
 public import OAI.NumberTheory.HeckeWeil.G.Recode
@@ -90,14 +91,7 @@ variable {G : Frame} {Y : Web G} {r : Recode F G} (j : Emb W (Y.pull r))
 /-- Notation-friendly evaluation of an embedding into a pullback. -/
 abbrev run (x : W A) : Y (r A) := j x
 
-@[simp] lemma run_zero : j.run (0 : W A) = 0 := j.zero _
-
 @[simp] lemma dist_run (x y : W A) : Dist.dist (j.run x) (j.run y) = Dist.dist x y := j.dist ..
-
-@[simp] lemma size_run (x : W A) : size (j.run x) = size x := j.size_map x
-
-@[simp] lemma center_run (x : W A) : Center (j.run x) ↔ Center x :=
-  (center_pull Y r (j x)).symm.trans (j.center x)
 
 lemma run_act (g : A ⟶ᵍ B) (x : W A) :
     j.run (g ▷ᵍ x) = r.map g ▷ᵍ j.run x := j.act ..

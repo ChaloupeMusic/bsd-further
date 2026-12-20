@@ -170,11 +170,6 @@ theorem filtration [T.BasicLaws] [C.Ab] [C.Ranked] [HMat.RegionTheory]
     v.nonneg
   linarith
 
-omit [C.Linear KB] in
-theorem iso (v : S.Balanced s) {Z f} (i : W.Iso (s.dom false) Z f) (m : ℝ) :
-    S.eval W m = S.eval Z m := by
-  rw [eval, eval, ResTest.Valid.len_iso v.valid i v.width]
-
 variable [C.Tensor] [C.Rectangle] [C.ProductLength] {X : C.Ob}
 
 theorem tensorLeft (v : S.Balanced s) (g : W.IsGrid s false m) (hx : X.rk ≠ 0) :

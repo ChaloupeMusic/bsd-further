@@ -56,10 +56,6 @@ lemma amb_finite (p : Nat.Primes) (D : Type) [AddCommGroup D] [Finite D] :
   have : Module.Finite ℤ D := Module.Finite.of_finite
   exact Module.Finite.base_change _ _ _
 
-lemma weight_nonneg (p : Nat.Primes) (D : Type) [AddCommGroup D] [Finite D] :
-    0 ≤ weight p D :=
-  div_nonneg (Real.log_nonneg (by exact_mod_cast (Nat.card_pos (α := D)))) (W.log_pos p).le
-
 /-- Product with independent coordinates. -/
 def prodLat (L : Lat p D) (K : Lat p E) : Lat p (D × E) :=
   L.comap (ambMap p (AddMonoidHom.fst D E)) ⊓ K.comap (ambMap p (AddMonoidHom.snd D E))

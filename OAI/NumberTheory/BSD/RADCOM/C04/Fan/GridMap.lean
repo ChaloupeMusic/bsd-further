@@ -43,14 +43,6 @@ theorem splitMap (s) :
       (kerSet Y.full y s) (kerSet Y.full y sᶜ) :=
   ⟨h.typed, h.source.compl s, h.target.compl s, h.map_kerSet_le _, h.map_kerSet_le _⟩
 
-theorem map_stable (hu : KerStable ⊥ X.full x u) :
-    KerStable ⊥ Y.full y (f.map u) :=
-  ⟨⟨bot_le, h.typed.tgt ▸ f.map_le_full _⟩, fun i => (h.pair i).map_splits (hu.splits i)⟩
-
-theorem comap_stable (hv : KerStable ⊥ Y.full y v) :
-    KerStable ⊥ X.full x (f.comap v) :=
-  ⟨⟨bot_le, h.typed.src ▸ f.comap_le_full _⟩, fun i => (h.pair i).comap_splits (hv.splits i)⟩
-
 theorem map (i) : f.map (x i) = f.im ⊓ y i :=
   (h.pair i).map
 
@@ -83,30 +75,6 @@ theorem KernelPartFam.cellMap {x y : ι → G → C.Cut} {I : Finset ι}
 
 variable {E : Curve}
 open PacketGrid
-
-namespace PacketGrid
-
-variable {a b : ι → ℝ} {P Q : ι → E.dyadic → ℝ → C.Cut} {I : Finset ι} {n : ℕ}
-
-theorem map_cell_le
-    (hm : ∀ i ∈ I, ∀ g, f.map (single (a i) (P i) n g) ≤ single (b i) (Q i) n g)
-    (g) :
-    f.map (cell ⊥ a P I n g) ≤ cell ⊥ b Q I n g :=
-  map_cellKer_le hm g
-
-theorem map_ker_le (ht : f :ₒ X ⟶ Y)
-    (hm : ∀ i ∈ I, ∀ g, f.map (single (a i) (P i) n g) ≤ single (b i) (Q i) n g)
-    (c) :
-    f.map (ker ⊥ X.full a P I n c) ≤ ker ⊥ Y.full b Q I n c :=
-  le_ker_iff.mpr ⟨ht.tgt ▸ f.map_le_full _, fun _ hg =>
-    (f.map_mono (ker_le_cell _ _ _ _ _ _ hg)).trans (map_cell_le hm _)⟩
-
-end PacketGrid
-
-theorem FanMap.gridSingle {a : ℝ} {P Q : E.dyadic → ℝ → C.Cut}
-    (h : FanMap X Y f a P Q) (n) :
-    KernelPartMap X Y f (single a P n) (single a Q n) :=
-  ⟨h.typed, h.source.gridSingle n, h.target.gridSingle n, fun _ => h.map_le ..⟩
 
 namespace FanFamMap
 

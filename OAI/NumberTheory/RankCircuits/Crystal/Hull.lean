@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import OAI.NumberTheory.RankCircuits.Crystal.Series
@@ -162,24 +163,6 @@ theorem trans (hf : Through p i D f) (step : ∀ {a}, D a → Through p i E a) :
   | basic h => exact step h
   | add _ _ u v => exact u.add v
   | smul _ h u => exact u.smul h
-
-theorem pull_mul (hf : Through p i D f) (k : Y → X) {U} {g : Y → ℂ}
-    (hg : ∀ y, p.B 0 (g y))
-    (step : ∀ {a}, D a → Through p i U ((a ∘ k) * g)) : Through p i U ((f ∘ k) * g) := by
-  obtain ⟨u,h,v⟩ := hf
-  refine near (f:= (u ∘ k)*g) ?_ (fun y => (v _).mul (hg y))
-  clear v
-  induction h with
-  | zero =>
-    change Through p i U (0*g)
-    rw [zero_mul]; exact zero
-  | basic h => exact step h
-  | @add u v _ _ j l =>
-    change Through p i U (((u ∘ k)+(v ∘ k))*g)
-    rw [add_mul]; exact j.add l
-  | @smul u a _ h j =>
-    change Through p i U ((a • (u ∘ k))*g)
-    rw [smul_mul_assoc]; exact j.smul h
 
 end Through
 end OAI.NumberTheory.RankCircuits.Crystal

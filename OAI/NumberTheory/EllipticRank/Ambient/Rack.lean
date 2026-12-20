@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Gauge
@@ -64,10 +65,6 @@ variable (z : Playhouse) (v : View)
 abbrev rawWire := (z.showing v).rawWire
 
 @[internal] def beam (M : (z.raw v).intGrid) : (z.showing v).Beam := ★(M)
-
-theorem beam_onto : Function.Surjective (z.beam v) := by
-  intro M
-  pstd; exact ⟨_,rfl⟩
 
 abbrev strut (M : (z.raw v).intGrid) :
     (z.input v).knobs.Arr (z.rawWire v) (z.rawWire v) :=

@@ -47,9 +47,6 @@ theorem neg (h : X.SoftVia g f Y) : X.SoftVia g (-f) Y := by
 theorem sub (h : X.SoftVia g f Y) {q} (k : X.SoftVia g q Y) :
     X.SoftVia g (f-q) Y := by rw [sub_eq_add_neg]; exact h.add k.neg
 
-theorem inf (h : X.SoftVia g f Y) (k : X'.SoftVia g f Y') :
-    (X ⊓ X').SoftVia g f (Y ⊓ Y') := by rtrop [leak_sort f X X' Y Y']
-
 theorem sup (h : X.SoftVia g f Y) (k : X'.SoftVia g f Y') :
     (X ⊔ X').SoftVia g f (Y ⊔ Y') := by rtrop [leak_sort f X X' Y Y']
 
@@ -62,18 +59,11 @@ theorem const (a ma) : (V.const a ma).SoftVia g f (W.const a ma) := by
 
 theorem zero : (0:V.Flag).SoftVia g f 0 := const 0 G.mod_zero
 
-theorem clip (h : X.SoftVia g f Y) (a ma) :
-    (X.clip a ma).SoftVia g f (Y.clip a ma) := by rtrop [X.leak_clip f Y a ma]
-
 theorem shift (h : X.SoftVia g f Y) (a ma) :
     (X.shift a ma).SoftVia g f (Y.shift a ma) := by simpa [SoftVia] using h
 
 theorem scale (h : X.SoftVia g f Y) {a ma} (m : g.Mod a) :
     (X.scale a ma).SoftVia g f (Y.scale a ma) := by rtrop [X.leak_scale f Y a ma]
-
-theorem seg (h : X.SoftVia g f Y) (k : X'.SoftVia g f Y') (t) :
-    (X.seg X' t).SoftVia g f (Y.seg Y' t) :=
-  (h.scale (by trop)).plus (k.scale (by trop))
 
 theorem id_iff : X.SoftVia g (Hom.id V) X' ↔ g.Tiny (X.over X').val := by
   rw [SoftVia,leak_id]

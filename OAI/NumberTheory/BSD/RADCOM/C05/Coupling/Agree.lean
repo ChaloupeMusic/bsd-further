@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.Padded
 import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Basic
@@ -27,9 +28,6 @@ theorem d (h : Y.Agree pool D Y') (hs : ↑s ⊆ pool) (ha : (D s).Valid A)
     {p : Wall ℤ} (hp : (D s).Step p) :
     Y.d s p A = Y'.d s p A :=
   (h.wall hs).d ha hp
-
-theorem refl (Y : TensorWalls C) (pool D) : Y.Agree pool D Y :=
-  ⟨fun _ => .refl .., fun _ _ _ _ _ => rfl⟩
 
 theorem symm (h : Y.Agree pool D Y') : Y'.Agree pool D Y :=
   ⟨fun hs => (h.wall hs).symm, fun hs ht st ha hb => (h.mul hs ht st ha hb).symm⟩

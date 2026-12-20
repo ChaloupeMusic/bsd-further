@@ -57,8 +57,6 @@ lemma ms_nonneg (a : SLaw) : 0 ≤ a.ms := integral_nonneg fun x ↦ sq_nonneg x
 
 @[simp] lemma moment2_one : (1 : SLaw).moment2 = 0 := by simp [moment2]
 
-@[simp] lemma ms_one : (1 : SLaw).ms = 0 := by simp [ms]
-
 @[simp] lemma square_one : (1 : SLaw).Square := by simp [square_iff]
 
 @[simp] lemma moment2_add (a b : SLaw) : (a+b).moment2 = a.moment2 + b.moment2 :=
@@ -96,13 +94,7 @@ lemma ms_sum (h : ∀ i ∈ s, (f i).Square) :
 lemma Square.smul (h : a.Square) (c : ℝ≥0) : (c • a).Square :=
   h.integrable.smul_measure_nnreal
 
-lemma ms_scale (a : SLaw) {c : ℝ} (hc : 0 ≤ c) :
-    (a.scale c).ms = c * a.ms := by
-  simp [scale, Real.coe_toNNReal c hc]
-
 lemma Square.scale (h : a.Square) (c : ℝ) : (a.scale c).Square := h.smul _
-
-lemma Square.normalize (h : a.Square) : a.normalize.Square := h.scale _
 
 lemma moment2_map (a : SLaw) (g : ℝ → ℝ) (h : Integrable g a.μ) :
     (a.map g h).moment2 = ∫⁻ x, ENNReal.ofReal (g x ^ 2) ∂a.μ :=
@@ -121,8 +113,6 @@ lemma square_map (a : SLaw) (g : ℝ → ℝ) (h : Integrable g a.μ) :
 
 @[simp] lemma ms_reflect (a : SLaw) : a.reflect.ms = a.ms := by
   simp [reflect, ms_map]; rfl
-
-@[simp] lemma square_reflect : a.reflect.Square ↔ a.Square := by simp [square_iff]
 
 @[simp] lemma moment2_dilate (a : SLaw) (c : ℝ) :
     (a.dilate c).moment2 = ENNReal.ofReal (c^2) * a.moment2 := by
@@ -231,19 +221,6 @@ lemma ms_of_bounds {M : ℝ} (hs : a.Lower (-M)) (ht : a.Upper M) :
   filter_upwards [hs,ht] with x hx hx'
   exact abs_le.mpr ⟨hx,hx'⟩
 
-/-- Bhatia–Davis inequality (total units). -/
-lemma ms_interval {s t : ℝ} (hs : a.Lower s) (ht : a.Upper t) :
-    a.ms ≤ (s+t) * a.moment - a.mass * (s*t) := by
-  rw [mass, ← smul_eq_mul _ (s*t), ← integral_const, moment,
-    ← integral_const_mul,
-    ← integral_sub (a.integrable.const_mul (s+t)) (integrable_const (s*t))]
-  apply integral_mono_ae (square_of_bounds hs ht)
-    ((a.integrable.const_mul (s+t)).sub (integrable_const (s*t)))
-  filter_upwards [hs,ht] with x hx hx'
-  change x^2 ≤ (s+t)*x - s*t
-  linarith [mul_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hx')]
-
-
 /-- Given mean and variance bound, in normalized units.
 Also valid at zero mass, where these parameters are vacuous. -/
 structure VarGood (a : SLaw) (δ m : ℝ) : Prop where
@@ -290,9 +267,6 @@ lemma VarGood.smul (h : a.VarGood δ m) (c : ℝ≥0) :
 
 lemma VarGood.scale (h : a.VarGood δ m) (c : ℝ) : (a.scale c).VarGood δ m :=
   h.smul _
-
-lemma VarGood.normalize (h : a.VarGood δ m) : a.normalize.VarGood δ m :=
-  h.scale _
 
 lemma varGood_dirac (x : ℝ) : (dirac x).VarGood 0 x :=
   ⟨square_dirac x, by simp, by simp⟩

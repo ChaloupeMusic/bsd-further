@@ -39,8 +39,6 @@ theorem basin_self (a i) : Basin a i a :=
 
 @[simp] theorem ht_mk (h i) : (mk h i).ht = hval i := by standardize; rfl
 
-theorem run_edge (h c i) : (mk h i).Step (mk (h.snoc c) i) := Or.inr ⟨c,by simp⟩
-
 variable {a b d : Bay} {i j : ℕ}
 
 theorem After.trans (x : a.After b) (y : b.After d) : a.After d :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Igneous.Giant
 
@@ -140,8 +141,6 @@ variable (i : Level) (b : Hy Bool) (c : Copy)
 @[simp] theorem row_eta (r : Row) : row (rowLevel r) (rowBit r) (rowCopy r) = r := by
   standardize; rfl
 
-@[simp] theorem row_inj (i' : Level) (b' : Hy Bool) (c' : Copy) :
-    row i b c = row i' b' c' ↔ i = i' ∧ b = b' ∧ c = c' := by standardize; simp
 end
 
 theorem col_cases (u : Col) :

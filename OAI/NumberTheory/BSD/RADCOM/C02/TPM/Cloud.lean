@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.TPM.Basic
@@ -182,21 +183,6 @@ lemma nonnull (s : Sample B u v) (A : Set (B.Packet v)) (hA : A ∈ s.f) :
     · rw [Set.indicator_of_notMem h]
       exact (show ∀ᶠ i in y.f.toFilter, i ∉ A from
         Ultrafilter.compl_mem_iff_notMem.mpr h).mono fun i hi => by simp [hi]
-
-lemma pos_of_pos (g : Sample B u v → ℝ) (hb : Mean.Bounded g) (hn : ∀ s, 0 ≤ g s)
-    (s : Sample B u v) (A : Set (B.Packet v)) (hA : A ∈ s.f) {ε : ℝ} (hε : 0 < ε)
-    (h : ∀ y : Sample B u v, A ∈ y.f → ε ≤ g y) :
-    0 < (C.mean v).avg g := by
-  let U := ({y | A ∈ y.f} : Set (Sample B u v))
-  have b : Mean.Bounded (U.indicator (fun _ => (1:ℝ))) :=
-    ⟨1, fun y => by by_cases hy : y ∈ U <;> simp [hy]⟩
-  refine (mul_pos hε (C.nonnull s A hA)).trans_le ?_
-  rw [← Mean.const_mul]
-  refine (C.mean v).mono (b.const_mul ε) hb fun y => ?_
-  change ε * U.indicator (fun _ => (1:ℝ)) y ≤ _
-  by_cases hy : y ∈ U
-  · simpa [Set.indicator_of_mem hy] using h y hy
-  · simpa [Set.indicator_of_notMem hy] using hn y
 
 end Cloud
 end OAI.NumberTheory.BSD.RADCOM.TPM

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Window
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Comp
@@ -88,9 +89,6 @@ theorem reduce (h A) : F.c.arr (v.reduce h A) = w.reduce h (F.c.ob A) := by
 theorem tape (h) : F.c.ob (v.tape h) = w.tape h := by
   rw [← v.red_one, p.red, F.c.ob_one, w.red_one]
 
-theorem tapeProj (h) : F.c.arr (v.tapeProj h) = w.tapeProj h := by
-  rw [← v.reduce_one, p.reduce, F.c.ob_one, w.reduce_one]
-
 theorem redArr (h f) : F.c.arr (v.redArr h f) = w.redArr h (F.c.arr f) := by
   unfold Place.redArr
   rw [F.c.arr_mulT, F.c.arr_idT, p.tape]
@@ -139,25 +137,10 @@ theorem win (l u A) :
   unfold Place.win
   rw [p.shift, p.red]
 
-theorem winArr (l u A) :
-    F.c.arr (v.winArr l u A) = w.winArr l u (F.c.arr A) := by
-  unfold Place.winArr
-  rw [p.shiftArr, p.redArr]
-
 theorem winProj (l u A) :
     F.c.arr (v.winProj l u A) = w.winProj l u (F.c.ob A) := by
   unfold Place.winProj
   rw [p.shiftArr, p.reduce]
-
-theorem winDown (l m u A) :
-    F.c.arr (v.winDown l m u A) = w.winDown l m u (F.c.ob A) := by
-  unfold Place.winDown
-  rw [p.shiftArr, p.down]
-
-theorem winUp (l m u A) :
-    F.c.arr (v.winUp l m u A) = w.winUp l m u (F.c.ob A) := by
-  unfold Place.winUp
-  rw [p.shiftArr, p.up]
 
 theorem winSpec_reg {l u} (e : l ≤ u) (x : W.Reg A X) :
     F.c.cut (v.winSpec l u A X) = w.winSpec l u (F.c.ob A) (F.g.cut X) := by
@@ -181,11 +164,6 @@ theorem modif {h U} (e : U ≤ (v.red h A).full) :
   unfold Place.modif
   rwₒ [F.c.ob_subT, F.c.cut_comapT, p.reduce]
 
-theorem modifCut (h) (b : W.Below B A) :
-    F.c.cut (v.modifCut h A B) = w.modifCut h (F.c.ob A) (F.c.ob B) := by
-  unfold Place.modifCut
-  rwₒ [F.c.cut_mapT, p.reduce, F.c.cut_imT, F.arr_incl b]
-
 theorem latticeOf {l u U} (e : U ≤ (v.win l u A).full) :
     F.c.ob (v.latticeOf l u A U) = w.latticeOf l u (F.c.ob A) (F.c.cut U) := by
   unfold Place.latticeOf
@@ -202,12 +180,6 @@ theorem val (A B) :
   rw [F.d, F.d, p.weight]
 
 end Places
-
-theorem specPlaces_id (e : v.Extended) : (id W).SpecPlaces v v where
-  toPlaces := places_id v
-  left := e
-  right := e
-  spec _ _ := rfl
 
 namespace SpecPlaces
 

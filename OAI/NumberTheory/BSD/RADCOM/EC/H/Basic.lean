@@ -133,11 +133,6 @@ lemma pow (hs : X.Cartier s) (n : ℕ) : X.Cartier (s^n) := by
   obtain ⟨S, y, f, hf, rfl, hy⟩ := hs x
   exact ⟨S, y, f, hf, rfl, by rw [Fn.pow_apply]; exact hy.pow n⟩
 
-lemma mul_unit (hs : X.Cartier s) (ht : IsUnit t) : X.Cartier (s*t) := by
-  intro R x
-  obtain ⟨S, y, f, hf, rfl, hy⟩ := hs x
-  exact ⟨S, y, f, hf, rfl, hy.mul ((Fn.isUnit_iff t).1 ht y).isRegular⟩
-
 lemma iso (hs : X.Cartier s) (e : Y ≅ X) : Y.Cartier (e.hom.comap s) := by
   intro R x
   obtain ⟨S, y, f, hf, he, hy⟩ := hs (e.hom x)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Clear.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Narrow
@@ -85,10 +86,6 @@ theorem Semi.shortExact (h : W.Semi f.src t) (k : W.Semi g.tgt t)
 theorem Semi.plus (h : W.Semi A t) (k : W.Semi B t) : W.Semi (A ⊞ B) t :=
   (W.wide_semi t).plus h k
 
-theorem Semi.le_charge (h : W.Semi A t) (hu : U ≤ A.full) :
-    W.charge U ≤ t * len (W.η.cut U) :=
-  ((W.semi_iff_charge).mp h).2 hu
-
 theorem Semi.sub_iff (h : W.Semi A t) (hu : U ≤ A.full) :
     W.Semi (A.sub U) t ↔ W.charge U = t * len (W.η.cut U) := by
   rw [semi_iff_balanced] at h ⊢
@@ -114,9 +111,6 @@ theorem of_iso (h : W.Neutral A) (hf : f :ₒ A ⟶ B) (i : f.Iso) : W.Neutral B
 
 theorem plus (h : W.Neutral A) (k : W.Neutral B) : W.Neutral (A ⊞ B) :=
   h.semi.plus k.semi
-
-theorem charge_nonpos (h : W.Neutral A) (hu : U ≤ A.full) :
-    W.charge U ≤ 0 := by simpa using h.semi.le_charge hu
 
 theorem sub_iff (h : W.Neutral A) (hu : U ≤ A.full) :
     W.Neutral (A.sub U) ↔ W.charge U = 0 := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.MixedDet
 public import OAI.NumberTheory.BSD.RADCOM.C13.MixedPenDefs
@@ -60,15 +61,6 @@ theorem cut_eq (ha : A ∈ mixedDom m u t) (hb : B ∈ mixedDom m u t)
     (hab : A.onSet m = B.onSet m) : ℓ (X A) = ℓ (X B) := by
   have h := (hf.sqConcave_corank hl hx).eq ha hb hab
   rwa [(hf.sqConcave hl).eq ha hb hab, sub_right_inj] at h
-
-theorem cut_onSet (ha : A ∈ mixedDom m u t) : ℓ (X (A.onSet m)) = ℓ (X A) :=
-  hf.cut_eq hl hx (mixedDom.onSet_markers ha u) ha (HMat.onSet_idem ..)
-
-theorem cut_mono (ha : A ∈ mixedDom m u t) (hb : B ∈ mixedDom m u t)
-    (hab : A.onSet m ≤ B.onSet m) : ℓ (X A) ≤ ℓ (X B) := by
-  rw [← hf.cut_onSet hl hx ha, ← hf.cut_onSet hl hx hb]
-  exact hx.rank_mono hf.toSeparated hl (hf.mem (mixedDom.onSet_markers ha u))
-    (hf.mem (mixedDom.onSet_markers hb u)) hab
 
 end IsMixed
 end OAI.NumberTheory.BSD.RADCOM.Pen

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Lane
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkArr
@@ -277,11 +278,6 @@ theorem cut_eq (h : Align l s m t) (ha : l.Cut A x) (hb : m.Cut B y)
     (e : Close U (fun i => (s i).pull (A i)) (fun i => (t i).pull (B i))) :
     x = y :=
   dist_eq_zero.mp (tendsto_nhds_unique (h.dist_pull ha hb) e)
-
-theorem cut_le (h : Align l s m t) (ha : l.Cut A x) (hb : m.Cut B y)
-    (e : Tendsto (fun i => gap ((s i).pull (A i)) ((t i).pull (B i))) U (𝓝 0)) :
-    x ≤ y :=
-  gap_eq_zero.mp (tendsto_nhds_unique (h.gap_pull ha hb) e)
 
 theorem cut (h : Align l s m t) (ha : l.Cut A x)
     (hb : ∀ᶠ i in (U : Filter ι), B i ≤ (t i).obj.full)

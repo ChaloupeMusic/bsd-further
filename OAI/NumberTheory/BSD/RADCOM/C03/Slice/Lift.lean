@@ -56,19 +56,6 @@ theorem eta_preMid (a : f.tgt = s.mid) :
     W.η.slice (s.preMid f) = (W.η.slice s).preMid (W.η.arr f) :=
   W.η.slice_preMid h.valid (by wt) a (by wt)
 
-theorem of_flatten (k : W.Sat u) (e : s.Flatten t u) : W.Sat t := by
-  refine ⟨e.snd, e.mid ▸ h.obj, e.obj ▸ k.obj, ?_⟩
-  rw [← e.mid, ← h.pull_iff, ← e.hi, ← e.host]
-  · exact k.hi
-  · rw [e.mid]; exact e.snd.hi_le
-
-theorem exists_flatten (k : W.Sat u) (e : u.host = s.host)
-    (lo : (W.η.slice s).lo ≤ (W.η.slice u).lo)
-    (hi : (W.η.slice u).hi ≤ (W.η.slice s).hi) :
-    ∃ t, W.Sat t ∧ s.Flatten t u := by
-  obtain ⟨t,f⟩ := h.valid.exists_flatten k.valid e (h.lo_le k e.symm lo) (k.hi_le h e hi)
-  exact ⟨t,h.of_flatten k f,f⟩
-
 variable [W.Strict]
 
 /-- The saturated slice is determined by the host bundle and generic slice. -/

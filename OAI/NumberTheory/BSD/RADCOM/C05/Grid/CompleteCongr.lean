@@ -115,8 +115,4 @@ theorem AgreeNodes.complete (h : W.AgreeNodes d Z) :
     · exact h.res ‹_›
     · rfl
 
-theorem complete_idem (W : Grid T C) (d) :
-    (W.complete d).complete d = W.complete d :=
-  (W.agreeNodes_complete d).complete
-
 end OAI.NumberTheory.BSD.RADCOM.C05.Grid

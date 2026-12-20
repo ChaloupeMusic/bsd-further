@@ -136,15 +136,8 @@ end EBase
 @[simp] lemma energy_zero : (0 : Deg L ℝ).energy = 0 :=
   EBase.zero.energy_zero_of_nonpos (by simp)
 
-@[simp] lemma s_zero : (0 : Deg L ℝ).s = 0 := by simp [s]
-
-@[simp] lemma sigma_zero : (0 : Deg L ℝ).sigma = 0 := by simp [sigma]
-
 lemma EGood.zero : (0 : Deg L ℝ).EGood :=
   ⟨⟨.zero, by rw [Small, energy_zero]; simp⟩, Good.zero.closed⟩
-
-@[simp] lemma opt_zero : (0 : Deg L ℝ).opt = 0 :=
-  dist_eq_zero.mp (EGood.zero.size_opt.trans sigma_zero)
 
 /-- Convexity bound using just simple flags. -/
 lemma energy_convex_bound {g : Deg L ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a+b=1)
@@ -209,19 +202,6 @@ lemma ereal_euler_of_error {x y : EReal} {b : ℝ} (C : ℝ)
       rw [← EReal.coe_le_coe_iff, EReal.coe_add, EReal.coe_add _ (t*y),
         EReal.coe_mul (1-t), EReal.coe_mul t y]
       exact h t ht
-
-/-- Euler inequality by removing a quadratic error along a segment.
-Only an affine bound on regular simple flags is required. -/
-lemma energy_euler_of_error {b : ℝ} (C : ℝ)
-    (h : ∀ t ∈ Ioc (0:ℝ) 1, ∃ g : Deg L ℝ,
-      (∀ x, g.FinReg x → d.FinReg x ∧ e.FinReg x ∧
-        g.fd x ≤ (1-t) * d.fd x + t * e.fd x) ∧
-      d.energy + ((t*b - t^2*C : ℝ) : EReal) ≤ g.energy) :
-    d.energy + (b : EReal) ≤ e.energy := by
-  refine ereal_euler_of_error C (fun t ht => ?_)
-  obtain ⟨g,hg,hb⟩ := h t ht
-  exact hb.trans (energy_convex_bound (sub_nonneg.mpr ht.2) ht.1.le
-    (sub_add_cancel _ _) hg)
 
 lemma obj_add_smul (hd : d.Adm x) (he : e.Adm x) (t : ℝ) :
     (d + t • e).obj x = d.obj x + t * e.fd x := by

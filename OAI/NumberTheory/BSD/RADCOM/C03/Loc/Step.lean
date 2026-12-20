@@ -63,9 +63,6 @@ theorem outgoing_on (A) : v.outgoing h A :ₒ A ⟶ v.shift h A := by wt
 @[simp] theorem incoming_zero (A) :
     v.incoming 0 A = A.id := by rw [incoming_eq, neg_zero, step_self, shift_zero]
 
-@[simp] theorem outgoing_zero (A) :
-    v.outgoing 0 A = A.id := by rw [outgoing_eq, step_self, shift_zero]
-
 theorem step_nat {f} (hf : f :ₒ A ⟶ B) :
     v.step s t B ⊚ v.shiftArr s f = v.shiftArr t f ⊚ v.step s t A := by
   rwₒ [step, step, shiftArr, shiftArr, ← comp_mul_comp, ← comp_mul_comp,
@@ -92,10 +89,6 @@ theorem mul_step (A B : W.C.Ob) :
     v.step s t (A * B) = A.id * v.step s t B := by
   rw [step, step, id_mul, ← mul_assoc, ← mul_assoc,
       (W.incl_bundle_on ..).mul_comm (v.central_line s) (v.central_line t) A.id]
-
-theorem step_shift (w : W.Place) (h) (A) :
-    v.step s t (w.shift h A) = w.shiftArr h (v.step s t A) :=
-  v.mul_step s t _ _
 
 theorem incoming_mul (A B : W.C.Ob) :
     v.incoming h (A * B) = v.incoming h A * B.id := by
@@ -159,10 +152,6 @@ theorem incoming_add (p : 0 ≤ h) {k} (q : 0 ≤ k) (A) :
       step_comp v (sub_le_self _ q) (neg_nonpos.mpr p),
       neg_add, sub_eq_add_neg]
 
-theorem outgoing_add (p : 0 ≤ h) {k} (q : 0 ≤ k) (A) :
-    v.outgoing (h+k) A = v.shiftArr h (v.outgoing k A) ⊚ v.outgoing h A := by
-  rw [shiftArr_outgoing, outgoing_eq, outgoing_eq, step_comp v p (le_add_of_nonneg_right q)]
-
 theorem eta_step (p : s ≤ t) (A) :
     W.η.arr (v.step s t A) = (W.η.ob A).id := by
   rwₒ [step, W.η.arr_mul, (v.mono p).eta_incl, W.η.arr_idT,
@@ -202,11 +191,6 @@ theorem incoming_eq_incl (p : 0 ≤ h) (a : W.Bundle A) :
     (v.incoming h A).Mono := by
   rw [incoming_eq]
   exact v.mono_step (neg_nonpos.mpr p) a
-
-@[wt] theorem mono_outgoing (p : 0 ≤ h) (a : W.Bundle A) :
-    (v.outgoing h A).Mono := by
-  rw [outgoing_eq]
-  exact v.mono_step p a
 
 /-! ## Off-range bookkeeping -/
 

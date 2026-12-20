@@ -115,9 +115,6 @@ lemma Center.dev (hx : Center x) : G.dev x = x := by simp [G.dev, hx.len_zero]
 @[simp] lemma dev_shift (x : W A) (t : ℝ) : dev (shift x t) = dev x := by
   simp [dev, len_shift, shift_shift]
 
-@[simp] lemma shift_dev (x : W A) : shift (dev x) (len x) = x := by
-  simp [dev, shift_shift]
-
 @[simp] lemma dev_zero : dev (0 : W A) = 0 := by simp [dev]
 
 @[simp] lemma dev_ten (x : W A) (y : W B) :

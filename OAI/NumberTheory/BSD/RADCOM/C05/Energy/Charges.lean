@@ -249,14 +249,6 @@ def chargeError (g : ι → F L) (b : ι → V) :=
 variable (g : ι → F L) (b : ι → V)
 
 omit [NormedSpace ℝ V] in
-@[fun_prop] lemma continuous_chargeError {X : Type*} [TopologicalSpace X]
-    {f g : X → ι → F L} {a b : X → ι → V}
-    (hf : Continuous f) (ha : Continuous a) (hg : Continuous g) (hb : Continuous b) :
-    Continuous (fun x => chargeError (f x) (a x) (g x) (b x)) := by
-  unfold chargeError size
-  fun_prop
-
-omit [NormedSpace ℝ V] in
 lemma chargeError_nonneg : 0 ≤ chargeError f a g b :=
   Finset.sum_nonneg (fun _ _ => add_nonneg (mul_nonneg (norm_nonneg _) dist_nonneg)
     (mul_nonneg dist_nonneg (size_nonneg _)))
@@ -265,10 +257,6 @@ omit [NormedSpace ℝ V] in
 lemma chargeError_zero :
     chargeError f a (fun _ => 0) b = ∑ i, ‖a i‖ * size (f i) := by
   simp [chargeError, size]
-
-omit [NormedSpace ℝ V] in
-@[simp] lemma chargeError_self : chargeError f a f a = 0 := by
-  simp [chargeError]
 
 lemma dist_charge_sum_le (x : F L) :
     dist (∑ i, pair (f i) x • a i) (∑ i, pair (g i) x • b i)

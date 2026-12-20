@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.BArr
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.LinkOps
@@ -243,24 +244,6 @@ theorem epi (h : x.Arr y f f') (e : ∀ᶠ i in U, (f i).Epi) : f'.Epi := by
 
 theorem iso (h : x.Arr y f f') (e : ∀ᶠ i in U, (f i).Iso) : f'.Iso :=
   ⟨h.mono (e.mono fun _ hi => hi.1), h.epi (e.mono fun _ hi => hi.2)⟩
-
-theorem exact_of (h : x.Arr y f f') (k : y.Arr z g g')
-    (e : ∀ᶠ i in U, Exact (f i) (g i)) : Exact f' g' :=
-  ⟨h.tgt.trans k.src.symm, h.im.eq_of k.ker (e.mono fun _ hi => hi.eq)⟩
-
-theorem short (h : x.Arr y f f') (k : y.Arr z g g')
-    (e : ∀ᶠ i in U, ShortExact (f i) (g i)) : ShortExact f' g' :=
-  ⟨h.exact_of k (e.mono fun _ hi => hi.toExact), h.mono (e.mono fun _ hi => hi.mono),
-   k.epi (e.mono fun _ hi => hi.epi)⟩
-
-theorem of_mono (k : y.Arr z g g') (m : g'.Mono)
-    (host : ∀ᶠ i in U, f i :ₒ x.src i ⟶ y.src i)
-    (on : f' :ₒ x.tgt ⟶ y.tgt)
-    (h : x.Arr z (fun i => g i ⊚ f i) (g' ⊚ f')) :
-    x.Arr y f f' := by
-  obtain ⟨u,t⟩ := ArrowLaws.total x y host
-  have := m.cancel (t.tgt.trans k.src.symm) (on.tgt.trans k.src.symm) ((k.comp t).unique h)
-  rwa [← this]
 
 theorem of_epi (k : x.Arr y g g') (m : g'.Epi)
     (host : ∀ᶠ i in U, f i :ₒ y.src i ⟶ z.src i)

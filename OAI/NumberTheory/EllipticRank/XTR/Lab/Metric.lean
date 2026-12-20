@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.QuadraticDiscriminant
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Ray
@@ -87,13 +88,6 @@ theorem add_d2 : (X + Z).d2 (Y + W) ≤ 2*(X.d2 Y + Z.d2 W) := by
 
 theorem ep_add : (X + Y).energy ≤ 2*(X.energy + Y.energy) := by
   simpa using X.add_d2 0 Y 0
-
-theorem tr_sq : X.tr^2 ≤ X.energy := by
-  rw [← mul_one X.energy]
-  apply cs_of_quad
-  intro t; pilot E; intro w; stage (X w) (X w)
-  intro x y _ _
-  linarith only [sq_nonneg (t.val*x-1)]
 
 theorem tr_diff : (X.tr - Y.tr)^2 ≤ X.d2 Y := by
   rw [← mul_one (X.d2 Y)]

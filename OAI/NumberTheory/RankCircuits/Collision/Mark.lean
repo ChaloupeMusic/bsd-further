@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -21,9 +22,6 @@ variable (d : Recipe) (q : Strip) (j : ℕ) (ε : ℝˢ)
 
 def word : Steps z := markMany d q j ε (hpGet F.air.mix)
 def mark (s : Slot) := F.torch.mast s (F.word d q j ε)
-
-@[legal] theorem legal_word : Legal (F.word d q j) := by unfold word; legal
-@[legal] theorem legal_mark : Legal (F.mark d q j) := by unfold mark; legal
 
 lemma word_eq : F.word d q j ε = icomp (marker d q j ε) (hpGet F.air.mix) := rfl
 

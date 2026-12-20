@@ -26,12 +26,6 @@ namespace Test
 theorem Valid.mono (h : t.Valid B s) (hs : s ⊆ s') : t.Valid B s' :=
   ⟨h.sub.trans hs, h.price⟩
 
-theorem Valid.self (h : t.Valid B s) : t.Valid B t.s :=
-  ⟨Finset.Subset.refl _, h.price⟩
-
-@[simp] theorem valid_mk {pr : Price} : Valid ⟨s, pr⟩ B s' ↔ s ⊆ s' ∧ pr.Valid B.band :=
-  ⟨fun h => ⟨h.sub, h.price⟩, fun h => ⟨h.1,h.2⟩⟩
-
 end Test
 
 namespace Grant
@@ -41,12 +35,6 @@ theorem Valid.mono (h : r.Valid B s) (hs : s' ⊆ s) : r.Valid B s' :=
 
 theorem Valid.mono_box (h : r.Valid B s) (hb : B ≤ B') : r.Valid B' s :=
   ⟨h.sub.trans hb, h.y, h.z⟩
-
-theorem Valid.self (h : r.Valid B s) : r.Valid r.b s :=
-  ⟨le_rfl, h.y, h.z⟩
-
-@[simp] theorem valid_empty : r.Valid B ∅ ↔ r.b ≤ B :=
-  ⟨fun h => h.sub, fun h => ⟨h, by simp, by simp⟩⟩
 
 @[simp] theorem cost_empty (r : Grant Λ) (v : ℝ) : r.cost ∅ v = 0 := by simp [cost]
 
@@ -149,12 +137,9 @@ theorem Valid.inf (he : e.Valid B s) (hf : f.Valid B s) : Valid (.inf e f) B s :
 
 @[simp] theorem valid_cone : (cone t).Valid B s ↔ t.Valid B s := valid_var
 @[simp] theorem valid_box : (box b).Valid B s ↔ b ≤ B := valid_var
-@[simp] theorem valid_coneConst {p l : ℝ} :
-    (coneConst s' p l).Valid B s ↔ (Test.const s' p l).Valid B s := valid_cone
 
 @[simp] theorem allows_var : Allows (.var a) r ↔ a.Allows r := Iff.rfl
 @[simp] theorem allows_top : Allows .top r := trivial
-@[simp] theorem allows_bot : ¬ Allows .bot r := id
 @[simp] theorem allows_sup : Allows (.sup e f) r ↔ e.Allows r ∨ f.Allows r := Iff.rfl
 @[simp] theorem allows_inf : Allows (.inf e f) r ↔ e.Allows r ∧ f.Allows r := Iff.rfl
 @[simp] theorem allows_cone : (cone t).Allows r ↔ t.Allows r := Iff.rfl

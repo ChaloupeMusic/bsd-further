@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.CohDefs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Envelope.Signature
@@ -68,9 +69,6 @@ theorem d (a : S.Ok A) : W.d (r.send A) = c.d A := by
 
 theorem rank (a : S.Ok A) : W.r (r.send A) = (S.η A).rk := by
   rw [Coh.r, r.eta a]
-
-theorem same (a : S.Ok A) : (W.D (r.send A)).Same (c.D A) :=
-  ⟨fun _ => r.reg a, fun h => r.deg ((r.reg a).mp h)⟩
 
 theorem metric (h : r.Onto) (cm : W.G.Complete) (hc : c.Closed) :
     W.Metric where
@@ -148,18 +146,6 @@ theorem isom_iff (a : S.Ok A) (b : S.Ok B) :
     W.Isom (r.send A) (r.send B) f ↔ c.Isom A B f := by
   refine ⟨fun h => ⟨(r.tight_iff a b).mpr ⟨h.toIntegral, ?_⟩, h.iso⟩, r.isom⟩
   rw [h.iso_lift.epi.im, W.tgt_lift]; exact W.saturated_full _
-
-theorem isom_eq (h : c.Isom A B (S.η A).id) :
-    r.send A = r.send B := by
-  have g := r.isom h
-  rw [← r.eta h.ok_src] at g
-  exact g.eq
-
-theorem eq_iff (a : S.Ok A) (b : S.Ok B) :
-    r.send A = r.send B ↔ c.Isom A B (S.η A).id := by
-  refine ⟨fun e => ?_, r.isom_eq⟩
-  rw [← r.isom_iff a b, ← e, ← r.eta a]
-  exact W.isom_id (r.bundle a)
 
 /-! ## Strict sub- and quotient identification -/
 

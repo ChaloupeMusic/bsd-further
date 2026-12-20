@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Normal
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Pull
@@ -57,22 +58,6 @@ theorem zsmul (h : E.StrictWidth I c L W) (n : ℤ) :
   | ofNat n => simpa using h.nsmul n
   | negSucc n => rw [negSucc_zsmul, negSucc_zsmul]; exact (h.nsmul _).neg
 
-theorem sum {α : Type*} {s : Finset α} {f : α → Line (E.powX A c)} {w : α → HMat ι}
-    (h : ∀ i ∈ s, E.StrictWidth I c (f i) (w i)) :
-    E.StrictWidth I c (∑ i ∈ s, f i) (∑ i ∈ s, w i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty]; exact .zero
-  | @insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self ..)).add (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
-theorem of_ready (h : E.StrictWidth I c L W) (r : (M-L).Ready 0) :
-    E.StrictWidth I c M W where
-  integral := h.integral
-  rigidified := (Line.ready_sub.mp r).1.symm.trans h.rigidified
-  double := by rw [← h.double, Line.pic_pull, Line.pic_pull, (Line.ready_sub.mp r).2]
-
 theorem ready (h : E.StrictWidth I c L W) :
     (E.width I c ((4:ℕ) • W) - L.pull (2 • 𝟙 _)).Ready 0 := by
   rw [Line.ready_sub, ← Line.pull_comp, pull_zero_width, Hom.comp_nsmul, Category.comp_id,
@@ -86,11 +71,6 @@ theorem base (h : E.StrictWidth I c L W) {B : Type} [CommRing B] [E.Smooth B] (�
   double := by
     rw [← E.base_width I c _ φ]
     exact congrArg ((E.powX A c).extendPic φ) h.double
-
-theorem of_none (h : E.StrictWidth .none c L W) : E.StrictWidth I c L W where
-  integral := h.integral.int_mono (by simp)
-  rigidified := h.rigidified
-  double := by rw [h.double, E.width_indep .none I (h.integral.nsmul _)]
 
 variable [CubeLaw]
 

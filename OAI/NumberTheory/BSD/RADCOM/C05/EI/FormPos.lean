@@ -293,11 +293,6 @@ theorem continuous_ev {a : S → Form v} {i : B} {x y : S → v i → ℝ}
   simp only [← Form.dot_xy]
   exact continuous_dot ha (continuous_xy hx hy)
 
-@[fun_prop]
-theorem continuous_block {a : S → Form v} (ha : Continuous a) (i : B) :
-    Continuous fun s => a s i :=
-  (Form.proj v i).continuous_of_finiteDimensional.comp ha
-
 end Continuity
 
 open Filter Topology

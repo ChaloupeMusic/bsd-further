@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.EPoly.Fit
 import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Decompose
@@ -113,16 +114,6 @@ lemma d (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) :
 lemma ux (h : p.Sunny W) (hp : p.Shell s) (x : QRow ℕ) :
     (ux x • p).Sunny W := h.d hp x.sq_nonneg
 
-lemma prod_d {ι : Type*} {I : Finset ι} {v : ι → HMat ℕ}
-    (h : p.Sunny W) (hp : p.Shell s) (hv : ∀ i ∈ I, 0 ≤ v i) :
-    ((∏ i ∈ I, Eul.d (v i)) • p).Sunny W := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => simpa
-  | @insert i I hi ih =>
-    rw [Finset.prod_insert hi, mul_smul]
-    exact (ih fun j hj => hv j (Finset.mem_insert_of_mem hj)).d (hp.op _) (hv _ (Finset.mem_insert_self ..))
-
 lemma coeff_nonneg (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) (n : ℕ) :
     0 ≤ (line W X p).coeff n := by
   induction n generalizing p with
@@ -145,9 +136,6 @@ lemma coeff_le (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) (n : ℕ) :
 lemma le (h : p.Sunny W) (hp : p.Shell s) (hv : W ≤ V) :
     p W ≤ p V := by
   simpa using h.coeff_le hp (sub_nonneg.mpr hv) 0
-
-lemma monotoneOn (h : p.Sunny W) (hp : p.Shell s) : MonotoneOn p (Set.Ici W) :=
-  fun _ hu _ _ huv => (h.mono hu).le hp huv
 
 lemma d_le (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) :
     (Eul.d X • p) W ≤ p (W+X) := by

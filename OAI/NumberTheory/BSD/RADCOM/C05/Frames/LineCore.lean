@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -102,9 +103,6 @@ theorem c_le_iff {x y} : u.c x ≤ u.c y ↔ x ≤ y :=
 
 theorem c_lt_iff {x y} : u.c x < u.c y ↔ x < y :=
   u.lt_iff.trans eventually_const
-
-theorem c_eq_iff {x y} : u.c x = u.c y ↔ x = y :=
-  u.eq_iff.trans eventually_const
 
 end Line
 

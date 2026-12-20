@@ -34,12 +34,6 @@ lemma tilt_equiv (e : κ ≃ ι) : D.tilt (fun j => x (e j)) = D.tilt x := by
   · simp only [deg_tilt]
     exact congrArg _ (e.sum_comp (fun i => pair (x i) (indic (U.bound X))))
 
-lemma tilt_sum (z : κ → U.Flag) :
-    D.tilt (Sum.elim x z) = (D.tilt x).tilt z := by
-  ext
-  · rfl
-  · simp [deg_tilt, Fintype.sum_sum_type, add_assoc]
-
 lemma deg_tilt_of_le {X : C.Cut} (h : X ≤ U) :
     (D.tilt x).deg X = D.deg X + ∑ i, pair (x i) (indic ⟨X,h⟩) := by
   have e : U.bound X = ⟨X,h⟩ := Subtype.ext (inf_eq_left.mpr h)

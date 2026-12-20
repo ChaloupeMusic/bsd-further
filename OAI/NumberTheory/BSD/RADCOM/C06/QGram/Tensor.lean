@@ -35,14 +35,7 @@ def shift (P : PSys) (U : HMat ℕ) : PSys := fun T => Poly.shift U (P T)
 
 @[simp] lemma bind_apply (P : PSys) (S T) : P.bind S T = P (S ∪ T) := rfl
 
-@[simp] lemma bind_empty (P : PSys) : P.bind ∅ = P := funext fun _ => by simp
-
-lemma bind_bind (P : PSys) (S T) : (P.bind S).bind T = P.bind (S ∪ T) :=
-  funext fun _ => by simp [Finset.union_assoc]
-
 @[simp] lemma shift_apply (P : PSys) (U T) : P.shift U T = Poly.shift U (P T) := rfl
-
-@[simp] lemma shift_zero (P : PSys) : P.shift 0 = P := funext fun _ => by simp
 
 end PSys
 
@@ -158,7 +151,6 @@ variable (h : Test J)
 include h
 
 lemma tensorial : Tensorial J ∅ J := h.toTensorial
-lemma moments : Moments J := h.toMoments
 
 lemma zero (e : Edge) : J {e} 0 = 0 := by simpa using h.diag e 0 0
 

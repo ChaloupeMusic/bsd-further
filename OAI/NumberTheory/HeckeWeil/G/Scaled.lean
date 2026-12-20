@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Beam
 public import OAI.NumberTheory.HeckeWeil.AR.Rescale
@@ -70,8 +71,6 @@ instance : Lat (W.scaled c) where
 
 lemma len_eq (x : W.scaled c A) : len x = factor c * len x.val := rfl
 
-lemma val_shift (x : W.scaled c A) (t) :
-    (shift x t).val = shift x.val (t / factor c) := rfl
 lemma val_anchor (t) : (anchor t : W.scaled c A).val = anchor (t / factor c) := rfl
 lemma val_inf (x y : W.scaled c A) : (x ⊓ y).val = x.val ⊓ y.val := rfl
 lemma val_sup (x y : W.scaled c A) : (x ⊔ y).val = x.val ⊔ y.val := rfl

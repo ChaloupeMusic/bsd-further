@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Base
@@ -162,11 +163,6 @@ lemma scalar_regular (ha : Attain p a) :
 
 lemma regular (ha : Attain p a) : IsRegular (theta p a) := by
   rw [← W.scalar_self (theta p a)]; exact ha.scalar_regular
-
-lemma cancel_p (ha : Attain p a) (h : (p.val : Ainf p) ^ k ∣ theta p a * x) :
-    (p.val : Ainf p) ^ k ∣ x := by
-  rw [← W.scalar_self (theta p a)] at h
-  exact W.scalar_cancel_p _ ha.head_ne _ _ h
 
 lemma deep_scalar_mul (ha : Attain p a) :
     W.Deep k b (W.scalar B (theta p a) * y) ↔ W.Deep k (b - a) y :=

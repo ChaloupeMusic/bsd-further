@@ -155,10 +155,6 @@ def weighLinear (p : X → ℂ) : Amp X →ₗ[ℂ] Amp X where
     weighLinear p A = weigh p A := rfl
 
 
-@[simp] lemma weigh_zero (p : X → ℂ)  :
-    weigh p 0 = 0 :=
-  map_zero (weighLinear p)
-
 lemma Bound.weigh (h : A.Bound C s) (p : X → ℂ) (hr : 0 ≤ C') (b : ∀ x ∈ s, ‖p x‖ ≤ C') :
     (A.weigh p).Bound (C*C') s := by
   refine ⟨mul_nonneg h.nonneg hr,?_⟩

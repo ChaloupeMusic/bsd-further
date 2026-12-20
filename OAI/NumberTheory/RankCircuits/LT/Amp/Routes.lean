@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Integral
@@ -51,7 +52,6 @@ lemma ext_readG {x y : GL2 (Ade K)}
   GL2.ext (ext_place fun v => congrArg a (h v)) (ext_place fun v => congrArg b (h v))
     (ext_place fun v => congrArg c (h v)) (ext_place fun v => congrArg d (h v))
 
-lemma continuous_getG (r : Row) : Continuous (getG r (K := K)) := by fun_prop
 lemma continuous_mapG : Continuous (mapG f) := by fun_prop
 
 @[fun_prop] lemma continuous_postG (r : Row) : Continuous (postG r (K := K)) :=
@@ -70,7 +70,6 @@ variable (x : GL2 (B K r)) (z : B K r) (u : (B K r)ˣ)
 @[simp] lemma postG_diagA : postG r (diagA u) = diagA (postU r u) := by ext : 1 <;> simp
 @[simp] lemma postG_diagD : postG r (diagD u) = diagD (postU r u) := by ext : 1 <;> simp
 @[simp] lemma postG_upper : postG r (upper z) = upper (send r z) := by ext : 1 <;> simp
-@[simp] lemma postG_lower : postG r (lower z) = lower (send r z) := by ext : 1 <;> simp
 
 @[simp] lemma getG_postG : getG r (postG r x) = x := by ext : 1 <;> simp
 
@@ -145,7 +144,6 @@ variable (x : GL2 v.F) (z : v.F) (u : v.Fˣ)
 @[simp] lemma postG_diagA : v.postG (diagA u) = diagA (v.postU u) := by ext : 1 <;> simp
 @[simp] lemma postG_diagD : v.postG (diagD u) = diagD (v.postU u) := by ext : 1 <;> simp
 @[simp] lemma postG_upper : v.postG (upper z) = upper (v.send z) := by ext : 1 <;> simp
-@[simp] lemma postG_lower : v.postG (lower z) = lower (v.send z) := by ext : 1 <;> simp
 
 @[simp] lemma readG_postG : v.readG (v.postG x) = x := by ext : 1 <;> simp
 
@@ -191,7 +189,6 @@ variable (x : GL2 v.F) (z : v.F) (u : v.Fˣ)
 @[simp] lemma postG_diagA : v.postG (diagA u) = diagA (v.postU u) := by ext : 1 <;> simp
 @[simp] lemma postG_diagD : v.postG (diagD u) = diagD (v.postU u) := by ext : 1 <;> simp
 @[simp] lemma postG_upper : v.postG (upper z) = upper (v.send z) := by ext : 1 <;> simp
-@[simp] lemma postG_lower : v.postG (lower z) = lower (v.send z) := by ext : 1 <;> simp
 
 @[simp] lemma readG_postG : v.readG (v.postG x) = x := by ext : 1 <;> simp
 

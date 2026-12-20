@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Line.Action
@@ -56,9 +57,6 @@ theorem square (L M : AG.Line X) {s} (hs : s ∈ (M-L).sects) :
 theorem lift (L M : AG.Line X) {s} (hs : s ∈ (M-L).sects) :
     (R.obj L).lift.Sq (R.obj M).lift (F.map L M s) (F'.map L M s) :=
   ((R.obj L).sq_iff (R.obj M) (F.map_on ..) (F'.map_on ..)).mpr (R.map L M hs)
-
-theorem projector : F'.Acts (i ⊚ p) :=
-  ⟨fun L => (R.obj L).projector, fun L M _ hs => (R.map L M hs).comm⟩
 
 theorem acts {f f'} (h : R.gen.Sq R.gen f f') (hf : F'.Acts f') : F.Acts f :=
   ⟨fun L => (R.obj L).sub (R.obj L) (hf.integral L) h.retype, fun L M _ hs =>

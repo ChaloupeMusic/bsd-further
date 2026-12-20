@@ -75,8 +75,6 @@ lemma side_smul (r : ℝ) : d.side f (r • a) = r • d.side f a :=
 
 @[simp] lemma side_test : d.side f (X,0) = d.test X := charges_zero ..
 
-lemma side_zero : d.side f 0 = d.test 0 := side_test ..
-
 @[simp] lemma side_zero_left : d.side (fun _ => 0) a = d.test a.1 :=
   charges_zero_left ..
 

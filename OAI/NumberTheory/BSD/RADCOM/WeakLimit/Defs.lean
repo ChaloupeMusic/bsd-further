@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Topology.Basic
@@ -39,9 +40,6 @@ lemma inter (hs : ContinuitySet μ s) (ht : ContinuitySet μ t) :
 
 lemma union (hs : ContinuitySet μ s) (ht : ContinuitySet μ t) :
     ContinuitySet μ (s ∪ t) := by simpa only [compl_inter, compl_compl] using (hs.compl.inter ht.compl).compl
-
-lemma sdiff (hs : ContinuitySet μ s) (ht : ContinuitySet μ t) :
-    ContinuitySet μ (s \ t) := hs.inter ht.compl
 
 lemma mono {ν : Measure α} (h : ContinuitySet μ s) (hle : ν ≤ μ) :
     ContinuitySet ν s :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Law
 
@@ -66,10 +67,6 @@ lemma dev_mul (t) : (a * b).dev t = ∫ x, b.dev (t - x) ∂a.μ := by
   rw [dev, a.integral_mul_iter b ((a * b).dev_int t)]
   simp only [dev, show ∀ x y, x + y - t = y - (t - x) by intros; ring]
 
-lemma dev_mul_int (t) : Integrable (fun x ↦ b.dev (t - x)) a.μ := by
-  simpa only [dev, show ∀ x y, x + y - t = y - (t - x) by intros; ring]
-    using (a.prod_int b ((a * b).dev_int t)).integral_prod_left
-
 lemma call_mul_le (s t) :
     (a * b).call (s + t) ≤ a.call s * b.mass + a.mass * b.call t := by
   rw [call, integral_mul _ _ ((a * b).call_int _), call, call,
@@ -84,11 +81,6 @@ lemma put_mul_le (s t) :
     (a * b).put (s + t) ≤ a.put s * b.mass + a.mass * b.put t := by
   simpa only [← reflect_mul, call_reflect, ← neg_add, neg_neg, mass_reflect]
     using a.reflect.call_mul_le b.reflect (-s) (-t)
-
-lemma dev_mul_le (s t) :
-    (a * b).dev (s + t) ≤ a.dev s * b.mass + a.mass * b.dev t := by
-  simp only [← call_add_put]
-  exact (add_le_add (a.call_mul_le b s t) (a.put_mul_le b s t)).trans_eq (by ring)
 
 lemma le_call_mul (s) (ht : b.mass * t ≤ b.moment) :
     a.call s * b.mass ≤ (a * b).call (s + t) := by
@@ -253,10 +245,6 @@ lemma scale_mul_scale {s t : ℝ} (h : 0 ≤ s) :
   unfold scale; rw [Real.toNNReal_mul h, mul_smul, smul_mul_assoc,
     mul_comm a, smul_mul_assoc, mul_comm b]
 
-lemma normalize_mul : (a * b).normalize = a.normalize * b.normalize := by
-  unfold normalize
-  rw [mass_mul, mul_inv, scale_mul_scale a b (inv_nonneg.mpr a.mass_nonneg)]
-
 @[simp] lemma μ_dilate (c) : (a.dilate c).μ = a.μ.map (c * ·) := rfl
 @[simp] lemma mass_dilate (c) : (a.dilate c).mass = a.mass := mass_map ..
 @[simp] lemma moment_dilate (c) : (a.dilate c).moment = c * a.moment := by
@@ -275,23 +263,10 @@ lemma dev_dilate (c t) : (a.dilate c).dev (c * t) = |c| * a.dev t := by
   rw [dilate, dev_map, dev, ← integral_const_mul]
   congr 1; funext x; rw [← mul_sub, abs_mul]
 
-@[simp] lemma dilate_mul (c) : (a * b).dilate c = a.dilate c * b.dilate c :=
-  ext (Measure.map_conv_addMonoidHom (c • AddMonoidHom.id ℝ)
-    (show Measurable (c * ·) by fun_prop))
-
 lemma dilate_neg (c) : a.dilate (-c) = (a.dilate c).reflect := by
   apply ext
   rw [μ_dilate, μ_reflect, μ_dilate, Measure.map_map (by fun_prop) (by fun_prop)]
   simp [Function.comp_def]
-
-@[simp] lemma dilate_dilate (c d) : (a.dilate c).dilate d = a.dilate (d * c) := by
-  apply ext
-  rw [μ_dilate, μ_dilate, μ_dilate, Measure.map_map (by fun_prop) (by fun_prop)]
-  simp [Function.comp_def, mul_assoc]
-
-@[simp] lemma dilate_one : a.dilate 1 = a := by
-  apply ext
-  simp
 
 lemma callLE_dirac (t) (h : a.mass * t ≤ a.moment) : ((dirac t).scale a.mass).CallLE a := by
   intro s

@@ -25,12 +25,6 @@ variable {ι κ : Type*}
 
 /-! ## Forms -/
 
-@[wt] theorem form_iff :
-    W.Form A X ↔ W.Bundle A ∧ W.η.ob A = X :=
-  ⟨fun h => ⟨h.bundle, h.eta⟩, fun h => ⟨h.1, h.2⟩⟩
-
-theorem form_zero : W.Form 0 0 := ⟨W.bundle_zero, W.tor_zero.eta⟩
-
 theorem form_one [W.Strict] : W.Form 1 1 :=
   ⟨W.bundle_one, W.η.ob_one⟩
 
@@ -178,12 +172,6 @@ theorem integral_iff_pr (h : W.Stable s a A) (k : W.Form B X)
   refine ⟨fun g i => (h.pr i).comp g, fun m => ?_⟩
   rw [← s.lift_pr_comp hf]
   exact h.integral_lift k m
-
-theorem integral_iff (h : W.Stable s a A) (k : W.Stable u c B)
-    (hf : f :ₒ s.total ⟶ u.total) :
-    W.Integral A B f ↔ ∀ i j, W.Integral (a i) (c j) (u.pr j ⊚ f ⊚ s.inc i) := by
-  rw [h.integral_iff_inc k.toForm hf]
-  exact forall_congr' fun i => k.integral_iff_pr (h.part i) (by wt)
 
 /-! ## Comparison -/
 

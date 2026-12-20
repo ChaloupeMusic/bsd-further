@@ -89,14 +89,8 @@ section Sum
 variable [Fintype ι] [Fintype κ]
   (p : Pens ι L) (q : Pens κ L) (w : ℝ) (x : L)
 
-@[simp] theorem mass_empty : (empty (L := L)).mass = 0 := by simp [mass]
-@[simp] theorem mass_single : (single w x).mass = w := by simp [mass]
 @[simp] theorem mass_map (f : L → M) : (p.map f).mass = p.mass := rfl
 @[simp] theorem mass_scale : (p.scale w).mass = w * p.mass := by simp [mass, Finset.mul_sum]
-@[simp] theorem mass_append : (p.append q).mass = p.mass + q.mass := by
-  simp [mass, Fintype.sum_sum_type]
-@[simp] theorem mass_push : (p.push w x).mass = p.mass + w := by simp [push]
-@[simp] theorem mass_reindex_equiv (e : κ ≃ ι) : (p.reindex e).mass = p.mass := e.sum_comp _
 
 variable [ValLat L]
 
@@ -135,13 +129,6 @@ theorem Nonneg.loss_mono (hp : p.Nonneg) : Monotone p.loss :=
   fun _ _ h ↦ Finset.sum_le_sum fun i _ ↦
     mul_le_mul_of_nonneg_left (gap_mono_left h (p.tgt i)) (hp i)
 
-theorem Nonneg.loss_sub_le (hp : p.Nonneg) (x y : L) :
-    p.loss x - p.loss y ≤ p.mass * gap x y := by
-  rw [loss_eq, loss_eq, mass, ← Finset.sum_sub_distrib, Finset.sum_mul]
-  refine Finset.sum_le_sum fun i _ ↦ ?_
-  rw [← mul_sub]
-  exact mul_le_mul_of_nonneg_left (sub_le_iff_le_add.mpr (gap_triangle ..)) (hp i)
-
 theorem Nonneg.loss_submod (hp : p.Nonneg) (x y : L) :
     p.loss (x ⊓ y) + p.loss (x ⊔ y) ≤ p.loss x + p.loss y := by
   simp only [loss_eq, ← Finset.sum_add_distrib, ← mul_add]
@@ -155,12 +142,6 @@ theorem Nonneg.loss_change (hp : p.Nonneg) (hw : p.w = q.w) (x : L) :
   rw [← mul_sub]
   exact mul_le_mul_of_nonneg_left
     (sub_le_iff_le_add'.mpr (gap_triangle ..)) (hp i)
-
-theorem Nonneg.loss_ge (hp : p.Nonneg) (hw : p.w = q.w) (ht : p.tgt ≤ q.tgt) (x : L) :
-    q.loss x ≤ p.loss x := by
-  rw [loss_eq, loss_eq, ← hw]
-  exact Finset.sum_le_sum fun i _ ↦
-    mul_le_mul_of_nonneg_left (gap_anti_right x (ht i)) (hp i)
 
 end Nonneg
 
@@ -241,12 +222,6 @@ lemma continuous_iff :
     (hf : Continuous f) (hg : Continuous g) :
     Continuous (fun x ↦ single (f x) (g x)) := continuous_mk
       (continuous_pi (fun _ ↦ hf)) (continuous_pi (fun _ ↦ hg))
-
-@[fun_prop] lemma continuous_scale {f : α → ℝ}
-    (hp : Continuous p) (hf : Continuous f) :
-    Continuous (fun x ↦ (p x).scale (f x)) :=
-  continuous_mk (continuous_pi fun i ↦
-    hf.mul ((continuous_apply i).comp (continuous_w.comp hp))) (continuous_tgt.comp hp)
 
 @[fun_prop] lemma continuous_append {q : α → Pens κ L}
     (hp : Continuous p) (hq : Continuous q) :

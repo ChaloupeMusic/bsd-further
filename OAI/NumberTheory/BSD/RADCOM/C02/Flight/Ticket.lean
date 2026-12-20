@@ -43,13 +43,6 @@ variable {P : Price Site C} {f : Plane → S} {d : ℝ}
 abbrev air (f : Plane → S) (d : ℝ) (Q : OAI.NumberTheory.ExtendedRiemannHypothesis.Price W v) (x : Flight Plane K) : EReal :=
   (x.push f d).device.price Q
 
-lemma Lands.real (h : Lands P f d Q) (x : Flight Plane K)
-    (hx : air f d Q x ≠ ⊤ ∧ air f d Q x ≠ ⊥) :
-    Tendsto (fun k => (x.quote P k).unbotD 0 * d) atTop (𝓝 (air f d Q x).toReal) := by
-  refine ((EReal.tendsto_toReal hx.1 hx.2).comp (h x)).congr fun k => ?_
-  rw [Function.comp_apply, EReal.toReal_mul, EReal.toReal_coe]
-  cases x.quote P k <;> rfl
-
 end Flight
 
 namespace Stamp
@@ -96,55 +89,13 @@ structure Models (i : I) (k : ℕ) (t : AirTicket D K) (u : Ticket D K I) : Prop
   base {C : Tariff K} (P : Price Site C) :
     (t.base.quote P k).unbotD 0 = u.base i P
 
-lemma models_mk (i : I) (k : ℕ) {l : Layout τ} {r : Rows I} {h : ℝ}
-    {x : Flight Plane (r i → K)} {y : Flight Plane (r i × D.Let l → K)}
-    {x' : ∀ j, Gen K (r j)} {y' : ∀ j, Gen K (r j × D.Let l)}
-    (hx : x.gene k = x' i) (hy : y.gene k = y' i) :
-    Models i k ⟨l, r i, h, x, y⟩ ⟨l, r, h, x', y'⟩ where
-  card := congrArg (Sigma.mk l) (congr (congrArg (Gen.contract D.dir h) hx) hy)
-  base P := congrArg (WithBot.unbotD 0)
-    ((Flight.quote_expose P D.dir h x k).trans (congrArg (Gen.exposed P D.dir h) hx))
-
 variable (a : ℝ) {m : List (AirTicket D K)} {l : List (Ticket D K I)} {i : I} {k : ℕ}
-
-lemma card_list (h : List.Forall₂ (Models i k) m l) :
-    (⟨layout m, (board m).gene k⟩ : Sigma (Card K D)) =
-      ⟨Ticket.layout l, D.prodList Ticket.L (fun t => t.card i) l⟩ := by
-  induction h with
-  | nil => rfl
-  | cons hm _ ih =>
-    let f : Sigma (Card K D) → Sigma (Card K D) → Sigma (Card K D) :=
-      fun x y => ⟨_, D.prod x.2 y.2⟩
-    exact congr (congrArg f hm.card) ih
-
-lemma quote_blend {C : Tariff K} (P : Price Site C)
-    (h : List.Forall₂ (Models i k) m l) :
-    (blend a m).quote P k = D.quote P (Ticket.marked a l i) := by
-  rw [blend, Decor.quote_airOpen, Decor.gene_airMark]
-  exact congrArg (fun p : Sigma (Card K D) => D.quote P (D.mark a p.2)) (card_list h)
-
-lemma sum_base {C : Tariff K} (P : Price Site C) (d : ℝ)
-    (h : List.Forall₂ (Models i k) m l) :
-    (m.map fun t => (t.base.quote P k).unbotD 0 * d).sum = (l.map fun t => t.base i P).sum * d := by
-  induction h with
-  | nil => simp
-  | cons hm _ ih => simp only [List.map_cons, List.sum_cons, add_mul, hm.base, ih]
 
 variable {C : Tariff K} {P : Price Site C}
   {S : Type} {f : Plane → S} {d : ℝ} {W : Finset S → ℝ}
   {v : AbsoluteValue K ℝ} {Q : OAI.NumberTheory.ExtendedRiemannHypothesis.Price W v}
 
 open Flight
-
-lemma tendsto_sum (hp : Lands P f d Q)
-    (hb : ∀ t ∈ m, air f d Q t.base ≠ ⊤ ∧ air f d Q t.base ≠ ⊥) :
-    Tendsto (fun k => (m.map fun t => (t.base.quote P k).unbotD 0 * d).sum) atTop
-      (𝓝 (m.map fun t => (air f d Q t.base).toReal).sum) := by
-  induction m with
-  | nil => exact tendsto_const_nhds
-  | cons t m ih =>
-    simp only [List.map_cons, List.sum_cons]
-    exact (hp.real _ (hb _ (.head ..))).add (ih fun _ ht => hb _ (.tail _ ht))
 
 end AirTicket
 end Stamp

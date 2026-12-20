@@ -38,16 +38,6 @@ lemma add (h : FG R M) (g : FG R N) : FG R (M + N) := by
   rw [← mul_add, ← hull_union]
   exact hull R (s.finite_toSet.union t.finite_toSet)
 
-lemma sum {ι : Type*} {s : Finset ι} {f : ι → Span F} (h : ∀ i ∈ s, FG R (f i)) :
-    FG R (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact zero _
-  | @insert _ _ hi ih =>
-    rw [Finset.forall_mem_insert] at h
-    rw [Finset.sum_insert hi]
-    exact add h.1 (ih h.2)
-
 lemma induction {p : Span F → Prop}
     (zero : p 0)
     (step : ∀ ⦃L⦄, FG R L → p L → ∀ x : F, p (R * ⌜x⌝ + L))

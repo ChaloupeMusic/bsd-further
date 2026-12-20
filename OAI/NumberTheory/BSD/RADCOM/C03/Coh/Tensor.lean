@@ -31,10 +31,6 @@ theorem shortExact_mul (h : W.Saturated A U) (B : W.C.Ob) :
     ShortExact (A.incl U * B.id) (A.proj U * B.id) :=
   (A.shortExact U).mul_id_of_flat_tgt (by rw [Ob.tgt_proj]; exact h.bundle.flat) B
 
-theorem shortExact_mul' (h : W.Saturated B V) (A : W.C.Ob) :
-    ShortExact (A.id * B.incl V) (A.id * B.proj V) :=
-  (B.shortExact V).id_mul_of_flat_tgt (by rw [Ob.tgt_proj]; exact h.bundle.flat) A
-
 theorem exchange (h : W.Saturated A U) (v : V ≤ B.full) :
     U * B.full ⊓ A.full * V = U * V := by
   have e := (A.epi_proj U).exchange_ker (by rw [Ob.tgt_proj]; exact h.bundle.flat) v
@@ -100,47 +96,7 @@ theorem charge_mul' (h : W.Saturated B V) (b : W.Bundle B) (u : U ≤ A.full) :
 
 end Saturated
 
-private theorem inf_mul_aux {U' : W.C.Cut}
-    (u : U ≤ A.full) (u' : U' ≤ A.full) (v : V ≤ B.full)
-    (b : W.Bundle B) (m : (A.id * B.incl V).Mono) :
-    (U ⊓ U') * V = U * V ⊓ U' * V := by
-  have h := Arr.inf_mul_im (by rw [Ob.src_incl]; exact (b.sub _).flat) m u u'
-  rwa [Ob.im_incl v] at h
-
-private theorem mul_inf_aux {V' : W.C.Cut}
-    (u : U ≤ A.full) (v : V ≤ B.full) (v' : V' ≤ B.full)
-    (a : W.Bundle A) (m : (B.id * A.incl U).Mono) :
-    U * (V ⊓ V') = U * V ⊓ U * V' := by
-  have h := congrArg (B.swap A).map (W.inf_mul_aux v v' u a m)
-  rwₒ [Ob.map_swap_mul, (B.mono_swap A).map_inf, Ob.map_swap_mul, Ob.map_swap_mul] at h
-  exact h
-
 variable {U' V' : W.C.Cut}
-
-theorem inf_mul (a : W.Bundle A) (b : W.Bundle B)
-    (u : U ≤ A.full) (u' : U' ≤ A.full) (v : V ≤ B.full) :
-    (U ⊓ U') * V = U * V ⊓ U' * V :=
-  W.inf_mul_aux u u' v b (a.flat.mono_id_mul (B.mono_incl _))
-
-theorem mul_inf (a : W.Bundle A) (b : W.Bundle B)
-    (u : U ≤ A.full) (v : V ≤ B.full) (v' : V' ≤ B.full) :
-    U * (V ⊓ V') = U * V ⊓ U * V' :=
-  W.mul_inf_aux u v v' a (b.flat.mono_id_mul (A.mono_incl _))
-
-namespace Saturated
-variable {W}
-
-theorem inf_mul (h : W.Saturated B V) (b : W.Bundle B)
-    (u : U ≤ A.full) (u' : U' ≤ A.full) :
-    (U ⊓ U') * V = U * V ⊓ U' * V :=
-  W.inf_mul_aux u u' h.le b (h.shortExact_mul' A).mono
-
-theorem mul_inf (h : W.Saturated A U) (a : W.Bundle A)
-    (v : V ≤ B.full) (v' : V' ≤ B.full) :
-    U * (V ⊓ V') = U * V ⊓ U * V' :=
-  W.mul_inf_aux h.le v v' a (h.shortExact_mul' B).mono
-
-end Saturated
 
 /-! ## Rational cuts -/
 

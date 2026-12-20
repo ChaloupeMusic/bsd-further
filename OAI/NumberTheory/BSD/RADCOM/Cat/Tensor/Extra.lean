@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Basic
 
@@ -8,10 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Ob
 
 variable {C : Sheet} [C.Tensor]
-
-/-- Tensor-invertible, up to isomorphism. -/
-def Invertible (X : C.Ob) : Prop :=
-  ∃ Y : C.Ob, ∃ f : C.Arr, (f :ₒ X*Y ⟶ 1) ∧ f.Iso
 
 /-- Union (join) of the cylinders on two cuts. For cuts on the displayed objects. -/
 def cross [C.Rectangle] (X Y : C.Ob) (U V : C.Cut) : C.Cut :=

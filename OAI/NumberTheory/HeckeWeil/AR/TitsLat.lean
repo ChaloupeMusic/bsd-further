@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.TitsAxis
@@ -29,8 +30,6 @@ instance : PartialOrder (Tits X) where
   le_refl _ _ := le_rfl
   le_trans _ _ _ h k t := (h t).trans (k t)
   le_antisymm a b h k := by ext t; exact (h t).antisymm (k t)
-
-lemma le_iff {a b : Tits X} : a ≤ b ↔ ∀ t, a t ≤ b t := .rfl
 
 lemma apex_sort (a b : Tits X) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
     dist (a s ⊓ b s) (chord 0 (a t ⊓ b t) (fraction s t)) ^ 2 +
@@ -146,9 +145,5 @@ instance : BT (Tits X) where
   tight a := a.tight_iff.mpr (bt_tight _)
 
 instance : BTCone (Tits X) where
-
-lemma Tits.orderedSolar_evalOne : OrderedSolar (evalOne : Tits X → X) where
-  toAxialSolar := axialSolar_evalOne
-  mono _ _ h := h 1
 
 end OAI.NumberTheory.HeckeWeil.AR

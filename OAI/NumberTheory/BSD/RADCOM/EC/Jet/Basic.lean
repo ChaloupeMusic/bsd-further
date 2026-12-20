@@ -133,10 +133,6 @@ theorem van_iff_seq : E.Van P r s ↔ E.jetSeq P r s = 0 := by
 
 @[simp] theorem van_one : E.Van P 1 s ↔ E.jet P 0 s = 0 := by simp [van_iff]
 
-@[simp] theorem van_zero : E.Van P r 0 := by simp [Van]
-
-theorem van_zAt : E.Van P 1 (E.zAt P) := by simp [Van]
-
 theorem van_zAt_pow : E.Van P r (E.zAt P ^ r) := by simp [Van]
 
 namespace Van

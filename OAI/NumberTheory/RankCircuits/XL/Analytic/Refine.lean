@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Pin
@@ -86,10 +87,6 @@ lemma turn_place (h : XPlace a) (γ) : XPlace (turn a γ) := h.rat _
 
 lemma turn_one (a : AbsoluteValue X ℝ) : turn a 1 = a :=
   DFunLike.ext _ _ fun x => by rw [turn_apply, sgAct_one]
-
-lemma turn_mul (a : AbsoluteValue X ℝ) (γ δ) :
-    turn a (γ*δ) = turn (turn a γ) δ :=
-  DFunLike.ext _ _ fun x => by rw [turn_apply, sgAct_mul, turn_apply, turn_apply]
 
 lemma turn_one_full {x} (hx : x ∈ full 1) (a : AbsoluteValue X ℝ) (γ) :
     turn a γ x = a x := by rw [turn_apply, full_one_iff.mp hx γ]

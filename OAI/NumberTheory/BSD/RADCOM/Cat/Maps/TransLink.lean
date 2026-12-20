@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Trans
 
@@ -38,10 +39,6 @@ theorem cmp_eq {a : D.Arr} (t : a.src = l.tgt)
   apply l.isIso.epi.cancel (by wt) (by wt)
   rw [cmp_iso, e]
 
-@[wt] theorem iso_cmp (h : l.src = m.src) (i : (η.app l.src).Iso) : (η.cmp l m).Iso := by
-  rw [cmp]
-  wt
-
 theorem cmp_natural (h : l.src = m.src) (_h' : l'.src = m'.src)
     (t : f :ₒ l.src ⟶ l'.src) :
     m.arr m' f ⊚ η.cmp l m = η.cmp l' m' ⊚ l.arr l' f := by
@@ -50,11 +47,6 @@ theorem cmp_natural (h : l.src = m.src) (_h' : l'.src = m'.src)
     η.natural_on t l.dom l'.dom,
     comp_assoc (η.cmp l' m'), Link.arr_iso, ← comp_assoc (η.cmp l' m'),
     cmp_iso, comp_assoc]
-
-theorem cmp_link {X} (d : F.Dom X) : η.cmp (F.link X) (G.link X) = η.app X := by
-  have := η.dom d
-  apply cmp_eq _ (by wt)
-  rwₒ [iso_link, comp_id, iso_link, id_comp, src_link]
 
 theorem cmp_plus (h : l.src = m.src) (h' : l'.src = m'.src) :
     η.cmp (l ⊞ l') (m ⊞ m') = η.cmp l m ⊞ η.cmp l' m' := by
@@ -66,14 +58,6 @@ theorem cmp_plus (h : l.src = m.src) (h' : l'.src = m'.src) :
       Link.arr_snd_of]
 
 end
-
-theorem refl_cmp (l l' : F.Link) : (refl F).cmp l l' = l.cmp l' := by
-  rwₒ [cmp, refl_app, id_comp, Link.cmp]
-
-theorem comp_cmp (θ : G.Trans H) (η : F.Trans G) (h : l.src = m.src) (n : H.Link) :
-    (θ.comp η).cmp l n = θ.cmp m n ⊚ η.cmp l m := by
-  apply cmp_eq _ (by wt)
-  rw [comp_assoc, cmp_iso, ← comp_assoc, cmp_iso, comp_app, h, comp_assoc]
 
 section
 variable [C.Tensor] [D.Tensor] [F.Sym] [G.Sym]
@@ -248,8 +232,6 @@ include d i
 theorem rel_pull : η.Rel (η.pull m) m :=
   ⟨src_pull d i, by rwₒ [src_pull, pull, iso_linkOf]⟩
 
-@[wt] theorem tgt_pull : (η.pull m).tgt = m.tgt := (rel_pull d i).tgt
-
 end
 
 theorem IsIso.rel_pull (k : η.IsIso) (d : F.Dom m.src) : η.Rel (η.pull m) m :=
@@ -270,7 +252,6 @@ theorem rel_send : η.Rel l (η.send l) := by
   refine ⟨(src_send i).symm, ?_⟩
   rwₒ [send, iso_linkOf _ (η.dom l.dom), comp_assoc, Iso.inv_comp, comp_id]
 
-@[wt] theorem tgt_send : (η.send l).tgt = l.tgt := (rel_send i).tgt.symm
 end
 
 theorem IsIso.rel_send (k : η.IsIso) (l : F.Link) : η.Rel l (η.send l) :=

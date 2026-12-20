@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.GroupTheory.Perm.ViaEmbedding
@@ -41,7 +42,6 @@ theorem inj (σ : FPerm) : Function.Injective σ := σ.equiv.injective
 @[simp] theorem coe_one : ⇑(1 : FPerm) = id := rfl
 theorem coe_mul (σ τ : FPerm) : ⇑(σ * τ) = σ ∘ τ := rfl
 @[simp] theorem mul_apply (σ τ : FPerm) (i : ℕ) : (σ * τ) i = σ (τ i) := rfl
-@[simp] theorem inv_apply (σ : FPerm) (i : ℕ) : σ⁻¹ (σ i) = i := σ.equiv.symm_apply_apply _
 @[simp] theorem apply_inv (σ : FPerm) (i : ℕ) : σ (σ⁻¹ i) = i := σ.equiv.apply_symm_apply _
 
 /-- Supported on `s`. -/

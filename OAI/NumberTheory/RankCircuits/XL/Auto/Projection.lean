@@ -151,10 +151,4 @@ lemma map_proj_of_local (f : F) (m : ∀ (g : GA) x, f (g • x) = g • f x)
 
 variable (t)
 
-lemma map_proj [TailFinite p Y] (f : F) (m : ∀ (g : GA) x, f (g • x) = g • f x)
-    (x : X) :
-    f (proj p t x) = proj p t (f x) :=
-  (chooseLocal_eq t _ _ ((proj_local t x).map f m)
-    (by rw [← map_sub]; exact (proj_discard t x).map f m)).symm
-
 end OAI.NumberTheory.RankCircuits.XL.Auto

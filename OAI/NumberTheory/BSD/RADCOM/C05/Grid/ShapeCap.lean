@@ -368,9 +368,6 @@ theorem cap_cost (h : s.Point P) (hf : F ⊆ P) (B) :
 
 end Point
 
-theorem Large.cap_le (h : s.Large F P A) (B) : s.cap F A ≤ s.cap P B :=
-  (h.face.cap_mono_tle h.tle).trans_eq (h.point.cap_cost h.subset B)
-
 theorem Critical.cap_eq (h : s.Critical F P A) (B) : s.cap F A = s.cap P B :=
   (h.face.cap_congr h.teq).trans (h.point.cap_cost h.subset B)
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Perm
@@ -34,29 +35,11 @@ lemma tgt_list_ten : (l.ten P).tgt = l.ten (fun i => (P i).tgt) :=
 lemma tgt_ten : (s.ten P).tgt = s.ten (fun i => (P i).tgt) :=
   tgt_list_ten s.toList P
 
-lemma b_list_ten : (l.ten P).b = l.ten (fun i => (P i).b) :=
-  ten_map b rfl (fun _ _ => rfl) _ _
-
-lemma b_ten : (s.ten P).b = s.ten (fun i => (P i).b) :=
-  b_list_ten s.toList P
-
-lemma n_list_ten : (l.ten P).n = l.ten (fun i => (P i).n) :=
-  ten_map n rfl (fun _ _ => rfl) _ _
-
-lemma n_ten : (s.ten P).n = s.ten (fun i => (P i).n) :=
-  n_list_ten s.toList P
-
 lemma src_list_ten : (l.ten P).src = l.ten (fun i => (P i).src) :=
   ten_map src rfl (fun _ _ => rfl) _ _
 
 lemma src_ten : (s.ten P).src = s.ten (fun i => (P i).src) :=
   src_list_ten s.toList P
-
-lemma g_list_ten : (l.ten P).g = l.ten (fun i => (P i).g) :=
-  ten_map g rfl (fun _ _ => rfl) _ _
-
-lemma g_ten : (s.ten P).g = s.ten (fun i => (P i).g) :=
-  g_list_ten s.toList P
 
 end
 
@@ -231,24 +214,6 @@ lemma SliceOK.ten_univ [Fintype I] (h : ∀ i, (P i).SliceOK (c i)) :
 variable (P)
 
 section
-variable [Shifted L]
-
-lemma Same.shift_list_ten (l : List I) (t : I → ℝ) :
-    ((l.ten P).shift (l.map t).sum).Same (l.ten (fun i => (P i).shift (t i))) := by
-  induction l with
-  | nil =>
-    simp only [List.ten_nil, List.map_nil, List.sum_nil, shift_zero]
-    exact .refl _
-  | cons i l ih =>
-    simp only [List.ten_cons, List.map_cons, List.sum_cons]
-    exact (shift_mul ..).trans (Same.mul (.refl _) ih)
-
-lemma Same.shift_ten (s : Finset I) (t : I → ℝ) :
-    ((s.ten P).shift (∑ i ∈ s, t i)).Same (s.ten (fun i => (P i).shift (t i))) := by
-  simpa using Same.shift_list_ten P s.toList t
-end
-
-section
 
 lemma Isom.route {l k : List I} {g} (h : Route (fun i => (P i).base) l k g) :
     (l.ten P).Isom (k.ten P) g := by
@@ -273,10 +238,6 @@ lemma Isom.route_of {l k : List I} {g} (h : Route X l k g) :
     (l.ten P).Isom (k.ten P) g :=
   Isom.route P (h.congr fun i _ => (hx i).symm)
 
-lemma Isom.weave {l k : List I} (h : l.Perm k) (hl : l.Nodup) :
-    (l.ten P).Isom (k.ten P) (weave X l k) :=
-  route_of hx (route_weave _ h hl)
-
 variable [Fintype I] {J K : Type*} [Fintype J] [Fintype K]
 
 lemma Isom.reTen (e : J ≃ I) :
@@ -293,11 +254,6 @@ lemma Isom.groupTen (e : J × K ≃ I) :
     (univ.ten P).Isom (univ.ten (fun j => univ.ten (fun k => P (e (j,k)))))
       (Ob.groupTen X e) := by
   simpa using route_of hx (Ob.route_groupTen X e)
-
-lemma Isom.groupTen' {κ : J → Type*} [∀ j, Fintype (κ j)] (e : (Σ j, κ j) ≃ I) :
-    (univ.ten P).Isom (univ.ten (fun j => univ.ten (fun k => P (e ⟨j,k⟩))))
-      (Ob.groupTen' X e) := by
-  simpa using route_of hx (Ob.route_groupTen' X e)
 
 end
 end OAI.NumberTheory.BSD.RADCOM.Diag.Pack

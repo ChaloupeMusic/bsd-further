@@ -160,9 +160,6 @@ theorem comap_stable (hv : FanStable ⊥ Y.full a Q v) :
   rintro x y ⟨_, _, _, _, hj, hd, he, ht, rfl, rfl⟩
   exact (h.splitMap hj hd he ht).comap_splits (hv.splits (.mk hj hd he ht))
 
-theorem im_stable : FanStable ⊥ Y.full a Q f.im :=
-  Arr.map_full h.typed.src ▸ h.map_stable h.source.stable_hi
-
 theorem ker_stable : FanStable ⊥ X.full a P f.ker :=
   h.comap_stable h.target.stable_lo
 
@@ -213,31 +210,6 @@ theorem comap_of_mono (hm : f.Mono) (i b) :
 
 end Packet
 
-section Meet
-
-variable [Infinite Λ]
-
-theorem exists_splitMap_packetMeet (s d) :
-    ∃ y z, SplitMap X Y f (packetMeet X.full P s d) y (packetMeet Y.full Q s d) z ∧
-      FanPair X.full a P (packetMeet X.full P s d) y ∧
-      FanPair Y.full a Q (packetMeet Y.full Q s d) z := by
-  obtain ⟨i,hi⟩ := Infinite.exists_notMem_finset s
-  have hp := h.source.pair_packetMeet d hi
-  have hq := h.target.pair_packetMeet d hi
-  exact ⟨_, _, ⟨h.typed, h.source.compl hp, h.target.compl hq, h.map_packetMeet_le ..,
-    h.map_le ..⟩, hp, hq⟩
-
-theorem map_inf_packetMeet (hu : FanStable ⊥ X.full a P u) (s d) :
-    f.map (u ⊓ packetMeet X.full P s d) = f.map u ⊓ packetMeet Y.full Q s d := by
-  obtain ⟨_, _, hs, hp, _⟩ := h.exists_splitMap_packetMeet s d
-  exact hs.map_inf (hu.splits hp)
-
-theorem map_packetMeet (s d) :
-    f.map (packetMeet X.full P s d) = f.im ⊓ packetMeet Y.full Q s d := by
-  obtain ⟨_, _, hs, _, _⟩ := h.exists_splitMap_packetMeet s d
-  exact hs.map
-
-end Meet
 end FanMap
 
 namespace FanFamMap
@@ -264,28 +236,10 @@ theorem comap_stable (hv : FamStable ⊥ Y.full s a Q v) :
   ⟨⟨bot_le, h.typed.src ▸ f.comap_le_full _⟩,
     fun hi => (h.fan hi).comap_stable (hv.stable hi)⟩
 
-theorem im_stable : FamStable ⊥ Y.full s a Q f.im :=
-  Arr.map_full h.typed.src ▸ h.map_stable h.source.stable_hi
-
 theorem ker_stable : FamStable ⊥ X.full s a P f.ker :=
   h.comap_stable h.target.stable_lo
 
 variable [Nontrivial Λ]
-
-theorem map_inf_packetRect (hu : FamStable ⊥ X.full s a P u) (hs : ↑S ⊆ s) (g d) :
-    f.map (u ⊓ packetRect ⊥ P S g d) = f.map u ⊓ packetRect ⊥ Q S g d := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp
-  | @insert i S hn ih =>
-    rw [Finset.coe_insert, Set.insert_subset_iff] at hs
-    have hi := hs.1
-    have hp := h.source.packetRect_stable hi (h.source.stable_lo.stable hi) hs.2 hn g d
-    have hq := h.target.packetRect_stable hi (h.target.stable_lo.stable hi) hs.2 hn g d
-    rw [packetRect_insert, packetRect_insert, sup_comm (P ..), sup_comm (Q ..),
-      (h.source.fan hi).inf_sup_left (hu.stable hi) hp,
-      (h.target.fan hi).inf_sup_left ((h.map_stable hu).stable hi) hq,
-      f.map_sup, (h.fan hi).map_inf (hu.stable hi), ih hs.2]
 
 theorem comap_packetRect_base (hv : FamStable ⊥ Y.full s a Q v) (hs : ↑S ⊆ s) (g d) :
     f.comap (packetRect v Q S g d) = packetRect (f.comap v) P S g d := by
@@ -298,23 +252,6 @@ theorem comap_packetRect_base (hv : FamStable ⊥ Y.full s a Q v) (hs : ↑S ⊆
     have hq := h.target.packetRect_stable hi (hv.stable hi) hs.2 hn g d
     rw [packetRect_insert, packetRect_insert, sup_comm (Q ..), sup_comm (P ..),
       (h.fan hi).comap_sup hq, ih hs.2]
-
-theorem comap_sup_packetRect (hv : FamStable ⊥ Y.full s a Q v) (hs : ↑S ⊆ s) (g d) :
-    f.comap (v ⊔ packetRect ⊥ Q S g d) = f.comap v ⊔ packetRect ⊥ P S g d := by
-  rw [← packetRect_base bot_le, ← packetRect_base bot_le]
-  exact h.comap_packetRect_base hv hs g d
-
-theorem map_packetRect (hs : ↑S ⊆ s) (g d) :
-    f.map (packetRect ⊥ P S g d) = f.im ⊓ packetRect ⊥ Q S g d := by
-  have hh := h.map_inf_packetRect h.source.stable_hi hs g d
-  rw [inf_eq_right.mpr (h.source.packetRect_le_hi bot_le hs ..),
-    Arr.map_full h.typed.src] at hh
-  exact hh
-
-theorem comap_packetRect (hs : ↑S ⊆ s) (g d) :
-    f.comap (packetRect ⊥ Q S g d) = f.ker ⊔ packetRect ⊥ P S g d := by
-  simpa only [bot_sup_eq, Arr.comap_bot] using
-    h.comap_sup_packetRect h.target.stable_lo hs g d
 
 end FanFamMap
 

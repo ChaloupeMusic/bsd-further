@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Width
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Coords
@@ -61,9 +62,6 @@ lemma Diagonal.ext (ha : A.Diagonal) (hb : B.Diagonal)
 
 lemma Diagonal.diagPart (h : A.Diagonal) : A.diagPart = A :=
   (diagPart_diagonal A).ext h (by simp)
-
-@[simp] lemma diagPart_eq_self : A.diagPart = A ↔ A.Diagonal :=
-  ⟨fun h => h ▸ diagPart_diagonal A, Diagonal.diagPart⟩
 
 lemma diagPart_eq_diag [Finite ι] (A : HMat ι) :
     A.diagPart = diag A.diagonal := by

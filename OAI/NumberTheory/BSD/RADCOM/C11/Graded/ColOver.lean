@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.Ultra
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.Endpoint
@@ -248,19 +249,6 @@ theorem ColOver.tensorLeft (h : l.ColOver m a A e) (g : k.Endpoints y Y) :
 theorem Col.tensorLeft (h : l.Col m a A) (g : k.Endpoints y Y) :
     (k*l).Col (k*m) (fun i => (a i).tensorLeft (y i)) (A.tensorLeft Y) :=
   (h.choose_spec.tensorLeft g).col
-
-theorem ColOver.tensorRight (h : l.ColOver m a A e) (g : k.Endpoints y Y) :
-    (l*k).ColOver (m*k) (fun i => (a i).tensorRight (y i)) (A.tensorRight Y) e where
-  baseSrc := (h.base.tensor g).src
-  baseTgt := (h.base.tensor g).tgt
-  src := (h.ends.tensor g).src
-  tgt := (h.ends.tensor g).tgt
-  inc j := (h.inc j).mul g.id
-  pr j := (h.pr j).mul g.id
-
-theorem Col.tensorRight (h : l.Col m a A) (g : k.Endpoints y Y) :
-    (l*k).Col (m*k) (fun i => (a i).tensorRight (y i)) (A.tensorRight Y) :=
-  (h.choose_spec.tensorRight g).col
 
 variable {b : ∀ i, (y i).Col} {B : Y.Col} {d : ∀ i, B.I ≃ (b i).I}
 

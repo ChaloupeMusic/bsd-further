@@ -172,11 +172,6 @@ theorem axisInsert_axis :
 @[expose] def axisFrame : Frame E.world (Fin n) :=
   (((color i).curve E).bandFrame n).along (E.axis KB color i) (E.axisInsert i)
 
-theorem axisFrame_sec (j) :
-    (E.axisFrame i n).sec j =
-      (E.axis KB color i).comap (((color i).curve E).band KB n j) := by
-  rw [axisFrame, Frame.along_sec, bandFrame_sec]
-
 theorem axisFrame_synth (x) :
     (E.axisFrame i n).synth x =
       (E.axis KB color i).comap (((color i).curve E).bandSec KB n x) := by

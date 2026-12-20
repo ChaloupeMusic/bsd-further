@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.NFlag.Basic
 import OAI.NumberTheory.ShaFiniteness.Flags.Convex
@@ -30,11 +31,6 @@ protected theorem add_le_add (hx : x ≤ z) (hy : y ≤ w) (h : x.host = y.host)
   have := host_eq hx; have hw := host_eq hy
   flag_at x.host at hx hy ⊢
   exact cadd_mono hx hy
-
-theorem smul_mono (hx : x ≤ y) (a : ℝ) : a • x ≤ a • y := by
-  have := host_eq hx
-  flag_at x.host at hx ⊢
-  exact dil_mono a hx
 
 protected theorem shift_mono (hx : x ≤ y) (a : ℝ) : x.shift a ≤ y.shift a := by
   have := host_eq hx
@@ -134,12 +130,6 @@ theorem InCap.cut_top (hx : x.InCap a b) (hc : c ≤ a) : x.cut c = x.host.full 
 theorem InCap.cut_bot (hx : x.InCap a b) (hc : b < c) : x.cut c = ⊥ := by
   flag_at x.host at hx ⊢
   rw [hx.cut_bot hc]; rfl
-
-theorem inCap_indic (X : C.Ob) (U : C.Cut) : (X.indic U).InCap 0 1 := by
-  flag_at X; exact inCap_ind _
-
-protected theorem inCap_clip (x : C.NFlag) (h : a ≤ b) : (x.clip a b).InCap a b := by
-  flag_at x.host; exact inCap_clip _ h
 
 end Cap
 
@@ -312,9 +302,6 @@ section Distances
 @[simp] theorem d₁_self (x : C.NFlag) : x.d₁ x = 0 := by
   flag_at x.host; exact d1_self _
 
-theorem d₁_nonneg (x y : C.NFlag) : 0 ≤ x.d₁ y := by
-  flag_at x.host; exact d1_nonneg _ _
-
 theorem d₁_comm (h : x.host = y.host) : x.d₁ y = y.d₁ x := by
   flag_at x.host; exact d1_comm ..
 
@@ -342,10 +329,6 @@ theorem d₂_comm (h : x.host = y.host) : x.d₂ y = y.d₂ x := by
 theorem d₂_triangle (h : x.host = y.host) (h' : x.host = z.host) :
     x.d₂ z ≤ x.d₂ y + y.d₂ z := by
   flag_at x.host; exact dist_triangle ..
-
-theorem d₂_shift (h : x.host = y.host) (a : ℝ) :
-    (x.shift a).d₂ (y.shift a) = x.d₂ y := by
-  flag_at x.host; exact dist_shift ..
 
 theorem d₂_smul (h : x.host = y.host) (ha : 0 ≤ a) :
     (a • x).d₂ (a • y) = a * x.d₂ y := by

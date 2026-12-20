@@ -38,36 +38,11 @@ lemma pow_mem (hs : s ∈ T.H W) (n : ℕ) : s ^ n ∈ T.H (n • W) := by
   | zero => simpa using T.one_mem
   | succ n ih => rw [pow_succ, succ_nsmul]; exact T.mul_mem ih hs
 
-lemma prod_mem {ι : Type*} {I : Finset ι} {s : ι → T.A} {W : ι → HMat ℕ}
-    (h : ∀ i ∈ I, s i ∈ T.H (W i)) :
-    ∏ i ∈ I, s i ∈ T.H (∑ i ∈ I, W i) := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => simpa using T.one_mem
-  | @insert i I hi ih =>
-      rw [Finset.prod_insert hi, Finset.sum_insert hi]
-      exact T.mul_mem (h i (Finset.mem_insert_self ..))
-        (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
-lemma allowed_of_ne_bot (h : T.H W ≠ ⊥) : W.Allowed :=
-  let ⟨_,hs,nz⟩ := (Submodule.exists_mem_ne_zero_of_ne_bot h)
-  T.allowed hs nz
-
-lemma H_eq_bot (h : ¬W.Allowed) : T.H W = ⊥ :=
-  not_ne_iff.mp (mt T.allowed_of_ne_bot h)
-
 lemma pts_nonempty : T.pts.Nonempty := by
   by_contra! h
   exact (one_ne_zero : (1:T.A) ≠ 0) (T.pts_ext (by simp [h]))
 
 end Basic
-
-lemma nonneg_of_ne_bot [T.Laws] (h : T.H W ≠ ⊥) : 0 ≤ W :=
-  let ⟨_,hs,nz⟩ := (Submodule.exists_mem_ne_zero_of_ne_bot h)
-  T.nonneg hs nz
-
-lemma H_eq_bot_of_not_nonneg [T.Laws] (h : ¬0 ≤ W) : T.H W = ⊥ :=
-  not_ne_iff.mp (mt T.nonneg_of_ne_bot h)
 
 section Kunneth
 

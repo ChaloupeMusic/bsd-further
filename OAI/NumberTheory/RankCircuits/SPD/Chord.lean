@@ -269,11 +269,6 @@ theorem dsq_inv : p⁻¹.dsq q⁻¹ = p.dsq q := by
 
 theorem exp_logdet : Real.exp p.logdet = p.mat.det := Real.exp_log p.det_pos
 
-@[simp] theorem logdet_one : (1 : SPD n).logdet = 0 := by simp [logdet]
-
-theorem logdet_inv : p⁻¹.logdet = -p.logdet := by
-  simp [logdet, mat_inv, Real.log_inv]
-
 theorem logdet_pull (g : GL n ℝ) :
     (p.pull g).logdet = 2 * Real.log g.val.det + p.logdet := by
   rw [logdet, logdet, mat_pull, det_mul, det_mul, det_transpose]

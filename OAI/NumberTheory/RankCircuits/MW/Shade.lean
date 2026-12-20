@@ -38,4 +38,3 @@ theorem max (p : Shade x a) (q : Shade y b) :
 theorem mul (p : Shade x a) (q : Shade y b) : Shade (x*y) (a*b) := by
   have := p.2.mul q.2 (by rtrop) (by rtrop)
   rtrop
-theorem square (p : Shade x a) : Shade (x^2) (a^2) := by rw [sq,sq]; exact p.mul p

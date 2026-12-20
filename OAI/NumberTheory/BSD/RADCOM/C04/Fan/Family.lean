@@ -74,10 +74,6 @@ variable (x F S T g f)
 
 @[simp] theorem self_le_packetRect : x ≤ packetRect x F S g f := self_le_fjoin ..
 
-theorem le_packetRect {S : Finset ι} (hi' : i ∈ S) :
-    F i (g i) (f i) ≤ packetRect x F S g f :=
-  le_fjoin x (fun i => F i (g i) (f i)) hi'
-
 @[simp] theorem packetRect_empty : packetRect x F ∅ g f = x := rfl
 
 @[simp] theorem packetRect_insert [DecidableEq ι] (i : ι) :
@@ -89,14 +85,6 @@ theorem le_packetRect {S : Finset ι} (hi' : i ∈ S) :
   fjoin_singleton ..
 
 variable {x F S T g f}
-
-theorem packetRect_sup (x y : L) :
-    packetRect (x ⊔ y) F S g f = x ⊔ packetRect y F S g f :=
-  fjoin_sup_left ..
-
-theorem packetRect_base (h : y ≤ x) :
-    packetRect x F S g f = x ⊔ packetRect y F S g f := by
-  rw [← packetRect_sup, sup_eq_left.mpr h]
 
 namespace FamStable
 

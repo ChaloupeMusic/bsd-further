@@ -64,10 +64,6 @@ lemma fits_incl (x : F b.Product) : b.Fits (b.incl x) := by
   rw [cut_incl]
   apply split_assembleCut
 
-lemma isometry_incl : Isometry b.incl := by
-  refine Isometry.of_dist_eq fun x y => (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ?_
-  exact (b.embed_assembleCut.dist_push_sq x y).trans (one_mul _)
-
 @[simp] lemma restr_incl (i : ι) (x : F b.Product) :
     restr (b.block i) (b.incl x) = WProd.get x i := by
   refine cut_ext fun t => Subtype.ext ?_
@@ -77,10 +73,6 @@ lemma isometry_incl : Isometry b.incl := by
     restr (b.block i) (b.mix x) = restr (b.block i) (x i) := by
   refine cut_ext fun t => Subtype.ext ?_
   rw [coe_cut_restr, cut_mix, block_inf_glue, coe_cut_restr]
-
-@[simp] lemma restr_add (x : F L) (s : ι → ℝ) (i : ι) :
-    restr (b.block i) (b.add x s) = shift (restr (b.block i) x) (s i) := by
-  simp [add]
 
 @[simp] lemma restr_flag (s : ι → ℝ) (i : ι) :
     restr (b.block i) (b.flag s) = anchor (s i) := by
@@ -192,39 +184,12 @@ lemma Fits.dil (hx : b.Fits x) (s : ℝ) : b.Fits (dil s x) := by
     b.embed_assembleCut.toPush.push_dil s x]
   apply fits_incl
 
-lemma Fits.clip (hx : b.Fits x) (s t : ℝ) : b.Fits (clip x s t) := by
-  obtain ⟨x, rfl⟩ := hx.exists_incl
-  rw [← show b.incl (clip x s t) = clip (b.incl x) s t from
-    b.embed_assembleCut.toPush.push_clip x s t]
-  apply fits_incl
-
 end
 
 lemma mix_cadd {x y : ι → F L} (hx : ∀ i, b.Fits (x i)) (hy : ∀ i, b.Fits (y i)) :
     b.mix (fun i => cadd (x i) (y i)) = cadd (b.mix x) (b.mix y) := by
   refine (b.fits_mix _).ext_restr ((b.fits_mix _).cadd (b.fits_mix _)) fun i => ?_
   simp only [(b.fits_mix _).restr_cadd (b.fits_mix _), restr_mix, (hx i).restr_cadd (hy i)]
-
-section
-variable {x y : F L} {b}
-
-lemma Fits.add_eq_cadd (hx : b.Fits x) (s : ι → ℝ) :
-    b.add x s = OAI.NumberTheory.HeckeWeil.AR.cadd x (b.flag s) := by
-  simpa [add, hx.mix_const, flag] using b.mix_cadd (fun _ => hx) (fun i => b.fits_anchor (s i))
-
-lemma Fits.dist_add (hx : b.Fits x) (hy : b.Fits y) (s : ι → ℝ) :
-    dist (b.add x s) (b.add y s) = dist x y := by
-  refine (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ?_
-  rw [(b.fits_add _ _).dist_sq (b.fits_add _ _), hx.dist_sq hy]
-  simp
-
-end
-
-lemma add_anchor (t : ℝ) (s : ι → ℝ) : b.add (anchor t) s = shift (b.flag s) t := by
-  rw [(b.fits_anchor _).add_eq_cadd, anchor_cadd]
-
-lemma mono_add (s : ι → ℝ) : Monotone (fun x => b.add x s) :=
-  fun _ _ h => b.mono_mix fun _ => shift_mono _ h
 
 lemma size_flag_sq (s : ι → ℝ) :
     size (b.flag s) ^ 2 = ∑ i, len (b.block i) * s i ^ 2 := by

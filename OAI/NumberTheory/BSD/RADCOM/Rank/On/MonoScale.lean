@@ -86,25 +86,5 @@ theorem gap_le (hs : IsValOn c d s) (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
     (hs.mono (h.mem (inf_mem_Icc hx hy)) (inf_mem_Icc (h.mem hx) (h.mem hy))
       (h.inf_le hx hy)) _
 
-theorem dist_le (hs : IsValOn c d s) (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
-    rankDist s (f x) (f y) ≤ k * rankDist r x y := by
-  rw [rankDist, rankDist, ← h.sub (sup_mem_Icc hx hy) (inf_mem_Icc hx hy)]
-  exact sub_le_sub
-    (hs.mono (sup_mem_Icc (h.mem hx) (h.mem hy)) (h.mem (sup_mem_Icc hx hy))
-      (h.le_sup hx hy))
-    (hs.mono (h.mem (inf_mem_Icc hx hy)) (inf_mem_Icc (h.mem hx) (h.mem hy))
-      (h.inf_le hx hy))
-
-theorem inf_of_sup (hr : IsValOn a b r) (hs : IsStrictOn c d s)
-    (hx : x ∈ Icc a b) (hy : y ∈ Icc a b)
-    (sup : f (x ⊔ y) = f x ⊔ f y) :
-    f (x ⊓ y) = f x ⊓ f y := by
-  apply hs.eq_of_le (h.mem (inf_mem_Icc hx hy)) (inf_mem_Icc (h.mem hx) (h.mem hy))
-    (h.inf_le hx hy)
-  have hsu := h.scale (sup_mem_Icc hx hy)
-  rw [sup] at hsu
-  linarith only [hsu, congrArg (k * ·) (hr.val hx hy), hs.val (h.mem hx) (h.mem hy),
-    h.scale hx, h.scale hy, h.scale (inf_mem_Icc hx hy)]
-
 end MonoScaleOn
 end OAI.NumberTheory.BSD.RADCOM

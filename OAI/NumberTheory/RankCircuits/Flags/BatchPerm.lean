@@ -26,19 +26,6 @@ namespace Pt
 
 variable (X Y : (V.batch I).Pt) (a : g.R)
 
-theorem batch_tr : X.tr = ravg fun i => (X.atIdx i).tr := rfl
-
-theorem batch_owe :
-    X.owe Y a = ravg fun i => (X.atIdx i).owe (Y.atIdx i) a := by
-  rw [owe,batch_tr,batch_tr,← ravg_sub.{0}]
-  · rfl
-  all_goals legal
-
-theorem batch_d₁ : X.d₁ Y = ravg fun i => (X.atIdx i).d₁ (Y.atIdx i) := by
-  rw [d₁,batch_owe,batch_owe,← ravg_add.{0}]
-  · rfl
-  all_goals legal
-
 theorem batch_norm_sq : X.norm ^ 2 = ravg fun i => (X.atIdx i).norm ^ 2 := by
   simp_rw [← pair_self]
   exact X.batch_pair X
@@ -78,11 +65,6 @@ def shuffle (V : A.Obj) (e : HEquiv I J) : (V.batch I).Iso (V.batch J) where
 
 @[simp] theorem atIdx_shuffle (e : HEquiv I J) (x : (V.batch I).Pt) (j : J) :
     (V.shuffle e x).atIdx j = x.atIdx (hsymm e j) := rfl
-
-@[legal] theorem legal_shuffle :
-    Legal (fun (V : A.Obj) (e : HEquiv I J) => V.shuffle e) := by
-  legal_intro K v hv e he
-  apply Iso.plot <;> dsimp only [shuffle] <;> unfold shuffleMap <;> rich
 
 end Obj
 

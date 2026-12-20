@@ -153,12 +153,6 @@ lemma cap (x : W.G.Cut) (t : ℝ) :
 
 end CapMono
 
-lemma Bundle.cap_map {j : W.C.Arr} (hB : W.Bundle B)
-    (hj : j :ₒ A ⟶ B) (m : j.Mono) (sat : W.Saturated B j.im)
-    (x : W.G.Cut) (t : ℝ) :
-    W.cap B ((W.η.arr j).map x) t = W.cap A x t :=
-  (hB.capMono hj m sat).cap x t
-
 lemma restrict_le_full (W : Coh) (A : W.C.Ob) :
     (W.D A).restrict (· ≤ (W.η.ob A).full) = W.D A :=
   Deg.ext (fun _ => and_iff_left_of_imp (fun hx => (show W.Reg _ _ from hx).le))
@@ -180,12 +174,6 @@ lemma P (p : Pens ι W.G.Cut) (t : ℝ) :
 lemma cap_comap (y : W.G.Cut) (t : ℝ) :
     W.cap A (f.comap y) t = W.cap B y t := by
   rw [← h.cap,f.map_comap,h.iso.epi.im,h.on.tgt,inf_comm,cap_inf_full]
-
-lemma pinCost (hx : x ≤ (W.η.ob A).full) (t s : ℝ) :
-    (W.D B).pinCost (f.map x) t s = (W.D A).pinCost x t s := by
-  have l : x ≤ f.src.full := by rwa [h.on.src]
-  rw [Deg.pinCost, Deg.pinCost, h.iso.mono.len_map l, ← h.P (.single _ x)]
-  rfl
 
 end Isom
 end Coh

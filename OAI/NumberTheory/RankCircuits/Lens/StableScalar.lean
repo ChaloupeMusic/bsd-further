@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.VertAction
@@ -55,14 +56,6 @@ theorem of_whole (h : VertAction z v) (gd : g ≤ z.d)
   obtain ⟨c, cw, cost, leak⟩ := h.leak_le_whole x (by trop) U
   rw [Sub.leAt_eye]
   rtrop [((v (z.scalar x)).image U).leak_nonneg U,(stable c cw (by trop)).tiny]
-
-theorem image_eq (s : ScalarStableFor z v g U)
-    (h : VertAction z v) (gd : g ≤ z.d)
-    {c : z.k.K} (m : g.Mod (z.price (z.scalar c))) (p : c ≠ 0) :
-    (v (z.scalar c)).image U ≡ₐ[g] U := by
-  refine (s c m).eq_of_approx_dim ?_
-  rw [(h.scalar_bijective (by trop) p).1.dim_image]
-  trop
 
 theorem pow (s : ScalarStableFor z v g U)
     {p : HPrime} {e : ℤˢ} (m : g.Mod (z.fare p e)) :

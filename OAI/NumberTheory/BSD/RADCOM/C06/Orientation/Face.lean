@@ -52,8 +52,6 @@ lemma mem_supp (i) : i ∈ e.supp ↔ i = e.a ∨ i = e.b := by simp [supp]
 @[simp] lemma a_mem : e.a ∈ e.supp := (e.mem_supp _).mpr (.inl rfl)
 @[simp] lemma b_mem : e.b ∈ e.supp := (e.mem_supp _).mpr (.inr rfl)
 
-@[simp] lemma card_supp : e.supp.card = 2 := by simp [supp,e.ne]
-
 @[simp] lemma supp_rv : e.rv.supp = e.supp := by
   ext; simp [mem_supp, or_comm]
 
@@ -62,9 +60,6 @@ lemma mem_supp (i) : i ∈ e.supp ↔ i = e.a ∨ i = e.b := by simp [supp]
 
 lemma disjoint_left {s : Finset ℕ} : Disjoint e.supp s ↔ e.a ∉ s ∧ e.b ∉ s := by
   simp [supp]
-
-lemma disjoint_right {s : Finset ℕ} : Disjoint s e.supp ↔ e.a ∉ s ∧ e.b ∉ s :=
-  disjoint_comm.trans e.disjoint_left
 
 lemma exists_axis (c : Color) (s : Finset ℕ) : ∃ i, color i = c ∧ i ∉ s := by
   have h : Set.Infinite {i | color i = c} :=
@@ -107,12 +102,6 @@ lemma perm_outside {i} (hi : i ∉ e.supp) (hi' : i ∉ f.supp) : e.perm f i = i
   have h := Equiv.swap_apply_of_ne_of_ne hi.1 hi'.1
   exact Eq.trans (Equiv.swap_apply_of_ne_of_ne ((swap e.a f.a).injective.ne hi.2)
     (h.symm ▸ hi'.2)) h
-
-private lemma color_swap {a b} (h : color a = color b) (i) :
-    color (swap a b i) = color i := by
-  rw [Equiv.swap_apply_def]
-  split_ifs <;> simp_all
-
 
 namespace Maps
 

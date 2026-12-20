@@ -208,9 +208,6 @@ lemma sum_dNu : ∑ i, (f i).dNu = I.dNu := Partition.sum_dNu p I.lo_lt_hi.le
 lemma sum_mass (h : ℝ) : ∑ i, ((f i).box h).mass = (I.box h).mass := by
   simp only [Box.mass, h_box, band_box, ← Finset.mul_sum, p.sum_ell]
 
-lemma sum_vol (h : ℝ) : ∑ i, ((f i).box h).vol = (I.box h).vol := by
-  simp only [Box.vol, h_box, band_box, ← Finset.mul_sum, p.sum_dNu]
-
 omit p
 
 lemma sum_withBand_mass {B : Box} (q : B.band.Subdivision f) :
@@ -285,11 +282,6 @@ lemma exists_partition_fine (a b : ℝ) (d : 0 < δ) :
       (min_le_of_left_le (min_le_right ..))
   exact ⟨_, inferInstance, f, p, fun i ↦
     (fe i).trans_le (ehi.trans (min_le_of_left_le (min_le_left ..)))⟩
-
-lemma exists_partition (a b : ℝ) :
-    ∃ (ι : Type) (_ : Fintype ι) (f : ι → Band), Partition a b f :=
-  let ⟨_,inst,_,p,_⟩ := exists_partition_fine a b zero_lt_one
-  ⟨_,inst,_,p⟩
 
 lemma exists_subdivision_fine (I : Band) (d : 0 < δ) :
     ∃ (ι : Type) (_ : Fintype ι) (f : ι → Band), I.Subdivision f ∧ ∀ i, (f i).ell ≤ δ :=

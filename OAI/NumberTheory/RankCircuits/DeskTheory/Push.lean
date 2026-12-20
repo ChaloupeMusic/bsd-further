@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Config.Basic
@@ -118,9 +119,6 @@ lemma shift (h : Push x y z) (s t : ℝ) :
   intro r hr
   rw [scale_shift, scale_shift, ← mean hr s t]
   exact mix_shift (h r hr) ..
-
-lemma shift_left (h : Push x y z) (s : ℝ) : Push (Config.shift s x) y (Config.shift s z) := by
-  simpa using h.shift s 0
 
 lemma core (f : α → β) (s t : ℝ) :
     Push (record (K := K) (S.core s) f) (record (S.core t) f) (record (S.core (s+t)) f) := by

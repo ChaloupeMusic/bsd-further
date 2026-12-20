@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.Rotation
 public import Mathlib.MeasureTheory.Measure.Support
@@ -172,12 +173,6 @@ lemma setIntegral [∀ i, IsFiniteMeasureOnCompacts (μ i)] [IsFiniteMeasureOnCo
     exact integral_congr_ae (Eventually.of_forall fun x ↦ posPart_sub_negPart _)
   simpa only [sub] using (pos _ cp fun _ ↦ le_max_right ..).sub
     (pos _ cn fun _ ↦ le_max_right ..)
-
-lemma restrict [∀ i, IsFiniteMeasureOnCompacts (μ i)] [IsFiniteMeasureOnCompacts ν]
-    (h : VagueTendsto μ l ν) {s : Set X} (hm : MeasurableSet s)
-    (hb : Bornology.IsBounded s) (h0 : ν (frontier s) = 0) :
-    VagueTendsto (fun i ↦ (μ i).restrict s) l (ν.restrict s) :=
-  fun _ hc _ ↦ h.setIntegral hm hb h0 hc
 
 lemma ae_closed [IsFiniteMeasureOnCompacts ν] [l.NeBot] (h : VagueTendsto μ l ν)
     {s : Set X} (hs : IsClosed s) (hμ : ∀ᶠ i in l, s ∈ ae (μ i)) :

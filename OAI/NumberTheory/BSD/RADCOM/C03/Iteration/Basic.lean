@@ -130,24 +130,7 @@ theorem price
       ∃ r, Tendsto (fun i => (X i).deg (b.src i) (e i)) U (𝓝 r) ∧ t ≤ r :=
   ν.bm_price h hde ev lim
 
-theorem recover_outer
-    (hde : ∀ᶠ i in U, (l i).Cut (fun j => d (z i j)) (e i))
-    (hdf : c.Recover d f) : b.Recover e f := by
-  obtain ⟨ev,r,lim,le⟩ := h.price hde hdf.ev hdf.lim
-  have cut := (h.glue.cut_iff (d := d) hde).mp hdf.cut
-  obtain ⟨reg,ge⟩ := b.relax.lower cut ev lim
-  rw [h.tgt] at le
-  exact ⟨cut,reg,ev,(le.antisymm ge) ▸ lim⟩
-
 end BMGlue
-
-variable (ν l c) in
-theorem exists_bm
-    (hs : ∀ᶠ i in U, ∀ᶠ j in V i, c.g.src (z i j) = (l i).src j) :
-    ∃ b, ν.BMGlue l b c := by
-  obtain ⟨_,h⟩ := ν.exists_outer l c.g hs
-  obtain ⟨b,bm,-⟩ := ν.exists_bm_of c h
-  exact ⟨b,bm⟩
 
 namespace BGlue
 
@@ -210,41 +193,9 @@ theorem arr_iff (h' : ν.BGlue a' b' c')
 
 variable {d : ∀ ω, (W ω).G.Cut} {e : ∀ i, (X i).G.Cut} {f : Y.G.Cut}
 
-theorem recover_outer
-    (hde : ∀ᶠ i in U, (a i).g.Cut (fun j => d (z i j)) (e i))
-    (hdf : c.Recover d f) : b.Recover e f :=
-  h.bm.recover_outer hde hdf
-
-theorem recover
-    (hde : ∀ᶠ i in U, (a i).Recover (fun j => d (z i j)) (e i))
-    (hef : b.Recover e f) : c.Recover d f := by
-  constructor
-  · exact (h.glue.cut_iff (hde.mono fun _ hi => hi.cut)).mpr hef.cut
-  · rw [h.tgt]
-    exact hef.reg
-  · rw [fubiniOn.eventually]
-    filter_upwards [hde,h.src] with i hi hs
-    filter_upwards [hi.ev,hs] with j hj he
-    rw [he]
-    exact hj
-  · rw [h.tgt]
-    refine fubiniOn.tendsto ?_ hef.lim
-    filter_upwards [hde,h.src,h.mid] with i hi hs hm
-    rw [← hm]
-    exact hi.lim.congr' (hs.mono fun j hj => by dsimp; rw [hj])
-
 end BGlue
 
 variable (ν)
-
-theorem bglue_zero : ν.BGlue 0 0 0 :=
-  ⟨ν.glue_zero, .of_forall fun _ => rfl, .of_forall fun _ => .of_forall fun _ => rfl⟩
-
-theorem bglue_one : ν.BGlue 1 1 1 :=
-  ⟨ν.glue_one, .of_forall fun _ => rfl, .of_forall fun _ => .of_forall fun _ => rfl⟩
-
-theorem bm_zero : ν.BMGlue 0 0 0 := ν.bglue_zero.bm
-theorem bm_one : ν.BMGlue 1 1 1 := ν.bglue_one.bm
 
 section BundleExistence
 
@@ -265,15 +216,6 @@ theorem exists_bflat_given_of
     exact (a i).pass.congr (hi.mono fun _ e => e.symm)
   exact ⟨⟨_,_,_,hp⟩,⟨h,hm,hs⟩,rfl,rfl⟩
 
-theorem exists_bflat_given
-    (h : ν.Glue (fun i => (a i).g) b.g n)
-    (hm : ∀ᶠ i in U, (a i).tgt = b.src i) :
-    ∃ c, ν.BGlue a b c ∧ c.g = n := by
-  obtain ⟨A,hA⟩ := ν.inj.extend (X := fun ω => (W ω).C.Ob) (fun i => (a i).src)
-  obtain ⟨c,g,e,-⟩ := ν.exists_bflat_given_of a b h hm (A := A)
-    (.of_forall fun i => .of_forall (hA i))
-  exact ⟨c,g,e⟩
-
 theorem exists_bflat_of
     (hm : ∀ᶠ i in U, (a i).tgt = b.src i)
     {A : ∀ ω, (W ω).C.Ob}
@@ -293,48 +235,6 @@ theorem exists_bflat
   obtain ⟨c,g,-⟩ := ν.exists_bflat_of a b hm (A := A)
     (.of_forall fun i => .of_forall (hA i))
   exact ⟨c,g⟩
-
-/-- Complete the composition square, given inner and flat bundle links. -/
-theorem exists_bouter_given_of
-    (h : ν.Glue (fun i => (a i).g) m c.g)
-    (hs : ∀ᶠ i in U, ∀ᶠ j in V i, c.src (z i j) = (a i).src j)
-    {B : ∀ i, (X i).C.Ob}
-    (hm : ∀ᶠ i in U, (a i).tgt = B i) :
-    ∃ b, ν.BGlue a b c ∧ b.g = m ∧ b.src = B := by
-  have hp : L.Pass B m c.tgt := by
-    refine (h.pass_iff ?_).mp c.pass
-    filter_upwards [hs,hm] with i hi him
-    rw [← him]
-    exact (a i).pass.congr (hi.mono fun _ e => e.symm)
-  exact ⟨⟨_,_,_,hp⟩,⟨h,hm,hs⟩,rfl,rfl⟩
-
-theorem exists_bouter_given
-    (h : ν.Glue (fun i => (a i).g) m c.g)
-    (hs : ∀ᶠ i in U, ∀ᶠ j in V i, c.src (z i j) = (a i).src j) :
-    ∃ b, ν.BGlue a b c ∧ b.g = m := by
-  obtain ⟨b,g,e,-⟩ := ν.exists_bouter_given_of a c h hs
-    (B := fun i => (a i).tgt) (.of_forall fun _ => rfl)
-  exact ⟨b,g,e⟩
-
-theorem exists_bouter_of
-    (hs : ∀ᶠ i in U, ∀ᶠ j in V i, c.src (z i j) = (a i).src j)
-    {B : ∀ i, (X i).C.Ob}
-    (hm : ∀ᶠ i in U, (a i).tgt = B i) :
-    ∃ b, ν.BGlue a b c ∧ b.src = B := by
-  have hs' : ∀ᶠ i in U, ∀ᶠ j in V i, c.g.src (z i j) = (a i).g.src j := by
-    filter_upwards [hs,fubiniOn.eventually.mp c.eta_src] with i hi hi'
-    filter_upwards [hi,hi',(a i).eta_src] with j e hc ha
-    rw [← hc,e,ha]
-  obtain ⟨_,h⟩ := ν.exists_outer (fun i => (a i).g) c.g hs'
-  obtain ⟨b,g,-,e⟩ := ν.exists_bouter_given_of a c h hs hm
-  exact ⟨b,g,e⟩
-
-theorem exists_bouter
-    (hs : ∀ᶠ i in U, ∀ᶠ j in V i, c.src (z i j) = (a i).src j) :
-    ∃ b, ν.BGlue a b c := by
-  obtain ⟨b,g,-⟩ := ν.exists_bouter_of a c hs
-    (B := fun i => (a i).tgt) (.of_forall fun _ => rfl)
-  exact ⟨b,g⟩
 
 end BundleExistence
 

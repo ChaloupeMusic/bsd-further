@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.Basis
@@ -36,20 +37,6 @@ namespace IsBasisLattice
 variable (b : IsBasisLattice D)
 include b
 
-theorem simpleOn_ind {a : Obj X} (ha : a ∈ D) : SimpleOn D (ind a : X) := by
-  refine ⟨simple_ind _, fun t => ?_⟩
-  rw [cut_ind]
-  split_ifs
-  · exact b.top_mem
-  · exact ha
-  · exact b.bot_mem
-
-theorem simpleOn_zero : SimpleOn D (0 : X) := by
-  simpa using b.simpleOn_ind b.bot_mem
-
-theorem simpleOn_anchor (s) : SimpleOn D (anchor s : X) :=
-  b.simpleOn_zero.shift s
-
 theorem simpleOn_flag (g : Levels) {a : Fin g.n → Obj X} (ha : ∀ i, a i ∈ D) :
     SimpleOn D (g.flag a : X) := by
   refine ⟨(g.supports_flag _).simple, fun t => ?_⟩
@@ -58,10 +45,6 @@ theorem simpleOn_flag (g : Levels) {a : Fin g.n → Obj X} (ha : ∀ i, a i ∈ 
   cases i using Fin.cases
   · simpa using b.top_mem
   · simpa using ha _
-
-theorem simpleOn_round (hx : ∀ t, cut x t ∈ D) (g : Levels) :
-    SimpleOn D (g.round x) :=
-  b.simpleOn_flag g fun _ => hx _
 
 theorem mem_closure_simpleOn_iff :
     x ∈ closure {y | SimpleOn D y} ↔ Lives b.complete x := by
@@ -84,13 +67,5 @@ end IsBasisLattice
 
 theorem dense_simple : Dense {x : X | Simple x} :=
   (isBasisLattice_univ.dense_simpleOn dense_univ).mono (fun _ h => SimpleOn.simple h)
-
-theorem Lives.round {S : CompleteSublattice (Obj X)} (hx : Lives S x) (g : Levels) :
-    Lives S (g.round x) :=
-  (S.isBasisLattice.simpleOn_round hx g).mem
-
-theorem SimpleOn.lives {S : CompleteSublattice (Obj X)} (hx : SimpleOn S x) :
-    Lives S x :=
-  hx.mem
 
 end OAI.NumberTheory.ShaFiniteness

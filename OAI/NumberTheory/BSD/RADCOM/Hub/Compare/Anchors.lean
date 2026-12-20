@@ -88,7 +88,6 @@ lemma bundle (x : Expr I) : W.Bundle (A.bun x) := by
   | mul x y hx hy => simpa [bun] using hx.mul hy
 
 lemma bun_atom (i : I) : A.bun (.atom i) = A.val i := rfl
-lemma bun_zero : A.bun 0 = 0 := rfl
 lemma bun_one : A.bun 1 = 1 := rfl
 lemma bun_plus (x y) : A.bun (x ⊞ y) = A.bun x ⊞ A.bun y := Expr.eval_plus ..
 lemma bun_mul (x y) : A.bun (x * y) = A.bun x * A.bun y := Expr.eval_mul ..

@@ -44,23 +44,11 @@ include h
 theorem arr_cmp : x.Arr y (fun i => (x.src i).id) (x.cmp y) :=
   x.arr_self y (h.mono fun _ hi => ⟨rfl,hi⟩)
 
-theorem cmp_on : x.cmp y :ₒ x.tgt ⟶ y.tgt := (arr_cmp h).on
-
 variable [L.CutLaws]
-
-theorem iso_cmp : (x.cmp y).Iso := (arr_cmp h).iso (.of_forall fun _ => Ob.iso_id _)
-
-theorem cmp_cmp (k : ∀ᶠ i in U, y.src i = z.src i) :
-    y.cmp z ⊚ x.cmp y = x.cmp z :=
-  ((arr_cmp k).comp (arr_cmp h)).eq_of
-    (arr_cmp ((h.and k).mono fun _ ⟨hi,ki⟩ => hi.trans ki))
-    (h.mono fun _ hi => by simp [hi])
 
 end
 
 variable [L.CutLaws]
-
-@[simp] theorem cmp_self (x : L.TLink) : x.cmp x = x.tgt.id := (Arr.id x).eq
 
 theorem Same.cmp (h : x.Same y) : x.cmp y = x.tgt.id := h.id.eq
 

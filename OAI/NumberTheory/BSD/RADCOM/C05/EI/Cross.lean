@@ -321,20 +321,5 @@ theorem Ineq.test (h : d.Ineq e) {X Y : Form v} (hX : 0 ≤ X) (hY : 0 ≤ Y) :
 
 variable {e' : Euler v}
 
-theorem Ineq.weaken (h : d.Ineq e) (h' : (e - e').Nonneg) : d.Ineq e' := by
-  intro ι _ f hf a b z k hc
-  apply le_trans _ (h hf hc)
-  gcongr
-  unfold adjust
-  rw [d.cross_euler e', d.cross_euler e]
-  gcongr
-  exact sub_nonneg.mp (h' hc.left.1 hc.right.1)
-
-theorem EI.weaken (h : d.EI e) (he' : e'.IsSymm) (h' : (e - e').Nonneg) : d.EI e' :=
-  ⟨h.toEGrowth, he', Ineq.weaken h.ineq h'⟩
-
-theorem EIGood.weaken (h : d.EIGood e) (he' : e'.IsSymm) (h' : (e - e').Nonneg) : d.EIGood e' :=
-  ⟨h.toEI.weaken he' h', h.closed⟩
-
 end Deg
 end OAI.NumberTheory.BSD.RADCOM

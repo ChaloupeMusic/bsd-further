@@ -172,29 +172,15 @@ theorem IsFullCol.rank_eq (h : A.IsFullCol) : A.rank = Nat.card κ := by
 @[simp] theorem rank_one [Finite ι] : (1 : QMat ι ι).rank = Nat.card ι :=
   isFullRow_one.rank_eq
 
-@[simp] theorem rank_pick (s : Finset ι) : (pick s).rank = s.card := by
-  rw [(isFullRow_pick s).rank_eq]
-  simp
-
 @[simp] theorem rank_diagId (s : Finset ι) : (diagId s).rank = s.card := by
   apply Nat.cast_injective (R := ℝ)
   rw [← tr_rowProj, rowProj_diagId, tr_diagId]
-
-@[simp] theorem rank_pinv (A : QMat ι κ) : A.pinv.rank = A.rank := by
-  apply Nat.cast_injective (R := ℝ)
-  rw [← tr_rowProj, rowProj_pinv, tr_colProj]
-
-@[simp] theorem rank_neg (A : QMat ι κ) : (-A).rank = A.rank :=
-  rank_eq_of_rowSpace_eq (rowSpace_neg _)
 
 theorem rank_smul {x : ℝ} (hx : x ≠ 0) (A : QMat ι κ) : (x • A).rank = A.rank :=
   rank_eq_of_rowSpace_eq (rowSpace_smul hx _)
 
 @[simp] theorem rank_adj_mul_self (A : QMat ι κ) : (A.adj * A).rank = A.rank :=
   rank_eq_of_rowSpace_eq (rowSpace_gram _)
-
-@[simp] theorem rank_mul_adj_self (A : QMat ι κ) : (A * A.adj).rank = A.rank :=
-  rank_eq_of_colSpace_eq (colSpace_gram _)
 
 theorem rank_add_le (A B : QMat ι κ) : (A + B).rank ≤ A.rank + B.rank := by
   have h := Submodule.finrank_mono (rowSpace_add_le A B)
@@ -207,9 +193,6 @@ end Rules
 section
 
 variable {A : QMat ι κ} {B : QMat η κ}
-
-@[simp] theorem rank_rowProj (A : QMat ι κ) : A.rowProj.rank = A.rank :=
-  rank_eq_of_rowSpace_eq (rowSpace_rowProj _)
 
 theorem RowLE.rank_le (h : A.RowLE B) : A.rank ≤ B.rank := by
   have h' := Submodule.finrank_mono h.space_le
@@ -255,9 +238,6 @@ section
 
 variable {A : QMat κ ι} {B : QMat κ η}
 
-@[simp] theorem rank_colProj (A : QMat κ ι) : A.colProj.rank = A.rank :=
-  rank_eq_of_colSpace_eq (colSpace_colProj _)
-
 theorem ColLE.rank_le (h : A.ColLE B) : A.rank ≤ B.rank := by
   have h' := Submodule.finrank_mono h.space_le
   rw [finrank_colSpace, finrank_colSpace] at h'
@@ -277,9 +257,6 @@ theorem rank_eq_card_row_iff [Finite κ] : A.rank = Nat.card κ ↔ A.IsFullRow 
 
 theorem Rows.rank_le {s} (h : A.Rows s) : A.rank ≤ s.card :=
   (colLE_diagId.mpr h).rank_le.trans_eq (rank_diagId _)
-
-theorem rank_col {v : QCol κ} (hv : v ≠ 0) : v.rank = 1 := by
-  rw [(isFullCol_col.mpr hv).rank_eq]; simp
 
 variable {C : QMat κ δ}
 
@@ -317,10 +294,6 @@ theorem rank_mul_eq_right_iff : (A * B).rank = B.rank ↔ B.RowLE (A * B) :=
   ⟨fun h => (mul_rowLE ..).symm_of_rank_le h.ge,
     fun h => le_antisymm (rank_mul_le_right ..) h.rank_le⟩
 
-theorem rank_mul_eq_left_iff : (A * B).rank = A.rank ↔ A.ColLE (A * B) :=
-  ⟨fun h => (mul_colLE ..).symm_of_rank_le h.ge,
-    fun h => le_antisymm (rank_mul_le_left ..) h.rank_le⟩
-
 end Products
 
 section Selection
@@ -345,11 +318,6 @@ theorem exists_select_row (h : Nat.card η ≤ A.rank) :
   change (select (Subtype.val ∘ f) * A).IsFullRow
   rw [← select_mul, mul_assoc]
   exact (isFullRow_select f.injective).mul hf
-
-theorem exists_select_col (h : Nat.card η ≤ A.rank) :
-    ∃ f : η ↪ κ, (A * (select f).adj).IsFullCol :=
-  let ⟨f, hf⟩ := exists_select_row (A := A.adj) (η := η) (by rwa [rank_adj])
-  ⟨f, by simpa only [adj_mul, adj_adj] using hf.adj⟩
 
 theorem exists_select_row_basis (h : A.rank = Nat.card η) :
     ∃ f : η ↪ ι, (select f * A).IsFullRow ∧ A.RowLE (select f * A) :=

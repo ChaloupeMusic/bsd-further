@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.PlaceDefs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Bundle
@@ -28,8 +29,6 @@ variable (F)
 @[simp] lemma twist_dom : (F.twist v t).dom = F.dom := rfl
 @[simp, wt] lemma twist_obj (u) : (F.twist v t).obj u = v.shift t (F.obj u) := rfl
 @[simp] lemma twist_map (u w s) : (F.twist v t).map u w s = v.shiftArr t (F.map u w s) := rfl
-
-lemma twist_tensL : F.twist v t = F.tensL (v.line t) := rfl
 
 end
 
@@ -84,8 +83,6 @@ variable (F)
 @[simp, wt] lemma red_obj (u) : (F.red v t).obj u = v.red t (F.obj u) := rfl
 @[simp] lemma red_map (u w s) : (F.red v t).map u w s = v.redArr t (F.map u w s) := rfl
 
-lemma red_tensL : F.red v t = F.tensL (v.tape t) := rfl
-
 end
 
 lemma Act.red (hf : F.Act) : (F.red v t).Act := hf.tensL _
@@ -127,22 +124,6 @@ lemma red_isLocal (F : Pen T W.C) {t} (p : 0 ≤ t) :
     (F.red v t).IsLocal W.charge.loc :=
   fun _ _ => (v.tor_red p _).strict
 
-lemma hom_reduce (F : Pen T W.C) :
-    F.HomOn (F.red v t) (fun u => v.reduce t (F.obj u)) F.dom where
-  on _ := v.reduce_on ..
-  natural _ _ _ := v.redArr_reduce t (F.map_on ..)
-
-lemma hom_down (F : Pen T W.C) {h k} (p : 0 ≤ h) (hle : h ≤ k) :
-    (F.red v k).HomOn (F.red v h) (fun u => v.down k h (F.obj u)) F.dom where
-  on _ := v.down_on p hle _
-  natural _ _ _ := (v.down_redArr p hle (F.map_on ..)).symm
-
-lemma hom_up (F : Pen T W.C) (h k) :
-    ((F.red v h).twist v (h-k)).HomOn (F.red v k)
-      (fun u => v.up h k (F.obj u)) F.dom where
-  on _ := v.up_on ..
-  natural _ _ _ := (v.up_redArr h k (F.map_on ..)).symm
-
 /-! ## Specialization -/
 
 variable {X : HMat ℕ → W.G.Cut}
@@ -166,15 +147,6 @@ lemma Stable.spec (hx : F.gen.Stable X) (hd : F.DomCut v X) (p : 0 ≤ h) :
     (F.red v h).Stable (F.spec v h X) where
   le hu := (hd hu).spec_le p
   action hu hw hs := (hd hu).map_spec p (hd hw) (F.map_on ..) (hx.action hu hw hs)
-
-lemma DomCut.charge_spec (hd : F.DomCut v X) (p : 0 ≤ h) {u} (hu : u ∈ F.dom) :
-    W.charge (F.spec v h X u) = v.weight * h * OAI.NumberTheory.HeckeWeil.AR.len (X u) :=
-  (hd hu).charge_spec p
-
-lemma DomCut.down_spec (hd : F.DomCut v X) {k} (p : 0 ≤ k) (hle : k ≤ h)
-    {u} (hu : u ∈ F.dom) :
-    (v.down h k (F.obj u)).map (F.spec v h X u) = F.spec v k X u :=
-  (hd hu).down_spec p hle
 
 /-! ## Product compatibility -/
 
@@ -227,39 +199,5 @@ lemma Joint.red (hj : H.Joint F G) :
 lemma Product.red (hj : H.Product F G) :
     (H.red v t).Product (F.red v t) (G.red v t) :=
   ⟨hj.toJoint.red v t, hj.dom⟩
-
-omit [W.Strict] in
-lemma Joint.twist_left (hj : H.Joint F G) :
-    (H.twist v t).Joint (F.twist v t) G where
-  supp := hj.supp
-  disjoint := hj.disjoint
-  mem hu hw := hj.mem hu hw
-  obj hu hw := by
-    rw [twist_obj, hj.obj hu hw]
-    exact v.shift_mul ..
-  map hu hu' hw hw' hs ht := by
-    rw [twist_map, hj.map hu hu' hw hw' hs ht]
-    exact v.shiftArr_mul ..
-
-omit [W.Strict] in
-lemma Product.twist_left (hj : H.Product F G) :
-    (H.twist v t).Product (F.twist v t) G :=
-  ⟨hj.toJoint.twist_left v t, hj.dom⟩
-
-lemma Joint.twist_right (hj : H.Joint F G) :
-    (H.twist v t).Joint F (G.twist v t) where
-  supp := hj.supp
-  disjoint := hj.disjoint
-  mem hu hw := hj.mem hu hw
-  obj hu hw := by
-    rw [twist_obj, hj.obj hu hw]
-    exact v.mul_shift ..
-  map hu hu' hw hw' hs ht := by
-    rw [twist_map, hj.map hu hu' hw hw' hs ht]
-    exact v.mul_shiftArr ..
-
-lemma Product.twist_right (hj : H.Product F G) :
-    (H.twist v t).Product F (G.twist v t) :=
-  ⟨hj.toJoint.twist_right v t, hj.dom⟩
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Gap
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.ChargeGap
@@ -99,13 +100,6 @@ theorem map (x : W.TorConv A l X U) {f : W.C.Arr} (t : f.tgt = B) (b : W.Tor B) 
     W.TorConv B l (fun i => f.map (X i)) (f.map U) :=
   of_bound b (by wt) x.tends
     (x.eventually_le.mono fun _ u => ⟨by wt, x.tor.strict.d1_map_le f u x.le⟩)
-
-theorem comap (y : W.TorConv B l Y V) {f : W.C.Arr} (s : f.src = A) (a : W.Tor A) :
-    W.TorConv A l (fun i => f.comap (Y i)) (f.comap V) :=
-  of_bound a (by wt) y.tends
-    (y.eventually_le.mono fun _ v => ⟨by wt, W.charge.loc.d1_comap_le f
-      (y.tor.strict.of_le v) (y.tor.strict.of_le y.le)
-      (a.strict.of_le (by wt)) (a.strict.of_le (by wt))⟩)
 
 /-! ## Products -/
 

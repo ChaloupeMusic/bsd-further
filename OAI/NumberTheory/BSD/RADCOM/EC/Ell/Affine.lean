@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Double
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Space
@@ -63,16 +64,6 @@ theorem ringHom_ext {f g : E.Coord A →+* B}
 
 def map (E : Curve) (f : A →+* B) : E.Coord A →+* E.Coord B :=
   ringLift ((algebraMap B _).comp f) _ _ (E.on_coord B)
-
-@[simp] theorem map_X (f : A →+* B) : map E f (E.coordX A) = E.coordX B :=
-  ringLift_X ..
-
-@[simp] theorem map_Y (f : A →+* B) : map E f (E.coordY A) = E.coordY B :=
-  ringLift_Y ..
-
-@[simp] theorem map_algebraMap (f : A →+* B) (a : A) :
-    map E f (algebraMap A _ a) = algebraMap B _ (f a) :=
-  ringLift_algebraMap ..
 
 variable [Algebra A B]
 

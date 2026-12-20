@@ -132,14 +132,6 @@ theorem ColLE.hcat (ha : A.ColLE C) (hb : B.ColLE C) :
 @[simp] theorem colLE_hcat_right (A : QMat κ ι) (B : QMat κ η) :
     B.ColLE (hcat A B) := (hcat_colLE.mp (.refl _)).2
 
-theorem colLE_hcat_iff :
-    C.ColLE (hcat A B) ↔ ∃ (X : QMat ι δ) (Y : QMat η δ), C = A * X + B * Y := by
-  constructor
-  · rintro ⟨Z,rfl⟩
-    exact ⟨Z.top, Z.bot, by rw [mul_split, left_hcat, right_hcat]⟩
-  · rintro ⟨X,Y,rfl⟩
-    exact ⟨vcat X Y, (hcat_mul_vcat ..).symm⟩
-
 theorem rank_hcat_eq_add :
     (hcat A B).rank = A.rank + B.rank ↔ Disjoint A.colSpace B.colSpace :=
   rank_eq_add_iff_of_colSpace_eq_sup (colSpace_hcat A B)
@@ -247,28 +239,6 @@ variable {A D} {σ : Type}
   simp only [colLE_iff_colProj_mul, colProj_block_zero]
   hblock
 
-private theorem isFullRow_block_zero_aux [Finite ι] [Finite η] :
-    (block A 0 0 D).IsFullRow ↔ A.IsFullRow ∧ D.IsFullRow := by
-  simp only [← colProj_eq_one, colProj_block_zero]
-  hblock
-
-@[simp] theorem isFullRow_block_zero :
-    (block A 0 0 D).IsFullRow ↔ A.IsFullRow ∧ D.IsFullRow := by
-  constructor
-  · intro h
-    have := h.top.finite
-    have := h.bot.finite
-    exact isFullRow_block_zero_aux.mp h
-  · rintro ⟨ha, hd⟩
-    have := ha.finite
-    have := hd.finite
-    exact isFullRow_block_zero_aux.mpr ⟨ha, hd⟩
-
-@[simp] theorem isFullCol_block_zero :
-    (block A 0 0 D).IsFullCol ↔ A.IsFullCol ∧ D.IsFullCol := by
-  rw [← isFullRow_adj]
-  simp
-
 end BlockDiag
 
 
@@ -328,16 +298,6 @@ theorem disjoint_rowSpace_row {v : QRow κ} :
 
 variable {C : QMat ι κ}
 
-theorem colLE_add_left (h : Disjoint A.rowSpace C.rowSpace) : A.ColLE (A + C) := by
-  obtain ⟨T,ha,hc⟩ := disjoint_rowSpace_iff_split.mp h
-  exact ⟨T, by rw [add_mul, ha, hc, add_zero]⟩
-
-theorem colSpace_add (h : Disjoint A.rowSpace C.rowSpace) :
-    (A+C).colSpace = A.colSpace ⊔ C.colSpace := by
-  refine le_antisymm (colSpace_add_le _ _) (sup_le (colLE_add_left h).space_le ?_)
-  rw [add_comm]
-  exact (colLE_add_left h.symm).space_le
-
 theorem disjoint_rowSpace_of_rank_add_eq (h : (A+C).rank = A.rank + C.rank) :
     Disjoint A.rowSpace C.rowSpace := by
   refine rank_vcat_eq_add.mp (le_antisymm (rank_vcat_le ..) ?_)
@@ -382,13 +342,6 @@ theorem disjoint_colSpace_iff_split :
     obtain ⟨x,rfl⟩ := hv
     rwa [← mul_assoc, ha] at he
 
-theorem Rows.disjoint_colSpace {s t : Finset κ} (ha : A.Rows s) (hb : B.Rows t)
-    (h : Disjoint s t) : Disjoint A.colSpace B.colSpace := by
-  classical
-  refine disjoint_colSpace_iff_split.mpr ⟨diagId s, ha.diagId_mul, ?_⟩
-  rw [← hb.diagId_mul, ← mul_assoc, diagId_mul_diagId, Finset.disjoint_iff_inter_eq_empty.mp h,
-    diagId_empty, zero_mul]
-
 variable {C : QMat κ ι}
 
 theorem rowLE_add_left (h : Disjoint A.colSpace C.colSpace) : A.RowLE (A + C) := by
@@ -412,10 +365,6 @@ end Disjoint
 @[simp] theorem disjoint_colSpace_adj_adj {A : QMat ι κ} {B : QMat η κ} :
     Disjoint A.adj.colSpace B.adj.colSpace ↔ Disjoint A.rowSpace B.rowSpace := by
   rw [← rank_hcat_eq_add, ← adj_vcat, rank_adj, rank_adj, rank_adj, rank_vcat_eq_add]
-
-@[simp] theorem disjoint_rowSpace_adj_adj {A : QMat κ ι} {B : QMat κ η} :
-    Disjoint A.adj.rowSpace B.adj.rowSpace ↔ Disjoint A.colSpace B.colSpace := by
-  rw [← disjoint_colSpace_adj_adj, adj_adj, adj_adj]
 
 theorem rank_add_eq {A B : QMat ι κ} :
     (A+B).rank = A.rank + B.rank ↔

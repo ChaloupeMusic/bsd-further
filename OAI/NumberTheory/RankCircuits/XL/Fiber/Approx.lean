@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Silk.Mic
@@ -137,9 +138,6 @@ lemma slide_mul (g h : G) (v : AV F) : slide (g*h) v = slide g (slide h v) :=
 
 @[simp] lemma slide_slide_inv (g : G) (v : AV F) : slide g (slide g⁻¹ v) = v := by
   rw [← slide_mul, mul_inv_cancel, slide_one]
-
-@[simp] lemma slide_smul (g : G) (v : AV F) (x : F) : slide g v (g • x) = v x := by
-  rw [slide_apply, inv_smul_smul]
 
 lemma slide_inv (g : G) (v : AV F) (x : F) : slide g⁻¹ v x = v (g • x) := by
   rw [slide_apply, inv_inv]

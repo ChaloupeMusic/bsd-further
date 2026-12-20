@@ -369,15 +369,6 @@ theorem specializable_of_epi (s : v.Specializes h A B f f') (e : v.Extended)
     map_full, i.im, s.on'.tgt] at k
   exact k
 
-theorem of_mono (t : v.Specializes h B C g g') (e : v.Extended)
-    (hf : f :ₒ W.η.ob A ⟶ W.η.ob B) (hf' : f' :ₒ v.red h A ⟶ v.red h B)
-    (m : g'.Mono) (s : v.Specializes h A C (g ⊚ f) (g' ⊚ f')) :
-    v.Specializes h A B f f' := by
-  obtain ⟨r,u⟩ := t.specializable_of_mono e hf m s.specializable
-  have k := s.unique (t.comp u e)
-  have eq : f' = r := m.cancel (by wt) (by wt) k
-  rwa [eq]
-
 theorem of_epi (s : v.Specializes h A B f f') (e : v.Extended)
     (hg : g :ₒ W.η.ob B ⟶ W.η.ob C) (hg' : g' :ₒ v.red h B ⟶ v.red h C)
     (i : f'.Epi) (t : v.Specializes h A C (g ⊚ f) (g' ⊚ f')) :

@@ -54,9 +54,6 @@ theorem postHost_comp : (s.postHost f).postHost g = s.postHost (g ⊚ f) :=
 theorem postObj_comp : (s.postObj f).postObj g = s.postObj (g ⊚ f) :=
   Slice.ext rfl rfl rfl rfl (Arr.comp_assoc ..).symm
 
-theorem preMid_comp : (s.preMid f).preMid g = s.preMid (f ⊚ g) :=
-  Slice.ext rfl rfl rfl (Arr.comp_assoc ..) (Arr.comp_assoc ..)
-
 theorem pull_postHost (U : C.Cut) : (s.postHost f).pull U = f.map (s.pull U) :=
   Arr.map_comp ..
 

@@ -204,11 +204,7 @@ products in a bounded range of arities. -/
 @[legal] theorem legal_inr : Legal (@inr) := by legal
 @[legal] theorem legal_add : Legal (@add) := by legal
 @[legal] theorem legal_sub : Legal (@sub) := by legal
-@[legal] theorem legal_swap : Legal (@swap) := by legal
-@[legal] theorem legal_Arr_apply : Legal (@Arr.apply) := by legal
 @[legal] theorem legal_Arr_comp : Legal (@Arr.comp) := by legal
-@[legal] theorem legal_Arr_pair : Legal (@Arr.pair) := by legal
-@[legal] theorem legal_Arr_prod : Legal (@Arr.prod) := by legal
 @[simp] theorem eval_diag (A : Wire) (i : I) :
     (eval (fun _ => A) i).comp (diag _ _) = id A := by
   standardize

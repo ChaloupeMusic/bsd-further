@@ -36,9 +36,6 @@ lemma X_of_ne {u} (hu : pr u ≠ 0) : T.X u = T.sigma u ^ 2 * T.x (pr u) := ite_
 lemma X_period {u} (hu : pr u = 0) : T.X u = 1 := ite_eq_left hu
 
 @[simp] lemma X_zero : T.X 0 = 1 := T.X_period (map_zero _)
-@[simp] lemma X_neg (u) : T.X (-u) = T.X u := by
-  classical
-  simp [X]
 
 private lemma add_period_right {l} (hl : pr l = 0) (u) :
     T.sigma (u+l) * T.sigma (u-l) = T.sigma u ^ 2 := by
@@ -130,10 +127,6 @@ lemma Y_period {u} (hu : pr u = 0) : T.Y u = -eps u := ite_eq_left hu
 lemma Y_of_ne {u} (hu : pr u ≠ 0) : T.Y u = T.sigma u ^ 3 * T.y (pr u) := ite_eq_right hu
 
 @[simp] lemma Y_zero : T.Y 0 = -1 := by rw [T.Y_period (map_zero _),eps_zero]
-
-@[simp] lemma Y_neg (u) : T.Y (-u) = T.Y u := by
-  classical
-  simp [Y, (by decide : Odd (3:ℕ)).neg_pow]
 
 lemma sec_Y : T.Sec 3 0 T.Y := by
   have hp := T.sec_sigma.pull 2

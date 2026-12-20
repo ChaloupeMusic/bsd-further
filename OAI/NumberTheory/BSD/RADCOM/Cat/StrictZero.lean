@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Sub
@@ -33,8 +34,6 @@ namespace Ob
 
 theorem full_eq_bot : X.full = ⊥ ↔ X = 0 :=
   ⟨StrictZero.eq_zero _, fun h => h ▸ full_zero⟩
-
-theorem full_ne_bot : X.full ≠ ⊥ ↔ X ≠ 0 := not_congr full_eq_bot
 
 theorem sub_eq_zero (h : U ≤ X.full) :
     X.sub U = 0 ↔ U = ⊥ :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Igneous.Deck
 
@@ -108,9 +109,6 @@ variable (r : Row) (t : ℝˢ)
 
 @[internal, trop_unfold] def price (c : Col) : ℝˢ :=
   rowPrice E r t / colScale c ^ 2
-
-@[simp] theorem price_mark (k : Marker) : price E r t (markCol k) = rowPrice E r t := by
-  simp [price]
 
 theorem rowPrice_visible :
     rowPrice E r t = visibleRate E r t / side E (rowLevel r) ^ 2 := by
