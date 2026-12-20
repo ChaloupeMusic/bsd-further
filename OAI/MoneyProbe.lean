@@ -70,7 +70,7 @@ import OAI.NumberTheory.ShaFiniteness.Thermal.Purity.Window
 
 open Lean Elab Command
 
-run_cmd liftCoreM do
+run_cmd liftCoreM <| show CoreM Unit from do
   let env ← getEnv
   let markName := `OAI.NumberTheory.HeckeWeil.Money.mark
   let names := env.header.moduleNames
